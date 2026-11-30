@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { RECAP_ROWS } from "./problems";
 import { random } from "remotion";
 import { MARK_A, MARK_BAR, MARK_PATH, MARK_PLATE_LEFT, MARK_PLATE_RIGHT } from "@/components/brand/mark-path";
 import { C, IN_OUT, OUT, SANS, lerp, p } from "./kit";
@@ -80,13 +81,11 @@ function useParticles(): Particle[] {
       const y = random(`my${i}`) * 100;
       if (c.isPointInPath(mark, x, y)) ends.push([MARK_CX + (x - 50) * (MARK_SIZE * 0.74 / 100), MARK_CY + (y - 50) * (MARK_SIZE * 0.74 / 100)]);
     }
-    // The two lines: icon above text, line one at 560-780, line two at 1060-1280.
-    const zones = [
-      { x: 470, y: 470, w: 140, h: 140 },
-      { x: 120, y: 650, w: 840, h: 100 },
-      { x: 470, y: 960, w: 140, h: 140 },
-      { x: 150, y: 1140, w: 780, h: 100 },
-    ];
+    // The recap of the four problems (ProblemAct): an icon and a line per row.
+    const zones = RECAP_ROWS.flatMap((y) => [
+      { x: 150, y: y + 10, w: 110, h: 110 },
+      { x: 300, y: y + 25, w: 620, h: 80 },
+    ]);
     return ends.map(([ex, ey], k) => {
       const z = zones[k % zones.length];
       return {
@@ -102,48 +101,12 @@ function useParticles(): Particle[] {
   }, []);
 }
 
-/** The problems, their snap and burst into light, and the particles drawn into the mark. */
-export function HookProblems({ t }: { t: number }) {
+/** The burst: the recap's light drawn by a swirl into the mark (old clock: 3.05 to 4.6 s). */
+export function HookParticles({ t }: { t: number }) {
   const parts = useParticles();
-  const snap = t < 2.85 ? 1 : t < 3.0 ? lerp(1, 1.07, p(t, 2.85, 3.0, OUT)) : lerp(1.07, 0.9, p(t, 3.0, 3.12, IN_OUT));
-  const alive = 1 - p(t, 3.08, 3.2, (n) => n);
-  const line = (at: number, top: number, icon: "note" | "wifi", text: string) => {
-    const k = p(t, at, at + 0.55, OUT);
-    const pop = p(t, at, at + 0.38, OUT);
-    return (
-      <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", opacity: Math.min(1, k * 1.5) * alive, transform: `scale(${snap})` }}>
-        <div
-          style={{
-            display: "inline-block",
-            color: "#fff",
-            transform: `translateY(${(1 - pop) * 40}px) scale(${0.6 + 0.4 * pop}) rotate(${(1 - pop) * (icon === "note" ? -14 : 14)}deg)`,
-            filter: "drop-shadow(0 0 18px rgba(255,255,255,0.35))",
-          }}
-        >
-          {icon === "note" ? <MessyNote size={150} /> : <WifiOff size={150} />}
-        </div>
-        <div style={{ overflow: "hidden", marginTop: 26 }}>
-          <div
-            style={{
-              fontFamily: SANS,
-              fontSize: 98,
-              fontWeight: 800,
-              letterSpacing: "-0.04em",
-              color: "#fff",
-              transform: `translateY(${(1 - k) * 100}%)`,
-            }}
-          >
-            {text}
-          </div>
-        </div>
-      </div>
-    );
-  };
   const flight = t >= 3.05 && t < 4.6;
   return (
     <>
-      {t < 3.25 && line(0.25, 460, "note", "Catatan Berantakan?")}
-      {t < 3.25 && line(1.45, 950, "wifi", "Sinyal Gym Hilang?")}
       {flight &&
         parts.map((q, i) => {
           const k = p(t, 3.05 + q.delay, 4.15 + q.delay * 0.5, IN_OUT);

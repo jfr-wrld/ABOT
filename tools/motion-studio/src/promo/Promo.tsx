@@ -1,19 +1,42 @@
 import { useEffect, useState } from "react";
-import { AbsoluteFill, Audio, Img, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
 import { type StoryPresetId } from "@/lib/story-exporter";
 import { STILL_TIME } from "@/lib/story-motion";
-import { HookProblems, Logo, MarkTile, HOOK_MARK } from "./brand";
+import { HookParticles, Logo, HOOK_MARK } from "./brand";
 import { StoryCard, StreakCard } from "./cards";
 import { MACROS, WEEKLY_VOLUME } from "./data";
+import TIMELINE from "./timeline.json";
+import { ProblemAct } from "./problems";
+import { DataLookScreen, DataLookOverlays, EndCard2, ProgressOverlays, ProgressScreen, LastTimeMark, NEW_KEYS } from "./scenes";
 import { C, Dock, FPS, H, IN_OUT, K, NUM, OUT, Phone, SANS, SH, SW, Screen, Title, Touch, W, lerp, p, shot, sp, type Cam } from "./kit";
 
-export const PROMO_SECONDS = 50;
+export const PROMO_SECONDS = TIMELINE.duration;
+
+/* ------------------------------------------------------------------ */
+/* Clock: film time to the original choreography's time                */
+/* ------------------------------------------------------------------ */
+
+const SEGS = TIMELINE.segments as [number, number, number, number][];
+/** The segment playing at film time T, if T is in one of the reused stretches. */
+function segAt(T: number) {
+  return SEGS.find(([a, b]) => T >= a && T < b);
+}
+/** Film time to the old clock; outside the segments, the nearest edge. */
+export function toOld(T: number): number {
+  const s = segAt(T);
+  if (s) return s[2] + ((T - s[0]) / (s[1] - s[0])) * (s[3] - s[2]);
+  if (T < SEGS[0][0]) return SEGS[0][2];
+  const last = SEGS[SEGS.length - 1];
+  if (T >= last[1]) return last[3] + (T - last[1]);
+  const prev = [...SEGS].reverse().find(([, b]) => b <= T)!;
+  return prev[3];
+}
 
 /* ------------------------------------------------------------------ */
 /* Camera                                                              */
 /* ------------------------------------------------------------------ */
 
-type Key = [number, Partial<Cam>, ((n: number) => number)?];
+export type Key = [number, Partial<Cam>, ((n: number) => number)?];
 const BASE: Cam = { x: 0, y: 1750, scale: 0.9, rx: 26, ry: -10, rz: 4 };
 
 /** The phone's path through the film; each key eases from the one before it. */
@@ -47,11 +70,11 @@ const KEYS: Key[] = [
   [45.9, { x: 0, y: 1800, scale: 0.8, rx: 20, ry: 0, rz: 0 }, IN_OUT],
 ];
 
-function camAt(t: number): Cam {
-  if (t <= KEYS[0][0]) return { ...BASE, ...KEYS[0][1] } as Cam;
-  for (let i = 1; i < KEYS.length; i++) {
-    const [t1, c1, ease = OUT] = KEYS[i];
-    const [t0, c0] = KEYS[i - 1];
+export function camAt(t: number, keys: Key[] = KEYS): Cam {
+  if (t <= keys[0][0]) return { ...BASE, ...keys[0][1] } as Cam;
+  for (let i = 1; i < keys.length; i++) {
+    const [t1, c1, ease = OUT] = keys[i];
+    const [t0, c0] = keys[i - 1];
     if (t <= t1) {
       const k = ease(Math.min(1, Math.max(0, (t - t0) / (t1 - t0))));
       const a = { ...BASE, ...c0 };
@@ -66,11 +89,11 @@ function camAt(t: number): Cam {
       };
     }
   }
-  return { ...BASE, ...KEYS[KEYS.length - 1][1] } as Cam;
+  return { ...BASE, ...keys[keys.length - 1][1] } as Cam;
 }
 
 /** A slow float so the phone is never dead still. */
-function drift(c: Cam, t: number): Cam {
+export function drift(c: Cam, t: number): Cam {
   return { ...c, rx: c.rx + Math.sin(t * 0.9) * 1.1, ry: c.ry + Math.sin(t * 0.7 + 1) * 1.4, y: c.y + Math.sin(t * 1.1) * 6 };
 }
 
@@ -81,7 +104,7 @@ function drift(c: Cam, t: number): Cam {
 const sx = (v: number) => v * K;
 
 /** One screen cross-fading into the next. */
-function Fade({ t, at, dur = 0.2, from, to, slide = 0 }: { t: number; at: number; dur?: number; from: React.ReactNode; to: React.ReactNode; slide?: number }) {
+export function Fade({ t, at, dur = 0.2, from, to, slide = 0 }: { t: number; at: number; dur?: number; from: React.ReactNode; to: React.ReactNode; slide?: number }) {
   const k = p(t, at, at + dur, OUT);
   return (
     <>
@@ -389,7 +412,7 @@ function ScreenContent({ t }: { t: number }) {
 /* ------------------------------------------------------------------ */
 
 /** A floating glass pill beside the phone, popped in on a spring. */
-function Callout({ t, at, out, x, y, text, icon, side }: { t: number; at: number; out: number; x: number; y: number; text: string; icon: React.ReactNode; side: "l" | "r" }) {
+export function Callout({ t, at, out, x, y, text, icon, side }: { t: number; at: number; out: number; x: number; y: number; text: string; icon: React.ReactNode; side: "l" | "r" }) {
   if (t < at || t > out + 0.5) return null;
   const s = sp(Math.round(t * FPS), at, { damping: 11, stiffness: 190 });
   const gone = p(t, out, out + 0.4, IN_OUT);
@@ -425,17 +448,17 @@ function Callout({ t, at, out, x, y, text, icon, side }: { t: number; at: number
   );
 }
 
-const IconList = () => (
+export const IconList = () => (
   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
     <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />
   </svg>
 );
-const IconDumbbell = () => (
+export const IconDumbbell = () => (
   <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
     <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
   </svg>
 );
-const IconPen = () => (
+export const IconPen = () => (
   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
     <path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" />
   </svg>
@@ -502,11 +525,10 @@ function TonnageCard({ t }: { t: number }) {
 const PHASE_SHORT = ["Cut", "Bulk", "Recomp", "Peak"];
 
 /** The four phases, a Volt indicator sliding between them, and each phase's macros. */
-function MacroPanel({ t }: { t: number }) {
+function MacroPanel({ t, steps }: { t: number; steps: number[] }) {
   if (t < 25.3 || t > 31.4) return null;
   const show = sp(Math.round(t * FPS), 25.5, { damping: 16, stiffness: 140 });
   const gone = p(t, 30.7, 31.2, IN_OUT);
-  const steps = [26.2, 27.3, 28.4, 29.5];
   let pos = 0;
   steps.forEach((at, i) => {
     if (i > 0) pos += sp(Math.round(t * FPS), at, { damping: 15, stiffness: 160 });
@@ -597,7 +619,7 @@ function MacroPanel({ t }: { t: number }) {
 }
 
 /** A quick-settings tile: Airplane mode switching on. */
-function AirplaneTile({ t }: { t: number }) {
+export function AirplaneTile({ t }: { t: number }) {
   if (t < 31.1 || t > 37.4) return null;
   const show = sp(Math.round(t * FPS), 31.2, { damping: 16, stiffness: 170 });
   const on = p(t, 31.85, 32.1, OUT);
@@ -637,7 +659,7 @@ function AirplaneTile({ t }: { t: number }) {
 }
 
 /** A mobile browser on abotapp.web.id, sliding in beside the phone. */
-function Browser({ t }: { t: number }) {
+export function Browser({ t }: { t: number }) {
   const inK = p(t, 33.7, 34.7, OUT);
   const outK = p(t, 36.7, 37.5, IN_OUT);
   if (inK <= 0 || outK >= 1) return null;
@@ -681,7 +703,7 @@ const SLIDES: { preset: StoryPresetId; photo: boolean; at: number; video?: boole
   { preset: "grid", photo: true, at: 41.7, video: true },
 ];
 
-function StoryFrame({ t }: { t: number }) {
+function StoryFrame({ t, T }: { t: number; T: number }) {
   if (t < 38.45 || t > 46.4) return null;
   const fw = 600;
   const fh = (fw * 1920) / 1080;
@@ -707,7 +729,7 @@ function StoryFrame({ t }: { t: number }) {
   });
   const cur = Math.floor(slide + 1e-6);
   const frac = slide - cur;
-  const videoTime = Math.max(0, t - 41.5) * 1.15;
+  const videoTime = Math.max(0, T - 75.5) * 1.15;
   const card = (i: number) => {
     const s = SLIDES[i];
     return <StoryCard preset={s.preset} withPhoto={s.photo} time={s.video ? Math.min(STILL_TIME, videoTime) : STILL_TIME} />;
@@ -758,7 +780,7 @@ function StoryFrame({ t }: { t: number }) {
           }}
         >
           <div style={{ position: "absolute", left: (boxW - w) / 2, top: (boxH - h) / 2, width: w, height: h, opacity: 1 - p(t, 45.4, 45.85, (n) => n) }}>
-            <StreakCard time={Math.max(0, t - 43.3)} />
+            <StreakCard time={Math.max(0, T - 76.75)} />
           </div>
         </div>
       </div>
@@ -818,50 +840,18 @@ function FormatSwitch({ t }: { t: number }) {
   );
 }
 
-/** The close: the mark, the promise, the address. */
-function EndCard({ t }: { t: number }) {
-  if (t < 45.7) return null;
-  const mk = p(t, 45.75, 46.2, OUT);
-  return (
-    <>
-      <MarkTile size={300} x={W / 2} y={820} opacity={mk} />
-      <Title lines={["ABOT"]} y={1010} t={t} at={46.1} size={140} />
-      <Title lines={["Catat setiap set,", { text: "tanpa sinyal.", accent: true }]} y={1210} t={t} at={46.5} size={66} weight={700} />
-      <div
-        style={{
-          position: "absolute",
-          left: W / 2 - 300,
-          top: 1500,
-          width: 600,
-          height: 120,
-          borderRadius: 999,
-          background: C.volt,
-          display: "grid",
-          placeItems: "center",
-          fontFamily: SANS,
-          fontSize: 50,
-          fontWeight: 800,
-          color: "#000",
-          letterSpacing: "-0.02em",
-          transform: `scale(${sp(Math.round(t * FPS), 47.1, { damping: 13, stiffness: 180 })})`,
-          boxShadow: "inset 0 -4px 0 #8db300",
-        }}
-      >
-        abotapp.web.id
-      </div>
-      <Title lines={["Android & Web"]} y={1650} t={t} at={47.5} size={40} weight={600} color={C.muted} />
-    </>
-  );
-}
-
 /* ------------------------------------------------------------------ */
 /* The film                                                            */
 /* ------------------------------------------------------------------ */
 
 export function Promo() {
   const frame = useCurrentFrame();
-  const t = frame / FPS;
-  const cam = drift(camAt(t), t);
+  const T = frame / FPS;
+  const t = toOld(T);
+  const inOld = !!segAt(T);
+  const scene = T < 18.6 ? "problems" : inOld ? "old" : T < 51.54 ? "progress" : T < 72.69 ? "data" : "end";
+  const newKeys = scene === "progress" ? NEW_KEYS.progress : scene === "data" ? NEW_KEYS.data : null;
+  const cam = drift(newKeys ? camAt(T, newKeys) : camAt(t), T);
 
   // Hook ripples: dark to light, then back to dark, from the logo.
   const r1 = p(t, 4.6, 5.3, IN_OUT) * 2300;
@@ -883,16 +873,20 @@ export function Promo() {
     Promise.all(faces.map((f) => f.load().then(() => document.fonts.add(f)))).finally(() => continueRender(fontHandle));
   }, [fontHandle]);
 
-  // Whip pan blur, 24.3 to 25.0.
-  const whip = Math.sin(Math.PI * p(t, 24.3, 25.0, (n) => n));
-  const dof = t > 38.8 && t < 46 ? p(t, 38.8, 39.4, OUT) * (1 - p(t, 45.0, 45.6, OUT)) * 9 : 0;
+  // Whip pan blur (old clock 24.3 to 25.0, the rest scene into Progress).
+  const whip = scene === "old" || scene === "progress" ? Math.sin(Math.PI * p(scene === "progress" ? 24.66 + (T - 46.6) : t, 24.3, 25.0, (n) => n)) : 0;
+  const dof = scene === "old" && t > 38.8 && t < 46 ? p(t, 38.8, 39.4, OUT) * (1 - p(t, 45.0, 45.6, OUT)) * 9 : 0;
+  // Phase chips land on the words: cut, bulk, recomp, peak.
+  const macroSteps = [51.9, 52.45, 52.95, 53.85].map(toOld);
 
   const hook = (light: boolean) => (
     <AbsoluteFill style={{ background: light ? C.lightBg : C.bg }}>
-      {!light && <HookProblems t={t} />}
+      {!light && <HookParticles t={t} />}
       {t < 5.95 && <Logo t={t} light={light} />}
     </AbsoluteFill>
   );
+
+  const phoneOn = scene !== "problems" && (scene !== "old" || t >= 5.85) && (scene !== "end" || t < 46.2);
 
   return (
     <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
@@ -902,9 +896,10 @@ export function Promo() {
         </filter>
       </svg>
       {/* Studio light: a soft pool behind the phone, so the dark body separates from the page. */}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 45% at 50% 58%, #1b1b20 0%, rgba(9,9,11,0) 70%)", opacity: p(t, 5.8, 7.0) }} />
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 45% at 50% 58%, #1b1b20 0%, rgba(9,9,11,0) 70%)", opacity: scene === "problems" ? 0 : p(t, 5.8, 7.0) }} />
 
-      {t < 7.1 && (
+      <ProblemAct T={T} />
+      {scene === "old" && t < 7.1 && (
         <>
           {hook(false)}
           {r1 > 0 && t < 6.2 && (
@@ -930,60 +925,86 @@ export function Promo() {
           )}
         </>
       )}
+      {/* The burst also runs over the recap's last frames. */}
+      {scene === "problems" && T > 18.5 && <HookParticles t={t} />}
 
       <AbsoluteFill style={{ filter: whip > 0.01 ? "url(#whip)" : undefined }}>
-        {t >= 5.85 && t < 46.2 && (
+        {phoneOn && (
           <Phone cam={cam} blur={dof}>
-            <ScreenContent t={t} />
+            {scene === "progress" ? (
+              <ProgressScreen T={T} />
+            ) : scene === "data" ? (
+              <DataLookScreen T={T} />
+            ) : (
+              <>
+                <ScreenContent t={t} />
+                <LastTimeMark T={T} />
+              </>
+            )}
           </Phone>
         )}
         {/* Scrims keep words readable over the phone. */}
         <AbsoluteFill
           style={{
             background: "linear-gradient(180deg, rgba(9,9,11,0.97) 0%, rgba(9,9,11,0.85) 14%, rgba(9,9,11,0.0) 34%, rgba(9,9,11,0) 64%, rgba(9,9,11,0.92) 82%, rgba(9,9,11,0.97) 100%)",
-            opacity: p(t, 13.4, 13.9) * (1 - p(t, 17.0, 17.5)) + p(t, 17.6, 18.0) * (1 - p(t, 24.2, 24.5)),
+            opacity:
+              scene === "old"
+                ? p(t, 13.4, 13.9) * (1 - p(t, 17.0, 17.5)) + p(t, 17.6, 18.0) * (1 - p(t, 24.2, 24.5))
+                : scene === "progress"
+                  ? p(T, 48.6, 49.1) * (1 - p(T, 50.9, 51.4))
+                  : 0,
           }}
         />
         {/* The hook's mark flying into the phone's header logo. */}
-        {t >= 5.95 && logoOn && (
+        {scene === "old" && t >= 5.95 && logoOn && (
           <div style={{ opacity: 1 - p(t, 6.75, 7.0, (n) => n) }}>
             <Logo t={t} light={false} x={logoX} y={logoY} size={logoSize} word={1 - p(t, 5.95, 6.3, OUT)} />
           </div>
         )}
 
-        {/* Library */}
-        <Callout t={t} at={8.3} out={12.0} x={44} y={430} side="l" text="17 Preset Program" icon={<IconList />} />
-        <Callout t={t} at={10.35} out={12.0} x={40} y={870} side="r" text="870+ Gerakan" icon={<IconDumbbell />} />
-        <Callout t={t} at={11.75} out={12.6} x={60} y={1440} side="l" text="Custom Routine" icon={<IconPen />} />
+        {scene === "old" && (
+          <>
+            {/* Library */}
+            <Callout t={t} at={8.3} out={12.0} x={44} y={430} side="l" text="17 Preset Program" icon={<IconList />} />
+            <Callout t={t} at={10.35} out={12.0} x={40} y={870} side="r" text="870+ Gerakan" icon={<IconDumbbell />} />
+            <Callout t={t} at={11.75} out={12.6} x={60} y={1440} side="l" text="Custom Routine" icon={<IconPen />} />
 
-        {/* Workout */}
-        <Title lines={["+2.5 kg Precision"]} y={150} t={t} at={14.0} out={15.0} size={96} />
-        <Title lines={[{ text: "Auto Tonnage", accent: true }]} y={150} t={t} at={15.55} out={16.9} size={96} sub="Volume dihitung otomatis tiap set" />
-        <TonnageCard t={t} />
+            {/* Workout: last week's weight first, then the +2.5 steps and the volume. */}
+            <Title lines={["Beban Minggu Lalu", { text: "Selalu Ada", accent: true }]} y={130} t={T} at={31.7} out={34.9} size={92} />
+            <Title lines={["+2.5 kg Precision"]} y={150} t={t} at={14.0} out={15.0} size={96} />
+            <Title lines={[{ text: "Auto Tonnage", accent: true }]} y={150} t={t} at={15.55} out={16.9} size={96} sub="Volume dihitung otomatis tiap set" />
+            <TonnageCard t={t} />
 
-        {/* Rest */}
-        <Title lines={["Dynamic Rest Timer"]} y={1500} t={t} at={19.6} out={24.0} size={82} sub="Jaga tempo latihan" />
+            {/* Rest */}
+            <Title lines={["Dynamic Rest Timer"]} y={1500} t={t} at={19.6} out={24.0} size={82} sub="Jaga tempo latihan" />
 
-        {/* Phase */}
-        <Title lines={["Smart Macro", { text: "Tracking", accent: true }]} y={130} t={t} at={25.5} out={30.5} size={100} />
-        <MacroPanel t={t} />
+            {/* Phase */}
+            <Title lines={["Smart Macro", { text: "Tracking", accent: true }]} y={130} t={t} at={25.5} out={30.5} size={100} />
+            <MacroPanel t={t} steps={macroSteps} />
 
-        {/* Offline */}
-        <AirplaneTile t={t} />
-        <Browser t={t} />
-        <Title lines={["100% Offline-First"]} y={300} t={t} at={32.0} out={36.6} size={92} sub="Set tetap tercatat, tanpa loading" />
-        <Title lines={[{ text: "Web & Android", accent: true }]} y={1690} t={t} at={34.6} out={36.6} size={76} />
+            {/* Offline */}
+            <AirplaneTile t={t} />
+            <Browser t={t} />
+            <Title lines={["100% Offline-First"]} y={300} t={t} at={32.0} out={36.6} size={92} sub="Set tetap tercatat, tanpa loading" />
+            <Title lines={[{ text: "Web & Android", accent: true }]} y={1690} t={t} at={34.6} out={36.6} size={76} />
 
-        {/* Share */}
-        <Title lines={["Share ke IG Story"]} y={130} t={t} at={38.7} out={40.3} size={84} />
-        <Title lines={["Layout Foto & Video"]} y={130} t={t} at={40.6} out={42.7} size={84} />
-        <Title lines={[{ text: "Share Streak", accent: true }]} y={130} t={t} at={43.1} out={45.2} size={84} />
+            {/* Share */}
+            <Title lines={["Share ke IG Story"]} y={130} t={t} at={38.7} out={40.3} size={84} />
+            <Title lines={["Layout Foto & Video"]} y={130} t={t} at={40.6} out={42.7} size={84} />
+            <Title lines={[{ text: "Share Streak", accent: true }]} y={130} t={t} at={43.1} out={45.2} size={84} />
+          </>
+        )}
+        {scene === "progress" && <ProgressOverlays T={T} />}
+        {scene === "data" && <DataLookOverlays T={T} />}
       </AbsoluteFill>
-      <StoryFrame t={t} />
-      <EndCard t={t} />
+      {(scene === "old" || scene === "end") && <StoryFrame t={t} T={T} />}
+      <EndCard2 T={T} />
       {/* Fade to black at the very end. */}
-      <AbsoluteFill style={{ background: "#000", opacity: p(t, 49.3, 50, (n) => n), pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: "#000", opacity: p(T, PROMO_SECONDS - 0.7, PROMO_SECONDS, (n) => n), pointerEvents: "none" }} />
       <Audio src={staticFile("promo/sfx.wav")} />
+      <Sequence from={Math.round(TIMELINE.voStart * FPS)}>
+        <Audio src={staticFile("promo/vo.mp3")} />
+      </Sequence>
     </AbsoluteFill>
   );
 }

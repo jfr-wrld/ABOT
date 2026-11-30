@@ -29,15 +29,18 @@ npm run studio
 
 ## Promo film (`Promo/abot-promo`)
 
-The product introduction, 1080x1920 at 60 fps, 50 s: the hook, the program and exercise
-libraries, +2.5 kg steps and weekly volume, the rest timer, phase macros, offline and the web,
-sharing to a Story, and the close. It plays real ABOT screens on the sample data; the story and
+The product introduction, 1080x1920 at 60 fps, 87 s, cut to the voice-over: four problems,
+then ABOT answering each (libraries, last week's weight, +2.5 kg steps and volume, the rest
+timer, Progress, phase macros, offline and the web, backup, import and export, appearance,
+sharing to a Story) and the close. Put the voice-over at `public/promo/vo.mp3`; its line times
+and the film's clock are in `src/promo/timeline.json`. It plays real ABOT screens on the sample data; the story and
 streak cards and the macros come from the app's own code (`src/promo/data.ts`).
 
 ```bash
 npm run dev                               # in the repo root, another terminal
 node scripts/promo-capture.mjs            # screens and boxes into public/promo/ (git-ignored)
 node scripts/promo-capture-2.mjs          # program library, phase setup, workout summary
+node scripts/promo-capture-3.mjs          # Data & backup, Appearance in three colours (see its note)
 node scripts/promo-sfx.mjs                # the sound effects, public/promo/sfx.wav
 npx remotion render src/index.ts abot-promo out/abot-promo.mp4 --codec=h264 --crf=17 --is-production=false
 ```

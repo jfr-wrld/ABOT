@@ -2,14 +2,15 @@
 /**
  * The promo's sound: soft effects only, no music, synthesised here (no samples). The tap tick,
  * set latch and record chord follow the app's own sounds (src/lib/sound-effects.ts, DESIGN.md
- * "Sound and vibration"); whooshes are filtered noise. Cue times match src/promo/Promo.tsx.
+ * "Sound and vibration"); whooshes are filtered noise. Cue times follow src/promo/timeline.json and the scenes.
  * Writes public/promo/sfx.wav (48 kHz stereo).
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+const TL = JSON.parse(readFileSync(join(import.meta.dirname, "../src/promo/timeline.json"), "utf8"));
 const SR = 48_000;
-const DURATION = 50;
+const DURATION = TL.duration;
 const N = DURATION * SR;
 const L = new Float32Array(N);
 const R = new Float32Array(N);
@@ -81,66 +82,120 @@ const pop = (at, g = 0.28, pan = 0) => {
 const swish = (at, dur = 0.45, g = 0.22, f0 = 600, f1 = 3200, pan = 0) => put(at, whoosh({ dur, f0, f1 }), g, pan);
 const thump = (at, g = 0.4) => put(at, tone({ from: 120, to: 55, dur: 0.35, curve: 7 }), g);
 
-// Hook: two lines pop, a snap, the burst, the swirl in, the mark locks, two ripples.
-pop(0.25, 0.3);
-pop(1.45, 0.3);
-tick(2.95, 0.4);
-swish(3.05, 0.35, 0.3, 4000, 9000);
-for (let i = 0; i < 18; i++) put(3.05 + i * 0.05, tone({ from: 2400 + rand() * 900, dur: 0.05, curve: 6 }), 0.05, rand() * 0.8);
-swish(3.2, 1.0, 0.24, 300, 2600);
-thump(4.15, 0.45);
-latch(4.18, 0.3);
-swish(4.6, 0.75, 0.2, 200, 900);
-swish(5.4, 0.7, 0.18, 900, 200);
-swish(5.9, 1.0, 0.24, 180, 1200);
+// Old cues (the first cut's clock) are placed through timeline.json's segments; a cue whose
+// moment was cut is dropped. New scenes give film times directly.
+const N_ = (old) => {
+  for (const [a, b, c, d] of TL.segments) if (d > c && old >= c && old < d) return a + ((old - c) / (d - c)) * (b - a);
+  return null;
+};
+const at = (old, fn) => {
+  const t = N_(old);
+  if (t !== null) fn(t);
+};
+
+// Act one: four problems, the recap, the burst.
+for (const t0 of [0.3, 6.0, 11.2, 14.45]) {
+  pop(t0, 0.3);
+  swish(t0 - 0.05, 0.5, 0.1, 400, 1800);
+}
+for (let i = 0; i < 4; i++) put(0.9 + i * 0.12, tone({ type: "tri", from: 1600 - i * 200, dur: 0.03, curve: 3 }), 0.08, i % 2 ? 0.5 : -0.5);
+for (let i = 0; i < 6; i++) tick(11.7 + i * 0.11, 0.12, 0.3);
+put(14.95, tone({ from: 300, to: 290, dur: 1.4, curve: 1.5, attack: 0.2 }), 0.05);
+for (let i = 0; i < 4; i++) tick(18.0 + i * 0.09, 0.22, -0.3);
+at(2.95, (t) => tick(t, 0.4));
+at(3.05, (t) => swish(t, 0.35, 0.3, 4000, 9000));
+at(3.05, (t) => { for (let i = 0; i < 18; i++) put(t + i * 0.05, tone({ from: 2400 + rand() * 900, dur: 0.05, curve: 6 }), 0.05, rand() * 0.8); });
+at(3.2, (t) => swish(t, 1.0, 0.24, 300, 2600));
+at(4.15, (t) => thump(t, 0.45));
+at(4.18, (t) => latch(t, 0.3));
+at(4.6, (t) => swish(t, 0.75, 0.2, 200, 900));
+at(5.4, (t) => swish(t, 0.7, 0.18, 900, 200));
+at(5.9, (t) => swish(t, 1.0, 0.24, 180, 1200));
 
 // Library.
-for (const at of [7.35, 7.85, 9.9, 11.7, 12.1]) tick(at, 0.34);
-swish(8.2, 1.4, 0.1, 1500, 4000);
-swish(10.3, 1.2, 0.1, 1500, 4000);
-pop(8.3, 0.26, -0.4);
-pop(10.35, 0.26, 0.4);
-pop(11.75, 0.26, -0.4);
-swish(12.2, 0.9, 0.2, 250, 1600);
+for (const o of [7.35, 7.85, 9.9, 11.7, 12.1]) at(o, (t) => tick(t, 0.34));
+at(8.2, (t) => swish(t, 1.8, 0.1, 1500, 4000));
+at(10.3, (t) => swish(t, 1.6, 0.1, 1500, 4000));
+at(8.3, (t) => pop(t, 0.26, -0.4));
+at(10.35, (t) => pop(t, 0.26, 0.4));
+at(11.75, (t) => pop(t, 0.26, -0.4));
+at(12.2, (t) => swish(t, 1.1, 0.2, 250, 1600));
 
-// Workout: three +2.5 taps, a rising line, the set ticked.
-for (const at of [14.15, 14.75, 15.35]) tick(at, 0.4);
-put(15.0, tone({ from: 330, to: 660, dur: 1.6, curve: 1.2, attack: 0.3 }), 0.05);
-latch(16.25, 0.34);
+// Last week's weight lit, then the +2.5 taps, the line, the set ticked.
+pop(31.9, 0.22, -0.2);
+tick(32.2, 0.25);
+for (const o of [14.15, 14.75, 15.35]) at(o, (t) => tick(t, 0.4));
+at(15.0, (t) => put(t, tone({ from: 330, to: 660, dur: 2.2, curve: 1.2, attack: 0.3 }), 0.05));
+at(16.25, (t) => latch(t, 0.34));
 
 // Rest: the pill drops, opens; two swipes; the whip pan.
-swish(17.4, 0.5, 0.16, 2000, 600);
-put(18.7, tone({ from: 440, to: 660, dur: 0.6, curve: 3, attack: 0.08 }), 0.08);
-swish(21.3, 0.5, 0.12, 1200, 3000, 0.3);
-swish(22.6, 0.5, 0.12, 1200, 3000, 0.3);
-swish(24.25, 0.6, 0.32, 300, 5000);
+at(17.4, (t) => swish(t, 0.5, 0.16, 2000, 600));
+at(18.7, (t) => put(t, tone({ from: 440, to: 660, dur: 0.6, curve: 3, attack: 0.08 }), 0.08));
+at(21.3, (t) => swish(t, 0.5, 0.12, 1200, 3000, 0.3));
+at(22.6, (t) => swish(t, 0.5, 0.12, 1200, 3000, 0.3));
+at(24.25, (t) => swish(t, 0.6, 0.32, 300, 5000));
 
-// Phase: the indicator slides from chip to chip.
-pop(25.5, 0.2, 0.3);
-for (const at of [26.2, 27.3, 28.4, 29.5]) tick(at, 0.36, 0.2);
+// Progress: in from the right, down to the volume card, the ring, on to the phase page.
+swish(48.3, 0.9, 0.14, 250, 1400);
+pop(49.7, 0.22);
+swish(50.95, 0.6, 0.14, 600, 2400, 0.3);
+
+// Phase: the indicator on each word.
+at(25.5, (t) => pop(t, 0.2, 0.3));
+for (const t of [51.9, 52.45, 52.95, 53.85]) tick(t, 0.36, 0.2);
 
 // Offline: the switch, two sets ticked, the browser slides in.
-tick(31.85, 0.45, 0.5);
-put(31.9, tone({ type: "tri", from: 880, dur: 0.08, curve: 4 }), 0.12, 0.5);
-latch(32.25, 0.32);
-latch(32.95, 0.32);
-swish(33.7, 0.9, 0.18, 300, 1800, 0.4);
+at(31.85, (t) => tick(t, 0.45, 0.5));
+at(31.9, (t) => put(t, tone({ type: "tri", from: 880, dur: 0.08, curve: 4 }), 0.12, 0.5));
+at(32.25, (t) => latch(t, 0.32));
+at(32.95, (t) => latch(t, 0.32));
+at(33.7, (t) => swish(t, 0.9, 0.18, 300, 1800, 0.4));
+
+// Data: browser away, airplane off, import, backup, export.
+swish(61.49, 0.8, 0.16, 1800, 300, 0.4);
+tick(61.85, 0.4, 0.5);
+swish(61.75, 0.5, 0.12, 600, 2400);
+for (const t of [62.2, 64.35, 66.75]) pop(t, 0.24, -0.4);
+swish(63.3, 0.7, 0.16, 400, 2200, -0.4);
+tick(63.4, 0.36);
+latch(63.95, 0.26);
+tick(66.8, 0.36);
+swish(66.95, 0.7, 0.16, 2200, 500, 0.4);
+
+// Appearance: theme switches, colours, icon.
+swish(67.85, 0.5, 0.12, 600, 2400);
+for (const t of [68.0, 68.65, 71.5]) tick(t, 0.36, -0.3);
+for (const t of [68.05, 68.7, 71.55, 72.2]) swish(t, 0.55, 0.13, 300, 1500);
+swish(69.1, 0.5, 0.12, 600, 2400);
+swish(70.9, 0.5, 0.12, 600, 2400);
+for (const t of [69.4, 69.9, 70.4]) tick(t, 0.38);
 
 // Share: tap, the frame grows, three swipes, the Video switch, the flip, the streak.
-swish(37.2, 0.7, 0.14, 250, 1200, -0.4);
-tick(38.35, 0.4);
-swish(38.45, 0.75, 0.22, 200, 1800);
-for (const at of [39.55, 40.35, 41.25]) swish(at, 0.45, 0.14, 1400, 3500, -0.3);
-tick(41.2, 0.36);
-swish(43.0, 0.75, 0.24, 400, 2400);
-[440, 554, 659, 880].forEach((f, i) => put(43.9 + i * 0.07, tone({ from: f, dur: 0.5, curve: 4 }), 0.1));
+at(38.35, (t) => tick(t, 0.4));
+at(38.45, (t) => swish(t, 0.75, 0.22, 200, 1800));
+for (const o of [39.55, 40.35, 41.25]) at(o, (t) => swish(t, 0.4, 0.14, 1400, 3500, -0.3));
+at(41.2, (t) => tick(t, 0.36));
+at(43.0, (t) => swish(t, 0.6, 0.24, 400, 2400));
+[440, 554, 659, 880].forEach((f, i) => put(77.6 + i * 0.07, tone({ from: f, dur: 0.5, curve: 4 }), 0.1));
 
 // Close: the card folds into the mark, the address lands.
-swish(45.35, 0.85, 0.2, 2400, 300);
-thump(46.05, 0.4);
-latch(46.1, 0.26);
-pop(47.1, 0.3);
-[523, 659, 784, 1047].forEach((f, i) => put(47.2 + i * 0.06, tone({ from: f, dur: 1.2, curve: 3.5 }), 0.07));
+at(45.35, (t) => swish(t, 0.7, 0.2, 2400, 300));
+thump(78.55, 0.4);
+latch(78.6, 0.26);
+pop(81.2, 0.3);
+[523, 659, 784, 1047].forEach((f, i) => put(81.3 + i * 0.06, tone({ from: f, dur: 1.2, curve: 3.5 }), 0.07));
+
+// Under the voice the effects sit lower, easing in and out over 0.15 s.
+for (let i = 0; i < N; i++) {
+  const t = i / SR;
+  let duck = 1;
+  for (const [a, b] of TL.voLines) {
+    const k = Math.min(1, Math.max(0, (t - a + 0.15) / 0.15)) * Math.min(1, Math.max(0, (b + 0.15 - t) / 0.15));
+    duck = Math.min(duck, 1 - 0.45 * k);
+  }
+  L[i] *= duck;
+  R[i] *= duck;
+}
 
 // Soft limiter and 16-bit stereo WAV.
 const pcm = Buffer.alloc(44 + N * 4);
