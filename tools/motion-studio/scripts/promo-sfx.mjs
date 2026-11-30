@@ -93,15 +93,28 @@ const at = (old, fn) => {
   if (t !== null) fn(t);
 };
 
-// Act one: four problems, the recap, the burst.
-for (const t0 of [0.3, 6.0, 11.2, 14.45]) {
-  pop(t0, 0.3);
-  swish(t0 - 0.05, 0.5, 0.1, 400, 1800);
-}
-for (let i = 0; i < 4; i++) put(0.9 + i * 0.12, tone({ type: "tri", from: 1600 - i * 200, dur: 0.03, curve: 3 }), 0.08, i % 2 ? 0.5 : -0.5);
-for (let i = 0; i < 6; i++) tick(11.7 + i * 0.11, 0.12, 0.3);
-put(14.95, tone({ from: 300, to: 290, dur: 1.4, curve: 1.5, attack: 0.2 }), 0.05);
-for (let i = 0; i < 4; i++) tick(18.0 + i * 0.09, 0.22, -0.3);
+// Act one: notes fly in and scatter; bars drop, the app stalls; the slot spins; fog and a search.
+for (const t of [0.7, 1.15, 1.9, 2.45, 3.05, 3.5]) swish(t, 0.45, 0.12, 700, 2600, rand() * 0.6);
+for (const t of [0.95, 1.4, 2.15, 2.7, 3.3, 3.75]) put(t, tone({ from: 180, to: 120, dur: 0.12, curve: 6 }), 0.12);
+swish(4.35, 0.9, 0.26, 3000, 400);
+for (let i = 0; i < 6; i++) put(4.5 + i * 0.09, tone({ from: 160 - i * 8, to: 90, dur: 0.14, curve: 6 }), 0.1, rand() * 0.8);
+pop(6.1, 0.24);
+[7.35, 7.15, 6.95, 6.75].forEach((t, i) => put(t, tone({ type: "tri", from: 900 - i * 120, to: 200, dur: 0.18, curve: 4 }), 0.14, i / 2 - 0.75));
+pop(7.6, 0.3);
+swish(8.05, 0.6, 0.16, 300, 1600);
+for (let i = 0; i < 10; i++) put(8.3 + i * 0.1, tone({ type: "tri", from: 1200, dur: 0.01, curve: 2 }), 0.06);
+swish(9.65, 1.0, 0.14, 5000, 1200);
+swish(11.35, 0.6, 0.18, 300, 1800, -0.5);
+thump(11.6, 0.3);
+for (let i = 0; i < 17; i++) tick(11.7 + i * 0.05, 0.12);
+tick(12.55, 0.35);
+pop(12.8, 0.3);
+swish(14.55, 0.6, 0.16, 300, 1600);
+for (let i = 0; i < 8; i++) put(14.75 + i * 0.07, tone({ from: 300 + i * 30, dur: 0.08, curve: 5 }), 0.06);
+swish(15.7, 0.8, 0.14, 2400, 500);
+swish(16.1, 1.4, 0.08, 800, 1600, -0.4);
+for (let i = 0; i < 4; i++) pop(17.95 + i * 0.08, 0.16, i % 2 ? 0.4 : -0.4);
+for (let i = 0; i < 4; i++) put(18.45 + i * 0.04, tone({ type: "tri", from: 2600, to: 1800, dur: 0.04, curve: 3 }), 0.1, i % 2 ? 0.5 : -0.5);
 at(2.95, (t) => tick(t, 0.4));
 at(3.05, (t) => swish(t, 0.35, 0.3, 4000, 9000));
 at(3.05, (t) => { for (let i = 0; i < 18; i++) put(t + i * 0.05, tone({ from: 2400 + rand() * 900, dur: 0.05, curve: 6 }), 0.05, rand() * 0.8); });
@@ -178,12 +191,15 @@ at(41.2, (t) => tick(t, 0.36));
 at(43.0, (t) => swish(t, 0.6, 0.24, 400, 2400));
 [440, 554, 659, 880].forEach((f, i) => put(77.6 + i * 0.07, tone({ from: f, dur: 0.5, curve: 4 }), 0.1));
 
-// Close: the card folds into the mark, the address lands.
+// Close: the card folds into the mark, beta, the address with its shine, the feedback line.
 at(45.35, (t) => swish(t, 0.7, 0.2, 2400, 300));
-thump(78.55, 0.4);
-latch(78.6, 0.26);
-pop(81.2, 0.3);
-[523, 659, 784, 1047].forEach((f, i) => put(81.3 + i * 0.06, tone({ from: f, dur: 1.2, curve: 3.5 }), 0.07));
+thump(78.45, 0.4);
+latch(78.5, 0.26);
+pop(80.85, 0.28);
+pop(82.6, 0.3);
+[523, 659, 784, 1047].forEach((f, i) => put(82.7 + i * 0.06, tone({ from: f, dur: 1.2, curve: 3.5 }), 0.07));
+swish(83.3, 0.8, 0.1, 3000, 7000);
+pop(85.35, 0.24);
 
 // Under the voice the effects sit lower, easing in and out over 0.15 s.
 for (let i = 0; i < N; i++) {

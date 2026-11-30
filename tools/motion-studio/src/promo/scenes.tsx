@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { MarkTile } from "./brand";
-import { C, FPS, IN_OUT, K, OUT, SANS, Screen, Title, Touch, W, lerp, p, sp } from "./kit";
+import { C, FPS, IN_OUT, K, NUM, OUT, SANS, Screen, Title, Touch, W, lerp, p, sp } from "./kit";
 import { Browser, Callout, Fade, type Key } from "./Promo";
 
 /**
@@ -266,24 +266,151 @@ export function DataLookOverlays({ T }: { T: number }) {
   );
 }
 
-/** The close, on the voice: "ABOT. Catat setiap set, tanpa sinyal. Coba sekarang di abotapp.web.id". */
-export function EndCard2({ T }: { T: number }) {
-  if (T < 78.5) return null;
-  const mk = p(T, 78.55, 78.95, OUT);
+/**
+ * The scoreboard: each scene's key figure, huge and outlined in the figure face, drifting
+ * behind the phone. One motif repeated through act two (DESIGN.md: figures like a gym board).
+ */
+const BOARD: [number, number, string][] = [
+  [24.4, 27.6, "17"],
+  [27.6, 31.25, "870+"],
+  [31.5, 35.45, "80×8"],
+  [35.6, 39.75, "+2.5"],
+  [39.9, 46.1, "2:00"],
+  [46.5, 51.35, "+3%"],
+  [51.6, 52.4, "CUT"],
+  [52.4, 52.9, "BULK"],
+  [52.9, 53.8, "RECOMP"],
+  [53.8, 56.8, "PEAK"],
+  [57.0, 61.25, "OFFLINE"],
+  [61.5, 67.45, "BACKUP"],
+  [67.7, 72.35, "WARNA"],
+  [72.6, 77.9, "STORY"],
+  [78.6, 89, "BETA"],
+];
+
+export function ScoreBoard({ T }: { T: number }) {
   return (
     <>
-      <MarkTile size={300} x={W / 2} y={820} opacity={mk} />
-      <Title lines={["ABOT"]} y={1010} t={T} at={78.65} size={140} />
-      <Title lines={["Catat setiap set,", { text: "tanpa sinyal.", accent: true }]} y={1210} t={T} at={79.0} size={66} weight={700} />
+      {BOARD.map(([a, b, text]) => {
+        if (T < a - 0.1 || T > b + 0.5) return null;
+        const k = p(T, a, a + 0.5, OUT) * (1 - p(T, b, b + 0.45, IN_OUT));
+        const drift = lerp(140, -140, (T - a) / Math.max(1, b - a));
+        return (
+          <div
+            key={a}
+            style={{
+              position: "absolute",
+              left: -600,
+              right: -600,
+              top: text === "BETA" ? 40 : 250,
+              textAlign: "center",
+              fontFamily: NUM,
+              fontWeight: 700,
+              fontSize: text.length > 4 ? 360 : 480,
+              lineHeight: 1,
+              color: "transparent",
+              WebkitTextStroke: `3px rgba(255,255,255,${(text === "BETA" ? 0.12 : 0.075) * k})`,
+              transform: `translateX(${drift}px) scale(${0.94 + 0.06 * k})`,
+              filter: "blur(1.5px)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
+/** When a scene lands, a band of light crosses the phone's glass (0..1, or -1 for none). */
+const GLINTS = [22.6, 31.45, 46.75, 51.55, 57.0, 61.8, 67.9, 72.6];
+export function glintAt(T: number): number {
+  const g = GLINTS.find((a) => T >= a && T <= a + 0.9);
+  return g === undefined ? -1 : p(T, g, g + 0.9, IN_OUT);
+}
+
+/** Two thin plate rings orbiting the mark on the close. */
+function Orbits({ T, x, y, size }: { T: number; x: number; y: number; size: number }) {
+  const k = p(T, 78.5, 79.3, OUT);
+  return (
+    <>
+      {[1.55, 2.05].map((m, i) => (
+        <div
+          key={m}
+          style={{
+            position: "absolute",
+            left: x - (size * m) / 2,
+            top: y - (size * m) / 2,
+            width: size * m,
+            height: size * m,
+            borderRadius: "50%",
+            border: `2px solid rgba(204,255,0,${(i ? 0.18 : 0.32) * k})`,
+            borderTopColor: `rgba(204,255,0,${(i ? 0.5 : 0.8) * k})`,
+            transform: `perspective(1400px) rotateX(64deg) rotateZ(${T * (i ? -40 : 55)}deg) scale(${0.7 + 0.3 * k})`,
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
+/**
+ * The close, on the voice: "ABOT. Catat setiap set, tanpa sinyal. Mumpung masih free beta
+ * access, coba sekarang di abotapp.web.id. Kami tunggu feedback-mu!"
+ */
+export const END_MARK = { x: W / 2, y: 690, size: 260 };
+export function EndCard2({ T }: { T: number }) {
+  if (T < 78.3) return null;
+  const mk = p(T, 78.4, 78.8, OUT);
+  const beta = sp(Math.round(T * FPS), 80.85, { damping: 12, stiffness: 190 });
+  const cta = sp(Math.round(T * FPS), 82.6, { damping: 13, stiffness: 180 });
+  const shine = p(T, 83.3, 84.2, IN_OUT);
+  return (
+    <>
+      {/* A low Volt glow under the mark: the one place the film lets the accent bloom. */}
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 50% 28% at 50% 36%, rgba(204,255,0,${0.1 * mk}) 0%, rgba(204,255,0,0) 70%)` }} />
+      <Orbits T={T} x={END_MARK.x} y={END_MARK.y} size={END_MARK.size} />
+      <MarkTile size={END_MARK.size} x={END_MARK.x} y={END_MARK.y} opacity={mk} />
+      <Title lines={["ABOT"]} y={860} t={T} at={78.45} size={130} />
+      <Title lines={["Catat setiap set,", { text: "tanpa sinyal.", accent: true }]} y={1030} t={T} at={78.8} size={60} weight={700} />
+      <div
+        style={{
+          position: "absolute",
+          left: W / 2 - 230,
+          top: 1225,
+          width: 460,
+          height: 84,
+          borderRadius: 999,
+          background: "rgba(28,28,33,0.7)",
+          backdropFilter: "blur(16px)",
+          boxShadow: "inset 0 1.5px 0 rgba(255,255,255,0.2), inset 0 0 0 1.5px rgba(204,255,0,0.45)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 16,
+          fontFamily: SANS,
+          fontSize: 38,
+          fontWeight: 800,
+          color: "#fff",
+          transform: `scale(${beta})`,
+          opacity: Math.min(1, beta * 2),
+        }}
+      >
+        <span style={{ width: 16, height: 16, borderRadius: 99, background: C.volt, boxShadow: `0 0 ${10 + 6 * Math.sin(T * 6)}px ${C.volt}` }} />
+        Free Beta Access
+      </div>
+      <Title lines={["Semua fitur PRO gratis selama beta"]} y={1330} t={T} at={81.1} size={38} weight={600} color={C.muted} />
       <div
         style={{
           position: "absolute",
           left: W / 2 - 300,
-          top: 1500,
+          top: 1430,
           width: 600,
           height: 120,
           borderRadius: 999,
           background: C.volt,
+          overflow: "hidden",
           display: "grid",
           placeItems: "center",
           fontFamily: SANS,
@@ -291,13 +418,15 @@ export function EndCard2({ T }: { T: number }) {
           fontWeight: 800,
           color: "#000",
           letterSpacing: "-0.02em",
-          transform: `scale(${sp(Math.round(T * FPS), 81.2, { damping: 13, stiffness: 180 })})`,
+          transform: `scale(${cta})`,
           boxShadow: "inset 0 -4px 0 #8db300",
         }}
       >
+        <div style={{ position: "absolute", top: 0, bottom: 0, width: 140, left: lerp(-200, 700, shine), background: "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%)" }} />
         abotapp.web.id
       </div>
-      <Title lines={["Android & Web"]} y={1650} t={T} at={81.7} size={40} weight={600} color={C.muted} />
+      <Title lines={["Android & Web"]} y={1572} t={T} at={83.0} size={34} weight={600} color={C.muted} />
+      <Title lines={["Kami tunggu", { text: "feedback-mu!", accent: true }]} y={1650} t={T} at={85.35} size={54} weight={800} sub="Settings › Contact us" />
     </>
   );
 }

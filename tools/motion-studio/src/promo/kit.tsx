@@ -78,7 +78,7 @@ export interface Cam {
  * The phone: frameless, a thin graphite edge and a rim of light along the top left, floating in
  * perspective. Positioned by its screen's centre (x, y from the frame's centre).
  */
-export function Phone({ cam, children, light = false, blur = 0 }: { cam: Cam; children: ReactNode; light?: boolean; blur?: number }) {
+export function Phone({ cam, children, light = false, blur = 0, glint = -1 }: { cam: Cam; children: ReactNode; light?: boolean; blur?: number; glint?: number }) {
   const edge = 11;
   const r = 74;
   return (
@@ -120,6 +120,21 @@ export function Phone({ cam, children, light = false, blur = 0 }: { cam: Cam; ch
         />
         <div style={{ position: "absolute", left: edge, top: edge, width: SW, height: SH, borderRadius: r, overflow: "hidden", background: C.bg }}>
           {children}
+          {/* A band of light crossing the glass as a new scene lands (glint 0..1). */}
+          {glint >= 0 && glint <= 1 && (
+            <div
+              style={{
+                position: "absolute",
+                left: -SW,
+                top: 0,
+                width: SW * 3,
+                height: SH,
+                background: "linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,0.16) 49%, rgba(255,255,255,0.05) 52%, rgba(255,255,255,0) 58%)",
+                transform: `translateX(${lerp(-SW * 0.8, SW * 0.8, glint)}px)`,
+                pointerEvents: "none",
+              }}
+            />
+          )}
           {/* The glass: one soft reflection across the top. */}
           <div
             style={{
@@ -218,22 +233,36 @@ export function Title({
     >
       {lines.map((l, i) => {
         const line = typeof l === "string" ? { text: l } : l;
-        const k = p(t, at + i * 0.09, at + i * 0.09 + 0.6, OUT);
+        const words = line.text.split(" ");
         return (
-          <div key={i} style={{ overflow: "hidden", paddingBottom: size * 0.12 }}>
-            <div
-              style={{
-                fontSize: size,
-                fontWeight: weight,
-                lineHeight: 1.02,
-                letterSpacing: "-0.035em",
-                color: line.accent ? C.volt : undefined,
-                transform: `translateY(${(1 - k) * 105 + gone * -40}%)`,
-                opacity: Math.min(k * 1.4, 1) * (1 - gone),
-              }}
-            >
-              {line.text}
-            </div>
+          <div key={i} style={{ paddingBottom: size * 0.1, perspective: 900 }}>
+            {/* Word by word: each flips up from below the line, the next a beat after. */}
+            {words.map((w, j) => {
+              const d = at + i * 0.12 + j * 0.055;
+              const k = p(t, d, d + 0.55, OUT);
+              const o = out === undefined ? 0 : p(t, out + j * 0.03, out + j * 0.03 + 0.4, IN_OUT);
+              return (
+                <span
+                  key={j}
+                  style={{
+                    display: "inline-block",
+                    whiteSpace: "pre",
+                    fontSize: size,
+                    fontWeight: weight,
+                    lineHeight: 1.02,
+                    letterSpacing: "-0.035em",
+                    color: line.accent ? C.volt : undefined,
+                    transformOrigin: "50% 100%",
+                    transform: `translateY(${(1 - k) * 60 - o * 50}%) rotateX(${(1 - k) * -85 + o * 70}deg) scale(${0.92 + 0.08 * k})`,
+                    opacity: Math.min(k * 1.6, 1) * (1 - o),
+                    filter: k < 0.6 ? `blur(${(1 - k / 0.6) * 6}px)` : undefined,
+                  }}
+                >
+                  {w}
+                  {j < words.length - 1 ? " " : ""}
+                </span>
+              );
+            })}
           </div>
         );
       })}

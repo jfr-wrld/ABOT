@@ -7,7 +7,7 @@ import { StoryCard, StreakCard } from "./cards";
 import { MACROS, WEEKLY_VOLUME } from "./data";
 import TIMELINE from "./timeline.json";
 import { ProblemAct } from "./problems";
-import { DataLookScreen, DataLookOverlays, EndCard2, ProgressOverlays, ProgressScreen, LastTimeMark, NEW_KEYS } from "./scenes";
+import { DataLookScreen, DataLookOverlays, END_MARK, EndCard2, ProgressOverlays, ProgressScreen, LastTimeMark, NEW_KEYS, ScoreBoard, glintAt } from "./scenes";
 import { C, Dock, FPS, H, IN_OUT, K, NUM, OUT, Phone, SANS, SH, SW, Screen, Title, Touch, W, lerp, p, shot, sp, type Cam } from "./kit";
 
 export const PROMO_SECONDS = TIMELINE.duration;
@@ -719,7 +719,7 @@ function StoryFrame({ t, T }: { t: number; T: number }) {
   const y = lerp(by, cy, grow);
   const flip = p(t, 43.0, 43.75, IN_OUT);
   const shrink = p(t, 45.35, 46.2, IN_OUT);
-  const end = { size: 300, y: 820 };
+  const end = { size: END_MARK.size, y: END_MARK.y };
   const fy = lerp(y, end.y, shrink);
   const boxW = lerp(w, end.size, shrink);
   const boxH = lerp(h, end.size, shrink);
@@ -898,7 +898,7 @@ export function Promo() {
       {/* Studio light: a soft pool behind the phone, so the dark body separates from the page. */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 45% at 50% 58%, #1b1b20 0%, rgba(9,9,11,0) 70%)", opacity: scene === "problems" ? 0 : p(t, 5.8, 7.0) }} />
 
-      <ProblemAct T={T} />
+      {scene !== "problems" && <ScoreBoard T={T} />}
       {scene === "old" && t < 7.1 && (
         <>
           {hook(false)}
@@ -925,12 +925,13 @@ export function Promo() {
           )}
         </>
       )}
+      <ProblemAct T={T} />
       {/* The burst also runs over the recap's last frames. */}
       {scene === "problems" && T > 18.5 && <HookParticles t={t} />}
 
       <AbsoluteFill style={{ filter: whip > 0.01 ? "url(#whip)" : undefined }}>
         {phoneOn && (
-          <Phone cam={cam} blur={dof}>
+          <Phone cam={cam} blur={dof} glint={glintAt(T)}>
             {scene === "progress" ? (
               <ProgressScreen T={T} />
             ) : scene === "data" ? (

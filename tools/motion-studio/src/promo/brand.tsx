@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { RECAP_ROWS } from "./problems";
+import { RECAP_TILES, TILE } from "./problems";
 import { random } from "remotion";
 import { MARK_A, MARK_BAR, MARK_PATH, MARK_PLATE_LEFT, MARK_PLATE_RIGHT } from "@/components/brand/mark-path";
 import { C, IN_OUT, OUT, SANS, lerp, p } from "./kit";
@@ -81,11 +81,8 @@ function useParticles(): Particle[] {
       const y = random(`my${i}`) * 100;
       if (c.isPointInPath(mark, x, y)) ends.push([MARK_CX + (x - 50) * (MARK_SIZE * 0.74 / 100), MARK_CY + (y - 50) * (MARK_SIZE * 0.74 / 100)]);
     }
-    // The recap of the four problems (ProblemAct): an icon and a line per row.
-    const zones = RECAP_ROWS.flatMap((y) => [
-      { x: 150, y: y + 10, w: 110, h: 110 },
-      { x: 300, y: y + 25, w: 620, h: 80 },
-    ]);
+    // The recap's four tiles (ProblemAct).
+    const zones = RECAP_TILES.map(([cx, cy]) => ({ x: cx - TILE / 2, y: cy - TILE / 2, w: TILE, h: TILE }));
     return ends.map(([ex, ey], k) => {
       const z = zones[k % zones.length];
       return {
