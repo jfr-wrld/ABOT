@@ -4,6 +4,7 @@ import { STORY_HEIGHT, STORY_PRESETS, STORY_WIDTH } from "@/lib/story-exporter";
 import { STREAK_THEMES } from "@/lib/streak-card";
 import { STORY_FPS, STORY_SECONDS } from "@/lib/story-motion";
 import { StreakStory, WorkoutStory } from "./StoryCanvas";
+import { PROMO_SECONDS, Promo } from "./promo/Promo";
 
 const workoutSchema = z.object({
   layout: z.enum(STORY_PRESETS.map((p) => p.id) as [string, ...string[]]),
@@ -43,6 +44,10 @@ export function Root() {
           defaultProps={{ theme: "volt-flame" as const, handle: "jafarlifts", hideWatermark: false }}
           {...size}
         />
+      </Folder>
+      <Folder name="Promo">
+        {/* The product introduction film, 9:16 at 60 fps (screens from scripts/promo-capture.mjs). */}
+        <Composition id="abot-promo" component={Promo} width={1080} height={1920} fps={60} durationInFrames={PROMO_SECONDS * 60} />
       </Folder>
     </>
   );

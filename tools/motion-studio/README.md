@@ -26,3 +26,23 @@ npm run studio
     installed Chrome or Chromium.
 - **Licence:** ABOT uses Remotion under its free licence (an individual or a team of at most 3).
   Renders are test renders (`--is-production=false`) and pass no licence key.
+
+## Promo film (`Promo/abot-promo`)
+
+The product introduction, 1080x1920 at 60 fps, 50 s: the hook, the program and exercise
+libraries, +2.5 kg steps and weekly volume, the rest timer, phase macros, offline and the web,
+sharing to a Story, and the close. It plays real ABOT screens on the sample data; the story and
+streak cards and the macros come from the app's own code (`src/promo/data.ts`).
+
+```bash
+npm run dev                               # in the repo root, another terminal
+node scripts/promo-capture.mjs            # screens and boxes into public/promo/ (git-ignored)
+node scripts/promo-capture-2.mjs          # program library, phase setup, workout summary
+node scripts/promo-sfx.mjs                # the sound effects, public/promo/sfx.wav
+npx remotion render src/index.ts abot-promo out/abot-promo.mp4 --codec=h264 --crf=17 --is-production=false
+```
+
+- Review stills as one sheet: `node scripts/promo-stills.mjs sheet.png 3.5 14.4 27` (seconds).
+- Timing lives in `src/promo/Promo.tsx` (the camera keys and each scene's times); the cue times
+  in `scripts/promo-sfx.mjs` follow it.
+- Saira Semi Condensed (OFL 1.1, the app's figure face) is in `public/promo-fonts/`.
