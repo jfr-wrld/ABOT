@@ -13,6 +13,10 @@ Weights are persisted in kg. Account-free offline operation is a core requiremen
 
 ## Git baseline
 
+Update after import preparation: origin/main through 60e7695 was merged into
+codex/continue-abot without conflicts. The 19 upstream commits described below
+are now included. See the follow-up section in IMPORT_VALIDATION.md for current checks.
+
 - Imported HEAD: b20d152 (privacy/safety fixes, logger, editor and translation polish).
 - Original branch: claude/vigilant-fermat-2dcmbe.
 - Preparation branch: codex/continue-abot.

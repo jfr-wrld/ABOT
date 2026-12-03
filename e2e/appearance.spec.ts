@@ -35,7 +35,7 @@ test("flat components lose their raise", async ({ page }) => {
   await style.getByText("Flat", { exact: true }).click();
   await waitForSavedSetting(page, "componentStyle", "flat");
   await expect(page.locator("html")).toHaveAttribute("data-style", "flat");
-  expect(await preview.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
+  await expect(preview).toHaveCSS("box-shadow", "none");
 });
 
 test("a chosen app icon colours the logo tile in the app", async ({ page }) => {
