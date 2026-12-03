@@ -2,7 +2,7 @@
 
 import { founderLabel } from "@/lib/entitlements";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, Download, Film, Gem, Image as ImageIcon, ImagePlus, LayoutTemplate, Lock, Share2, Trash2, X } from "@/components/icons";
+import { Camera, Download, Film, Gem, Image as ImageIcon, ImagePlus, LayoutTemplate, Lock, Share2, TextSquare, Trash2, X } from "@/components/icons";
 import { useReducedMotionConfig } from "framer-motion";
 import { useStoryVideo } from "./useStoryVideo";
 import { FormatSwitch, VideoActions } from "./VideoActions";
@@ -34,6 +34,10 @@ import {
   type StoryOptions,
   type StoryPhoto,
   type StoryPresetId,
+  SIZE_RANGE,
+  type TextPosition,
+  CLEAN_EXTRAS,
+  type CleanExtra,
 } from "@/lib/story-exporter";
 import { openSaved, type SaveResult } from "@/lib/native/files";
 import { openPhotoInput } from "@/lib/native/photo-input";
@@ -190,7 +194,11 @@ function Studio({
   // The PNG remembers which card it was made from; any other card means it is being remade.
   const [made, setMade] = useState<{ from: object | null; blob: Blob | null; fileName: string }>({ from: null, blob: null, fileName: "" });
   const [tab, setTab] = useState<Tab>("layout");
-  const [preset, setPreset] = useState<StoryPresetId>("matchday");
+  const [preset, setPreset] = useState<StoryPresetId>("clean");
+  const [textPosition, setTextPosition] = useState<TextPosition>("bottom-left");
+  const [cleanExtra, setCleanExtra] = useState<CleanExtra>("none");
+  const [textScale, setTextScale] = useState<number>(SIZE_RANGE.initial);
+  const [extraScale, setExtraScale] = useState<number>(SIZE_RANGE.initial);
   const [fonts, setFonts] = useState<StoryFonts | null>(null);
   const [fontsFailed, setFontsFailed] = useState(false);
   const [photo, setPhoto] = useState<StoryPhoto | null>(null);
@@ -203,6 +211,8 @@ function Studio({
   const t = useT();
   // The card carries the lifter's @handle from the profile (Profile > About).
   const handle = useSettingsStore((st) => st.profileHandle);
+  // Cards are drawn in the lifter's colour (Settings > Appearance).
+  const accent = useSettingsStore((st) => st.accentColor);
   const card = useMemo<StoryData>(() => ({ ...data, handle: handle || null }), [data, handle]);
 
   const preview = useRef<HTMLCanvasElement>(null);
@@ -219,12 +229,12 @@ function Studio({
     };
   }, []);
 
-  // Layouts 1 and 2 are free; from the third on, and a card without the ABOT mark, are PRO.
+  // Clean and the next two layouts are free; the rest, and a card without the ABOT mark, are PRO.
   const presetLocked = !proActive && isProPreset(preset);
   const founderBadge = founderBadgeOn && isFounder ? founderUnitCode : null;
   const opts = useMemo<StoryOptions>(
-    () => ({ preset, photo, overlay, grayscale, hideWatermark: hideWatermark && proActive, founderBadge }),
-    [preset, photo, overlay, grayscale, hideWatermark, proActive, founderBadge],
+    () => ({ preset, photo, overlay, grayscale, hideWatermark: hideWatermark && proActive, founderBadge, textPosition, cleanExtra, textScale, extraScale, accent }),
+    [preset, photo, overlay, grayscale, hideWatermark, proActive, founderBadge, textPosition, cleanExtra, textScale, extraScale, accent],
   );
   const exportKey = useMemo(() => ({ card, opts }), [card, opts]);
   // Image (the PNG, as before) or Video (the same card in motion, PRO for a workout).
@@ -293,7 +303,7 @@ function Studio({
     return () => cancelAnimationFrame(raf);
     // The preset itself does not change any thumbnail.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [card, photo, overlay, grayscale, fonts, tab]);
+  }, [card, photo, overlay, grayscale, fonts, tab, textPosition, cleanExtra, textScale, extraScale, accent]);
 
   // The PNG is made ahead of the tap: Safari only opens the share sheet inside the tap itself.
   useEffect(() => {
@@ -351,8 +361,6 @@ function Studio({
   }, [workoutPhotos, pickWorkoutPhoto]);
 
   const current = STORY_PRESETS.find((p) => p.id === preset) ?? STORY_PRESETS[0];
-  // The Editorial cover is always black and white.
-  const forcedGray = preset === "editorial";
   const description =
     t("{layout} story card: {title}, {volume}, {duration}, {sets} sets", {
       layout: current.name,
@@ -431,14 +439,14 @@ function Studio({
           style={{ aspectRatio: `${STORY_WIDTH} / ${STORY_HEIGHT}` }}
         />
         {presetLocked && (
-          <div className="force-dark absolute inset-x-8 top-1/2 flex -translate-y-1/2 flex-col items-center gap-2 rounded-card border border-[#ccff00]/50 bg-black/85 p-4 text-center backdrop-blur">
-            <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#ccff00]">
+          <div className="force-dark absolute inset-x-8 top-1/2 flex -translate-y-1/2 flex-col items-center gap-2 rounded-card border border-accent/50 bg-black/85 p-4 text-center backdrop-blur">
+            <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-accent-text">
               <Lock aria-hidden="true" size={12} /> {t("PRO layout preview")}
             </p>
             <button
               type="button"
               onClick={() => openPaywall("story_studio_pro_presets")}
-              className="min-h-11 rounded-ctl bg-[#ccff00] px-4 font-mono text-xs font-black uppercase tracking-[0.1em] text-black"
+              className="min-h-11 rounded-ctl bg-accent px-4 font-mono text-xs font-black uppercase tracking-[0.1em] text-on-accent"
             >
               {t("Unlock with ABOT Pro")}
             </button>
@@ -471,7 +479,7 @@ function Studio({
       </div>
 
       {/* One panel at a time, fixed height, so nothing below the preview scrolls. */}
-      <div className="h-[136px] shrink-0 px-4 pt-2">
+      <div className="h-[152px] shrink-0 px-4 pt-2">
         {tab === "layout" && (
           <ul aria-label={t("Layouts")} className="-mx-4 flex h-full snap-x gap-2 overflow-x-auto px-4 pb-1">
             {STORY_PRESETS.map((p) => {
@@ -506,6 +514,19 @@ function Studio({
               );
             })}
           </ul>
+        )}
+
+        {tab === "text" && preset === "clean" && (
+          <CleanTextControls
+            position={textPosition}
+            onPosition={setTextPosition}
+            extra={cleanExtra}
+            onExtra={setCleanExtra}
+            textScale={textScale}
+            onTextScale={setTextScale}
+            extraScale={extraScale}
+            onExtraScale={setExtraScale}
+          />
         )}
 
         {tab === "pro" && (
@@ -586,7 +607,7 @@ function Studio({
             {photo ? (
               <div className="flex items-center gap-3">
                 <label htmlFor="story-overlay" className="shrink-0 text-xs text-text-muted">
-                  {t("Overlay opacity")}
+                  {t("Darken photo")}
                 </label>
                 <input
                   id="story-overlay"
@@ -596,18 +617,17 @@ function Studio({
                   step={OVERLAY_RANGE.step}
                   value={overlay}
                   onChange={(e) => setOverlay(Number(e.target.value))}
-                  className="h-11 min-w-0 flex-1 cursor-pointer accent-[#ccff00]"
+                  className="h-11 min-w-0 flex-1 cursor-pointer accent-(--color-accent)"
                 />
                 <span className="num w-9 shrink-0 text-right text-xs text-text-muted">{Math.round(overlay * 100)}%</span>
                 <button
                   type="button"
                   role="switch"
-                  aria-checked={forcedGray || grayscale}
-                  aria-label={forcedGray ? t("Grayscale photo (always on for Monochrome Steel)") : t("Grayscale photo")}
-                  disabled={forcedGray}
+                  aria-checked={grayscale}
+                  aria-label={t("Grayscale photo")}
                   onClick={() => setGrayscale((g) => !g)}
                   className={`h-9 shrink-0 rounded-full border px-3 text-xs font-semibold transition-colors disabled:opacity-50 ${
-                    forcedGray || grayscale ? "border-accent bg-accent text-black" : "border-line-strong bg-surface-2 text-text"
+                    grayscale ? "border-accent bg-accent text-black" : "border-line-strong bg-surface-2 text-text"
                   }`}
                 >
                   B&amp;W
@@ -634,8 +654,8 @@ function Studio({
         }}
       />
 
-      <div role="tablist" aria-label={t("Edit")} className="mx-4 mt-2 grid shrink-0 grid-cols-3 gap-1 rounded-ctl bg-surface-2 p-1">
-        {TABS.map(({ id, label, icon: Icon }) => (
+      <div role="tablist" aria-label={t("Edit")} className={`mx-4 mt-2 grid shrink-0 gap-1 rounded-ctl bg-surface-2 p-1 ${preset === "clean" ? "grid-cols-4" : "grid-cols-3"}`}>
+        {TABS.filter(({ id }) => id !== "text" || preset === "clean").map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
@@ -676,16 +696,196 @@ function Studio({
   );
 }
 
-type Tab = "layout" | "photo" | "pro";
+type Tab = "layout" | "text" | "photo" | "pro";
 const TABS: { id: Tab; label: string; icon: typeof Camera }[] = [
   { id: "layout", label: "Layout", icon: LayoutTemplate },
+  // Only while Clean is chosen: the other layouts place their own text.
+  { id: "text", label: "Text", icon: TextSquare },
   { id: "photo", label: "Photo", icon: ImagePlus },
   { id: "pro", label: "Pro", icon: Gem },
 ];
 
-/** Layouts after the free ones (two by default; Mission Control sets it) are ABOT Pro. */
+/**
+ * Clean is always free. Of the other layouts, those after the free ones (two by default; Mission
+ * Control sets it) are ABOT Pro. Counting Clean apart keeps the first two sport layouts free.
+ */
 function isProPreset(id: StoryPresetId): boolean {
-  return STORY_PRESETS.findIndex((p) => p.id === id) >= tunables().story.freePresets;
+  if (id === "clean") return false;
+  return STORY_PRESETS.filter((p) => p.id !== "clean").findIndex((p) => p.id === id) >= tunables().story.freePresets;
+}
+
+type Row = "top" | "middle" | "bottom";
+type Col = "left" | "center" | "right";
+const ROWS: { id: Row; label: string }[] = [
+  { id: "top", label: "Top" },
+  { id: "middle", label: "Middle" },
+  { id: "bottom", label: "Bottom" },
+];
+const COLS: { id: Col; label: string }[] = [
+  { id: "left", label: "Left" },
+  { id: "center", label: "Center" },
+  { id: "right", label: "Right" },
+];
+
+function splitPosition(p: TextPosition): [Row, Col] {
+  const row: Row = p.startsWith("top") ? "top" : p.startsWith("bottom") ? "bottom" : "middle";
+  const col: Col = p.endsWith("left") ? "left" : p.endsWith("right") ? "right" : "center";
+  return [row, col];
+}
+
+function joinPosition(row: Row, col: Col): TextPosition {
+  if (row === "middle") return col;
+  return (col === "center" ? row : `${row}-${col}`) as TextPosition;
+}
+
+/** Three small buttons in one pill; arrow keys move between them, as in any radio group. */
+function Segmented<V extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  glyph,
+}: {
+  label: string;
+  options: { id: V; label: string }[];
+  value: V;
+  onChange: (v: V) => void;
+  glyph?: (v: V, on: boolean) => React.ReactNode;
+}) {
+  const t = useT();
+  const group = useRef<HTMLDivElement>(null);
+  const pick = (v: V, focus = false) => {
+    if (v !== value) feedback.tick();
+    onChange(v);
+    if (focus) group.current?.querySelector<HTMLButtonElement>(`[data-v="${v}"]`)?.focus();
+  };
+  return (
+    <div
+      ref={group}
+      role="radiogroup"
+      aria-label={label}
+      onKeyDown={(e) => {
+        const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        const i = options.findIndex((o) => o.id === value);
+        pick(options[Math.min(options.length - 1, Math.max(0, i + step))]!.id, true);
+      }}
+      className="flex min-w-0 flex-1 gap-0.5 rounded-ctl bg-surface-2 p-0.5"
+    >
+      {options.map((o) => {
+        const on = o.id === value;
+        return (
+          <button
+            key={o.id}
+            type="button"
+            role="radio"
+            data-v={o.id}
+            aria-checked={on}
+            aria-label={glyph ? t(o.label) : undefined}
+            title={glyph ? t(o.label) : undefined}
+            tabIndex={on ? 0 : -1}
+            onClick={() => pick(o.id)}
+            className={`flex h-10 min-w-0 flex-1 items-center justify-center rounded-[10px] px-1 text-xs font-semibold transition-colors ${
+              on ? "bg-surface text-text" : "text-text-muted hover:text-text"
+            }`}
+          >
+            {glyph ? glyph(o.id, on) : <span className="truncate">{t(o.label)}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A tiny story frame with a bar where the text would sit. */
+function SpotGlyph({ row, col, on }: { row?: Row; col?: Col; on: boolean }) {
+  const bar = on ? "bg-accent" : "bg-text-muted";
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex h-5 w-4 flex-col rounded-[3px] border p-[2px] ${on ? "border-text" : "border-text-muted/60"} ${
+        row === "top" ? "justify-start" : row === "bottom" ? "justify-end" : "justify-center"
+      } ${col === "left" ? "items-start" : col === "right" ? "items-end" : "items-center"}`}
+    >
+      <span className={`block h-[3px] rounded-full ${bar} ${row ? "w-full" : "w-[6px]"}`} />
+    </span>
+  );
+}
+
+function SizeSlider({ id, label, value, onChange }: { id: string; label: string; value: number; onChange: (v: number) => void }) {
+  return (
+    <div className="flex min-w-0 flex-1 items-center gap-2">
+      <label htmlFor={id} className="shrink-0 text-xs text-text-muted">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="range"
+        min={SIZE_RANGE.min}
+        max={SIZE_RANGE.max}
+        step={SIZE_RANGE.step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="h-11 min-w-0 flex-1 cursor-pointer accent-(--color-accent)"
+      />
+      <span className="num w-9 shrink-0 text-right text-xs text-text-muted">{Math.round(value * 100)}%</span>
+    </div>
+  );
+}
+
+/**
+ * Clean's text controls in three slim rows: what sits above the text, where the block goes
+ * (row and column, so nine spots in six buttons), and how big the text and the picture are.
+ */
+function CleanTextControls({
+  position,
+  onPosition,
+  extra,
+  onExtra,
+  textScale,
+  onTextScale,
+  extraScale,
+  onExtraScale,
+}: {
+  position: TextPosition;
+  onPosition: (p: TextPosition) => void;
+  extra: CleanExtra;
+  onExtra: (e: CleanExtra) => void;
+  textScale: number;
+  onTextScale: (v: number) => void;
+  extraScale: number;
+  onExtraScale: (v: number) => void;
+}) {
+  const t = useT();
+  const [row, col] = splitPosition(position);
+  return (
+    <div className="flex h-full flex-col justify-center gap-1.5">
+      <Segmented label={t("Above the text")} options={CLEAN_EXTRAS} value={extra} onChange={onExtra} />
+      <div className="flex gap-2">
+        <Segmented
+          label={t("Vertical position")}
+          options={ROWS}
+          value={row}
+          onChange={(r) => onPosition(joinPosition(r, col))}
+          glyph={(r, on) => <SpotGlyph row={r} on={on} />}
+        />
+        <Segmented
+          label={t("Horizontal position")}
+          options={COLS}
+          value={col}
+          onChange={(c) => onPosition(joinPosition(row, c))}
+          glyph={(c, on) => <SpotGlyph col={c} on={on} />}
+        />
+      </div>
+      <div className="flex gap-3">
+        <SizeSlider id="clean-text-size" label={t("Text")} value={textScale} onChange={onTextScale} />
+        {extra !== "none" && (
+          <SizeSlider id="clean-extra-size" label={extra === "muscles" ? t("Map") : extra === "radar" ? t("Radar") : t("Picture")} value={extraScale} onChange={onExtraScale} />
+        )}
+      </div>
+    </div>
+  );
 }
 
 /** One switch row in the Pro tab: label, its badge, and the switch. */

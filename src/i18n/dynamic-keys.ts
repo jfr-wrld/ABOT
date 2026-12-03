@@ -80,19 +80,36 @@ export const DYNAMIC_KEYS: string[] = [
   "Summary", "History", "How to",
   "Motion", "Video", "Anatomy",
   "Concentric", "Eccentric", "Hold", "Carry", "Alternate",
-  "Layout", "Photo",
+  "Layout", "Text", "Photo",
   // SPLITS labels (template filter chips)
   ...SPLITS.map((s) => s.label),
   // WorkoutCalendar weekday heads
   "Mo", "Tu", "We", "Th", "Fr", "Sa", "Su",
   // STORY_PRESETS blurbs (layout tooltips in the Story Studio; copied, story-exporter needs a DOM)
+  "Your photo first, a few quiet lines",
+  "Your volume, poster size, over your photo",
+  "Your best set of the day, front and centre",
+  "Your photo, the numbers stacked beside it",
+  "Every lift listed under your photo",
+  "Four big numbers in a grid under your photo",
+  "Muscle map lit by sets worked",
+  "A medal on two ribbons for the day's records",
+  // TEXT_POSITIONS labels (Clean's text spots)
+  "Top left", "Top", "Top right", "Left", "Center", "Right", "Bottom left", "Bottom", "Bottom right",
+  "Middle",
+  // ACCENT_SWATCHES names (Settings > Appearance)
+  "Volt", "Blue", "Red", "Orange", "Purple", "Pink", "Cyan", "White",
+  // APP_ICONS names (Settings > Appearance > App icon)
+  "Classic", "Inverse", "Night", "Paper", "Ocean", "Ember",
+  // CLEAN_EXTRAS labels
+  "Text", "Muscles", "Radar", "Compare",
   "Full-time scoreboard: your volume is the score",
   "Muscle map lit by sets worked",
   "Every set itemised like a till slip",
-  "A magazine cover, your top lift the story",
+  "Four big numbers in a grid under your photo",
   "Level cleared: score, XP and a star per record",
   "Each lift a plate on the bar, sized by its volume",
-  "Records first, engraved in gold",
+  "A medal on two ribbons for the day's records",
   "Swiss poster in black on Volt",
   // Errors thrown by data/backup, lib/photo, story-exporter and data/catalog, shown with t()
   "This device cannot make videos. Download the image instead.",
