@@ -61,4 +61,6 @@ Supabase CLI temporary metadata is now ignored. No credentials were copied into 
 Baseline checks and remaining failures are recorded in docs/IMPORT_VALIDATION.md.
 The subsequent full-suite audit, rename fix and integration blockers are recorded
 in docs/FULL_VALIDATION.md. Use that report for the latest verification status.
+Supabase access and local Google login/sync were subsequently verified live:
+see docs/LIVE_SYNC_VALIDATION.md for the callback change and bidirectional test.
 Local test results do not establish cloud sync, payment or production health.
