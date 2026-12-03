@@ -32,8 +32,9 @@ No force upgrade was applied during import preparation.
 The initial smoke run could not launch because Playwright's Chromium executable was
 not installed. Chromium was then installed and the selected Home, backup and
 local-first specs were rerun: 10 passed, 1 skipped (27.5 seconds).
-The skipped case is logging with the network cut mid-workout; that behavior is not
-verified by this run. The full browser suite was not run.
+The skipped case, logging with the network cut mid-workout, was subsequently rerun
+with E2E_REUSE_SERVER=1 and passed (8.7 seconds including server startup).
+All 11 selected cases therefore passed across the two runs. The full browser suite was not run.
 
 ## Remaining setup
 
