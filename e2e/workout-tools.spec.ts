@@ -82,6 +82,7 @@ test("the muscle filter counts groups drawn as one shape together", async ({ pag
   await showPill(page, "Quads");
   // Each choice carries a picture: the muscle lit on the figure, the equipment drawn.
   await expect(page.getByRole("group", { name: "Show" }).getByRole("button", { name: "Quads" }).locator("svg g[fill='var(--color-accent)']").first()).toBeVisible();
+  await page.mouse.wheel(0, -400);
   await page.getByRole("button", { name: /^Sort and filter/ }).click();
   await expect(page.getByRole("dialog", { name: "Sort & filter" }).getByRole("radio", { name: "Barbell", exact: true }).locator("svg:not(.lucide)")).toBeVisible();
   await page.keyboard.press("Escape");

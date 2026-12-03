@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { addExercise, expectNoHorizontalOverflow, finishWorkout, freshStart, logSet, startEmptyWorkout, choose, waitForSavedSetting } from "./helpers";
+import { addExercise, expectNoHorizontalOverflow, finishWorkout, freshStart, logSet, startEmptyWorkout, choose, waitForSavedSetting, waitForSavedRow } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
@@ -10,6 +10,7 @@ async function addGym(page: Page, name: string) {
   await page.getByLabel("New gym name").fill(name);
   await page.getByRole("button", { name: "Add gym" }).click();
   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+  await waitForSavedRow(page, "locations", name);
 }
 
 test("machine records and previous sets are kept per gym", async ({ page }) => {

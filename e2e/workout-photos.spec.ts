@@ -1,7 +1,7 @@
 import path from "node:path";
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
-import { addExercise, expectNoHorizontalOverflow, freshStart, logSet, startEmptyWorkout, reachSummary } from "./helpers";
+import { addExercise, expectNoHorizontalOverflow, freshStart, logSet, startEmptyWorkout, reachSummary, waitForSavedRow } from "./helpers";
 
 const PHOTO = path.join(__dirname, "fixtures", "frame0.jpg");
 const PHOTO_2 = path.join(__dirname, "fixtures", "frame1.jpg");
@@ -79,11 +79,13 @@ test("a finished workout can be tagged with a gym, and the gym shows on Home", a
   await page.getByLabel("New gym name").fill("Iron Temple");
   await page.getByRole("button", { name: "Add gym" }).click();
   await expect(page.getByRole("heading", { name: "Iron Temple", exact: true })).toBeVisible();
+  await waitForSavedRow(page, "locations", "Iron Temple");
 
   await page.goto(detailUrl);
   await page.getByRole("button", { name: "Tag a gym" }).click();
   await sheet.getByRole("radio", { name: "Iron Temple" }).click();
   await expect(page.getByRole("button", { name: "Gym: Iron Temple. Change" })).toBeVisible();
+  await waitForSavedRow(page, "sessions", "Quads", { locationId: expect.any(String) });
   await expectNoHorizontalOverflow(page);
 
   await page.goto("/");

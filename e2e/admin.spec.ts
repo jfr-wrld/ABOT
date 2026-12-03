@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { addExercise, freshStart, logSet, startEmptyWorkout, reachSummary } from "./helpers";
+import { addExercise, freshStart, logSet, startEmptyWorkout, reachSummary, waitForSavedRow } from "./helpers";
 
 /** The build under test has Supabase when .env carries it; then the console is in server mode. */
 function supabaseConfigured(): boolean {
@@ -119,6 +119,7 @@ test("algorithm calibration, exercise CMS and database tools change the app for 
   await page.getByLabel("Primary muscle").selectOption("shoulders");
   await page.getByRole("button", { name: "Add exercise" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Exercise added." })).toBeVisible();
+  await waitForSavedRow(page, "exercises", "Landmine Press");
 
   // The new exercise is in the app, and the calorie text uses the calibrated weight.
   await startEmptyWorkout(page);

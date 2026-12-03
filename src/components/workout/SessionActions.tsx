@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Check, ListPlus, RefreshCw } from "@/components/icons";
 import type { WorkoutSession } from "@/types/workout";
@@ -106,19 +106,21 @@ export function SaveAsRoutineButton({ session, className = "" }: { session: Work
 /** A sheet to rename a finished workout. */
 export function RenameWorkoutSheet({ session, open, onClose }: { session: WorkoutSession; open: boolean; onClose: () => void }) {
   const t = useT();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("Rename workout")}>
+      {open && <RenameWorkoutForm key={session.id} session={session} onClose={onClose} />}
+    </Sheet>
+  );
+}
+
+function RenameWorkoutForm({ session, onClose }: { session: WorkoutSession; onClose: () => void }) {
+  const t = useT();
   const [name, setName] = useState(session.name);
-  // Each opening starts from the current name.
-  useEffect(() => {
-    if (!open) return;
-    const id = setTimeout(() => setName(session.name), 0);
-    return () => clearTimeout(id);
-  }, [open, session.name]);
   const save = () => {
     useWorkoutStore.getState().renameSession(session.id, name);
     onClose();
   };
   return (
-    <Sheet open={open} onClose={onClose} title={t("Rename workout")}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -140,6 +142,5 @@ export function RenameWorkoutSheet({ session, open, onClose }: { session: Workou
           {t("Save name")}
         </Button>
       </form>
-    </Sheet>
   );
 }

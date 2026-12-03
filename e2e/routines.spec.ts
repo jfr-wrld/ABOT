@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectNoHorizontalOverflow, freshStart, startEmptyWorkout } from "./helpers";
+import { expectNoHorizontalOverflow, freshStart, startEmptyWorkout, waitForSavedRow } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
@@ -75,6 +75,7 @@ test("blocks starting a routine while a workout is active", async ({ page }) => 
   await page.getByRole("button", { name: "Add exercise" }).click();
   await page.getByLabel("Search exercises").fill("Pull Up");
   await page.getByRole("dialog").getByRole("button", { name: /^Pull Up/ }).click();
+  await waitForSavedRow(page, "routines", "Pull", { exercises: expect.arrayContaining([expect.anything()]) });
   await startEmptyWorkout(page);
   await page.goto("/routines");
   await page.getByRole("button", { name: "Start Pull" }).click();
@@ -134,6 +135,8 @@ test("the Workout tab leads with today's routine and says when each was last don
   await page.getByRole("tab", { name: "Templates" }).click();
   await page.getByRole("button", { name: /^Save to My Routines: Push A/ }).first().click();
   await page.getByRole("button", { name: /^Save to My Routines: Pull A/ }).first().click();
+  await waitForSavedRow(page, "routines", "Push A: Strength");
+  await waitForSavedRow(page, "routines", "Pull A: Width");
   await page.goto("/workout");
   await page.getByRole("tab", { name: "My Routines" }).click();
   const today = page.getByRole("region", { name: /Push A|Pull A/ }).first();

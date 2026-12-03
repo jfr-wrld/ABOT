@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { addExercise, freshStart, startEmptyWorkout } from "./helpers";
+import { addExercise, freshStart, startEmptyWorkout, waitForSavedKv } from "./helpers";
 
 // The photos alternate start and end: motion stays on here (the suite default is reduced).
 test.use({ reducedMotion: "no-preference" });
@@ -82,6 +82,9 @@ test("video tab: search links, custom video validation, saved link, removal", as
   const frame = media.locator("iframe");
   await expect(frame).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/abcDEF12345\?.*mute=1/);
   await expect(frame).toHaveAttribute("title", "Video tutorial: Bench Press (Barbell)");
+  await waitForSavedKv(page, "exerciseMedia", {
+    "bench-press-barbell": { customVideoUrl: "https://www.youtube.com/shorts/abcDEF12345" },
+  });
 
   await page.reload();
   await page.getByRole("tab", { name: "How to" }).click();

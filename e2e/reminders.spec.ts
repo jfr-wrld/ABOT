@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { choose, freshStart } from "./helpers";
+import { choose, freshStart, waitForSavedKv } from "./helpers";
 
 // The default headless shell denies notifications whatever the test grants; full Chromium in
 // its new headless mode behaves like the real browser.
@@ -31,6 +31,7 @@ test("the weekly schedule is saved on the device", async ({ page }) => {
   await choose(page, panel.getByRole("combobox", { name: "Minute" }), "00");
   await panel.getByRole("radio", { name: "15m" }).click();
   await expect(panel.getByRole("status").filter({ hasText: "Next:" })).toContainText("18:00 · Free session");
+  await waitForSavedKv(page, "reminders", expect.objectContaining({ leadMinutes: 15 }));
 
   await page.reload();
   const again = page.getByRole("region", { name: "Workout schedule" });

@@ -88,10 +88,36 @@ function escape(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/**
- * Waits until a settings change has reached IndexedDB, before a test reloads the page.
- * `field` may be a path into the settings ("entitlement.devOverrideMode").
- */
+export async function waitForSavedRow(page: Page, table: "exercises" | "locations" | "routines" | "sessions", name: string, expected: Record<string, unknown> = {}): Promise<void> {
+  await expect.poll(() => page.evaluate(({ table, name }) => new Promise<unknown>((resolve, reject) => {
+    const open = indexedDB.open("abot");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const request = db.transaction(table).objectStore(table).getAll();
+      request.onsuccess = () => {
+        resolve(request.result.find((row: { name: string }) => row.name === name));
+        db.close();
+      };
+      request.onerror = () => { db.close(); reject(request.error); };
+    };
+  }), { table, name })).toMatchObject({ name, ...expected });
+}
+
+export async function waitForSavedKv(page: Page, key: string, value: unknown): Promise<void> {
+  await expect.poll(() => page.evaluate((key) => new Promise<unknown>((resolve, reject) => {
+    const open = indexedDB.open("abot");
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const request = db.transaction("kv").objectStore("kv").get(key);
+      request.onsuccess = () => { resolve(request.result?.value); db.close(); };
+      request.onerror = () => { db.close(); reject(request.error); };
+    };
+  }), key)).toEqual(value);
+}
+
+/** Waits for a settings field (including dotted paths) before a test reloads the page. */
 export async function waitForSavedSetting(page: Page, field: string, value: unknown): Promise<void> {
   await expect
     .poll(() =>
