@@ -50,3 +50,6 @@ next-env.d.ts
 
 # playwright-cli debug snapshots
 .playwright-cli/
+
+# Supabase CLI local project metadata
+/supabase/.temp/
