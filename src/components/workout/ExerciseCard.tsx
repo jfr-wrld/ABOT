@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { setNumbers } from "@/lib/sets";
 import { Select } from "@/components/ui/Select";
 import { memo, useEffect, useRef, useState, type ComponentProps } from "react";
@@ -46,6 +47,20 @@ import { feedback } from "@/lib/feedback";
 const REST_OPTIONS = [0, 30, 45, 60, 90, 120, 150, 180, 240, 300];
 /** How long Undo stays after a set is swiped away. */
 const UNDO_MS = 5000;
+const ACTION_ICON = "box-content rounded-md bg-accent-solid/25 p-1 text-accent";
+
+function ExercisePhotoLink({ exercise, size }: { exercise: Exercise; size: number }) {
+  const t = useT();
+  return (
+    <Link
+      href={`/exercises/detail?id=${encodeURIComponent(exercise.id)}`}
+      aria-label={t("View details for {name}", { name: exercise.name })}
+      className="relative z-10 flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-ctl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    >
+      <ExerciseThumb exercise={exercise} size={size} />
+    </Link>
+  );
+}
 
 function ExerciseCardView({
   item,
@@ -186,7 +201,7 @@ function ExerciseCardView({
         className={`relative scroll-mt-[calc(env(safe-area-inset-top)+12px)] rounded-card border bg-surface px-2 py-1 ${preview === "next" ? "border-accent/30" : "border-ink/[0.08]"} ${ssColor ? "border-l-[3px]" : ""}`}
       >
         <div className="flex min-h-14 items-center gap-2.5 px-1">
-          {exercise && <ExerciseThumb exercise={exercise} size={preview === "next" ? 40 : 32} />}
+          {exercise && <ExercisePhotoLink exercise={exercise} size={preview === "next" ? 40 : 32} />}
           <div className="min-w-0 flex-1">
             {preview === "next" && <p className="field-label !text-accent">{t("Up next")}</p>}
             {superset && (
@@ -226,25 +241,27 @@ function ExerciseCardView({
         style={ssColor ? { borderLeftColor: ssColor } : undefined}
         className={`relative scroll-mt-[calc(env(safe-area-inset-top)+12px)] rounded-card border border-ink/[0.08] bg-surface px-2 py-1 ${ssColor ? "border-l-[3px]" : ""}`}
       >
-        <button
-          type="button"
-          aria-expanded={false}
-          onClick={() => {
-            feedback.tick();
-            setReopened(true);
-          }}
-          className="flex min-h-12 w-full items-center gap-2.5 rounded-ctl px-1 text-left hover:bg-surface-2"
-        >
-          {exercise && <ExerciseThumb exercise={exercise} size={32} />}
-          <span className="min-w-0 flex-1">
-            <span id={`ex-${item.id}`} className="block truncate text-sm font-semibold">
-              {name}
+        <div className="flex items-center gap-2.5 px-1">
+          {exercise && <ExercisePhotoLink exercise={exercise} size={32} />}
+          <button
+            type="button"
+            aria-expanded={false}
+            onClick={() => {
+              feedback.tick();
+              setReopened(true);
+            }}
+            className="flex min-h-12 min-w-0 flex-1 items-center gap-2.5 rounded-ctl px-1 text-left hover:bg-surface-2"
+          >
+            <span className="min-w-0 flex-1">
+              <span id={`ex-${item.id}`} className="block truncate text-sm font-semibold">
+                {name}
+              </span>
+              <span className="num block text-xs text-text-muted">{parts.join(" · ")}</span>
             </span>
-            <span className="num block text-xs text-text-muted">{parts.join(" · ")}</span>
-          </span>
-          <Check aria-label={t("Done")} size={18} className="shrink-0 text-accent" />
-          <ChevronDown aria-hidden="true" size={18} className="shrink-0 text-text-muted" />
-        </button>
+            <Check aria-label={t("Done")} size={18} className="shrink-0 text-accent" />
+            <ChevronDown aria-hidden="true" size={18} className="shrink-0 text-text-muted" />
+          </button>
+        </div>
         {undoBar}
       </section>
     );
@@ -263,7 +280,7 @@ function ExerciseCardView({
         <span aria-hidden="true" className="absolute -left-[3px] -top-[13px] h-[14px] w-[3px]" style={{ backgroundColor: ssColor }} />
       )}
       <header className="flex items-start justify-between gap-2 px-1">
-        {exercise && <ExerciseThumb exercise={exercise} size={44} />}
+        {exercise && <ExercisePhotoLink exercise={exercise} size={44} />}
         <div className="min-w-0 flex-1">
           {superset && (
             <p className="field-label ss-text !text-[10px]" style={{ "--ss": ssColor } as React.CSSProperties}>
@@ -502,7 +519,7 @@ function ExerciseCardView({
                 setReplaceOpen(true);
               }}
             >
-              <Repeat aria-hidden="true" size={18} /> {t("Replace exercise")}
+              <Repeat aria-hidden="true" size={18} className={ACTION_ICON} /> {t("Replace exercise")}
             </Button>
             <Button
               onClick={() => {
@@ -510,7 +527,7 @@ function ExerciseCardView({
                 setReorderOpen(true);
               }}
             >
-              <ArrowUpDown aria-hidden="true" size={18} /> {t("Reorder exercises")}
+              <ArrowUpDown aria-hidden="true" size={18} className={ACTION_ICON} /> {t("Reorder exercises")}
             </Button>
           </div>
           {/* Looked up now and then, so they wait here instead of on every card. */}
@@ -523,7 +540,7 @@ function ExerciseCardView({
                   setHowToOpen(true);
                 }}
               >
-                <BookOpen aria-hidden="true" size={18} /> {t("How to")}
+                <BookOpen aria-hidden="true" size={18} className={ACTION_ICON} /> {t("How to")}
               </Button>
               {loadsPlates && (
                 <Button
@@ -545,7 +562,7 @@ function ExerciseCardView({
                 setMenuOpen(false);
               }}
             >
-              <Link2Off aria-hidden="true" size={18} /> {t("Remove from superset")}
+              <Link2Off aria-hidden="true" size={18} className={ACTION_ICON} /> {t("Remove from superset")}
             </Button>
           ) : (
             <Button
@@ -554,7 +571,7 @@ function ExerciseCardView({
                 setSupersetOpen(true);
               }}
             >
-              <Link2 aria-hidden="true" size={18} /> {t("Add to superset")}
+              <Link2 aria-hidden="true" size={18} className={ACTION_ICON} /> {t("Add to superset")}
             </Button>
           )}
 
@@ -566,7 +583,7 @@ function ExerciseCardView({
                 setMenuOpen(false);
               }}
             >
-              <ArrowUp aria-hidden="true" size={18} /> {t("Move up")}
+              <ArrowUp aria-hidden="true" size={18} className={ACTION_ICON} /> {t("Move up")}
             </Button>
             <Button
               disabled={!canMoveDown}
@@ -575,7 +592,7 @@ function ExerciseCardView({
                 setMenuOpen(false);
               }}
             >
-              <ArrowDown aria-hidden="true" size={18} /> {t("Move down")}
+              <ArrowDown aria-hidden="true" size={18} className={ACTION_ICON} /> {t("Move down")}
             </Button>
           </div>
 
