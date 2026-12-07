@@ -2,6 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useWorkoutStore } from "./useWorkoutStore";
 import { sessionDurationSec } from "@/lib/calc";
 import type { WorkoutSession } from "@/types/workout";
+import { useExerciseStore } from "./useExerciseStore";
+import { loadExtendedLibrary } from "@/data/extended-library";
+import { useSettingsStore } from "./useSettingsStore";
+import { sessionVolume } from "@/lib/calc";
 
 const initial = useWorkoutStore.getState();
 
@@ -16,6 +20,52 @@ function setup() {
 
 beforeEach(() => {
   useWorkoutStore.setState({ ...initial, sessions: [], active: null, restTimer: null }, true);
+});
+
+it("assisted machine sets use negative assistance and snapshot the current load mode", async () => {
+  const extended = await loadExtendedLibrary();
+  useExerciseStore.setState({ extended });
+  useSettingsStore.setState({ bodyweightKg:70 });
+  const s = useWorkoutStore.getState();
+  s.startEmpty(90);
+  s.addExercise("atlas-assisted-pull-up", 90);
+  const e = useWorkoutStore.getState().active!.exercises[0];
+  expect(e.assisted).toBe(true);
+  s.updateSet(e.id, e.sets[0].id, {weightKg:20,reps:10});
+  s.completeSet(e.id,e.sets[0].id,true);
+  const active = useWorkoutStore.getState().active!;
+  expect(active.exercises[0].sets[0]).toMatchObject({weightKg:-20,bodyLoadKg:70,loadMode:"total"});
+  expect(sessionVolume(active)).toBe(500);
+});
+
+it("changing assistance preserves completed weighted sets", () => {
+  const {exId,setIds} = setup();
+  const s = useWorkoutStore.getState();
+  s.updateSet(exId,setIds[0],{weightKg:10,reps:8});
+  s.completeSet(exId,setIds[0],true);
+  s.updateSet(exId,setIds[1],{weightKg:20,reps:10});
+  s.setAssisted(exId,true);
+  expect(useWorkoutStore.getState().active!.exercises[0].sets.map(x=>x.weightKg)).toEqual([10,-20,null]);
+});
+
+it("added sets and bulk completion honor the selected assistance mode", async () => {
+  await useExerciseStore.getState().loadSeed();
+  useSettingsStore.setState({bodyweightKg:70});
+  const s=useWorkoutStore.getState();
+  s.startEmpty(90);
+  s.addExercise("pull-up",90);
+  const ex=useWorkoutStore.getState().active!.exercises[0];
+  s.updateSet(ex.id,ex.sets[0].id,{weightKg:10,reps:10});
+  s.completeSet(ex.id,ex.sets[0].id,true);
+  s.setAssisted(ex.id,true);
+  s.addSet(ex.id);
+  const added=useWorkoutStore.getState().active!.exercises[0].sets.at(-1)!;
+  expect(added.weightKg).toBe(-10);
+  s.completeSet(ex.id,added.id,true);
+  expect(sessionVolume(useWorkoutStore.getState().active!)).toBe(1400);
+  s.updateSet(ex.id,ex.sets[1].id,{reps:10});
+  s.completeAllRemaining({"pull-up":[{...ex.sets[0],weightKg:10},{...ex.sets[1],weightKg:20}]});
+  expect(useWorkoutStore.getState().active!.exercises[0].sets[1].weightKg).toBe(-20);
 });
 
 describe("completeAllRemaining", () => {

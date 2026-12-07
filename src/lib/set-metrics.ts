@@ -73,6 +73,7 @@ export function setText(
     if (set.durationSec) parts.push(clockText(set.durationSec));
     if (parts.length) return parts.join(" · ");
   }
+  if (opts.isBodyweight && set.weightKg) return `BW${set.weightKg > 0 ? "+" : "−"}${formatWeight(Math.abs(set.weightKg), unit)} × ${set.reps ?? 0}`;
   if (opts.isBodyweight || set.weightKg === null || set.weightKg <= 0) return opts.reps(set.reps ?? 0);
   return `${formatWeight(set.weightKg, unit)} × ${set.reps ?? 0}`;
 }

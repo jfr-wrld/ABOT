@@ -1,5 +1,6 @@
 import type { SessionExercise, WorkoutSession, WorkoutSet } from "@/types/workout";
 import { setNumbers } from "./sets";
+import { previousFor, previousSets, type VariantOptions } from "./calc";
 
 export interface LiveSet {
   exercise: SessionExercise;
@@ -8,7 +9,7 @@ export interface LiveSet {
   number: number | null;
   /** Working sets in this exercise (warm-ups left out), for "Set 2 of 4". */
   of: number;
-  /** The nearest earlier set of this exercise with a weight or reps, to show while this one is empty. */
+  /** Matching historical set, otherwise an earlier same-kind set of this exercise today. */
   last: WorkoutSet | null;
 }
 
@@ -16,7 +17,7 @@ export interface LiveSet {
  * The set the lifter is on: the first set not ticked off, in the order the workout lists them.
  * Null when every set is done (or nothing has been added yet).
  */
-export function liveSet(session: WorkoutSession): LiveSet | null {
+export function liveSet(session: WorkoutSession, sessions: WorkoutSession[] = [], opts?: VariantOptions): LiveSet | null {
   for (const exercise of session.exercises) {
     const i = exercise.sets.findIndex((s) => !s.completed);
     if (i === -1) continue;
@@ -26,7 +27,8 @@ export function liveSet(session: WorkoutSession): LiveSet | null {
       set: exercise.sets[i]!,
       number: numbers[i] ?? null,
       of: numbers.filter((n) => n !== null).length,
-      last: exercise.sets.slice(0, i).reverse().find((s) => s.weightKg !== null || s.reps !== null || !!s.durationSec) ?? null,
+      last: previousFor(exercise.sets, i, previousSets(exercise.exerciseId, sessions, session.id, opts)) ??
+        exercise.sets.slice(0, i).reverse().find((s) => (s.type === "warmup") === (exercise.sets[i]!.type === "warmup") && (s.weightKg !== null || s.reps !== null || !!s.durationSec)) ?? null,
     };
   }
   return null;

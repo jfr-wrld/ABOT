@@ -4,6 +4,10 @@ import { clockText, fromDistance, hasMeasure, parseClock, setText, toDistance } 
 const reps = (n: number) => `${n} reps`;
 
 describe("timed and distance sets", () => {
+  it("keeps weighted and assisted bodyweight sets distinguishable in history", () => {
+    expect(setText({weightKg:10,reps:8}, "reps_only", "kg", {isBodyweight:true,reps})).toBe("BW+10 kg × 8");
+    expect(setText({weightKg:-20,reps:10}, "reps_only", "kg", {isBodyweight:true,reps})).toBe("BW−20 kg × 10");
+  });
   it("reads times the way people type them", () => {
     expect(parseClock("1:30", "sec")).toBe(90);
     expect(parseClock("45", "sec")).toBe(45);

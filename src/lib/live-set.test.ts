@@ -31,6 +31,23 @@ describe("liveSet", () => {
     expect(liveSet(s)).toMatchObject({ number: null, of: 1, exercise: { id: "row" } });
   });
 
+  it("uses the matching historical set before today's previous set", () => {
+    const active = session([exercise("bench", [set(true), { ...set(false), weightKg: null, reps: null }])]);
+    const history = { ...session([exercise("bench", [
+      { ...set(true), weightKg: 40, reps: 12 },
+      { ...set(true), weightKg: 50, reps: 10 },
+      { ...set(true), weightKg: 70, reps: 6 },
+    ])]), id: "past", status: "completed" as const };
+    expect(liveSet(active, [history])?.last).toMatchObject({ weightKg: 50, reps: 10 });
+  });
+
+  it("starts the next exercise at its own first historical set", () => {
+    const active = session([exercise("bench", [{ ...set(true), weightKg: 100, reps: 3 }]), exercise("row", [{ ...set(false), weightKg: null, reps: null }])]);
+    const history = { ...session([exercise("row", [{ ...set(true), weightKg: 25, reps: 12 }, { ...set(true), weightKg: 35, reps: 6 }])]), id: "past", status: "completed" as const };
+    expect(liveSet(active, [history])?.last).toMatchObject({ weightKg: 25, reps: 12 });
+    expect(liveSet(active, [])?.last).toBeNull();
+  });
+
   it("is null when every set is done or there is nothing yet", () => {
     expect(liveSet(session([exercise("bench", [set(true)])]))).toBeNull();
     expect(liveSet(session([]))).toBeNull();

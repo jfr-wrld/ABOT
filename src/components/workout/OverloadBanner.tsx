@@ -43,6 +43,7 @@ export function OverloadBanner({ item, exercise, unit }: { item: SessionExercise
   const active = useWorkoutStore((s) => s.active);
   const updateSet = useWorkoutStore((s) => s.updateSet);
   const addSet = useWorkoutStore((s) => s.addSet);
+  const setAssisted = useWorkoutStore((s) => s.setAssisted);
   const removeSet = useWorkoutStore((s) => s.removeSet);
   const { byId } = useAllExercises();
   const { canAccessPro, openPaywall } = useEntitlements();
@@ -61,7 +62,7 @@ export function OverloadBanner({ item, exercise, unit }: { item: SessionExercise
   if (s.kind !== "trim" && !extraDue && todo.every((x) => x.reps === s.reps && (s.weightKg === null || x.weightKg === s.weightKg))) return null;
 
   const look = { ...LOOK[s.kind], label: s.label ?? LOOK[s.kind].label };
-  const w = s.weightKg === null ? t("Bodyweight") : formatWeight(s.weightKg, unit);
+  const w = s.weightKg === null ? t("Bodyweight") : s.weightKg < 0 ? `${t("Assisted")} ${formatWeight(-s.weightKg, unit)}` : formatWeight(s.weightKg, unit);
   const target = `${w} × ${s.reps}`;
   const change =
     s.kind === "deload" || s.kind === "comeback"
@@ -87,6 +88,7 @@ export function OverloadBanner({ item, exercise, unit }: { item: SessionExercise
       removeSet(item.id, todo[todo.length - 1]!.id);
       return;
     }
+    if (exercise?.isBodyweight && s!.weightKg !== null) setAssisted(item.id, s!.weightKg < 0);
     for (const x of todo) updateSet(item.id, x.id, { reps: s!.reps, ...(s!.weightKg !== null ? { weightKg: s!.weightKg } : {}) });
     if (extraDue) {
       addSet(item.id);

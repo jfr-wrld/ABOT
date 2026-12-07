@@ -32,7 +32,7 @@ import { ReorderSheet } from "./ReorderSheet";
 import { SupersetSheet } from "./SupersetSheet";
 import { SUPERSET_COLORS, type SupersetLabel } from "@/lib/superset";
 import { Button } from "@/components/ui/Button";
-import { formatClock, previousFor } from "@/lib/calc";
+import { formatClock, previousFor, setVolume } from "@/lib/calc";
 import { useT, type T } from "@/i18n";
 import { muscleText } from "@/lib/home";
 import { PlateCalculatorModal } from "./PlateCalculatorModal";
@@ -216,9 +216,9 @@ function ExerciseCardView({
   }
   if (foldable && !reopened) {
     // Working sets only: warm-ups would inflate the total.
-    const volumeKg = item.sets.reduce((sum, x) => (x.type === "warmup" ? sum : sum + (x.weightKg ?? 0) * (x.reps ?? 0)), 0);
+    const volumeKg = item.sets.reduce((sum, x) => sum + setVolume(x, exercise), 0);
     const parts = [t.n(item.sets.length, "{n} set", "{n} sets")];
-    if (logType === "weight_reps" && volumeKg > 0) parts.push(`${Math.round(toDisplay(volumeKg, unit)).toLocaleString(t.locale)} ${unit}`);
+    if (volumeKg > 0) parts.push(`${Math.round(toDisplay(volumeKg, unit)).toLocaleString(t.locale)} ${unit}`);
     return (
       <section
         id={`card-${item.id}`}
@@ -316,6 +316,14 @@ function ExerciseCardView({
       <ExerciseExtras item={item} exercise={exercise} name={name} />
       <OverloadBanner item={item} exercise={exercise} unit={unit} />
       <BodyweightLoad item={item} exercise={exercise} unit={unit} />
+      {exercise?.isBodyweight && exercise.equipment === "band" && <p className="mt-2 text-xs text-text-muted">{t("Band assistance varies. Log reps; no fixed kg load is assumed.")}</p>}
+      {exercise?.loadMode === "unilateral" ? (
+        <p className="mt-2 text-xs text-text-muted">{t("Enter the total load held while training one side. Reps are per side; complete both sides. With two dumbbells, add their weights.")}</p>
+      ) : exercise?.equipment === "barbell" || exercise?.equipment === "smith_machine" ? (
+        <p className="mt-2 text-xs text-text-muted">{t("Enter total weight including the bar and all plates. Use the actual bar weight for this equipment.")}</p>
+      ) : exercise?.loadMode === "per_hand" ? (
+        <p className="mt-2 text-xs text-text-muted">{t("Enter the weight of one dumbbell and reps per hand. Volume counts both hands.")}</p>
+      ) : null}
 
       <div className="mt-2 flex items-center gap-1 px-1 text-xs text-text-muted">
         <Timer aria-hidden="true" size={14} />
@@ -364,7 +372,7 @@ function ExerciseCardView({
           </>
         ) : (
           <>
-            <span className="text-center normal-case">{weightColumnLabel(exercise, unit, t, item.assisted === true)}</span>
+            <span className="text-center normal-case">{weightColumnLabel(exercise, unit, t, item.assisted ?? exercise?.defaultAssisted ?? false)}</span>
             <span className="text-center">{t("Reps")}</span>
           </>
         )}
@@ -383,7 +391,8 @@ function ExerciseCardView({
             unit={unit}
             showRpe={showRpe}
             isBodyweight={exercise?.isBodyweight ?? false}
-            assisted={item.assisted === true}
+            repsOnly={exercise?.isBodyweight && exercise.equipment === "band"}
+            assisted={set.completed ? (set.weightKg ?? 0) < 0 : item.assisted ?? exercise?.defaultAssisted ?? false}
             logType={logType}
             prKinds={prBySet[set.id] ?? []}
             onUpdate={(patch) => store.updateSet(item.id, set.id, patch)}

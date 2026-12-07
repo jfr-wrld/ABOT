@@ -4,6 +4,9 @@ import { PLATE_SETS, calculatePlates, plateColor, sleeveStack } from "./plate-ca
 const KG = PLATE_SETS.kg.plates;
 
 describe("calculatePlates", () => {
+  it("finds an exact combination when a larger plate blocks it", () => {
+    expect(calculatePlates(32, 20, [5, 3], [1, 2])).toMatchObject({ loaded:32, remainder:0, perSide:[{plate:3,count:2}] });
+  });
   it("loads 100 kg on an Olympic bar as 25 + 15 per side", () => {
     const load = calculatePlates(100, 20, KG);
     expect(load.perSide).toEqual([

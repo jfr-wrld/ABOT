@@ -24,10 +24,10 @@ test("a pull-up counts body weight, plus added load or minus assistance", async 
   await page.getByRole("button", { name: "Mark Set 2 done" }).click();
   await expect(volume(page)).toHaveText("1,340 kg");
 
-  // Switched to assisted: the 10 kg becomes 10 kg of help, so set 2 is 60 × 8.
+  // Only unfinished sets change mode; completed weighted work keeps its load.
   await page.getByRole("button", { name: "Assisted" }).click();
   await expect(page.getByText("−kg", { exact: true })).toBeVisible();
-  await expect(volume(page)).toHaveText("1,180 kg");
+  await expect(volume(page)).toHaveText("1,340 kg");
   await expect(page.getByLabel("Set 3 assistance in kg")).toBeVisible();
 });
 

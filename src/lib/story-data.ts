@@ -103,7 +103,7 @@ export function buildStoryData(
   const exercises: StoryExercise[] = session.exercises
     .map((ex) => {
       const def = byId[ex.exerciseId];
-      const mode = def?.loadMode ?? "total";
+      const mode = def ?? "total";
       const sets: StorySet[] = ex.sets
         .filter((s) => s.completed)
         .map((s) => ({
@@ -149,7 +149,7 @@ export function buildStoryData(
   let trend: StoryData["trend"] = null;
   let bestScore: [number, number] = [0, 0];
   for (const ex of session.exercises) {
-    const mode = byId[ex.exerciseId]?.loadMode ?? "total";
+    const mode = byId[ex.exerciseId] ?? "total";
     const volume = ex.sets.reduce((n, s) => n + setVolume(s, mode), 0);
     if (volume <= 0) continue;
     const history = exerciseHistory(ex.exerciseId, withThis, { byId, allGyms: true });
@@ -227,7 +227,7 @@ export function buildPeriodStoryData(
   const perLift = new Map<string, StorySet[]>();
   for (const s of inRange)
     for (const ex of s.exercises) {
-      const mode = byId[ex.exerciseId]?.loadMode ?? "total";
+      const mode = byId[ex.exerciseId] ?? "total";
       const list = perLift.get(ex.exerciseId) ?? [];
       for (const set of ex.sets.filter((x) => x.completed))
         list.push({

@@ -27,6 +27,9 @@ const session = (daysAgo: number, exerciseId: string, sets: WorkoutSet[]): Worko
 const kg = { unit: "kg" as const };
 
 describe("load upgrades", () => {
+  it("keeps the assistance amount when suggesting more bodyweight reps", () => {
+    expect(suggestOverload(byId["pull-up"], [session(2,"pull-up",[set(-20,8),set(-20,8)])],kg)).toMatchObject({kind:"reps",weightKg:-20,reps:9});
+  });
   it("a clean squat session adds 2.5 kg at the same reps", () => {
     const s = suggestOverload(byId["squat-barbell"], [session(3, "squat-barbell", [set(40, 10, null, "warmup"), set(100, 5, 8), set(100, 5, 8), set(100, 5, 8.5)])], kg);
     expect(s).toMatchObject({ kind: "load", weightKg: 102.5, reps: 5, deltaKg: 2.5, basedOn: 1 });

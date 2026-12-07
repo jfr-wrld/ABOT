@@ -1,0 +1,1173 @@
+id,name,equipment,loadMode,logType,isBodyweight,defaultAssisted,legacyLoadMode,bodyFactor,corrected
+"bench-press-barbell","Bench Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"bench-press-dumbbell","Bench Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"incline-bench-press-barbell","Incline Bench Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"incline-bench-press-dumbbell","Incline Bench Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"chest-press-machine","Chest Press (Machine)","machine","total","weight_reps","","","",0,false
+"cable-fly","Cable Fly","cable","total","weight_reps","","","",0,false
+"push-up","Push Up","bodyweight","total","reps_only","true","","",0.64,false
+"chest-dip","Chest Dip","bodyweight","total","reps_only","true","","",1,false
+"deadlift-barbell","Deadlift (Barbell)","barbell","total","weight_reps","","","",0,false
+"pull-up","Pull Up","bodyweight","total","reps_only","true","","",1,false
+"lat-pulldown-cable","Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"bent-over-row-barbell","Bent Over Row (Barbell)","barbell","total","weight_reps","","","",0,false
+"seated-row-cable","Seated Row (Cable)","cable","total","weight_reps","","","",0,false
+"one-arm-row-dumbbell","One Arm Row (Dumbbell)","dumbbell","unilateral","weight_reps","","","",0,false
+"t-bar-row","T-Bar Row","machine","total","weight_reps","","","",0,false
+"overhead-press-barbell","Overhead Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"shoulder-press-dumbbell","Shoulder Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"lateral-raise-dumbbell","Lateral Raise (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"face-pull-cable","Face Pull (Cable)","cable","total","weight_reps","","","",0,false
+"rear-delt-fly-machine","Rear Delt Fly (Machine)","machine","total","weight_reps","","","",0,false
+"bicep-curl-barbell","Bicep Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"bicep-curl-dumbbell","Bicep Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"hammer-curl-dumbbell","Hammer Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"preacher-curl-machine","Preacher Curl (Machine)","machine","total","weight_reps","","","",0,false
+"triceps-pushdown-cable","Triceps Pushdown (Cable)","cable","total","weight_reps","","","",0,false
+"skullcrusher-barbell","Skullcrusher (Barbell)","barbell","total","weight_reps","","","",0,false
+"overhead-triceps-extension-dumbbell","Overhead Triceps Extension (Dumbbell)","dumbbell","total","weight_reps","","","per_hand",0,true
+"triceps-dip","Triceps Dip","bodyweight","total","reps_only","true","","",1,false
+"squat-barbell","Squat (Barbell)","barbell","total","weight_reps","","","",0,false
+"front-squat-barbell","Front Squat (Barbell)","barbell","total","weight_reps","","","",0,false
+"leg-press-machine","Leg Press (Machine)","machine","total","weight_reps","","","",0,false
+"leg-extension-machine","Leg Extension (Machine)","machine","total","weight_reps","","","",0,false
+"bulgarian-split-squat","Bulgarian Split Squat","dumbbell","unilateral","weight_reps","","","",0,false
+"romanian-deadlift-barbell","Romanian Deadlift (Barbell)","barbell","total","weight_reps","","","",0,false
+"leg-curl-machine","Leg Curl (Machine)","machine","total","weight_reps","","","",0,false
+"hip-thrust-barbell","Hip Thrust (Barbell)","barbell","total","weight_reps","","","",0,false
+"walking-lunge-dumbbell","Walking Lunge (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"standing-calf-raise-machine","Standing Calf Raise (Machine)","machine","total","weight_reps","","","",0,false
+"seated-calf-raise-machine","Seated Calf Raise (Machine)","machine","total","weight_reps","","","",0,false
+"plank","Plank","bodyweight","total","duration","true","","",0,false
+"hanging-leg-raise","Hanging Leg Raise","bodyweight","total","reps_only","true","","",0,false
+"cable-crunch","Cable Crunch","cable","total","weight_reps","","","",0,false
+"shrug-barbell","Shrug (Barbell)","barbell","total","weight_reps","","","",0,false
+"kettlebell-swing","Kettlebell Swing","kettlebell","total","weight_reps","","","",0,false
+"decline-bench-press-barbell","Decline Bench Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"fly-dumbbell","Fly (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"pec-deck-machine","Pec Deck (Machine)","machine","total","weight_reps","","","",0,false
+"close-grip-bench-press-barbell","Close Grip Bench Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"chin-up","Chin Up","bodyweight","total","reps_only","true","","",1,false
+"straight-arm-pulldown-cable","Straight Arm Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"iso-row-machine","Iso Row (Machine)","machine","total","weight_reps","","","",0,false
+"rack-pull-barbell","Rack Pull (Barbell)","barbell","total","weight_reps","","","",0,false
+"back-extension","Back Extension","bodyweight","total","reps_only","true","","",0.5,false
+"shrug-dumbbell","Shrug (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"upright-row-barbell","Upright Row (Barbell)","barbell","total","weight_reps","","","",0,false
+"arnold-press-dumbbell","Arnold Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"front-raise-dumbbell","Front Raise (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"lateral-raise-cable","Lateral Raise (Cable)","cable","total","weight_reps","","","",0,false
+"reverse-fly-dumbbell","Reverse Fly (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"ez-bar-curl","EZ Bar Curl","barbell","total","weight_reps","","","",0,false
+"incline-curl-dumbbell","Incline Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"concentration-curl-dumbbell","Concentration Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"bicep-curl-cable","Bicep Curl (Cable)","cable","total","weight_reps","","","",0,false
+"reverse-curl-barbell","Reverse Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"wrist-curl-barbell","Wrist Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"farmers-walk-dumbbell","Farmer's Walk (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"triceps-rope-pushdown-cable","Triceps Rope Pushdown (Cable)","cable","total","weight_reps","","","",0,false
+"goblet-squat","Goblet Squat","kettlebell","total","weight_reps","","","",0,false
+"hack-squat-machine","Hack Squat (Machine)","machine","total","weight_reps","","","",0,false
+"squat-smith-machine","Squat (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"step-up-dumbbell","Step Up (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"sumo-deadlift-barbell","Sumo Deadlift (Barbell)","barbell","total","weight_reps","","","",0,false
+"good-morning-barbell","Good Morning (Barbell)","barbell","total","weight_reps","","","",0,false
+"seated-leg-curl-machine","Seated Leg Curl (Machine)","machine","total","weight_reps","","","",0,false
+"glute-bridge-barbell","Glute Bridge (Barbell)","barbell","total","weight_reps","","","",0,false
+"hip-abduction-machine","Hip Abduction (Machine)","machine","total","weight_reps","","","",0,false
+"hip-adduction-machine","Hip Adduction (Machine)","machine","total","weight_reps","","","",0,false
+"bench-press-smith-machine","Bench Press (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"crunch","Crunch","bodyweight","total","reps_only","true","","",0,false
+"russian-twist","Russian Twist","bodyweight","total","reps_only","true","","",0,false
+"ab-wheel-rollout","Ab Wheel Rollout","other","total","reps_only","true","","",0,false
+"diamond-push-up","Diamond Push Up","bodyweight","total","reps_only","true","","",0.66,false
+"pike-push-up","Pike Push Up","bodyweight","total","reps_only","true","","",0.7,false
+"bodyweight-squat","Bodyweight Squat","bodyweight","total","reps_only","true","","",0.85,false
+"single-leg-calf-raise","Single Leg Calf Raise","bodyweight","unilateral","reps_only","true","","",1,false
+"mountain-climber","Mountain Climber","bodyweight","total","reps_only","true","","",0,false
+"cable-woodchopper","Cable Woodchopper","cable","total","weight_reps","","","",0,false
+"chest-supported-row-dumbbell","Chest Supported Row (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"decline-bench-press-dumbbell","Decline Bench Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"incline-fly-dumbbell","Incline Fly (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"low-to-high-cable-fly","Low to High Cable Fly","cable","total","weight_reps","","","",0,false
+"incline-chest-press-machine","Incline Chest Press (Machine)","machine","total","weight_reps","","","",0,false
+"pullover-dumbbell","Pullover (Dumbbell)","dumbbell","total","weight_reps","","","per_hand",0,true
+"floor-press-dumbbell","Floor Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"incline-push-up","Incline Push Up","bodyweight","total","reps_only","true","","",0.45,false
+"trap-bar-deadlift","Trap Bar Deadlift","other","total","weight_reps","","","",0,false
+"close-grip-lat-pulldown","Close Grip Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"reverse-grip-lat-pulldown","Reverse Grip Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"single-arm-lat-pulldown","Single Arm Lat Pulldown (Cable)","cable","unilateral","weight_reps","","","",0,false
+"single-arm-seated-row-cable","Single Arm Seated Row (Cable)","cable","unilateral","weight_reps","","","",0,false
+"inverted-row","Inverted Row","bodyweight","total","reps_only","true","","",0.6,false
+"high-row-machine","High Row (Machine)","machine","total","weight_reps","","","",0,false
+"bent-over-row-smith","Bent Over Row (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"chest-supported-t-bar-row","Chest Supported T-Bar Row","machine","total","weight_reps","","","",0,false
+"shoulder-press-machine","Shoulder Press (Machine)","machine","total","weight_reps","","","",0,false
+"seated-overhead-press-barbell","Seated Overhead Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"push-press","Push Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"rear-delt-fly-cable","Rear Delt Fly (Cable)","cable","total","weight_reps","","","",0,false
+"shrug-machine","Shrug (Machine)","machine","total","weight_reps","","","",0,false
+"preacher-curl-barbell","Preacher Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"preacher-curl-dumbbell","Preacher Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"spider-curl","Spider Curl (EZ Bar)","barbell","total","weight_reps","","","",0,false
+"rope-hammer-curl-cable","Rope Hammer Curl (Cable)","cable","total","weight_reps","","","",0,false
+"overhead-curl-cable","Overhead Curl (Cable)","cable","total","weight_reps","","","",0,false
+"zottman-curl","Zottman Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"drag-curl","Drag Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"overhead-triceps-extension-cable","Overhead Triceps Extension (Cable)","cable","total","weight_reps","","","",0,false
+"triceps-kickback-dumbbell","Triceps Kickback (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"reverse-grip-pushdown-cable","Reverse Grip Pushdown (Cable)","cable","total","weight_reps","","","",0,false
+"bench-dip","Bench Dip","bodyweight","total","reps_only","true","","",0.5,false
+"jm-press","JM Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"romanian-deadlift-dumbbell","Romanian Deadlift (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"reverse-lunge-dumbbell","Reverse Lunge (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"lunge-barbell","Lunge (Barbell)","barbell","total","weight_reps","","","",0,false
+"sumo-squat-dumbbell","Sumo Squat (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"box-squat","Box Squat (Barbell)","barbell","total","weight_reps","","","",0,false
+"glute-kickback-cable","Glute Kickback (Cable)","cable","total","weight_reps","","","",0,false
+"pull-through-cable","Pull Through (Cable)","cable","total","weight_reps","","","",0,false
+"calf-press-leg-press","Calf Press (Leg Press)","machine","total","weight_reps","","","",0,false
+"dead-bug","Dead Bug","bodyweight","total","reps_only","true","","",0,false
+"side-plank","Side Plank","bodyweight","total","duration","true","","",0,false
+"bicycle-crunch","Bicycle Crunch","bodyweight","total","reps_only","true","","",0,false
+"lying-leg-raise","Lying Leg Raise","bodyweight","total","reps_only","true","","",0,false
+"decline-crunch","Decline Crunch","bodyweight","total","reps_only","true","","",0,false
+"knee-raise-captains-chair","Knee Raise (Captain's Chair)","bodyweight","total","reps_only","true","","",0,false
+"pallof-press","Pallof Press (Cable)","cable","total","weight_reps","","","",0,false
+"power-clean","Power Clean (Barbell)","barbell","total","weight_reps","","","",0,false
+"box-jump","Box Jump","bodyweight","total","reps_only","true","","",0,false
+"fedb-3_4_Sit-Up","3/4 Sit-Up","bodyweight","total","reps_only","true","","",0,false
+"fedb-90_90_Hamstring","90/90 Hamstring","bodyweight","total","reps_only","true","","",1,false
+"fedb-Ab_Crunch_Machine","Ab Crunch (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Adductor","Adductor","other","total","weight_reps","","","",0,false
+"fedb-Adductor_Groin","Adductor/Groin","bodyweight","total","reps_only","true","","",1,false
+"fedb-Advanced_Kettlebell_Windmill","Advanced Windmill (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-All_Fours_Quad_Stretch","All Fours Quad Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Alternate_Hammer_Curl","Alternate Hammer Curl","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Alternate_Heel_Touchers","Alternate Heel Touchers","bodyweight","total","reps_only","true","","",1,false
+"fedb-Alternate_Incline_Dumbbell_Curl","Alternate Incline Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Alternate_Leg_Diagonal_Bound","Alternate Leg Diagonal Bound","bodyweight","total","reps_only","true","","",1,false
+"fedb-Alternating_Cable_Shoulder_Press","Alternating Shoulder Press (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Alternating_Deltoid_Raise","Alternating Deltoid Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Alternating_Floor_Press","Alternating Floor Press","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Alternating_Hang_Clean","Alternating Hang Clean","kettlebell","per_hand","weight_reps","","","",0,true
+"fedb-Alternating_Kettlebell_Press","Alternating Press (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Alternating_Kettlebell_Row","Alternating Row (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Alternating_Renegade_Row","Alternating Renegade Row","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Ankle_Circles","Ankle Circles","bodyweight","total","reps_only","true","","",1,false
+"fedb-Ankle_On_The_Knee","Ankle On The Knee","bodyweight","total","reps_only","true","","",1,false
+"fedb-Anterior_Tibialis-SMR","Anterior Tibialis-SMR","other","total","weight_reps","","","",0,false
+"fedb-Anti-Gravity_Press","Anti-Gravity Press","barbell","total","weight_reps","","","",0,false
+"fedb-Arm_Circles","Arm Circles","bodyweight","total","reps_only","true","","",1,false
+"fedb-Around_The_Worlds","Around The Worlds","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Atlas_Stone_Trainer","Atlas Stone Trainer","other","total","weight_reps","","","",0,false
+"fedb-Atlas_Stones","Atlas Stones","other","total","weight_reps","","","",0,false
+"fedb-Axle_Deadlift","Axle Deadlift","other","total","weight_reps","","","",0,false
+"fedb-Back_Flyes_-_With_Bands","Back Flyes, With Bands","band","total","weight_reps","","","",0,false
+"fedb-Backward_Drag","Backward Drag","other","total","weight_reps","","","",0,false
+"fedb-Backward_Medicine_Ball_Throw","Backward Medicine Ball Throw","other","total","weight_reps","","","",0,false
+"fedb-Balance_Board","Balance Board","other","total","weight_reps","","","",0,false
+"fedb-Ball_Leg_Curl","Ball Leg Curl","other","total","weight_reps","","","",0,false
+"fedb-Band_Assisted_Pull-Up","Band Assisted Pull-Up","other","total","reps_only","true","","",0,true
+"fedb-Band_Good_Morning","Band Good Morning","band","total","weight_reps","","","",0,false
+"fedb-Band_Good_Morning_Pull_Through","Band Good Morning (Pull Through)","band","total","weight_reps","","","",0,false
+"fedb-Band_Hip_Adductions","Band Hip Adductions","band","total","weight_reps","","","",0,false
+"fedb-Band_Pull_Apart","Band Pull Apart","band","total","weight_reps","","","",0,false
+"fedb-Band_Skull_Crusher","Band Skull Crusher","band","total","weight_reps","","","",0,false
+"fedb-Barbell_Ab_Rollout","Ab Rollout (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Ab_Rollout_-_On_Knees","Ab Rollout, On Knees (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Curls_Lying_Against_An_Incline","Curls Lying Against An Incline (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Guillotine_Bench_Press","Guillotine Bench Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Hack_Squat","Hack Squat (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Incline_Shoulder_Raise","Incline Shoulder Raise (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Rear_Delt_Row","Rear Delt Row (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Rollout_from_Bench","Rollout from Bench (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Seated_Calf_Raise","Seated Calf Raise (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Shoulder_Press","Shoulder Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Shrug_Behind_The_Back","Shrug Behind The Back (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Side_Bend","Side Bend (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Side_Split_Squat","Side Split Squat (Barbell)","barbell","unilateral","weight_reps","","","",0,false
+"fedb-Barbell_Squat","Barbell Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Squat_To_A_Bench","Squat To A Bench (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Step_Ups","Step Ups (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Barbell_Walking_Lunge","Walking Lunge (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Battling_Ropes","Battling Ropes","other","total","weight_reps","","","",0,false
+"fedb-Bear_Crawl_Sled_Drags","Bear Crawl Sled Drags","other","total","weight_reps","","","",0,false
+"fedb-Behind_Head_Chest_Stretch","Behind Head Chest Stretch","other","total","weight_reps","","","",0,false
+"fedb-Bench_Jump","Bench Jump","bodyweight","total","reps_only","true","","",1,false
+"fedb-Bench_Press_-_Powerlifting","Bench Press, Powerlifting","barbell","total","weight_reps","","","",0,false
+"fedb-Bench_Press_-_With_Bands","Bench Press, With Bands","band","total","weight_reps","","","",0,false
+"fedb-Bench_Press_with_Chains","Bench Press with Chains","barbell","total","weight_reps","","","",0,false
+"fedb-Bench_Sprint","Bench Sprint","other","total","weight_reps","","","",0,false
+"fedb-Bent-Arm_Barbell_Pullover","Bent-Arm Pullover (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Bent-Knee_Hip_Raise","Bent-Knee Hip Raise","bodyweight","total","reps_only","true","","",1,false
+"fedb-Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench","Bent Over Rear Delt Raise With Head On Bench (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Bent_Over_Low-Pulley_Side_Lateral","Bent Over Low-Pulley Side Lateral (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Bent_Over_One-Arm_Long_Bar_Row","Bent Over One-Arm Long Bar Row","barbell","unilateral","weight_reps","","","total",0,true
+"fedb-Bent_Over_Two-Arm_Long_Bar_Row","Bent Over Two-Arm Long Bar Row","barbell","total","weight_reps","","","",0,false
+"fedb-Bent_Over_Two-Dumbbell_Row","Bent Over Two-Dumbbell Row","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Bent_Over_Two-Dumbbell_Row_With_Palms_In","Bent Over Two-Dumbbell Row With Palms In","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Bent_Press","Bent Press","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Bicycling","Bicycling","other","total","distance_duration","","","",0,false
+"fedb-Bicycling_Stationary","Bicycling, Stationary","machine","total","distance_duration","","","",0,false
+"fedb-Board_Press","Board Press","barbell","total","weight_reps","","","",0,false
+"fedb-Body-Up","Body-Up","bodyweight","total","reps_only","true","","",1,false
+"fedb-Body_Tricep_Press","Body Tricep Press","bodyweight","total","reps_only","true","","",1,false
+"fedb-Bodyweight_Flyes","Bodyweight Flyes","barbell","total","weight_reps","","","",0,false
+"fedb-Bodyweight_Mid_Row","Bodyweight Mid Row","other","total","weight_reps","","","",0,false
+"fedb-Bodyweight_Walking_Lunge","Bodyweight Walking Lunge","bodyweight","total","reps_only","true","","",0.85,false
+"fedb-Bosu_Ball_Cable_Crunch_With_Side_Bends","Bosu Ball Crunch With Side Bends (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Bottoms-Up_Clean_From_The_Hang_Position","Bottoms-Up Clean From The Hang Position","kettlebell","per_hand","weight_reps","","","",0,true
+"fedb-Bottoms_Up","Bottoms Up","bodyweight","total","reps_only","true","","",1,false
+"fedb-Box_Skip","Box Skip","other","total","weight_reps","","","",0,false
+"fedb-Box_Squat_with_Bands","Box Squat with Bands","barbell","total","weight_reps","","","",0,false
+"fedb-Box_Squat_with_Chains","Box Squat with Chains","barbell","total","weight_reps","","","",0,false
+"fedb-Brachialis-SMR","Brachialis-SMR","other","total","weight_reps","","","",0,false
+"fedb-Bradford_Rocky_Presses","Bradford/Rocky Presses","barbell","total","weight_reps","","","",0,false
+"fedb-Butt-Ups","Butt-Ups","bodyweight","total","reps_only","true","","",1,false
+"fedb-Butt_Lift_Bridge","Butt Lift (Bridge)","bodyweight","total","reps_only","true","","",0,false
+"fedb-Cable_Chest_Press","Chest Press (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Deadlifts","Cable Deadlifts","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Hip_Adduction","Hip Adduction (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Incline_Pushdown","Incline Pushdown (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Incline_Triceps_Extension","Incline Triceps Extension (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Internal_Rotation","Internal Rotation (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Iron_Cross","Iron Cross (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Judo_Flip","Judo Flip (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Lying_Triceps_Extension","Lying Triceps Extension (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_One_Arm_Tricep_Extension","One Arm Tricep Extension (Cable)","cable","unilateral","weight_reps","","","",0,false
+"fedb-Cable_Preacher_Curl","Preacher Curl (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Reverse_Crunch","Reverse Crunch (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Rope_Rear-Delt_Rows","Rope Rear-Delt Rows (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Russian_Twists","Russian Twists (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Seated_Crunch","Seated Crunch (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Shoulder_Press","Shoulder Press (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Shrugs","Cable Shrugs","cable","total","weight_reps","","","",0,false
+"fedb-Cable_Wrist_Curl","Wrist Curl (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Calf-Machine_Shoulder_Shrug","Calf-Machine Shoulder Shrug (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Calf_Press","Calf Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Calf_Raises_-_With_Bands","Calf Raises, With Bands","band","total","weight_reps","","","",0,false
+"fedb-Calf_Stretch_Elbows_Against_Wall","Calf Stretch Elbows Against Wall","bodyweight","total","reps_only","true","","",1,false
+"fedb-Calf_Stretch_Hands_Against_Wall","Calf Stretch Hands Against Wall","bodyweight","total","reps_only","true","","",1,false
+"fedb-Calves-SMR","Calves-SMR","other","total","weight_reps","","","",0,false
+"fedb-Car_Deadlift","Car Deadlift","other","total","weight_reps","","","",0,false
+"fedb-Car_Drivers","Car Drivers","barbell","total","weight_reps","","","",0,false
+"fedb-Carioca_Quick_Step","Carioca Quick Step","bodyweight","total","reps_only","true","","",1,false
+"fedb-Cat_Stretch","Cat Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Catch_and_Overhead_Throw","Catch and Overhead Throw","other","total","weight_reps","","","",0,false
+"fedb-Chain_Handle_Extension","Chain Handle Extension","other","total","weight_reps","","","",0,false
+"fedb-Chain_Press","Chain Press","other","total","weight_reps","","","",0,false
+"fedb-Chair_Leg_Extended_Stretch","Chair Leg Extended Stretch","other","total","weight_reps","","","",0,false
+"fedb-Chair_Lower_Back_Stretch","Chair Lower Back Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Chair_Squat","Chair Squat (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Chair_Upper_Body_Stretch","Chair Upper Body Stretch","other","total","weight_reps","","","",0,false
+"fedb-Chest_And_Front_Of_Shoulder_Stretch","Chest And Front Of Shoulder Stretch","other","total","weight_reps","","","",0,false
+"fedb-Chest_Push_from_3_point_stance","Chest Push from 3 point stance","other","total","weight_reps","","","",0,false
+"fedb-Chest_Push_multiple_response","Chest Push (multiple response)","other","total","weight_reps","","","",0,false
+"fedb-Chest_Push_single_response","Chest Push (single response)","other","total","weight_reps","","","",0,false
+"fedb-Chest_Push_with_Run_Release","Chest Push with Run Release","other","total","weight_reps","","","",0,false
+"fedb-Chest_Stretch_on_Stability_Ball","Chest Stretch on Stability Ball","other","total","weight_reps","","","",0,false
+"fedb-Childs_Pose","Child's Pose","bodyweight","total","reps_only","true","","",1,false
+"fedb-Chin_To_Chest_Stretch","Chin To Chest Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Circus_Bell","Circus Bell","other","total","weight_reps","","","",0,false
+"fedb-Clean","Clean","barbell","total","weight_reps","","","",0,false
+"fedb-Clean_Deadlift","Clean Deadlift","barbell","total","weight_reps","","","",0,false
+"fedb-Clean_Pull","Clean Pull","barbell","total","weight_reps","","","",0,false
+"fedb-Clean_Shrug","Clean Shrug","barbell","total","weight_reps","","","",0,false
+"fedb-Clean_and_Jerk","Clean and Jerk","barbell","total","weight_reps","","","",0,false
+"fedb-Clean_and_Press","Clean and Press","barbell","total","weight_reps","","","",0,false
+"fedb-Clean_from_Blocks","Clean from Blocks","barbell","total","weight_reps","","","",0,false
+"fedb-Clock_Push-Up","Clock Push-Up","bodyweight","total","reps_only","true","","",0.64,false
+"fedb-Close-Grip_Dumbbell_Press","Close-Grip Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Close-Grip_EZ-Bar_Curl_with_Band","Close-Grip Curl with Band (EZ Bar)","barbell","total","weight_reps","","","",0,false
+"fedb-Close-Grip_EZ-Bar_Press","Close-Grip Press (EZ Bar)","barbell","total","weight_reps","","","",0,false
+"fedb-Close-Grip_EZ_Bar_Curl","Close-Grip EZ Bar Curl","barbell","total","weight_reps","","","",0,false
+"fedb-Close-Grip_Push-Up_off_of_a_Dumbbell","Close-Grip Push-Up off of a Dumbbell","bodyweight","total","reps_only","true","","",0.64,false
+"fedb-Close-Grip_Standing_Barbell_Curl","Close-Grip Standing Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Cocoons","Cocoons","bodyweight","total","reps_only","true","","",1,false
+"fedb-Conans_Wheel","Conan's Wheel","other","total","weight_reps","","","",0,false
+"fedb-Cross-Body_Crunch","Cross-Body Crunch","bodyweight","total","reps_only","true","","",0,false
+"fedb-Cross_Body_Hammer_Curl","Cross Body Hammer Curl","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Cross_Over_-_With_Bands","Cross Over, With Bands","band","total","weight_reps","","","",0,false
+"fedb-Crossover_Reverse_Lunge","Crossover Reverse Lunge","bodyweight","total","reps_only","true","","",0.85,false
+"fedb-Crucifix","Crucifix","other","total","weight_reps","","","",0,false
+"fedb-Crunch_-_Hands_Overhead","Crunch, Hands Overhead","bodyweight","total","reps_only","true","","",0,false
+"fedb-Crunch_-_Legs_On_Exercise_Ball","Crunch, Legs On Exercise Ball","bodyweight","total","reps_only","true","","",0,false
+"fedb-Cuban_Press","Cuban Press","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dancers_Stretch","Dancer's Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Deadlift_with_Bands","Deadlift with Bands","barbell","total","weight_reps","","","",0,false
+"fedb-Deadlift_with_Chains","Deadlift with Chains","barbell","total","weight_reps","","","",0,false
+"fedb-Decline_Close-Grip_Bench_To_Skull_Crusher","Decline Close-Grip Bench To Skull Crusher","barbell","total","weight_reps","","","",0,false
+"fedb-Decline_Dumbbell_Flyes","Decline Flyes (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Decline_Dumbbell_Triceps_Extension","Decline Triceps Extension (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Decline_EZ_Bar_Triceps_Extension","Decline EZ Bar Triceps Extension","barbell","total","weight_reps","","","",0,false
+"fedb-Decline_Oblique_Crunch","Decline Oblique Crunch","bodyweight","total","reps_only","true","","",0,false
+"fedb-Decline_Push-Up","Decline Push-Up","bodyweight","total","reps_only","true","","",0.64,false
+"fedb-Decline_Reverse_Crunch","Decline Reverse Crunch","bodyweight","total","reps_only","true","","",0,false
+"fedb-Decline_Smith_Press","Decline Smith Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Deficit_Deadlift","Deficit Deadlift","barbell","total","weight_reps","","","",0,false
+"fedb-Depth_Jump_Leap","Depth Jump Leap","other","total","weight_reps","","","",0,false
+"fedb-Dip_Machine","Dip Machine","machine","total","weight_reps","","","",0,false
+"fedb-Donkey_Calf_Raises","Donkey Calf Raises","other","total","weight_reps","","","",0,false
+"fedb-Double_Kettlebell_Alternating_Hang_Clean","Double Kettlebell Alternating Hang Clean","kettlebell","per_hand","weight_reps","","","",0,true
+"fedb-Double_Kettlebell_Jerk","Double Kettlebell Jerk","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Double_Kettlebell_Push_Press","Double Kettlebell Push Press","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Double_Kettlebell_Snatch","Double Kettlebell Snatch","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Double_Kettlebell_Windmill","Double Kettlebell Windmill","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Double_Leg_Butt_Kick","Double Leg Butt Kick","bodyweight","total","reps_only","true","","",1,false
+"fedb-Downward_Facing_Balance","Downward Facing Balance","other","total","weight_reps","","","",0,false
+"fedb-Drop_Push","Drop Push","other","total","weight_reps","","","",0,false
+"fedb-Dumbbell_Alternate_Bicep_Curl","Alternate Bicep Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Bench_Press_with_Neutral_Grip","Bench Press with Neutral Grip (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Clean","Dumbbell Clean","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Incline_Shoulder_Raise","Incline Shoulder Raise (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Lying_One-Arm_Rear_Lateral_Raise","Lying One-Arm Rear Lateral Raise (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Dumbbell_Lying_Pronation","Lying Pronation (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Lying_Rear_Lateral_Raise","Lying Rear Lateral Raise (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Lying_Supination","Lying Supination (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_One-Arm_Shoulder_Press","One-Arm Shoulder Press (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Dumbbell_One-Arm_Triceps_Extension","One-Arm Triceps Extension (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Dumbbell_One-Arm_Upright_Row","One-Arm Upright Row (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Dumbbell_Prone_Incline_Curl","Prone Incline Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Raise","Dumbbell Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Scaption","Dumbbell Scaption","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Seated_Box_Jump","Seated Box Jump (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Seated_One-Leg_Calf_Raise","Seated One-Leg Calf Raise (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Dumbbell_Side_Bend","Side Bend (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Squat","Dumbbell Squat","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Squat_To_A_Bench","Squat To A Bench (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dumbbell_Tricep_Extension_-Pronated_Grip","Tricep Extension -Pronated Grip (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Dynamic_Back_Stretch","Dynamic Back Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Dynamic_Chest_Stretch","Dynamic Chest Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Elbow_Circles","Elbow Circles","bodyweight","total","reps_only","true","","",1,false
+"fedb-Elbow_to_Knee","Elbow to Knee","bodyweight","total","reps_only","true","","",1,false
+"fedb-Elbows_Back","Elbows Back","bodyweight","total","reps_only","true","","",1,false
+"fedb-Elevated_Back_Lunge","Elevated Back Lunge","barbell","total","weight_reps","","","",0,false
+"fedb-Elevated_Cable_Rows","Elevated Rows (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Elliptical_Trainer","Elliptical Trainer","machine","total","distance_duration","","","",0,false
+"fedb-Exercise_Ball_Crunch","Exercise Ball Crunch","other","total","weight_reps","","","",0,false
+"fedb-Exercise_Ball_Pull-In","Exercise Ball Pull-In","other","total","weight_reps","","","",0,false
+"fedb-Extended_Range_One-Arm_Kettlebell_Floor_Press","Extended Range One-Arm Floor Press (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-External_Rotation","External Rotation","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-External_Rotation_with_Band","External Rotation with Band","band","total","weight_reps","","","",0,false
+"fedb-External_Rotation_with_Cable","External Rotation (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Fast_Skipping","Fast Skipping","bodyweight","total","reps_only","true","","",1,false
+"fedb-Finger_Curls","Finger Curls","barbell","total","weight_reps","","","",0,false
+"fedb-Flat_Bench_Cable_Flyes","Flat Bench Flyes (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Flat_Bench_Leg_Pull-In","Flat Bench Leg Pull-In","bodyweight","total","reps_only","true","","",1,false
+"fedb-Flexor_Incline_Dumbbell_Curls","Flexor Incline Curls (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Floor_Glute-Ham_Raise","Floor Glute-Ham Raise","bodyweight","total","reps_only","true","","",1,false
+"fedb-Floor_Press","Floor Press","barbell","total","weight_reps","","","",0,false
+"fedb-Floor_Press_with_Chains","Floor Press with Chains","barbell","total","weight_reps","","","",0,false
+"fedb-Flutter_Kicks","Flutter Kicks","bodyweight","total","reps_only","true","","",0,false
+"fedb-Foot-SMR","Foot-SMR","other","total","weight_reps","","","",0,false
+"fedb-Forward_Drag_with_Press","Forward Drag with Press","other","total","weight_reps","","","",0,false
+"fedb-Frankenstein_Squat","Frankenstein Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Freehand_Jump_Squat","Freehand Jump Squat","bodyweight","total","reps_only","true","","",0.85,false
+"fedb-Frog_Hops","Frog Hops","bodyweight","total","reps_only","true","","",1,false
+"fedb-Frog_Sit-Ups","Frog Sit-Ups","bodyweight","total","reps_only","true","","",0,false
+"fedb-Front_Barbell_Squat_To_A_Bench","Front Squat To A Bench (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Front_Box_Jump","Front Box Jump","other","total","weight_reps","","","",0,false
+"fedb-Front_Cable_Raise","Front Raise (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Front_Cone_Hops_or_hurdle_hops","Front Cone Hops (or hurdle hops)","other","total","weight_reps","","","",0,false
+"fedb-Front_Incline_Dumbbell_Raise","Front Incline Raise (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Front_Leg_Raises","Front Leg Raises","bodyweight","total","reps_only","true","","",0,false
+"fedb-Front_Plate_Raise","Front Plate Raise","other","total","weight_reps","","","",0,false
+"fedb-Front_Raise_And_Pullover","Front Raise And Pullover","barbell","total","weight_reps","","","",0,false
+"fedb-Front_Squat_Clean_Grip","Front Squat (Clean Grip)","barbell","total","weight_reps","","","",0,false
+"fedb-Front_Squats_With_Two_Kettlebells","Front Squats With Two (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Front_Two-Dumbbell_Raise","Front Two-Dumbbell Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Full_Range-Of-Motion_Lat_Pulldown","Full Range-Of-Motion Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Gironda_Sternum_Chins","Gironda Sternum Chins","other","total","weight_reps","","","",0,false
+"fedb-Glute_Ham_Raise","Glute Ham Raise (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Glute_Kickback","Glute Kickback","bodyweight","total","reps_only","true","","",1,false
+"fedb-Good_Morning_off_Pins","Good Morning off Pins","barbell","total","weight_reps","","","",0,false
+"fedb-Gorilla_Chin_Crunch","Gorilla Chin/Crunch","bodyweight","total","reps_only","true","","",0,false
+"fedb-Groin_and_Back_Stretch","Groin and Back Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Groiners","Groiners","bodyweight","total","reps_only","true","","",1,false
+"fedb-Hammer_Grip_Incline_DB_Bench_Press","Hammer Grip Incline DB Bench Press","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Hamstring-SMR","Hamstring-SMR","other","total","weight_reps","","","",0,false
+"fedb-Hamstring_Stretch","Hamstring Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Handstand_Push-Ups","Handstand Push-Ups","bodyweight","total","reps_only","true","","",0.64,false
+"fedb-Hang_Clean","Hang Clean","barbell","total","weight_reps","","","",0,true
+"fedb-Hang_Clean_-_Below_the_Knees","Hang Clean, Below the Knees","barbell","total","weight_reps","","","",0,true
+"fedb-Hang_Snatch","Hang Snatch","barbell","total","weight_reps","","","",0,true
+"fedb-Hang_Snatch_-_Below_Knees","Hang Snatch, Below Knees","barbell","total","weight_reps","","","",0,true
+"fedb-Hanging_Bar_Good_Morning","Hanging Bar Good Morning","barbell","total","weight_reps","","","",0,false
+"fedb-Hanging_Pike","Hanging Pike","bodyweight","total","reps_only","true","","",0.7,false
+"fedb-Heaving_Snatch_Balance","Heaving Snatch Balance","barbell","total","weight_reps","","","",0,false
+"fedb-Heavy_Bag_Thrust","Heavy Bag Thrust","other","total","weight_reps","","","",0,false
+"fedb-High_Cable_Curls","High Curls (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Hip_Circles_prone","Hip Circles (prone)","bodyweight","total","reps_only","true","","",1,false
+"fedb-Hip_Extension_with_Bands","Hip Extension with Bands","band","total","weight_reps","","","",0,false
+"fedb-Hip_Flexion_with_Band","Hip Flexion with Band","band","total","weight_reps","","","",0,false
+"fedb-Hip_Lift_with_Band","Hip Lift with Band","band","total","weight_reps","","","",0,false
+"fedb-Hug_A_Ball","Hug A Ball","other","total","weight_reps","","","",0,false
+"fedb-Hug_Knees_To_Chest","Hug Knees To Chest","bodyweight","total","reps_only","true","","",1,false
+"fedb-Hurdle_Hops","Hurdle Hops","other","total","weight_reps","","","",0,false
+"fedb-Hyperextensions_With_No_Hyperextension_Bench","Hyperextensions With No Hyperextension Bench","bodyweight","total","reps_only","true","","",1,false
+"fedb-IT_Band_and_Glute_Stretch","IT Band and Glute Stretch","other","total","weight_reps","","","",0,false
+"fedb-Iliotibial_Tract-SMR","Iliotibial Tract-SMR","other","total","weight_reps","","","",0,false
+"fedb-Inchworm","Inchworm","bodyweight","total","reps_only","true","","",1,false
+"fedb-Incline_Barbell_Triceps_Extension","Incline Triceps Extension (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Incline_Bench_Pull","Incline Bench Pull","barbell","total","weight_reps","","","",0,false
+"fedb-Incline_Cable_Chest_Press","Incline Chest Press (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Incline_Cable_Flye","Incline Flye (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Incline_Dumbbell_Bench_With_Palms_Facing_In","Incline Bench With Palms Facing In (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Incline_Dumbbell_Flyes_-_With_A_Twist","Incline Flyes, With A Twist (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Incline_Hammer_Curls","Incline Hammer Curls","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Incline_Inner_Biceps_Curl","Incline Inner Biceps Curl","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Incline_Push-Up_Close-Grip","Incline Push-Up Close-Grip","bodyweight","total","reps_only","true","","",0.45,false
+"fedb-Incline_Push-Up_Depth_Jump","Incline Push-Up Depth Jump","other","total","weight_reps","","","",0,false
+"fedb-Incline_Push-Up_Medium","Incline Push-Up Medium","bodyweight","total","reps_only","true","","",0.45,false
+"fedb-Incline_Push-Up_Reverse_Grip","Incline Push-Up Reverse Grip","bodyweight","total","reps_only","true","","",0.45,false
+"fedb-Incline_Push-Up_Wide","Incline Push-Up Wide","bodyweight","total","reps_only","true","","",0.45,false
+"fedb-Intermediate_Groin_Stretch","Intermediate Groin Stretch","other","total","weight_reps","","","",0,false
+"fedb-Intermediate_Hip_Flexor_and_Quad_Stretch","Intermediate Hip Flexor and Quad Stretch","other","total","weight_reps","","","",0,false
+"fedb-Internal_Rotation_with_Band","Internal Rotation with Band","band","total","weight_reps","","","",0,false
+"fedb-Inverted_Row_with_Straps","Inverted Row with Straps","other","total","weight_reps","","","",0,false
+"fedb-Iron_Cross","Iron Cross","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Iron_Crosses_stretch","Iron Crosses (stretch)","bodyweight","total","reps_only","true","","",1,false
+"fedb-Isometric_Chest_Squeezes","Isometric Chest Squeezes","bodyweight","total","reps_only","true","","",1,false
+"fedb-Isometric_Neck_Exercise_-_Front_And_Back","Isometric Neck Exercise, Front And Back","bodyweight","total","reps_only","true","","",1,false
+"fedb-Isometric_Neck_Exercise_-_Sides","Isometric Neck Exercise, Sides","bodyweight","total","reps_only","true","","",1,false
+"fedb-Isometric_Wipers","Isometric Wipers","bodyweight","total","reps_only","true","","",1,false
+"fedb-Jackknife_Sit-Up","Jackknife Sit-Up","bodyweight","total","reps_only","true","","",0,false
+"fedb-Janda_Sit-Up","Janda Sit-Up","bodyweight","total","reps_only","true","","",0,false
+"fedb-Jefferson_Squats","Jefferson Squats","barbell","total","weight_reps","","","",0,false
+"fedb-Jerk_Balance","Jerk Balance","barbell","total","weight_reps","","","",0,false
+"fedb-Jerk_Dip_Squat","Jerk Dip Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Jogging_Treadmill","Jogging, Treadmill","machine","total","distance_duration","","","",0,false
+"fedb-Keg_Load","Keg Load","other","total","weight_reps","","","",0,false
+"fedb-Kettlebell_Arnold_Press","Arnold Press (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Dead_Clean","Dead Clean (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Figure_8","Figure 8 (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Halo","Kettlebell Halo","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Halo_With_Overhead_Extension","Halo with Overhead Extension (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Hang_Clean","Hang Clean (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,true
+"fedb-Kettlebell_One-Legged_Deadlift","One-Legged Deadlift (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Kettlebell_Overhead_Triceps_Extension","Overhead Triceps Extension (Kettlebell)","kettlebell","total","weight_reps","","","per_hand",0,true
+"fedb-Kettlebell_Pass_Between_The_Legs","Pass Between The Legs (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Pirate_Ships","Pirate Ships (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Pistol_Squat","Pistol Squat (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Seated_Press","Seated Press (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Seesaw_Press","Seesaw Press (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Sumo_High_Pull","Sumo High Pull (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Thruster","Kettlebell Thruster","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Kettlebell_Turkish_Get-Up_Lunge_style","Kettlebell Turkish Get-Up (Lunge style)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Kettlebell_Turkish_Get-Up_Squat_style","Kettlebell Turkish Get-Up (Squat style)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Kettlebell_Windmill","Kettlebell Windmill","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Kipping_Muscle_Up","Kipping Muscle Up","other","total","weight_reps","","","",0,false
+"fedb-Knee_Across_The_Body","Knee Across The Body","bodyweight","total","reps_only","true","","",1,false
+"fedb-Knee_Circles","Knee Circles","bodyweight","total","reps_only","true","","",1,false
+"fedb-Knee_Tuck_Jump","Knee Tuck Jump","bodyweight","total","reps_only","true","","",1,false
+"fedb-Kneeling_Arm_Drill","Kneeling Arm Drill","bodyweight","total","reps_only","true","","",1,false
+"fedb-Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists","Kneeling Crunch With Alternating Oblique Twists (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Kneeling_Cable_Triceps_Extension","Kneeling Triceps Extension (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Kneeling_Forearm_Stretch","Kneeling Forearm Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Kneeling_High_Pulley_Row","Kneeling High Pulley Row (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Kneeling_Hip_Flexor","Kneeling Hip Flexor","bodyweight","total","reps_only","true","","",1,false
+"fedb-Kneeling_Jump_Squat","Kneeling Jump Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Kneeling_Single-Arm_High_Pulley_Row","Kneeling Single-Arm High Pulley Row (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"fedb-Kneeling_Squat","Kneeling Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Landmine_180s","Landmine 180's","barbell","total","weight_reps","","","",0,false
+"fedb-Landmine_Linear_Jammer","Landmine Linear Jammer","barbell","total","weight_reps","","","",0,false
+"fedb-Lateral_Bound","Lateral Bound","bodyweight","total","reps_only","true","","",1,false
+"fedb-Lateral_Box_Jump","Lateral Box Jump","other","total","weight_reps","","","",0,false
+"fedb-Lateral_Cone_Hops","Lateral Cone Hops","other","total","weight_reps","","","",0,false
+"fedb-Lateral_Raise_-_With_Bands","Lateral Raise, With Bands","band","total","weight_reps","","","",0,false
+"fedb-Latissimus_Dorsi-SMR","Latissimus Dorsi-SMR","other","total","weight_reps","","","",0,false
+"fedb-Leg-Over_Floor_Press","Leg-Over Floor Press","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Leg-Up_Hamstring_Stretch","Leg-Up Hamstring Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Leg_Lift","Leg Lift","bodyweight","total","reps_only","true","","",1,false
+"fedb-Leg_Pull-In","Leg Pull-In","bodyweight","total","reps_only","true","","",1,false
+"fedb-Leverage_Deadlift","Leverage Deadlift (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Leverage_Decline_Chest_Press","Leverage Decline Chest Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Leverage_Shoulder_Press","Leverage Shoulder Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Linear_3-Part_Start_Technique","Linear 3-Part Start Technique","bodyweight","total","reps_only","true","","",1,false
+"fedb-Linear_Acceleration_Wall_Drill","Linear Acceleration Wall Drill","bodyweight","total","reps_only","true","","",1,false
+"fedb-Linear_Depth_Jump","Linear Depth Jump","other","total","weight_reps","","","",0,false
+"fedb-Log_Lift","Log Lift","other","total","weight_reps","","","",0,false
+"fedb-London_Bridges","London Bridges","other","total","weight_reps","","","",0,false
+"fedb-Looking_At_Ceiling","Looking At Ceiling","bodyweight","total","reps_only","true","","",1,false
+"fedb-Low_Cable_Triceps_Extension","Low Triceps Extension (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Low_Pulley_Row_To_Neck","Low Pulley Row To Neck (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Lower_Back-SMR","Lower Back-SMR","other","total","weight_reps","","","",0,false
+"fedb-Lower_Back_Curl","Lower Back Curl","bodyweight","total","reps_only","true","","",1,false
+"fedb-Lunge_Pass_Through","Lunge Pass Through","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Lunge_Sprint","Lunge Sprint (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Lying_Bent_Leg_Groin","Lying Bent Leg Groin","other","total","weight_reps","","","",0,false
+"fedb-Lying_Cable_Curl","Lying Curl (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Lying_Cambered_Barbell_Row","Lying Cambered Row (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Lying_Close-Grip_Bar_Curl_On_High_Pulley","Lying Close-Grip Bar Curl On High Pulley (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head","Lying Close-Grip Triceps Extension Behind The Head (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Lying_Close-Grip_Barbell_Triceps_Press_To_Chin","Lying Close-Grip Triceps Press To Chin (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Lying_Crossover","Lying Crossover","bodyweight","total","reps_only","true","","",1,false
+"fedb-Lying_Dumbbell_Tricep_Extension","Lying Tricep Extension (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Lying_Face_Down_Plate_Neck_Resistance","Lying Face Down Plate Neck Resistance","other","total","weight_reps","","","",0,false
+"fedb-Lying_Face_Up_Plate_Neck_Resistance","Lying Face Up Plate Neck Resistance","other","total","weight_reps","","","",0,false
+"fedb-Lying_Glute","Lying Glute","bodyweight","total","reps_only","true","","",1,false
+"fedb-Lying_Hamstring","Lying Hamstring","other","total","weight_reps","","","",0,false
+"fedb-Lying_High_Bench_Barbell_Curl","Lying High Bench Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Lying_Machine_Squat","Lying Squat (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Lying_One-Arm_Lateral_Raise","Lying One-Arm Lateral Raise","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Lying_Prone_Quadriceps","Lying Prone Quadriceps","bodyweight","total","reps_only","true","","",1,false
+"fedb-Lying_Rear_Delt_Raise","Lying Rear Delt Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Lying_Supine_Dumbbell_Curl","Lying Supine Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Lying_Triceps_Press","Lying Triceps Press","barbell","total","weight_reps","","","",0,false
+"fedb-Machine_Bench_Press","Bench Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Machine_Bicep_Curl","Bicep Curl (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Machine_Triceps_Extension","Triceps Extension (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Medicine_Ball_Chest_Pass","Medicine Ball Chest Pass","other","total","weight_reps","","","",0,false
+"fedb-Medicine_Ball_Full_Twist","Medicine Ball Full Twist","other","total","weight_reps","","","",0,false
+"fedb-Medicine_Ball_Scoop_Throw","Medicine Ball Scoop Throw","other","total","weight_reps","","","",0,false
+"fedb-Middle_Back_Shrug","Middle Back Shrug","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Middle_Back_Stretch","Middle Back Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Mixed_Grip_Chin","Mixed Grip Chin","other","total","weight_reps","","","",0,false
+"fedb-Monster_Walk","Monster Walk","band","total","weight_reps","","","",0,false
+"fedb-Moving_Claw_Series","Moving Claw Series","bodyweight","total","reps_only","true","","",1,false
+"fedb-Muscle_Snatch","Muscle Snatch","barbell","total","weight_reps","","","",0,false
+"fedb-Muscle_Up","Muscle Up","other","total","weight_reps","","","",0,false
+"fedb-Narrow_Stance_Hack_Squats","Narrow Stance Hack Squats (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Narrow_Stance_Leg_Press","Narrow Stance Leg Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Narrow_Stance_Squats","Narrow Stance Squats","barbell","total","weight_reps","","","",0,false
+"fedb-Natural_Glute_Ham_Raise","Natural Glute Ham Raise","bodyweight","total","reps_only","true","","",1,false
+"fedb-Neck-SMR","Neck-SMR","other","total","weight_reps","","","",0,false
+"fedb-Neck_Press","Neck Press","barbell","total","weight_reps","","","",0,false
+"fedb-Oblique_Crunches","Oblique Crunches","bodyweight","total","reps_only","true","","",0,false
+"fedb-Oblique_Crunches_-_On_The_Floor","Oblique Crunches, On The Floor","bodyweight","total","reps_only","true","","",0,false
+"fedb-Olympic_Squat","Olympic Squat","barbell","total","weight_reps","","","",0,false
+"fedb-On-Your-Back_Quad_Stretch","On-Your-Back Quad Stretch","other","total","weight_reps","","","",0,false
+"fedb-On_Your_Side_Quad_Stretch","On Your Side Quad Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-One-Arm_Flat_Bench_Dumbbell_Flye","One-Arm Flat Bench Flye (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_High-Pulley_Cable_Side_Bends","One-Arm High-Pulley Side Bends (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"fedb-One-Arm_Incline_Lateral_Raise","One-Arm Incline Lateral Raise","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Clean","One-Arm Clean (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Clean_and_Jerk","One-Arm Clean and Jerk (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Floor_Press","One-Arm Floor Press (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Jerk","One-Arm Jerk (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Military_Press_To_The_Side","One-Arm Military Press To The Side (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Para_Press","One-Arm Para Press (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Push_Press","One-Arm Push Press (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Row","One-Arm Row (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Snatch","One-Arm Snatch (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Split_Jerk","One-Arm Split Jerk (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Kettlebell_Split_Snatch","One-Arm Split Snatch (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Long_Bar_Row","One-Arm Long Bar Row","barbell","unilateral","weight_reps","","","total",0,true
+"fedb-One-Arm_Medicine_Ball_Slam","One-Arm Medicine Ball Slam","other","unilateral","weight_reps","","","total",0,true
+"fedb-One-Arm_Open_Palm_Kettlebell_Clean","One-Arm Open Palm Clean (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Overhead_Kettlebell_Squats","One-Arm Overhead Squats (Kettlebell)","kettlebell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One-Arm_Side_Deadlift","One-Arm Side Deadlift","barbell","unilateral","weight_reps","","","total",0,true
+"fedb-One-Arm_Side_Laterals","One-Arm Side Laterals","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-One_Arm_Against_Wall","One Arm Against Wall","bodyweight","unilateral","reps_only","true","","",1,false
+"fedb-One_Arm_Chin-Up","One Arm Chin-Up","other","unilateral","weight_reps","","","",0,false
+"fedb-One_Arm_Dumbbell_Bench_Press","One Arm Bench Press (Dumbbell)","dumbbell","unilateral","weight_reps","","","",0,false
+"fedb-One_Arm_Floor_Press","One Arm Floor Press","barbell","unilateral","weight_reps","","","",0,false
+"fedb-One_Arm_Pronated_Dumbbell_Triceps_Extension","One Arm Pronated Triceps Extension (Dumbbell)","dumbbell","unilateral","weight_reps","","","",0,false
+"fedb-One_Arm_Supinated_Dumbbell_Triceps_Extension","One Arm Supinated Triceps Extension (Dumbbell)","dumbbell","unilateral","weight_reps","","","",0,false
+"fedb-One_Half_Locust","One Half Locust","bodyweight","total","reps_only","true","","",1,false
+"fedb-One_Handed_Hang","One Handed Hang","other","total","duration","","","",0,false
+"fedb-One_Knee_To_Chest","One Knee To Chest","bodyweight","total","reps_only","true","","",1,false
+"fedb-One_Leg_Barbell_Squat","One Leg Squat (Barbell)","barbell","unilateral","weight_reps","","","",0,false
+"fedb-Open_Palm_Kettlebell_Clean","Open Palm Clean (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Otis-Up","Otis-Up","other","total","weight_reps","","","",0,false
+"fedb-Overhead_Lat","Overhead Lat","other","total","weight_reps","","","",0,false
+"fedb-Overhead_Slam","Overhead Slam","other","total","weight_reps","","","",0,false
+"fedb-Overhead_Squat","Overhead Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Overhead_Stretch","Overhead Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Overhead_Triceps","Overhead Triceps","bodyweight","total","reps_only","true","","",1,false
+"fedb-Pallof_Press_With_Rotation","Pallof Press With Rotation (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench","Palms-Down Wrist Curl Over A Bench (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Palms-Down_Wrist_Curl_Over_A_Bench","Palms-Down Wrist Curl Over A Bench","barbell","total","weight_reps","","","",0,false
+"fedb-Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench","Palms-Up Wrist Curl Over A Bench (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Parallel_Bar_Dip","Parallel Bar Dip","other","total","weight_reps","","","",0,false
+"fedb-Pelvic_Tilt_Into_Bridge","Pelvic Tilt Into Bridge","bodyweight","total","reps_only","true","","",0,false
+"fedb-Peroneals-SMR","Peroneals-SMR","other","total","weight_reps","","","",0,false
+"fedb-Peroneals_Stretch","Peroneals Stretch","other","total","weight_reps","","","",0,false
+"fedb-Physioball_Hip_Bridge","Physioball Hip Bridge","other","total","weight_reps","","","",0,false
+"fedb-Pin_Presses","Pin Presses","barbell","total","weight_reps","","","",0,false
+"fedb-Piriformis-SMR","Piriformis-SMR","other","total","weight_reps","","","",0,false
+"fedb-Plate_Pinch","Plate Pinch","other","total","weight_reps","","","",0,false
+"fedb-Plate_Twist","Plate Twist","other","total","weight_reps","","","",0,false
+"fedb-Platform_Hamstring_Slides","Platform Hamstring Slides","other","total","weight_reps","","","",0,false
+"fedb-Plyo_Kettlebell_Pushups","Plyo Pushups (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Plyo_Push-up","Plyo Push-up","bodyweight","total","reps_only","true","","",0.64,false
+"fedb-Posterior_Tibialis_Stretch","Posterior Tibialis Stretch","other","total","weight_reps","","","",0,false
+"fedb-Power_Clean_from_Blocks","Power Clean from Blocks","barbell","total","weight_reps","","","",0,false
+"fedb-Power_Jerk","Power Jerk","barbell","total","weight_reps","","","",0,false
+"fedb-Power_Partials","Power Partials","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Power_Snatch","Power Snatch","barbell","total","weight_reps","","","",0,false
+"fedb-Power_Snatch_from_Blocks","Power Snatch from Blocks","barbell","total","weight_reps","","","",0,false
+"fedb-Power_Stairs","Power Stairs","other","total","weight_reps","","","",0,false
+"fedb-Preacher_Hammer_Dumbbell_Curl","Preacher Hammer Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Press_Sit-Up","Press Sit-Up","barbell","total","weight_reps","","","",0,false
+"fedb-Prone_Manual_Hamstring","Prone Manual Hamstring","bodyweight","total","reps_only","true","","",1,false
+"fedb-Prowler_Sprint","Prowler Sprint","other","total","distance_duration","","","",0,false
+"fedb-Push-Up_Wide","Push-Up Wide","bodyweight","total","reps_only","true","","",0.64,false
+"fedb-Push-Ups_With_Feet_Elevated","Push-Ups With Feet Elevated","bodyweight","total","reps_only","true","","",0.64,false
+"fedb-Push-Ups_With_Feet_On_An_Exercise_Ball","Push-Ups With Feet On An Exercise Ball","other","total","weight_reps","","","",0,false
+"fedb-Push_Press_-_Behind_the_Neck","Push Press, Behind the Neck","barbell","total","weight_reps","","","",0,false
+"fedb-Push_Up_to_Side_Plank","Push Up to Side Plank","bodyweight","total","duration","true","","",0,false
+"fedb-Pushups_Close_and_Wide_Hand_Positions","Pushups (Close and Wide Hand Positions)","bodyweight","total","reps_only","true","","",0.64,false
+"fedb-Pyramid","Pyramid","other","total","weight_reps","","","",0,false
+"fedb-Quad_Stretch","Quad Stretch","other","total","weight_reps","","","",0,false
+"fedb-Quadriceps-SMR","Quadriceps-SMR","other","total","weight_reps","","","",0,false
+"fedb-Quick_Leap","Quick Leap","other","total","weight_reps","","","",0,false
+"fedb-Rack_Delivery","Rack Delivery","barbell","total","weight_reps","","","",0,false
+"fedb-Rack_Pull_with_Bands","Rack Pull with Bands","barbell","total","weight_reps","","","",0,false
+"fedb-Rear_Leg_Raises","Rear Leg Raises","bodyweight","total","reps_only","true","","",0,false
+"fedb-Recumbent_Bike","Recumbent Bike","machine","total","distance_duration","","","",0,false
+"fedb-Return_Push_from_Stance","Return Push from Stance","other","total","weight_reps","","","",0,false
+"fedb-Reverse_Band_Bench_Press","Reverse Band Bench Press","barbell","total","weight_reps","","","",0,false
+"fedb-Reverse_Band_Box_Squat","Reverse Band Box Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Reverse_Band_Deadlift","Reverse Band Deadlift","barbell","total","weight_reps","","","",0,false
+"fedb-Reverse_Band_Power_Squat","Reverse Band Power Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Reverse_Band_Sumo_Deadlift","Reverse Band Sumo Deadlift","barbell","total","weight_reps","","","",0,false
+"fedb-Reverse_Barbell_Preacher_Curls","Reverse Preacher Curls (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Reverse_Cable_Curl","Reverse Curl (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Reverse_Crunch","Reverse Crunch","bodyweight","total","reps_only","true","","",0,false
+"fedb-Reverse_Flyes_With_External_Rotation","Reverse Flyes With External Rotation","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Reverse_Grip_Bent-Over_Rows","Reverse Grip Bent-Over Rows","barbell","total","weight_reps","","","",0,false
+"fedb-Reverse_Hyperextension","Reverse Hyperextension (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Reverse_Plate_Curls","Reverse Plate Curls","other","total","weight_reps","","","",0,false
+"fedb-Reverse_Triceps_Bench_Press","Reverse Triceps Bench Press","barbell","total","weight_reps","","","",0,false
+"fedb-Rhomboids-SMR","Rhomboids-SMR","other","total","weight_reps","","","",0,false
+"fedb-Rickshaw_Carry","Rickshaw Carry","other","total","weight_reps","","","",0,false
+"fedb-Rickshaw_Deadlift","Rickshaw Deadlift","other","total","weight_reps","","","",0,false
+"fedb-Ring_Dips","Ring Dips","other","total","weight_reps","","","",0,false
+"fedb-Rocket_Jump","Rocket Jump","bodyweight","total","reps_only","true","","",1,false
+"fedb-Rocking_Standing_Calf_Raise","Rocking Standing Calf Raise","barbell","total","weight_reps","","","",0,false
+"fedb-Rocky_Pull-Ups_Pulldowns","Rocky Pull-Ups/Pulldowns","other","total","weight_reps","","","",0,false
+"fedb-Romanian_Deadlift_from_Deficit","Romanian Deadlift from Deficit","barbell","total","weight_reps","","","",0,false
+"fedb-Rope_Climb","Rope Climb","other","total","weight_reps","","","",0,false
+"fedb-Rope_Crunch","Rope Crunch (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Rope_Jumping","Rope Jumping","other","total","distance_duration","","","",0,false
+"fedb-Rope_Straight-Arm_Pulldown","Rope Straight-Arm Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Round_The_World_Shoulder_Stretch","Round The World Shoulder Stretch","other","total","weight_reps","","","",0,false
+"fedb-Rowing_Stationary","Rowing, Stationary","machine","total","distance_duration","","","",0,false
+"fedb-Runners_Stretch","Runner's Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Running_Treadmill","Running, Treadmill","machine","total","distance_duration","","","",0,false
+"fedb-Sandbag_Load","Sandbag Load","other","total","weight_reps","","","",0,false
+"fedb-Scapular_Pull-Up","Scapular Pull-Up","bodyweight","total","reps_only","true","","",1,false
+"fedb-Scissor_Kick","Scissor Kick","bodyweight","total","reps_only","true","","",1,false
+"fedb-Scissors_Jump","Scissors Jump","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Band_Hamstring_Curl","Seated Band Hamstring Curl","other","total","weight_reps","","","",0,false
+"fedb-Seated_Barbell_Twist","Seated Twist (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension","Seated Bent-Over One-Arm Triceps Extension (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Seated_Bent-Over_Rear_Delt_Raise","Seated Bent-Over Rear Delt Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension","Seated Bent-Over Two-Arm Triceps Extension (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Biceps","Seated Biceps","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Cable_Shoulder_Press","Seated Shoulder Press (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Seated_Calf_Stretch","Seated Calf Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Close-Grip_Concentration_Barbell_Curl","Seated Close-Grip Concentration Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Seated_Dumbbell_Curl","Seated Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Dumbbell_Inner_Biceps_Curl","Seated Inner Biceps Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Dumbbell_Palms-Down_Wrist_Curl","Seated Palms-Down Wrist Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Dumbbell_Palms-Up_Wrist_Curl","Seated Palms-Up Wrist Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Dumbbell_Press","Seated Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Flat_Bench_Leg_Pull-In","Seated Flat Bench Leg Pull-In","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Floor_Hamstring_Stretch","Seated Floor Hamstring Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Front_Deltoid","Seated Front Deltoid","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Glute","Seated Glute","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Good_Mornings","Seated Good Mornings","barbell","total","weight_reps","","","",0,false
+"fedb-Seated_Hamstring","Seated Hamstring","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Hamstring_and_Calf_Stretch","Seated Hamstring and Calf Stretch","other","total","weight_reps","","","",0,false
+"fedb-Seated_Head_Harness_Neck_Resistance","Seated Head Harness Neck Resistance","other","total","weight_reps","","","",0,false
+"fedb-Seated_Leg_Tucks","Seated Leg Tucks","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl","Seated One-Arm Palms-Down Wrist Curl (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl","Seated One-Arm Palms-Up Wrist Curl (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Seated_Overhead_Stretch","Seated Overhead Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Seated_Palm-Up_Barbell_Wrist_Curl","Seated Palm-Up Wrist Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Seated_Palms-Down_Barbell_Wrist_Curl","Seated Palms-Down Wrist Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Seated_Side_Lateral_Raise","Seated Side Lateral Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Triceps_Press","Seated Triceps Press","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl","Seated Two-Arm Palms-Up Low-Pulley Wrist Curl (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-See-Saw_Press_Alternating_Side_Press","See-Saw Press (Alternating Side Press)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Shotgun_Row","Shotgun Row (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Shoulder_Circles","Shoulder Circles","bodyweight","total","reps_only","true","","",1,false
+"fedb-Shoulder_Press_-_With_Bands","Shoulder Press, With Bands","band","total","weight_reps","","","",0,false
+"fedb-Shoulder_Raise","Shoulder Raise","bodyweight","total","reps_only","true","","",1,false
+"fedb-Shoulder_Stretch","Shoulder Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Side-Lying_Floor_Stretch","Side-Lying Floor Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Side_Hop-Sprint","Side Hop-Sprint","other","total","weight_reps","","","",0,false
+"fedb-Side_Jackknife","Side Jackknife","bodyweight","total","reps_only","true","","",0,false
+"fedb-Side_Laterals_to_Front_Raise","Side Laterals to Front Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Side_Leg_Raises","Side Leg Raises","bodyweight","total","reps_only","true","","",0,false
+"fedb-Side_Lying_Groin_Stretch","Side Lying Groin Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Side_Neck_Stretch","Side Neck Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Side_Standing_Long_Jump","Side Standing Long Jump","bodyweight","total","reps_only","true","","",1,false
+"fedb-Side_To_Side_Chins","Side To Side Chins","other","total","weight_reps","","","",0,false
+"fedb-Side_Wrist_Pull","Side Wrist Pull","bodyweight","total","reps_only","true","","",1,false
+"fedb-Side_to_Side_Box_Shuffle","Side to Side Box Shuffle","other","total","weight_reps","","","",0,false
+"fedb-Single-Arm_Cable_Crossover","Single-Arm Crossover (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"fedb-Single-Arm_Linear_Jammer","Single-Arm Linear Jammer","barbell","unilateral","weight_reps","","","total",0,true
+"fedb-Single-Arm_Push-Up","Single-Arm Push-Up","bodyweight","unilateral","reps_only","true","","total",0.64,true
+"fedb-Single-Cone_Sprint_Drill","Single-Cone Sprint Drill","other","total","weight_reps","","","",0,false
+"fedb-Single-Leg_High_Box_Squat","Single-Leg High Box Squat","other","unilateral","weight_reps","","","total",0,true
+"fedb-Single-Leg_Hop_Progression","Single-Leg Hop Progression","other","unilateral","weight_reps","","","total",0,true
+"fedb-Single-Leg_Lateral_Hop","Single-Leg Lateral Hop","other","unilateral","weight_reps","","","total",0,true
+"fedb-Single-Leg_Leg_Extension","Single-Leg Leg Extension (Machine)","machine","unilateral","weight_reps","","","total",0,true
+"fedb-Single-Leg_Stride_Jump","Single-Leg Stride Jump","other","unilateral","weight_reps","","","total",0,true
+"fedb-Single_Dumbbell_Raise","Single Dumbbell Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Single_Leg_Butt_Kick","Single Leg Butt Kick","bodyweight","unilateral","reps_only","true","","",1,false
+"fedb-Single_Leg_Glute_Bridge","Single Leg Glute Bridge","bodyweight","unilateral","reps_only","true","","",0,false
+"fedb-Single_Leg_Push-off","Single Leg Push-off","other","unilateral","weight_reps","","","",0,false
+"fedb-Sit-Up","Sit-Up","bodyweight","total","reps_only","true","","",0,false
+"fedb-Sit_Squats","Sit Squats","bodyweight","total","reps_only","true","","",0.85,false
+"fedb-Skating","Skating","other","total","distance_duration","","","",0,false
+"fedb-Sled_Drag_-_Harness","Sled Drag, Harness","other","total","weight_reps","","","",0,false
+"fedb-Sled_Overhead_Backward_Walk","Sled Overhead Backward Walk","other","total","weight_reps","","","",0,false
+"fedb-Sled_Overhead_Triceps_Extension","Sled Overhead Triceps Extension","other","total","weight_reps","","","",0,false
+"fedb-Sled_Push","Sled Push","other","total","weight_reps","","","",0,false
+"fedb-Sled_Reverse_Flye","Sled Reverse Flye","other","total","weight_reps","","","",0,false
+"fedb-Sled_Row","Sled Row","other","total","weight_reps","","","",0,false
+"fedb-Sledgehammer_Swings","Sledgehammer Swings","other","total","weight_reps","","","",0,false
+"fedb-Smith_Incline_Shoulder_Raise","Smith Incline Shoulder Raise","barbell","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Behind_the_Back_Shrug","Behind the Back Shrug (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Calf_Raise","Calf Raise (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Close-Grip_Bench_Press","Close-Grip Bench Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Decline_Press","Decline Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Hang_Power_Clean","Hang Power Clean (Machine)","machine","total","weight_reps","","","",0,true
+"fedb-Smith_Machine_Hip_Raise","Hip Raise (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Incline_Bench_Press","Incline Bench Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Leg_Press","Leg Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_One-Arm_Upright_Row","One-Arm Upright Row (Machine)","machine","unilateral","weight_reps","","","total",0,true
+"fedb-Smith_Machine_Overhead_Shoulder_Press","Overhead Shoulder Press (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Pistol_Squat","Pistol Squat (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Reverse_Calf_Raises","Reverse Calf Raises (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Stiff-Legged_Deadlift","Stiff-Legged Deadlift (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Machine_Upright_Row","Upright Row (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Smith_Single-Leg_Split_Squat","Smith Single-Leg Split Squat (Machine)","machine","unilateral","weight_reps","","","",0,false
+"fedb-Snatch","Snatch","barbell","total","weight_reps","","","",0,false
+"fedb-Snatch_Balance","Snatch Balance","barbell","total","weight_reps","","","",0,false
+"fedb-Snatch_Deadlift","Snatch Deadlift","barbell","total","weight_reps","","","",0,false
+"fedb-Snatch_Pull","Snatch Pull","barbell","total","weight_reps","","","",0,false
+"fedb-Snatch_Shrug","Snatch Shrug","barbell","total","weight_reps","","","",0,false
+"fedb-Snatch_from_Blocks","Snatch from Blocks","barbell","total","weight_reps","","","",0,false
+"fedb-Speed_Band_Overhead_Triceps","Speed Band Overhead Triceps","band","total","weight_reps","","","",0,false
+"fedb-Speed_Box_Squat","Speed Box Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Speed_Squats","Speed Squats","barbell","total","weight_reps","","","",0,false
+"fedb-Spell_Caster","Spell Caster","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Spider_Crawl","Spider Crawl","bodyweight","total","reps_only","true","","",1,false
+"fedb-Spinal_Stretch","Spinal Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Split_Clean","Split Clean","barbell","total","weight_reps","","","",0,false
+"fedb-Split_Jerk","Split Jerk","barbell","total","weight_reps","","","",0,false
+"fedb-Split_Jump","Split Jump","bodyweight","total","reps_only","true","","",1,false
+"fedb-Split_Snatch","Split Snatch","barbell","total","weight_reps","","","",0,false
+"fedb-Split_Squats","Split Squats","bodyweight","unilateral","reps_only","true","","",0.85,false
+"fedb-Squat_Jerk","Squat Jerk","barbell","total","weight_reps","","","",0,false
+"fedb-Squat_with_Bands","Squat with Bands","barbell","total","weight_reps","","","",0,false
+"fedb-Squat_with_Chains","Squat with Chains","barbell","total","weight_reps","","","",0,false
+"fedb-Squat_with_Plate_Movers","Squat with Plate Movers","barbell","total","weight_reps","","","",0,false
+"fedb-Squats_-_With_Bands","Squats, With Bands","band","total","weight_reps","","","",0,false
+"fedb-Stairmaster","Stairmaster","machine","total","distance_duration","","","",0,false
+"fedb-Standing_Alternating_Dumbbell_Press","Standing Alternating Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Barbell_Calf_Raise","Standing Calf Raise (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Standing_Barbell_Press_Behind_Neck","Standing Press Behind Neck (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension","Standing Bent-Over One-Arm Triceps Extension (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension","Standing Bent-Over Two-Arm Triceps Extension (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Biceps_Stretch","Standing Biceps Stretch","other","total","weight_reps","","","",0,false
+"fedb-Standing_Bradford_Press","Standing Bradford Press","barbell","total","weight_reps","","","",0,false
+"fedb-Standing_Cable_Chest_Press","Standing Chest Press (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Standing_Cable_Lift","Standing Lift (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Standing_Concentration_Curl","Standing Concentration Curl","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Dumbbell_Calf_Raise","Standing Calf Raise (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Dumbbell_Press","Standing Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Dumbbell_Reverse_Curl","Standing Reverse Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head","Standing Straight-Arm Front Delt Raise Above Head (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Dumbbell_Upright_Row","Standing Upright Row (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Elevated_Quad_Stretch","Standing Elevated Quad Stretch","other","total","weight_reps","","","",0,false
+"fedb-Standing_Front_Barbell_Raise_Over_Head","Standing Front Raise Over Head (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Standing_Gastrocnemius_Calf_Stretch","Standing Gastrocnemius Calf Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Hamstring_and_Calf_Stretch","Standing Hamstring and Calf Stretch","other","total","weight_reps","","","",0,false
+"fedb-Standing_Hip_Circles","Standing Hip Circles","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Hip_Flexors","Standing Hip Flexors","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Inner-Biceps_Curl","Standing Inner-Biceps Curl","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Lateral_Stretch","Standing Lateral Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Leg_Curl","Standing Leg Curl (Machine)","machine","total","weight_reps","","","",0,false
+"fedb-Standing_Long_Jump","Standing Long Jump","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Low-Pulley_Deltoid_Raise","Standing Low-Pulley Deltoid Raise (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Standing_Low-Pulley_One-Arm_Triceps_Extension","Standing Low-Pulley One-Arm Triceps Extension (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"fedb-Standing_Olympic_Plate_Hand_Squeeze","Standing Olympic Plate Hand Squeeze","other","total","weight_reps","","","",0,false
+"fedb-Standing_One-Arm_Cable_Curl","Standing One-Arm Curl (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"fedb-Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench","Standing One-Arm Curl Over Incline Bench (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Standing_One-Arm_Dumbbell_Triceps_Extension","Standing One-Arm Triceps Extension (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Standing_Overhead_Barbell_Triceps_Extension","Standing Overhead Triceps Extension (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Standing_Palm-In_One-Arm_Dumbbell_Press","Standing Palm-In One-Arm Press (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"fedb-Standing_Palms-In_Dumbbell_Press","Standing Palms-In Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl","Standing Palms-Up Behind The Back Wrist Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Standing_Pelvic_Tilt","Standing Pelvic Tilt","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Rope_Crunch","Standing Rope Crunch (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Standing_Soleus_And_Achilles_Stretch","Standing Soleus And Achilles Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Toe_Touches","Standing Toe Touches","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Towel_Triceps_Extension","Standing Towel Triceps Extension","bodyweight","total","reps_only","true","","",1,false
+"fedb-Standing_Two-Arm_Overhead_Throw","Standing Two-Arm Overhead Throw","other","total","weight_reps","","","",0,false
+"fedb-Star_Jump","Star Jump","bodyweight","total","reps_only","true","","",1,false
+"fedb-Step-up_with_Knee_Raise","Step-up with Knee Raise","bodyweight","total","reps_only","true","","",0,false
+"fedb-Step_Mill","Step Mill","machine","total","distance_duration","","","",0,false
+"fedb-Stiff-Legged_Barbell_Deadlift","Stiff-Legged Deadlift (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Stiff_Leg_Barbell_Good_Morning","Stiff Leg Good Morning (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Stomach_Vacuum","Stomach Vacuum","bodyweight","total","reps_only","true","","",1,false
+"fedb-Straight-Arm_Dumbbell_Pullover","Straight-Arm Pullover (Dumbbell)","dumbbell","total","weight_reps","","","per_hand",0,true
+"fedb-Straight_Bar_Bench_Mid_Rows","Straight Bar Bench Mid Rows","barbell","total","weight_reps","","","",0,false
+"fedb-Straight_Raises_on_Incline_Bench","Straight Raises on Incline Bench","barbell","total","weight_reps","","","",0,false
+"fedb-Stride_Jump_Crossover","Stride Jump Crossover","other","total","weight_reps","","","",0,false
+"fedb-Sumo_Deadlift_with_Bands","Sumo Deadlift with Bands","barbell","total","weight_reps","","","",0,false
+"fedb-Sumo_Deadlift_with_Chains","Sumo Deadlift with Chains","barbell","total","weight_reps","","","",0,false
+"fedb-Superman","Superman","bodyweight","total","reps_only","true","","",1,false
+"fedb-Supine_Chest_Throw","Supine Chest Throw","other","total","weight_reps","","","",0,false
+"fedb-Supine_One-Arm_Overhead_Throw","Supine One-Arm Overhead Throw","other","unilateral","weight_reps","","","total",0,true
+"fedb-Supine_Two-Arm_Overhead_Throw","Supine Two-Arm Overhead Throw","other","total","weight_reps","","","",0,false
+"fedb-Suspended_Fallout","Suspended Fallout","other","total","weight_reps","","","",0,false
+"fedb-Suspended_Push-Up","Suspended Push-Up","other","total","weight_reps","","","",0,false
+"fedb-Suspended_Reverse_Crunch","Suspended Reverse Crunch","other","total","weight_reps","","","",0,false
+"fedb-Suspended_Row","Suspended Row","other","total","weight_reps","","","",0,false
+"fedb-Suspended_Split_Squat","Suspended Split Squat","other","unilateral","weight_reps","","","",0,false
+"fedb-Svend_Press","Svend Press","other","total","weight_reps","","","",0,false
+"fedb-Tate_Press","Tate Press","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-The_Straddle","The Straddle","bodyweight","total","reps_only","true","","",1,false
+"fedb-Tire_Flip","Tire Flip","other","total","weight_reps","","","",0,false
+"fedb-Toe_Touchers","Toe Touchers","bodyweight","total","reps_only","true","","",1,false
+"fedb-Torso_Rotation","Torso Rotation","other","total","weight_reps","","","",0,false
+"fedb-Trail_Running_Walking","Trail Running/Walking","bodyweight","total","distance_duration","true","","",1,false
+"fedb-Tricep_Side_Stretch","Tricep Side Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Triceps_Overhead_Extension_with_Rope","Triceps Overhead Extension with Rope (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Triceps_Pushdown_-_V-Bar_Attachment","Triceps Pushdown, V-Bar Attachment (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Triceps_Stretch","Triceps Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Tuck_Crunch","Tuck Crunch","bodyweight","total","reps_only","true","","",0,false
+"fedb-Two-Arm_Dumbbell_Preacher_Curl","Two-Arm Preacher Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"fedb-Two-Arm_Kettlebell_Clean","Two-Arm Clean (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Two-Arm_Kettlebell_Jerk","Two-Arm Jerk (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Two-Arm_Kettlebell_Military_Press","Two-Arm Military Press (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Two-Arm_Kettlebell_Row","Two-Arm Row (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"fedb-Upper_Back-Leg_Grab","Upper Back-Leg Grab","bodyweight","total","reps_only","true","","",1,false
+"fedb-Upper_Back_Stretch","Upper Back Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Upright_Cable_Row","Upright Row (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Upright_Row_-_With_Bands","Upright Row, With Bands","band","total","weight_reps","","","",0,false
+"fedb-Upward_Stretch","Upward Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-V-Bar_Pulldown","V-Bar Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-V-Bar_Pullup","V-Bar Pullup","bodyweight","total","reps_only","true","","",1,false
+"fedb-Vertical_Swing","Vertical Swing","dumbbell","total","weight_reps","","","",0,false
+"fedb-Walking_Treadmill","Walking, Treadmill","machine","total","distance_duration","","","",0,false
+"fedb-Weighted_Ball_Hyperextension","Weighted Ball Hyperextension","other","total","weight_reps","","","",0,false
+"fedb-Weighted_Ball_Side_Bend","Weighted Ball Side Bend","other","total","weight_reps","","","",0,false
+"fedb-Weighted_Bench_Dip","Weighted Bench Dip","other","total","weight_reps","","","",0,false
+"fedb-Weighted_Crunches","Weighted Crunches","other","total","weight_reps","","","",0,false
+"fedb-Weighted_Jump_Squat","Weighted Jump Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Weighted_Pull_Ups","Weighted Pull Ups","other","total","weight_reps","","","",0,false
+"fedb-Weighted_Sissy_Squat","Weighted Sissy Squat","barbell","total","weight_reps","","","",0,false
+"fedb-Weighted_Sit-Ups_-_With_Bands","Weighted Sit-Ups, With Bands","other","total","weight_reps","","","",0,false
+"fedb-Weighted_Squat","Weighted Squat","other","total","weight_reps","","","",0,false
+"fedb-Wide-Grip_Barbell_Bench_Press","Wide-Grip Bench Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Wide-Grip_Decline_Barbell_Bench_Press","Wide-Grip Decline Bench Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Wide-Grip_Decline_Barbell_Pullover","Wide-Grip Decline Pullover (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Wide-Grip_Pulldown_Behind_The_Neck","Wide-Grip Pulldown Behind The Neck (Cable)","cable","total","weight_reps","","","",0,false
+"fedb-Wide-Grip_Rear_Pull-Up","Wide-Grip Rear Pull-Up","bodyweight","total","reps_only","true","","",1,false
+"fedb-Wide-Grip_Standing_Barbell_Curl","Wide-Grip Standing Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Wide_Stance_Barbell_Squat","Wide Stance Squat (Barbell)","barbell","total","weight_reps","","","",0,false
+"fedb-Wide_Stance_Stiff_Legs","Wide Stance Stiff Legs","barbell","total","weight_reps","","","",0,false
+"fedb-Wind_Sprints","Wind Sprints","bodyweight","total","reps_only","true","","",1,false
+"fedb-Windmills","Windmills","bodyweight","total","reps_only","true","","",1,false
+"fedb-Worlds_Greatest_Stretch","World's Greatest Stretch","bodyweight","total","reps_only","true","","",1,false
+"fedb-Wrist_Circles","Wrist Circles","bodyweight","total","reps_only","true","","",1,false
+"fedb-Wrist_Roller","Wrist Roller","other","total","weight_reps","","","",0,false
+"fedb-Wrist_Rotations_with_Straight_Bar","Wrist Rotations with Straight Bar","barbell","total","weight_reps","","","",0,false
+"fedb-Yoke_Walk","Yoke Walk","other","total","weight_reps","","","",0,false
+"fedb-Zercher_Squats","Zercher Squats","barbell","total","weight_reps","","","",0,false
+"fedb-Zottman_Preacher_Curl","Zottman Preacher Curl","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-adductor-ball-squeeze","Adductor Ball Squeeze","other","total","weight_reps","","","",0,false
+"atlas-adductor-squeeze-bridge","Adductor Squeeze Bridge","other","total","weight_reps","","","",0,false
+"atlas-archer-push-up","Archer Push-Up","bodyweight","total","reps_only","true","","",0.64,false
+"atlas-assisted-chin-up","Assisted Chin-Up (Machine)","machine","total","reps_only","true","true","",1,true
+"atlas-assisted-dip","Assisted Dip (Machine)","machine","total","reps_only","true","true","",1,true
+"atlas-assisted-pull-up","Assisted Pull-Up (Machine)","machine","total","reps_only","true","true","",1,true
+"atlas-back-extension-45-degree","45-Degree Back Extension","bodyweight","total","reps_only","true","","",0.5,false
+"atlas-band-resisted-lateral-neck-flexion","Band-Resisted Lateral Neck Flexion","band","total","weight_reps","","","",0,false
+"atlas-band-resisted-neck-extension","Band-Resisted Neck Extension","band","total","weight_reps","","","",0,false
+"atlas-band-resisted-neck-flexion","Band-Resisted Neck Flexion","band","total","weight_reps","","","",0,false
+"atlas-banded-clamshell","Banded Clamshell","band","total","weight_reps","","","",0,false
+"atlas-barbell-bulgarian-split-squat","Bulgarian Split Squat (Barbell)","barbell","unilateral","weight_reps","","","",0,false
+"atlas-barbell-forward-lunge","Forward Lunge (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-barbell-front-foot-elevated-reverse-lunge","Front-Foot-Elevated Reverse Lunge (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-barbell-lateral-lunge","Lateral Lunge (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-barbell-pin-press","Pin Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-barbell-reverse-lunge","Reverse Lunge (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-barbell-reverse-wrist-curl","Reverse Wrist Curl (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-barbell-seated-shoulder-press","Seated Shoulder Press (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-barbell-step-up","Barbell Step-Up","barbell","total","weight_reps","","","",0,false
+"atlas-barbell-thruster","Barbell Thruster","barbell","total","weight_reps","","","",0,false
+"atlas-battle-rope-alternating-waves","Battle Rope Alternating Waves","other","total","distance_duration","","","",0,false
+"atlas-battle-rope-double-arm-slam","Battle Rope Double-Arm Slam","other","total","distance_duration","","","",0,false
+"atlas-bayesian-cable-curl","Bayesian Curl (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-bear-crawl","Bear Crawl","bodyweight","total","distance_duration","true","","",1,false
+"atlas-bear-plank-shoulder-tap","Bear-Plank Shoulder Tap","bodyweight","total","duration","true","","",0,false
+"atlas-belt-squat","Belt Squat (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-bench-lat-stretch","Bench Lat Stretch","bodyweight","total","reps_only","true","","",1,false
+"atlas-bent-over-dumbbell-reverse-fly","Bent-Over Reverse Fly (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-bent-over-one-arm-landmine-row","Bent-Over One-Arm Landmine Row","barbell","unilateral","weight_reps","","","total",0,true
+"atlas-bird-dog","Bird Dog","bodyweight","total","reps_only","true","","",1,false
+"atlas-bird-dog-dumbbell-row","Bird-Dog Row (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-bodyweight-crab-reach","Bodyweight Crab Reach","bodyweight","total","reps_only","true","","",1,false
+"atlas-bodyweight-curtsy-lunge","Bodyweight Curtsy Lunge","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-bodyweight-jumping-jack","Bodyweight Jumping Jack","bodyweight","total","distance_duration","true","","",0,false
+"atlas-bodyweight-plank-jack","Bodyweight Plank Jack","bodyweight","total","duration","true","","",0,false
+"atlas-bodyweight-plank-to-downward-dog","Bodyweight Plank to Downward Dog","bodyweight","total","duration","true","","",0,false
+"atlas-bodyweight-side-plank-hip-dip","Bodyweight Side-Plank Hip Dip","bodyweight","total","duration","true","","",0,false
+"atlas-bodyweight-skater-squat","Bodyweight Skater Squat","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-bodyweight-squat-thrust","Bodyweight Squat Thrust","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-burpee","Burpee","bodyweight","total","distance_duration","true","","",0,false
+"atlas-butterfly-stretch","Butterfly Stretch","bodyweight","total","reps_only","true","","",1,false
+"atlas-cable-flat-bench-fly","Flat Bench Fly (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-cable-hip-abduction","Hip Abduction (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-cable-romanian-deadlift","Romanian Deadlift (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-cable-triceps-kickback","Triceps Kickback (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-cable-woodchop","Cable Woodchop","cable","total","weight_reps","","","",0,false
+"atlas-cable-wrist-extension","Wrist Extension (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-cable-y-raise","Y Raise (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-calf-raise","Standing Calf Raise","bodyweight","total","reps_only","true","","",1,false
+"atlas-captains-chair-knee-raise","Captain's Chair Knee Raise","other","total","weight_reps","","","",0,false
+"atlas-cat-cow","Cat-Cow","bodyweight","total","reps_only","true","","",1,false
+"atlas-chest-supported-dumbbell-shrug","Chest-Supported Shrug (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-chin-tuck","Chin Tuck","bodyweight","total","reps_only","true","","",1,false
+"atlas-close-grip-front-lat-pulldown","Close-Grip Front Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-close-grip-machine-chest-press","Close-Grip Chest Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-cossack-squat","Cossack Squat","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-cross-body-cable-triceps-extension","Cross-Body Triceps Extension (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-cyclist-squat","Cyclist Squat","other","total","weight_reps","","","",0,false
+"atlas-dead-hang","Dead Hang","bodyweight","total","duration","true","","",1,false
+"atlas-decline-dumbbell-fly","Decline Fly (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-decline-dumbbell-press","Decline Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-decline-sit-up","Decline Sit-Up","bodyweight","total","reps_only","true","","",0,false
+"atlas-deficit-push-up","Deficit Push-Up","other","total","weight_reps","","","",0,false
+"atlas-donkey-kick","Donkey Kick","bodyweight","total","reps_only","true","","",1,false
+"atlas-double-kettlebell-front-squat","Double Kettlebell Front Squat","kettlebell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-deadlift","Dumbbell Deadlift","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-forearm-pronation-supination","Forearm Pronation-Supination (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-forward-lunge","Forward Lunge (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-front-squat","Front Squat (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-hip-thrust","Hip Thrust (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-kickstand-romanian-deadlift","Kickstand Romanian Deadlift (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-lateral-lunge","Lateral Lunge (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-power-clean","Power Clean (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-push-press","Push Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-radial-deviation","Radial Deviation (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-renegade-row","Renegade Row (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-reverse-wrist-curl","Reverse Wrist Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-skull-crusher","Skull Crusher (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-snatch","Dumbbell Snatch","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-split-squat","Split Squat (Dumbbell)","dumbbell","unilateral","weight_reps","","","",0,false
+"atlas-dumbbell-squeeze-press","Squeeze Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-step-up","Step Ups (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-thruster","Dumbbell Thruster","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-dumbbell-z-press","Z Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-farmers-carry","Farmer Carry","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-floor-crunch","Floor Crunch","bodyweight","total","reps_only","true","","",0,false
+"atlas-forward-lunge","Forward Lunge","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-frog-pump","Frog Pump","bodyweight","total","reps_only","true","","",1,false
+"atlas-front-foot-elevated-split-squat","Front-Foot-Elevated Split Squat","bodyweight","unilateral","reps_only","true","","",0.85,false
+"atlas-full-copenhagen-plank","Full Copenhagen Plank","bodyweight","total","duration","true","","",0,false
+"atlas-glute-bridge-march","Glute Bridge March","bodyweight","total","reps_only","true","","",0,false
+"atlas-half-kneeling-band-chest-press","Half-Kneeling Band Chest Press","band","total","weight_reps","","","",0,false
+"atlas-half-kneeling-band-lat-pulldown","Half-Kneeling Band Lat Pulldown","band","total","weight_reps","","","",0,false
+"atlas-half-kneeling-landmine-press","Half-Kneeling Landmine Press","barbell","total","weight_reps","","","",0,false
+"atlas-half-kneeling-single-arm-dumbbell-press","Half-Kneeling Single-Arm Press (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"atlas-hamstring-walkout","Hamstring Walkout","bodyweight","total","reps_only","true","","",1,false
+"atlas-hand-gripper-squeeze","Hand Gripper Squeeze","other","total","weight_reps","","","",0,false
+"atlas-hand-resisted-neck-isometric","Hand-Resisted Neck Isometric","bodyweight","total","reps_only","true","","",1,false
+"atlas-hanging-knee-raise","Hanging Knee Raise","other","total","weight_reps","","","",0,false
+"atlas-hanging-oblique-knee-raise","Hanging Oblique Knee Raise","bodyweight","total","reps_only","true","","",0,false
+"atlas-hanging-straight-leg-raise","Hanging Straight-Leg Raise","bodyweight","total","reps_only","true","","",0,false
+"atlas-hanging-windshield-wiper","Hanging Windshield Wiper","bodyweight","total","reps_only","true","","",1,false
+"atlas-heel-drop-calf-raise","Heel-Drop Calf Raise","bodyweight","total","reps_only","true","","",1,false
+"atlas-high-cable-double-biceps-curl","High-Double-Biceps Curl (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-hip-airplane","Hip Airplane","bodyweight","total","reps_only","true","","",1,false
+"atlas-hip-hike","Hip Hike","other","total","weight_reps","","","",0,false
+"atlas-hollow-body-hold","Hollow Body Hold","bodyweight","total","duration","true","","",0,false
+"atlas-incline-bench-dumbbell-reverse-fly","Incline Bench Reverse Fly (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-incline-cable-fly","Incline Fly (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-incline-cable-lat-pulldown","Incline Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-jump-rope","Jump Rope","other","total","distance_duration","","","",0,false
+"atlas-kelso-shrug","Kelso Shrug","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-kettlebell-suitcase-deadlift","Suitcase Deadlift (Kettlebell)","kettlebell","per_hand","weight_reps","","","",0,false
+"atlas-knee-supported-copenhagen-plank","Knee-Supported Copenhagen Plank","bodyweight","total","duration","true","","",0,false
+"atlas-knee-to-wall-ankle-rock","Knee-to-Wall Ankle Rock","bodyweight","total","reps_only","true","","",1,false
+"atlas-kneeling-barbell-ab-rollout","Kneeling Ab Rollout (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-kneeling-cable-lat-pulldown","Kneeling Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-kneeling-machine-glute-press","Kneeling Glute Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-l-sit-hold","L-Sit Hold","other","total","duration","","","",0,false
+"atlas-landmine-rotation","Landmine Rotation","barbell","total","weight_reps","","","",0,false
+"atlas-landmine-row","Landmine Row","barbell","total","weight_reps","","","",0,false
+"atlas-lateral-band-walk","Lateral Band Walk","band","total","weight_reps","","","",0,false
+"atlas-lateral-hand-resisted-neck-isometric","Lateral Hand-Resisted Neck Isometric","bodyweight","total","reps_only","true","","",1,false
+"atlas-lateral-lunge","Lateral Lunge","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-lateral-step-down","Lateral Step-Down","bodyweight","total","reps_only","true","","",1,false
+"atlas-lateral-step-up","Lateral Step-Up","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-leg-press-calf-raise","Leg Press Calf Raise (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-lever-deadlift","Lever Deadlift (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-lying-cable-leg-curl","Lying Leg Curl (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-lying-leg-curls","Lying Leg Curls (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-lying-overhead-dumbbell-triceps-extension","Lying Overhead Triceps Extension (Dumbbell)","dumbbell","total","weight_reps","","","per_hand",0,true
+"atlas-machine-glute-kickback","Glute Kickback (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-machine-hip-thrust","Hip Thrust (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-machine-kneeling-leg-curl","Kneeling Leg Curl (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-machine-lateral-raise","Lateral Raise (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-machine-low-row","Low Row (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-machine-pullover","Machine Pullover","machine","total","weight_reps","","","",0,false
+"atlas-meadows-row","Meadows Row","barbell","total","weight_reps","","","",0,false
+"atlas-medicine-ball-overhead-slam","Medicine Ball Overhead Slam","other","total","weight_reps","","","",0,false
+"atlas-neck-extension-isometric","Neck Extension Isometric","bodyweight","total","reps_only","true","","",1,false
+"atlas-neck-flexion-isometric","Neck Flexion Isometric","bodyweight","total","reps_only","true","","",1,false
+"atlas-neck-rotation-isometric","Neck Rotation Isometric","bodyweight","total","reps_only","true","","",1,false
+"atlas-neutral-grip-lat-pulldown","Neutral-Grip Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-neutral-grip-pull-up","Neutral-Grip Pull-Up","other","total","weight_reps","","","",0,false
+"atlas-nordic-hamstring-curl","Nordic Hamstring Curl","bodyweight","total","reps_only","true","","",1,false
+"atlas-one-arm-dumbbell-row","Single-Arm Row (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"atlas-overhead-dumbbell-shrug","Overhead Shrug (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-overhead-machine-triceps-extension","Overhead Triceps Extension (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-pec-deck-fly","Pec Deck Fly (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-pendlay-row","Pendlay Row","barbell","total","weight_reps","","","",0,false
+"atlas-pendulum-squat","Pendulum Squat (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-pistol-squat","Pistol Squat","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-plate-loaded-assisted-nordic-hamstring-curl","Plate-Loaded Assisted Nordic Hamstring Curl (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-ground-base-high-pull","Plate-Loaded Ground Base High Pull (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-ground-base-jammer-press","Plate-Loaded Ground Base Jammer Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-d-y-row","Plate-Loaded Iso-Lateral D.Y. Row (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-decline-chest-press","Plate-Loaded Iso-Lateral Decline Chest Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-front-lat-pulldown","Plate-Loaded Iso-Lateral Front Lat Pulldown (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-high-row","Plate-Loaded Iso-Lateral High Row (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-horizontal-bench-press","Plate-Loaded Iso-Lateral Horizontal Bench Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-incline-press","Plate-Loaded Iso-Lateral Incline Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-leg-curl","Plate-Loaded Iso-Lateral Leg Curl (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-leg-extension","Plate-Loaded Iso-Lateral Leg Extension (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-low-row","Plate-Loaded Iso-Lateral Low Row (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-row","Plate-Loaded Iso-Lateral Row (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-super-incline-press","Plate-Loaded Iso-Lateral Super Incline Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-wide-chest-press","Plate-Loaded Iso-Lateral Wide Chest Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-iso-lateral-wide-pulldown","Plate-Loaded Iso-Lateral Wide Pulldown (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-machine-gripper","Plate-Loaded Gripper (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-machine-shrug","Plate-Loaded Shrug (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-reverse-lunge","Plate-Loaded Reverse Lunge (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-seated-dip","Plate-Loaded Seated Dip (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-super-fly","Plate-Loaded Super Fly (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-super-squat-press","Plate-Loaded Super Squat Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-loaded-tibia-dorsi-flexion","Plate-Loaded Tibia Dorsi-Flexion (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-plate-pinch-carry","Plate Pinch Carry","other","total","weight_reps","","","",0,false
+"atlas-pogo-hops","Pogo Hops","bodyweight","total","reps_only","true","","",1,false
+"atlas-prone-cobra-hold","Prone Cobra Hold","bodyweight","total","duration","true","","",1,false
+"atlas-prone-incline-y-raise","Prone Incline Y Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-prone-reverse-hyperextension","Prone Reverse Hyperextension","bodyweight","total","reps_only","true","","",1,false
+"atlas-prone-snow-angel","Prone Snow Angel","bodyweight","total","reps_only","true","","",1,false
+"atlas-prone-t-raise","Prone T Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-prone-trap-3-raise","Prone Trap-3 Raise","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-prone-w-raise","Prone W Raise","bodyweight","total","reps_only","true","","",1,false
+"atlas-quadruped-adductor-rockback","Quadruped Adductor Rockback","bodyweight","total","reps_only","true","","",1,false
+"atlas-quadruped-fire-hydrant","Quadruped Fire Hydrant","bodyweight","total","reps_only","true","","",1,false
+"atlas-reverse-grip-triceps-pushdown","Reverse Grip Triceps Pushdown (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-reverse-lunge-knee-drive","Reverse Lunge to Knee Drive","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-reverse-nordic-curl","Reverse Nordic Curl","bodyweight","total","reps_only","true","","",1,false
+"atlas-reverse-plank-leg-lift","Reverse-Plank Leg Lift","bodyweight","total","duration","true","","",0,false
+"atlas-reverse-sled-drag","Reverse Sled Drag","other","total","distance_duration","","","",0,false
+"atlas-rowing-machine","Indoor Rowing","machine","total","distance_duration","","","",0,false
+"atlas-seal-row","Seal Row","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-seated-active-neck-rotation","Seated Active Neck Rotation","bodyweight","total","reps_only","true","","",1,false
+"atlas-seated-back-extension","Seated Back Extension (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-seated-band-hip-abduction","Seated Band Hip Abduction","band","total","weight_reps","","","",0,false
+"atlas-seated-cable-chest-press","Seated Chest Press (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-seated-close-grip-cable-row","Seated Close-Grip Row (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-seated-decline-cable-press","Seated Decline Press (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-seated-dumbbell-finger-curl","Seated Finger Curl (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-seated-dumbbell-shoulder-press","Seated Shoulder Press (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-seated-high-back-row","Seated High Back Row (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-seated-hip-adduction","Seated Hip Adduction (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-seated-incline-cable-press","Seated Incline Press (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-seated-machine-biceps-curl","Seated Biceps Curl (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-seated-machine-crunch","Seated Crunch (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-seated-machine-leg-press","Seated Leg Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-seated-machine-row","Seated Row (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-seated-machine-triceps-extension","Seated Triceps Extension (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-seated-neck-cars","Seated Neck CARs","bodyweight","total","reps_only","true","","",1,false
+"atlas-seated-one-arm-cable-row","Seated One-Arm Row (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"atlas-selectorized-arc-leg-press","Selectorized Arc Leg Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-selectorized-dual-axis-chest-press","Selectorized Dual-Axis Chest Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-selectorized-dual-axis-lat-pulldown","Selectorized Dual-Axis Lat Pulldown (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-selectorized-triceps-press","Selectorized Triceps Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-side-crunch","Side Crunch","bodyweight","total","reps_only","true","","",0,false
+"atlas-side-lying-dumbbell-shoulder-external-rotation","Side-Lying Shoulder External Rotation (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-side-lying-hip-abduction","Side-Lying Hip Abduction","bodyweight","total","reps_only","true","","",1,false
+"atlas-side-lying-hip-adduction","Side-Lying Hip Adduction","bodyweight","total","reps_only","true","","",1,false
+"atlas-side-lying-thoracic-windmill","Side-Lying Thoracic Windmill","bodyweight","total","reps_only","true","","",1,false
+"atlas-side-plank-hip-abduction","Side Plank Hip Abduction","bodyweight","total","duration","true","","",0,false
+"atlas-side-plank-reach-through","Side Plank Reach-Through","bodyweight","total","duration","true","","",0,false
+"atlas-side-plank-star","Side-Plank Star","bodyweight","total","duration","true","","",0,false
+"atlas-side-v-up","Side V-Up","bodyweight","total","reps_only","true","","",0,false
+"atlas-single-arm-cable-lateral-raise","Single-Arm Lateral Raise (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"atlas-single-arm-cable-pushdown","Single-Arm Pushdown (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"atlas-single-arm-dumbbell-chest-press","Single-Arm Chest Press (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"atlas-single-arm-dumbbell-clean","Single-Arm Clean (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"atlas-single-arm-iso-lateral-machine-row","Single-Arm Iso-Lateral Row (Machine)","machine","unilateral","weight_reps","","","total",0,true
+"atlas-single-arm-kneeling-lat-pulldown","Single-Arm Kneeling Lat Pulldown (Cable)","cable","unilateral","weight_reps","","","total",0,true
+"atlas-single-arm-overhead-dumbbell-triceps-extension","Single-Arm Overhead Triceps Extension (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"atlas-single-dumbbell-suitcase-march","Single-Suitcase March (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-single-leg-box-squat","Single-Leg Box Squat","bodyweight","unilateral","reps_only","true","","total",0.85,true
+"atlas-single-leg-dumbbell-calf-raise","Single-Leg Calf Raise (Dumbbell)","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"atlas-single-leg-hip-thrust","Single-Leg Hip Thrust","bodyweight","unilateral","reps_only","true","","total",1,true
+"atlas-single-leg-leg-press","Single-Leg Leg Press (Machine)","machine","unilateral","weight_reps","","","total",0,true
+"atlas-single-leg-romanian-deadlift","Single-Leg Romanian Deadlift","dumbbell","unilateral","weight_reps","","","per_hand",0,true
+"atlas-single-leg-seated-leg-curl","Single-Leg Seated Leg Curl (Machine)","machine","unilateral","weight_reps","","","total",0,true
+"atlas-sissy-squat","Sissy Squat","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-slider-leg-curl","Slider Leg Curl","other","total","weight_reps","","","",0,false
+"atlas-sliding-lateral-lunge","Sliding Lateral Lunge","other","total","weight_reps","","","",0,false
+"atlas-smith-machine-bulgarian-split-squat","Bulgarian Split Squat (Smith Machine)","smith_machine","unilateral","weight_reps","","","",0,false
+"atlas-smith-machine-close-grip-bench-press","Close-Grip Bench Press (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-deadlift","Smith Machine Deadlift","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-decline-bench-press","Decline Bench Press (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-front-squat","Front Squat (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-hip-thrust","Hip Thrust (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-incline-bench-press","Incline Bench Press (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-pistol-squat","Pistol Squat (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-reverse-lunge","Reverse Lunge (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-romanian-deadlift","Romanian Deadlift (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-shoulder-press","Shoulder Press (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-smith-machine-standing-calf-raise","Standing Calf Raise (Smith Machine)","smith_machine","total","weight_reps","","","",0,false
+"atlas-sorensen-hold","Sorensen Hold (Machine)","machine","total","duration","","","",0,false
+"atlas-spanish-squat","Spanish Squat","band","total","weight_reps","","","",0,false
+"atlas-stability-ball-leg-curl","Stability Ball Leg Curl","other","total","weight_reps","","","",0,false
+"atlas-stability-ball-rollout","Stability Ball Rollout","other","total","weight_reps","","","",0,false
+"atlas-stair-climber","Stair Climber (Step Mill)","machine","total","distance_duration","","","",0,false
+"atlas-standing-band-good-morning","Standing Band Good Morning","band","total","weight_reps","","","",0,false
+"atlas-standing-band-hip-abduction","Standing Band Hip Abduction","band","total","weight_reps","","","",0,false
+"atlas-standing-band-leg-curl","Standing Band Leg Curl","band","total","weight_reps","","","",0,false
+"atlas-standing-band-pallof-press","Standing Band Pallof Press","band","total","weight_reps","","","",0,false
+"atlas-standing-band-shoulder-external-rotation","Standing Band Shoulder External Rotation","band","total","weight_reps","","","",0,false
+"atlas-standing-band-shoulder-internal-rotation","Standing Band Shoulder Internal Rotation","band","total","weight_reps","","","",0,false
+"atlas-standing-barbell-ab-rollout","Standing Ab Rollout (Barbell)","barbell","total","weight_reps","","","",0,false
+"atlas-standing-bent-knee-calf-raise","Standing Bent-Knee Calf Raise","bodyweight","total","reps_only","true","","",1,false
+"atlas-standing-cable-row","Standing Row (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-standing-landmine-press","Standing Two-Arm Landmine Press","barbell","total","weight_reps","","","",0,false
+"atlas-standing-machine-hip-abduction","Standing Hip Abduction (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-standing-machine-hip-thrust","Standing Hip Thrust (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-standing-wall-calf-stretch","Standing Wall Calf Stretch","bodyweight","total","reps_only","true","","",1,false
+"atlas-stiff-leg-deadlift","Stiff-Leg Deadlift","barbell","total","weight_reps","","","",0,false
+"atlas-stir-the-pot","Stir the Pot","other","total","weight_reps","","","",0,false
+"atlas-suitcase-carry","Suitcase Carry","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-sumo-squat","Sumo Squat","bodyweight","total","reps_only","true","","",0.85,false
+"atlas-supine-medicine-ball-chest-pass","Supine Medicine Ball Chest Pass","other","total","weight_reps","","","",0,false
+"atlas-t-bar-row","T-Bar Row","barbell","total","weight_reps","","","",0,false
+"atlas-tibialis-raise","Tibialis Raise","bodyweight","total","reps_only","true","","",1,false
+"atlas-tiptoe-farmer-carry","Tiptoe Farmer Carry","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-toes-to-bar","Toes-to-Bar","bodyweight","total","reps_only","true","","",1,false
+"atlas-torso-rotation-machine","Torso Rotation (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-two-dumbbell-hang-clean","Two-Hang Clean (Dumbbell)","dumbbell","per_hand","weight_reps","","","",0,true
+"atlas-upright-stationary-bike","Stationary Bike (Upright)","machine","total","distance_duration","","","",0,false
+"atlas-v-squat","V-Squat Machine","machine","total","weight_reps","","","",0,false
+"atlas-vertical-leg-press","Vertical Leg Press (Machine)","machine","total","weight_reps","","","",0,false
+"atlas-waiter-curl","Waiter Curl","dumbbell","per_hand","weight_reps","","","",0,false
+"atlas-wall-ball-shot","Wall-Ball Shot","other","total","weight_reps","","","",0,false
+"atlas-wall-sit","Wall Sit","bodyweight","total","duration","true","","",1,false
+"atlas-wall-slide","Wall Slide","bodyweight","total","reps_only","true","","",1,false
+"atlas-weighted-dip","Weighted Dip","bodyweight","total","reps_only","true","","",1,false
+"atlas-weighted-pull-up","Weighted Pull-Up","bodyweight","total","reps_only","true","","",1,false
+"atlas-weighted-push-up","Weighted Push-Up","bodyweight","total","reps_only","true","","",0.64,false
+"atlas-wide-grip-lat-pulldown","Wide-Grip Lat Pulldown (Cable)","cable","total","weight_reps","","","",0,false
+"atlas-yates-row","Yates Row","barbell","total","weight_reps","","","",0,false

@@ -114,7 +114,7 @@ export function analyzeSymmetry(sessions: WorkoutSession[], byId: Record<string,
       if (weight.has("full_body")) for (const a of AXES) for (const m of AXIS_MUSCLES[a]) if (!weight.has(m)) weight.set(m, 0.5);
       for (const set of ex.sets) {
         if (!isWorkingSet(set)) continue;
-        const v = setVolume(set, e.loadMode);
+        const v = setVolume(set, e);
         for (const [m, w] of weight) muscle.set(m, (muscle.get(m) ?? 0) + w);
         for (const a of AXES) {
           const w = Math.max(0, ...AXIS_MUSCLES[a].map((m) => weight.get(m) ?? 0));

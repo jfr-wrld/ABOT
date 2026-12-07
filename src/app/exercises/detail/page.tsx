@@ -35,7 +35,7 @@ import { CountFromZero, Rise, useEntrance } from "@/components/motion/Entrance";
 import { relativeDay } from "@/lib/home";
 import { useNow } from "@/lib/useNow";
 import { useActionBarSpace } from "@/components/layout/useActionBarSpace";
-import { estimate1RM, isWorkingSet } from "@/lib/calc";
+import { estimate1RM, isWorkingSet, legacyAssistance, setLoadKg } from "@/lib/calc";
 import type { WeightUnit, WorkoutSession, WorkoutSet } from "@/types/workout";
 import { exercisePath, historyPath } from "@/lib/routes";
 import { useT } from "@/i18n";
@@ -381,9 +381,10 @@ function QuickStats({ exercise, done, unit }: { exercise: Exercise; done: Workou
       for (const set of ex.sets) {
         if (!isWorkingSet(set)) continue;
         mostReps = Math.max(mostReps, set.reps ?? 0);
-        if (set.weightKg) {
-          heaviest = Math.max(heaviest, set.weightKg);
-          bestE1rm = Math.max(bestE1rm, estimate1RM(set.weightKg, set.reps!));
+        const load = legacyAssistance(set, exercise) ? null : setLoadKg(set);
+        if (load) {
+          heaviest = Math.max(heaviest, load);
+          bestE1rm = Math.max(bestE1rm, estimate1RM(load, set.reps!));
         }
       }
     }
@@ -479,7 +480,7 @@ function HistoryCard({ session, exercise, unit }: { session: WorkoutSession; exe
             <li key={st.id} className="num flex items-center gap-3 text-sm">
               <SetTypeChip type={st.type} number={num} />
               <span className="w-28 shrink-0">
-                {setText(st, exercise.logType, unit, { isBodyweight: exercise.isBodyweight, reps: (n) => t.n(n, "{n} rep", "{n} reps") })}
+                {setText(st, exercise.logType, unit, { isBodyweight: exercise.isBodyweight && (!exercise.defaultAssisted || st.loadMode !== undefined || st.bodyLoadKg !== undefined), reps: (n) => t.n(n, "{n} rep", "{n} reps") })}
               </span>
               <span aria-hidden="true" className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-track">
                 <motion.span

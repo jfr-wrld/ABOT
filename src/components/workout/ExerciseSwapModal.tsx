@@ -43,6 +43,7 @@ export function ExerciseSwapModal({
   const { list } = useAllExercises();
   const sessions = useWorkoutStore((s) => s.sessions);
   const activeId = useWorkoutStore((s) => s.active?.id);
+  const locationId = useWorkoutStore((s) => s.active?.locationId);
   const swap = useWorkoutStore((s) => s.swapExercise);
   const routineId = useWorkoutStore((s) => s.active?.routineId);
   const routine = useRoutineStore((s) => (routineId ? s.routines.find((r) => r.id === routineId) : undefined));
@@ -67,17 +68,17 @@ export function ExerciseSwapModal({
   const base =
     item.sets.find((x) => !x.completed && (x.weightKg ?? 0) > 0)?.weightKg ??
     [...item.sets].reverse().find((x) => x.completed && (x.weightKg ?? 0) > 0)?.weightKg ??
-    lastTopWeight(exercise.id, sessions, activeId);
+    lastTopWeight(exercise.id, sessions, activeId, { byId: { [exercise.id]: exercise }, locationId });
 
   const rows = useMemo(
     () =>
       open
         ? swapCandidates(exercise, list, filter, SHOWN).map((c) => ({
             ...c,
-            load: convertLoad(base, exercise, c.exercise, { sessions, unit, excludeSessionId: activeId }),
+            load: convertLoad(base, exercise, c.exercise, { sessions, unit, excludeSessionId: activeId, locationId }),
           }))
         : [],
-    [open, exercise, list, filter, base, sessions, unit, activeId],
+    [open, exercise, list, filter, base, sessions, unit, activeId, locationId],
   );
 
   const muscle = (m?: string) => (m ? muscleText(MUSCLE_GROUP_LABELS[m as keyof typeof MUSCLE_GROUP_LABELS], t) : "");

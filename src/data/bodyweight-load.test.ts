@@ -17,6 +17,9 @@ describe("bodyweight load", () => {
     expect(bw("Inverted Row")).toBe(0.6);
     expect(bw("Hollow Body Hold")).toBe(0);
     expect(bw("Something New")).toBe(1);
+    expect(bw("45-Degree Back Extension")).toBe(0.5);
+    expect(bw("Incline Push-Up")).toBe(0.45);
+    expect(bw("Bench Dip")).toBe(0.5);
   });
 
   it("gives the body's share in kg, or nothing without a body weight", () => {

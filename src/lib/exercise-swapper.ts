@@ -1,5 +1,5 @@
 import type { Equipment, Exercise, MuscleGroup, WeightUnit, RoutineExercise, WorkoutSession } from "@/types/workout";
-import { isWorkingSet, kgToLbs, lbsToKg } from "./calc";
+import { isWorkingSet, kgToLbs, lbsToKg, matchesVariant, type VariantOptions } from "./calc";
 
 /**
  * Smart swap: when the rack is taken or the hotel has two dumbbells, the closest alternatives
@@ -130,8 +130,8 @@ function loadable(kg: number, equipment: Equipment, unit: WeightUnit): number {
 }
 
 /** The lifter's own last top working weight on this exercise, if any. */
-export function lastTopWeight(exerciseId: string, sessions: WorkoutSession[], excludeSessionId?: string): number | null {
-  const ordered = sessions.filter((s) => s.status === "completed" && s.id !== excludeSessionId).sort((a, b) => b.startedAt - a.startedAt);
+export function lastTopWeight(exerciseId: string, sessions: WorkoutSession[], excludeSessionId?: string, variant?: VariantOptions): number | null {
+  const ordered = sessions.filter((s) => s.status === "completed" && s.id !== excludeSessionId && matchesVariant(exerciseId, s, variant)).sort((a, b) => b.startedAt - a.startedAt);
   for (const s of ordered) {
     const w = s.exercises
       .filter((e) => e.exerciseId === exerciseId)
@@ -150,10 +150,12 @@ export function convertLoad(
   weightKg: number | null,
   from: Exercise,
   to: Exercise,
-  opts: { sessions: WorkoutSession[]; unit: WeightUnit; excludeSessionId?: string },
+  opts: { sessions: WorkoutSession[]; unit: WeightUnit; excludeSessionId?: string; locationId?: string },
 ): ConvertedLoad {
-  const own = lastTopWeight(to.id, opts.sessions, opts.excludeSessionId);
+  if (to.isBodyweight || from.isBodyweight) return { weightKg: null, source: "none" };
+  const own = lastTopWeight(to.id, opts.sessions, opts.excludeSessionId, { byId: { [to.id]: to }, locationId: opts.locationId });
   if (own !== null) return { weightKg: own, source: "history" };
+  if ([from, to].some(e => e.loadMode === "unilateral" || (["dumbbell", "kettlebell"].includes(e.equipment) && e.loadMode !== "per_hand"))) return { weightKg: null, source: "none" };
   const toFactor = BARBELL_EQUIVALENT[to.equipment];
   const fromFactor = BARBELL_EQUIVALENT[from.equipment];
   if (weightKg === null || weightKg <= 0 || !toFactor || !fromFactor || to.equipment === "bodyweight" || to.isBodyweight) {

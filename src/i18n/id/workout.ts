@@ -1,5 +1,9 @@
 /** The workout logger, Home, the workout summary and history, the live bar and notifications. */
 export const workout: Record<string, string> = {
+  "Band assistance varies. Log reps; no fixed kg load is assumed.": "Bantuan resistance band berubah sepanjang gerakan. Catat repetisi; beban kg tidak diasumsikan.",
+  "Enter the total load held while training one side. Reps are per side; complete both sides. With two dumbbells, add their weights.": "Masukkan total beban yang dibawa saat melatih satu sisi. Repetisi dihitung per sisi; selesaikan kedua sisi. Jika memakai dua dumbbell, jumlahkan beratnya.",
+  "Enter total weight including the bar and all plates. Use the actual bar weight for this equipment.": "Masukkan berat total termasuk bar dan semua plate. Gunakan berat bar sebenarnya pada alat ini.",
+  "Enter the weight of one dumbbell and reps per hand. Volume counts both hands.": "Masukkan berat satu dumbbell dan repetisi per tangan. Volume menghitung kedua tangan.",
   "Active workout: {name}": "Latihan berjalan: {name}",
   "No exercises yet. Add one below.": "Latihan ini belum ada gerakannya. Tambah satu di bawah untuk mulai mencatat set.",
   "Add exercise": "Tambah gerakan",

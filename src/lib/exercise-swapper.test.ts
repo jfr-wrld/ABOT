@@ -46,6 +46,14 @@ describe("swapCandidates", () => {
 });
 
 describe("convertLoad", () => {
+  it("does not apply a per-hand ratio to a single shared dumbbell", () => {
+    expect(convertLoad(80, bench, byId["pullover-dumbbell"]!, {sessions:[],unit:"kg"})).toEqual({weightKg:null,source:"none"});
+  });
+  it("does not reuse machine weights from another gym", () => {
+    const machine = byId["chest-press-machine"]!;
+    const old: WorkoutSession = {id:"old",name:"W",startedAt:1,status:"completed",locationId:"elsewhere",exercises:[{id:"e",exerciseId:machine.id,restSeconds:90,sets:[{id:"s",type:"normal",weightKg:150,reps:8,rpe:null,completed:true}]}]};
+    expect(convertLoad(80,bench,machine,{sessions:[old],unit:"kg",locationId:"here"})).toEqual({weightKg:87.5,source:"ratio"});
+  });
   const none: WorkoutSession[] = [];
   it("barbell to dumbbell is about 41% per hand, to machine 110%, to Smith 105%", () => {
     expect(convertLoad(80, bench, byId["bench-press-dumbbell"]!, { sessions: none, unit: "kg" })).toEqual({ weightKg: 32.5, source: "ratio" });

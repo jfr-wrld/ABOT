@@ -8,6 +8,7 @@ import type { Exercise } from "@/types/workout";
  * 0 means reps only: core work, where a load figure means nothing useful.
  */
 const BY_ID: Record<string, number> = {
+  "fedb-Band_Assisted_Pull-Up": 0,
   "pull-up": 1,
   "chin-up": 1,
   "chest-dip": 1,
@@ -32,6 +33,8 @@ const BY_ID: Record<string, number> = {
 
 /** Catalog and custom exercises: matched by name, in this order. */
 const BY_NAME: [RegExp, number][] = [
+  [/back[ -]extension|bench[ -]dip/i, 0.5],
+  [/incline[ -]push[ -]?up/i, 0.45],
   [/crunch|sit.?up|twist|plank|climber|leg raise|knee raise|ab wheel|rollout|hollow|v.?up|flutter|bridge|burpee|jack/i, 0],
   [/pull.?up|chin.?up|muscle.?up|dip/i, 1],
   [/pike/i, 0.7],

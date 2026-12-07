@@ -92,7 +92,7 @@ const LOWER: ReadonlySet<MuscleGroup> = new Set(["quads", "hamstrings", "glutes"
 const counted = (s: WorkoutSet) => isWorkingSet(s) && s.type !== "dropset";
 
 export function summarize(session: WorkoutSession, exerciseId: string, ex?: Exercise): SessionSummary | null {
-  const sets = session.exercises.filter((e) => e.exerciseId === exerciseId).flatMap((e) => e.sets.filter(counted));
+  const sets = session.exercises.filter((e) => e.exerciseId === exerciseId).flatMap((e) => e.sets.filter(s => counted(s) && (!ex?.defaultAssisted || s.loadMode !== undefined || s.bodyLoadKg !== undefined)));
   if (sets.length === 0) return null;
   const topKg = Math.max(...sets.map((s) => s.weightKg ?? 0));
   const top = sets.filter((s) => (s.weightKg ?? 0) === topKg);
@@ -102,7 +102,7 @@ export function summarize(session: WorkoutSession, exerciseId: string, ex?: Exer
     topKg,
     topReps: top.map((s) => s.reps ?? 0),
     avgRpe: rpes.length ? rpes.reduce((a, b) => a + b, 0) / rpes.length : null,
-    volume: sets.reduce((v, s) => v + setVolume(s, ex?.loadMode), 0),
+    volume: sets.reduce((v, s) => v + setVolume(s, ex), 0),
     failed: sets.some((s) => s.type === "failure"),
   };
 }
@@ -219,7 +219,7 @@ function baseSuggestion(
 
   if (!loaded || ex.logType === "reps_only") {
     const add = easy ? 2 : 1;
-    return { kind: "reps", weightKg: loaded ? last.topKg : null, reps: reps + add, deltaKg: 0, deltaReps: add, basedOn, why: WHY.clean };
+    return { kind: "reps", weightKg: last.topKg !== 0 ? last.topKg : null, reps: reps + add, deltaKg: 0, deltaReps: add, basedOn, why: WHY.clean };
   }
 
   const lowerCompound =

@@ -20,7 +20,7 @@ export function BodyweightLoad({ item, exercise, unit }: { item: SessionExercise
   const setAssisted = useWorkoutStore((s) => s.setAssisted);
   const factor = bodyweightFactor(exercise);
   if (!exercise?.isBodyweight || factor <= 0) return null;
-  const assisted = item.assisted === true;
+  const assisted = item.assisted ?? exercise.defaultAssisted ?? false;
 
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-text-muted">

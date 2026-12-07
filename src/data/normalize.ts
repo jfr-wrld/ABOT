@@ -1,3 +1,4 @@
+import { EXERCISE_LOAD_RULES } from "./exercise-load-rules";
 import {
   EQUIPMENT_LABELS,
   MUSCLE_GROUP_LABELS,
@@ -31,7 +32,7 @@ const LOAD_MODES: LoadMode[] = ["total", "per_hand", "unilateral"];
 const LOG_TYPES: LogType[] = ["weight_reps", "reps_only", "duration", "distance_duration"];
 
 export function defaultLoadMode(equipment: Equipment, name: string): LoadMode {
-  if (/one arm|single arm|bulgarian|split squat|single leg/i.test(name)) return "unilateral";
+  if (/(?:one|single)[ -](?:arm|leg)|bulgarian|split[ -]squat/i.test(name)) return "unilateral";
   if (equipment === "dumbbell" || equipment === "kettlebell") {
     // Swings and goblet work hold one bell with both hands: that is the whole load.
     if (/swing|goblet/i.test(name)) return "total";
@@ -41,7 +42,7 @@ export function defaultLoadMode(equipment: Equipment, name: string): LoadMode {
 }
 
 function defaultLogType(name: string, isBodyweight: boolean | undefined, category?: ExerciseCategory): LogType {
-  if (/plank|hold|hang\b|wall sit/i.test(name)) return "duration";
+  if (/plank|hold|hang\b|wall sit/i.test(name) && !/clean|snatch/i.test(name)) return "duration";
   // Treadmill, rowing, cycling and the like: distance and time, not weight and reps.
   if (category === "cardio") return "distance_duration";
   return isBodyweight ? "reps_only" : "weight_reps";
@@ -73,6 +74,7 @@ export function normalizeExercise(raw: ExerciseInput): Exercise {
     instructions: raw.instructions ?? [],
     formCues: raw.formCues ?? [],
     media: raw.media ?? {},
+    ...(!raw.isCustom && raw.loadRulesVersion !== 1 && EXERCISE_LOAD_RULES[raw.id] ? { ...EXERCISE_LOAD_RULES[raw.id], loadRulesVersion: 1 } : {}),
   };
 }
 
@@ -107,6 +109,7 @@ function normalizeSet(raw: unknown): WorkoutSet | null {
     durationSec: numOrNull(raw.durationSec) ?? undefined,
     distanceM: numOrNull(raw.distanceM) ?? undefined,
     bodyLoadKg: num(raw.bodyLoadKg),
+    loadMode: LOAD_MODES.includes(raw.loadMode as LoadMode) ? raw.loadMode as LoadMode : undefined,
   };
 }
 
@@ -124,7 +127,7 @@ function normalizeSessionExercise(raw: unknown): SessionExercise | null {
     notes: str(raw.notes),
     supersetId: str(raw.supersetId),
     variation: str(raw.variation),
-    assisted: raw.assisted === true ? true : undefined,
+    assisted: typeof raw.assisted === "boolean" ? raw.assisted : undefined,
     repRange: repRange(raw.repRange),
   };
 }
@@ -245,6 +248,9 @@ export function normalizeStoredExercise(raw: unknown): Exercise | null {
     secondaryMuscles: muscles(raw.secondaryMuscles),
     isBodyweight: raw.isBodyweight === true,
     loadMode: raw.loadMode as LoadMode | undefined,
+    legacyLoadMode: LOAD_MODES.includes(raw.legacyLoadMode as LoadMode) ? raw.legacyLoadMode as LoadMode : undefined,
+    defaultAssisted: typeof raw.defaultAssisted === "boolean" ? raw.defaultAssisted : undefined,
+    loadRulesVersion: raw.loadRulesVersion === 1 ? 1 : undefined,
     logType: raw.logType as LogType | undefined,
     category: raw.category as ExerciseCategory | undefined,
     isMachineDependent: typeof raw.isMachineDependent === "boolean" ? raw.isMachineDependent : undefined,

@@ -1,0 +1,1072 @@
+{
+  "date": "2026-12-07",
+  "total": 1172,
+  "uniqueIds": 1172,
+  "seed": 138,
+  "extended": 1034,
+  "equipment": {
+    "bodyweight": 275,
+    "machine": 129,
+    "barbell": 200,
+    "other": 180,
+    "kettlebell": 58,
+    "dumbbell": 171,
+    "cable": 109,
+    "band": 35,
+    "smith_machine": 15
+  },
+  "loadMode": {
+    "total": 929,
+    "per_hand": 220,
+    "unilateral": 23
+  },
+  "logType": {
+    "reps_only": 255,
+    "weight_reps": 863,
+    "duration": 30,
+    "distance_duration": 24
+  },
+  "numeric": {
+    "barbell60x10": 600,
+    "dumbbell20x10": 400,
+    "collapsedCard20x10": 200,
+    "bodyweight70x10": 700,
+    "weightedPullup70plus10x10": 800,
+    "assistedPullup70minus20x10": 500,
+    "pushup70x064x10": 448,
+    "boundedPlateCounterexample": {
+      "perSide": [
+        {
+          "plate": 5,
+          "count": 1
+        }
+      ],
+      "perSideWeight": 5,
+      "loaded": 30,
+      "remainder": 2,
+      "belowBar": false
+    }
+  },
+  "selected": [
+    {
+      "id": "bulgarian-split-squat",
+      "instructions": [
+        "Position yourself into a staggered stance with the rear foot elevated and front foot forward.",
+        "Hold a dumbbell in each hand, letting them hang at the sides. This will be your starting position.",
+        "Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture througout the movement. Keep the front knee in line with the foot as you perform the exercise.",
+        "At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."
+      ]
+    },
+    {
+      "id": "overhead-triceps-extension-dumbbell",
+      "instructions": [
+        "To begin, stand up with a dumbbell held by both hands. Your feet should be about shoulder width apart from each other. Slowly use both hands to grab the dumbbell and lift it over your head until both arms are fully extended.",
+        "The resistance should be resting in the palms of your hands with your thumbs around it. The palm of the hands should be facing up towards the ceiling. This will be your starting position.",
+        "Keeping your upper arms close to your head with elbows in and perpendicular to the floor, lower the resistance in a semicircular motion behind your head until your forearms touch your biceps. Tip: The upper arms should remain stationary and only the forearms should move. Breathe in as you perform this step.",
+        "Go back to the starting position by using the triceps to raise the dumbbell. Breathe out as you perform this step."
+      ]
+    },
+    {
+      "id": "pullover-dumbbell",
+      "instructions": [
+        "Place a dumbbell standing up on a flat bench.",
+        "Ensuring that the dumbbell stays securely placed at the top of the bench, lie perpendicular to the bench (torso across it as in forming a cross) with only your shoulders lying on the surface. Hips should be below the bench and legs bent with feet firmly on the floor. The head will be off the bench as well.",
+        "Grasp the dumbbell with both hands and hold it straight over your chest with a bend in your arms. Both palms should be pressing against the underside one of the sides of the dumbbell. This will be your starting position. Caution: Always ensure that the dumbbell used for this exercise is secure. Using a dumbbell with loose plates can result in the dumbbell falling apart and falling on your face.",
+        "While keeping your arms locked in the bent arm position, lower the weight slowly in an arc behind your head while breathing in until you feel a stretch on the chest.",
+        "At that point, bring the dumbbell back to the starting position using the arc through which the weight was lowered and exhale as you perform this movement."
+      ]
+    }
+  ],
+  "flagged": [
+    {
+      "id": "fedb-Advanced_Kettlebell_Windmill",
+      "name": "Advanced Windmill (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Alternating_Hang_Clean",
+      "name": "Alternating Hang Clean",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "atlas-assisted-chin-up",
+      "name": "Assisted Chin-Up (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "assistance_as_positive_load"
+    },
+    {
+      "id": "atlas-assisted-dip",
+      "name": "Assisted Dip (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "assistance_as_positive_load"
+    },
+    {
+      "id": "atlas-assisted-pull-up",
+      "name": "Assisted Pull-Up (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "assistance_as_positive_load"
+    },
+    {
+      "id": "fedb-Band_Assisted_Pull-Up",
+      "name": "Band Assisted Pull-Up",
+      "equipment": "other",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "assistance_as_positive_load"
+    },
+    {
+      "id": "fedb-Bent_Over_One-Arm_Long_Bar_Row",
+      "name": "Bent Over One-Arm Long Bar Row",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-bent-over-one-arm-landmine-row",
+      "name": "Bent-Over One-Arm Landmine Row",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Bottoms-Up_Clean_From_The_Hang_Position",
+      "name": "Bottoms-Up Clean From The Hang Position",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "fedb-Decline_Dumbbell_Triceps_Extension",
+      "name": "Decline Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Double_Kettlebell_Alternating_Hang_Clean",
+      "name": "Double Kettlebell Alternating Hang Clean",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "fedb-Double_Kettlebell_Windmill",
+      "name": "Double Kettlebell Windmill",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Extended_Range_One-Arm_Kettlebell_Floor_Press",
+      "name": "Extended Range One-Arm Floor Press (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-front-foot-elevated-split-squat",
+      "name": "Front-Foot-Elevated Split Squat",
+      "equipment": "bodyweight",
+      "loadMode": "unilateral",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 0.85,
+      "flags": "bodyweight_side_multiplier_review"
+    },
+    {
+      "id": "atlas-half-kneeling-single-arm-dumbbell-press",
+      "name": "Half-Kneeling Single-Arm Press (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Hang_Clean",
+      "name": "Hang Clean",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "fedb-Kettlebell_Hang_Clean",
+      "name": "Hang Clean (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "fedb-Hang_Clean_-_Below_the_Knees",
+      "name": "Hang Clean, Below the Knees",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "fedb-Smith_Machine_Hang_Power_Clean",
+      "name": "Hang Power Clean (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "fedb-Hang_Snatch",
+      "name": "Hang Snatch",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "fedb-Hang_Snatch_-_Below_Knees",
+      "name": "Hang Snatch, Below Knees",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    },
+    {
+      "id": "fedb-Kettlebell_Turkish_Get-Up_Lunge_style",
+      "name": "Kettlebell Turkish Get-Up (Lunge style)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Kettlebell_Turkish_Get-Up_Squat_style",
+      "name": "Kettlebell Turkish Get-Up (Squat style)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Kettlebell_Windmill",
+      "name": "Kettlebell Windmill",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Kneeling_Single-Arm_High_Pulley_Row",
+      "name": "Kneeling Single-Arm High Pulley Row (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Lying_One-Arm_Lateral_Raise",
+      "name": "Lying One-Arm Lateral Raise",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Dumbbell_Lying_One-Arm_Rear_Lateral_Raise",
+      "name": "Lying One-Arm Rear Lateral Raise (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-lying-overhead-dumbbell-triceps-extension",
+      "name": "Lying Overhead Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-One_Arm_Against_Wall",
+      "name": "One Arm Against Wall",
+      "equipment": "bodyweight",
+      "loadMode": "unilateral",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 1,
+      "flags": "bodyweight_side_multiplier_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Clean",
+      "name": "One-Arm Clean (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Clean_and_Jerk",
+      "name": "One-Arm Clean and Jerk (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Flat_Bench_Dumbbell_Flye",
+      "name": "One-Arm Flat Bench Flye (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Floor_Press",
+      "name": "One-Arm Floor Press (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_High-Pulley_Cable_Side_Bends",
+      "name": "One-Arm High-Pulley Side Bends (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Incline_Lateral_Raise",
+      "name": "One-Arm Incline Lateral Raise",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Jerk",
+      "name": "One-Arm Jerk (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Long_Bar_Row",
+      "name": "One-Arm Long Bar Row",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Medicine_Ball_Slam",
+      "name": "One-Arm Medicine Ball Slam",
+      "equipment": "other",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Military_Press_To_The_Side",
+      "name": "One-Arm Military Press To The Side (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Open_Palm_Kettlebell_Clean",
+      "name": "One-Arm Open Palm Clean (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Overhead_Kettlebell_Squats",
+      "name": "One-Arm Overhead Squats (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Para_Press",
+      "name": "One-Arm Para Press (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Push_Press",
+      "name": "One-Arm Push Press (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Row",
+      "name": "One-Arm Row (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Dumbbell_One-Arm_Shoulder_Press",
+      "name": "One-Arm Shoulder Press (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Side_Deadlift",
+      "name": "One-Arm Side Deadlift",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Side_Laterals",
+      "name": "One-Arm Side Laterals",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Snatch",
+      "name": "One-Arm Snatch (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Split_Jerk",
+      "name": "One-Arm Split Jerk (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-One-Arm_Kettlebell_Split_Snatch",
+      "name": "One-Arm Split Snatch (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Dumbbell_One-Arm_Triceps_Extension",
+      "name": "One-Arm Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review;single_implement_review"
+    },
+    {
+      "id": "fedb-Dumbbell_One-Arm_Upright_Row",
+      "name": "One-Arm Upright Row (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Smith_Machine_One-Arm_Upright_Row",
+      "name": "One-Arm Upright Row (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Kettlebell_One-Legged_Deadlift",
+      "name": "One-Legged Deadlift (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "overhead-triceps-extension-dumbbell",
+      "name": "Overhead Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Kettlebell_Overhead_Triceps_Extension",
+      "name": "Overhead Triceps Extension (Kettlebell)",
+      "equipment": "kettlebell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "pullover-dumbbell",
+      "name": "Pullover (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+      "name": "Seated Bent-Over One-Arm Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review;single_implement_review"
+    },
+    {
+      "id": "fedb-Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+      "name": "Seated Bent-Over Two-Arm Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl",
+      "name": "Seated One-Arm Palms-Down Wrist Curl (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl",
+      "name": "Seated One-Arm Palms-Up Wrist Curl (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-seated-one-arm-cable-row",
+      "name": "Seated One-Arm Row (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Dumbbell_Seated_One-Leg_Calf_Raise",
+      "name": "Seated One-Leg Calf Raise (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Single_Leg_Butt_Kick",
+      "name": "Single Leg Butt Kick",
+      "equipment": "bodyweight",
+      "loadMode": "unilateral",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 1,
+      "flags": "bodyweight_side_multiplier_review"
+    },
+    {
+      "id": "single-leg-calf-raise",
+      "name": "Single Leg Calf Raise",
+      "equipment": "bodyweight",
+      "loadMode": "unilateral",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 1,
+      "flags": "bodyweight_side_multiplier_review"
+    },
+    {
+      "id": "fedb-Single_Leg_Glute_Bridge",
+      "name": "Single Leg Glute Bridge",
+      "equipment": "bodyweight",
+      "loadMode": "unilateral",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 0,
+      "flags": "bodyweight_side_multiplier_review"
+    },
+    {
+      "id": "atlas-single-arm-dumbbell-chest-press",
+      "name": "Single-Arm Chest Press (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-arm-dumbbell-clean",
+      "name": "Single-Arm Clean (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Single-Arm_Cable_Crossover",
+      "name": "Single-Arm Crossover (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-arm-iso-lateral-machine-row",
+      "name": "Single-Arm Iso-Lateral Row (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-arm-kneeling-lat-pulldown",
+      "name": "Single-Arm Kneeling Lat Pulldown (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-arm-cable-lateral-raise",
+      "name": "Single-Arm Lateral Raise (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Single-Arm_Linear_Jammer",
+      "name": "Single-Arm Linear Jammer",
+      "equipment": "barbell",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-arm-overhead-dumbbell-triceps-extension",
+      "name": "Single-Arm Overhead Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review;single_implement_review"
+    },
+    {
+      "id": "fedb-Single-Arm_Push-Up",
+      "name": "Single-Arm Push-Up",
+      "equipment": "bodyweight",
+      "loadMode": "total",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 0.64,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-arm-cable-pushdown",
+      "name": "Single-Arm Pushdown (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-one-arm-dumbbell-row",
+      "name": "Single-Arm Row (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-leg-box-squat",
+      "name": "Single-Leg Box Squat",
+      "equipment": "bodyweight",
+      "loadMode": "total",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 0.85,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-leg-dumbbell-calf-raise",
+      "name": "Single-Leg Calf Raise (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Single-Leg_High_Box_Squat",
+      "name": "Single-Leg High Box Squat",
+      "equipment": "other",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-leg-hip-thrust",
+      "name": "Single-Leg Hip Thrust",
+      "equipment": "bodyweight",
+      "loadMode": "total",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 1,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Single-Leg_Hop_Progression",
+      "name": "Single-Leg Hop Progression",
+      "equipment": "other",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Single-Leg_Lateral_Hop",
+      "name": "Single-Leg Lateral Hop",
+      "equipment": "other",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Single-Leg_Leg_Extension",
+      "name": "Single-Leg Leg Extension (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-leg-leg-press",
+      "name": "Single-Leg Leg Press (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-leg-romanian-deadlift",
+      "name": "Single-Leg Romanian Deadlift",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-single-leg-seated-leg-curl",
+      "name": "Single-Leg Seated Leg Curl (Machine)",
+      "equipment": "machine",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Single-Leg_Stride_Jump",
+      "name": "Single-Leg Stride Jump",
+      "equipment": "other",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Split_Squats",
+      "name": "Split Squats",
+      "equipment": "bodyweight",
+      "loadMode": "unilateral",
+      "logType": "reps_only",
+      "isBodyweight": true,
+      "bodyFactor": 0.85,
+      "flags": "bodyweight_side_multiplier_review"
+    },
+    {
+      "id": "fedb-Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension",
+      "name": "Standing Bent-Over One-Arm Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review;single_implement_review"
+    },
+    {
+      "id": "fedb-Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension",
+      "name": "Standing Bent-Over Two-Arm Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Standing_Low-Pulley_One-Arm_Triceps_Extension",
+      "name": "Standing Low-Pulley One-Arm Triceps Extension (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Standing_One-Arm_Cable_Curl",
+      "name": "Standing One-Arm Curl (Cable)",
+      "equipment": "cable",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench",
+      "name": "Standing One-Arm Curl Over Incline Bench (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Standing_One-Arm_Dumbbell_Triceps_Extension",
+      "name": "Standing One-Arm Triceps Extension (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review;single_implement_review"
+    },
+    {
+      "id": "fedb-Standing_Palm-In_One-Arm_Dumbbell_Press",
+      "name": "Standing Palm-In One-Arm Press (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "fedb-Straight-Arm_Dumbbell_Pullover",
+      "name": "Straight-Arm Pullover (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "single_implement_review"
+    },
+    {
+      "id": "fedb-Supine_One-Arm_Overhead_Throw",
+      "name": "Supine One-Arm Overhead Throw",
+      "equipment": "other",
+      "loadMode": "total",
+      "logType": "weight_reps",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "hyphenated_unilateral_review"
+    },
+    {
+      "id": "atlas-two-dumbbell-hang-clean",
+      "name": "Two-Hang Clean (Dumbbell)",
+      "equipment": "dumbbell",
+      "loadMode": "per_hand",
+      "logType": "duration",
+      "isBodyweight": false,
+      "bodyFactor": 0,
+      "flags": "ballistic_lift_timed"
+    }
+  ]
+}

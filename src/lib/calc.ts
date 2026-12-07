@@ -49,6 +49,10 @@ function isLoadedSet(set: WorkoutSet): boolean {
   return isWorkingSet(set) && load !== null && load > 0;
 }
 
+export function legacyAssistance(set: WorkoutSet, exercise?: Exercise): boolean {
+  return !!exercise?.defaultAssisted && set.loadMode === undefined && set.bodyLoadKg === undefined;
+}
+
 /**
  * Per-hand and one-side-at-a-time numbers are one side's load and reps; both sides moved it,
  * so tonnage counts twice (owner decision 2026-11-08).
@@ -57,15 +61,19 @@ export function volumeFactor(mode: LoadMode): 1 | 2 {
   return mode === "total" ? 1 : 2;
 }
 
-export function setVolume(set: WorkoutSet, mode: LoadMode = "total"): number {
+export function setLoadMode(set: WorkoutSet, mode: LoadMode | Exercise = "total"): LoadMode {
+  return set.loadMode ?? (typeof mode === "string" ? mode : mode.legacyLoadMode ?? mode.loadMode);
+}
+
+export function setVolume(set: WorkoutSet, mode: LoadMode | Exercise = "total"): number {
   if (!isLoadedSet(set)) return 0;
-  return (setLoadKg(set) as number) * (set.reps as number) * volumeFactor(mode);
+  return (setLoadKg(set) as number) * (set.reps as number) * volumeFactor(setLoadMode(set, mode));
 }
 
 /** With `byId`, each exercise's load mode applies; without it every load counts once. */
 export function sessionVolume(session: WorkoutSession, byId?: Record<string, Exercise>): number {
   return session.exercises.reduce((sum, ex) => {
-    const mode = byId?.[ex.exerciseId]?.loadMode ?? "total";
+    const mode = byId?.[ex.exerciseId] ?? "total";
     return sum + ex.sets.reduce((s, set) => s + setVolume(set, mode), 0);
   }, 0);
 }
@@ -161,12 +169,12 @@ function addToPRTable(table: PRTable, session: WorkoutSession, byId?: Record<str
   {
     for (const ex of session.exercises) {
       for (const set of ex.sets) {
-        if (!isLoadedSet(set)) continue;
+        if (!isLoadedSet(set) || legacyAssistance(set, byId?.[ex.exerciseId])) continue;
         const w = setLoadKg(set) as number;
         const r = set.reps as number;
         const bucket = (table[keyFor(ex.exerciseId, session, byId, allGyms)] ??= {});
         for (const kind of PR_KINDS) {
-          const value = prValue(kind, w, r, volumeFactor(byId?.[ex.exerciseId]?.loadMode ?? "total"));
+          const value = prValue(kind, w, r, volumeFactor(setLoadMode(set, byId?.[ex.exerciseId])));
           const current = bucket[kind];
           if (!current || value > current.value) {
             bucket[kind] = {
@@ -219,11 +227,11 @@ export function detectSessionPRs(
   for (const ex of session.exercises) {
     const key = keyFor(ex.exerciseId, session, byId);
     for (const set of ex.sets) {
-      if (!isLoadedSet(set)) continue;
+      if (!isLoadedSet(set) || legacyAssistance(set, byId?.[ex.exerciseId])) continue;
       const w = setLoadKg(set) as number;
       const r = set.reps as number;
       for (const kind of PR_KINDS) {
-        const value = prValue(kind, w, r, volumeFactor(byId?.[ex.exerciseId]?.loadMode ?? "total"));
+        const value = prValue(kind, w, r, volumeFactor(setLoadMode(set, byId?.[ex.exerciseId])));
         const prev = baseline[key]?.[kind]?.value ?? 0;
         if (value <= prev) continue;
         const bucket = (best[key] ??= {});
@@ -302,7 +310,7 @@ export function previousSets(
   for (const s of ordered) {
     const ex = s.exercises.find((e) => e.exerciseId === exerciseId);
     if (ex) {
-      const done = ex.sets.filter((set) => set.completed);
+      const done = ex.sets.filter((set) => set.completed && !legacyAssistance(set, opts?.byId?.[exerciseId]));
       if (done.length) return done;
     }
   }
@@ -348,7 +356,7 @@ export function exerciseHistory(
         seen = true;
         const w = setLoadKg(set) as number;
         const r = set.reps as number;
-        vol += w * r * volumeFactor(opts?.byId?.[exerciseId]?.loadMode ?? "total");
+        vol += setVolume(set, opts?.byId?.[exerciseId]);
         const e = estimate1RM(w, r);
         if (e > best1rm) best1rm = e;
         if (w > bestW || (w === bestW && r > bestR)) {

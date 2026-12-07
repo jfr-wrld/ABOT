@@ -1,7 +1,7 @@
 /**
  * Barbell plate loading: which plates go on each sleeve for a target weight.
  *
- * Greedy from the heaviest plate down, per side: weightPerSide = (target - bar) / 2. Plates come
+ * Per side: weightPerSide = (target - bar) / 2. Plates come
  * in pairs; a size is available in any number unless `pairs` caps it (pairs[i] for inventory[i],
  * so 2 pairs of 20s put at most two 20s on each sleeve). Whatever
  * the plates cannot make is returned as `remainder` (total, both sides), so the lifter sees how
@@ -70,13 +70,34 @@ export function calculatePlates(target: number, bar: number, inventory: number[]
     return { perSide: [], perSideWeight: 0, loaded: bar, remainder: 0, belowBar: true };
   }
   let left = Math.floor((targetG - barG) / 2);
-  const perSide: PlateCount[] = [];
+  let perSide: PlateCount[] = [];
   for (const size of sizes) {
     const count = Math.min(Math.floor(left / size), cap.get(size) ?? Infinity);
     if (count > 0) {
       perSide.push({ plate: size / G, count });
       left -= count * size;
     }
+  }
+  if (left > 0) {
+    const memo = new Map<string, { weight: number; plates: PlateCount[] }>();
+    const best = (i: number, remaining: number): { weight: number; plates: PlateCount[] } => {
+      if (i === sizes.length || remaining === 0) return { weight: 0, plates: [] };
+      const key = `${i}:${remaining}`;
+      const cached = memo.get(key);
+      if (cached) return cached;
+      const size = sizes[i]!;
+      let result = { weight: 0, plates: [] as PlateCount[] };
+      const max = Math.min(Math.floor(remaining / size), cap.get(size) ?? Infinity);
+      for (let count = max; count >= 0; count--) {
+        const rest = best(i + 1, remaining - count * size);
+        const weight = count * size + rest.weight;
+        if (weight > result.weight) result = { weight, plates: [...(count ? [{ plate: size / G, count }] : []), ...rest.plates] };
+        if (weight === remaining) break;
+      }
+      memo.set(key, result);
+      return result;
+    };
+    perSide = best(0, Math.floor((targetG - barG) / 2)).plates;
   }
   const sideG = perSide.reduce((s, p) => s + grams(p.plate) * p.count, 0);
   const loadedG = barG + 2 * sideG;

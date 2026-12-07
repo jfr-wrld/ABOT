@@ -86,6 +86,9 @@ export interface Exercise {
   /** Bodyweight movements: the weight input is optional added load (weighted pull-up). */
   isBodyweight?: boolean;
   loadMode: LoadMode;
+  legacyLoadMode?: LoadMode;
+  defaultAssisted?: boolean;
+  loadRulesVersion?: number;
   logType: LogType;
   /** Machine and cable loads differ between gyms, so records are kept per location. */
   isMachineDependent: boolean;
@@ -124,6 +127,8 @@ export interface WorkoutSet {
    * The set's load is this plus `weightKg`, which is added load, or assistance when negative.
    */
   bodyLoadKg?: number;
+  /** Load convention captured on completion; later exercise edits cannot change tonnage. */
+  loadMode?: LoadMode;
 }
 
 export interface SessionExercise {

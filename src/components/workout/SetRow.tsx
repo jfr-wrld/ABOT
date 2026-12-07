@@ -33,6 +33,7 @@ export function SetRow({
   showRpe,
   isBodyweight,
   assisted = false,
+  repsOnly = false,
   logType = "weight_reps",
   prKinds,
   onUpdate,
@@ -54,6 +55,7 @@ export function SetRow({
   isBodyweight: boolean;
   /** Bodyweight exercises: the weight column is assistance, stored as a negative load. */
   assisted?: boolean;
+  repsOnly?: boolean;
   /** Weight and reps, reps only, a time, or a distance and time (src/lib/set-metrics). */
   logType?: LogType;
   prKinds: PRKind[];
@@ -282,7 +284,7 @@ export function SetRow({
       )}
 
       {!timed && (<>
-      <NumberField
+      {repsOnly ? <span className="text-center text-text-muted">—</span> : <NumberField
           aria-label={
             isBodyweight
               ? assisted
@@ -297,7 +299,7 @@ export function SetRow({
           className={set.completed ? "border-transparent bg-transparent" : ""}
           step={0.5}
           max={2000}
-        />
+        />}
 
       <NumberField
         ref={repsRef}

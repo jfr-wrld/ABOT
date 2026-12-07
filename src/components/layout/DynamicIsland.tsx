@@ -141,7 +141,8 @@ function CompactCapsule({ session, onWorkoutPage }: { session: WorkoutSession; o
   useLiquidGlass(root, BAR_GLASS);
   const elapsed = formatDuration(sessionDurationSec(session, now));
   const paused = session.pausedAt !== undefined;
-  const live = liveSet(session);
+  const sessions = useWorkoutStore((s) => s.sessions);
+  const live = liveSet(session, sessions, { byId, locationId: session.locationId });
   const { done, total } = setProgress(session);
 
   // A tap outside or Escape folds it too.
@@ -162,12 +163,12 @@ function CompactCapsule({ session, onWorkoutPage }: { session: WorkoutSession; o
     : total === 0
       ? t("No exercises yet")
       : t("All sets done");
+  const resolved = live ? { ...live.set, weightKg: live.set.weightKg ?? live.last?.weightKg ?? null, reps: live.set.reps ?? live.last?.reps ?? null } : null;
   const target = live ? targetText(live.set, unit, t) : "";
   const detail = live
     ? [
         live.number === null ? t("Warm-up") : t("Set {n} of {of}", { n: live.number, of: live.of }),
-        // Nothing typed for this set yet: what the set before it was, as the number to beat.
-        target || (live.last ? t("last {set}", { set: targetText(live.last, unit, t) }) : ""),
+        target ? targetText(resolved!, unit, t) : (live.last ? t("last {set}", { set: targetText(resolved!, unit, t) }) : ""),
       ]
         .filter(Boolean)
         .join(" · ")
@@ -176,7 +177,7 @@ function CompactCapsule({ session, onWorkoutPage }: { session: WorkoutSession; o
       : t("Finish to save it");
   const status = paused ? t("Workout paused, {time}", { time: elapsed }) : t("Workout running, {time}", { time: elapsed });
 
-  // Ticking from here uses what the bar shows: this set's numbers, or the set before it when empty.
+  // Typed values win; blank fields use the same fallback shown in the bar.
   const reps = live ? (live.set.reps ?? live.last?.reps ?? null) : null;
   const canTick = reps !== null && reps > 0;
   const lastExercise = session.exercises[session.exercises.length - 1];
