@@ -99,6 +99,11 @@ test("the streak can be shared as a story card in twelve themes", async ({ page 
   await expect(studio.getByRole("button", { name: "Download High-Res PNG" })).toBeEnabled({ timeout: 10_000 });
   await expect(studio.getByRole("button", { name: "Share", exact: true })).toBeEnabled();
 
+  await studio.getByRole("button", { name: "Full screen preview" }).click();
+  await expect(themes).toHaveCount(0);
+  await studio.getByRole("button", { name: "Exit full screen" }).click();
+  await expect(themes.nth(11)).toHaveAttribute("aria-pressed", "true");
+
   // Closing the studio leaves the streak screen in place.
   await studio.getByRole("button", { name: "Close" }).click();
   await expect(studio).toBeHidden();

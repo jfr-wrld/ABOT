@@ -29,8 +29,14 @@ export function WrappedBanner({ sessions, now, byId, unit }: {
   function openYear() {
     // Unlock sound on the banner tap, before the viewer chunk and fonts arrive.
     try {
-      audio.current ??= new AudioContext();
-      void audio.current.resume().catch(() => {});
+      if (!audio.current || audio.current.state === "closed") audio.current = new AudioContext();
+      const ac = audio.current;
+      void ac.resume().catch(() => {});
+      // Start a silent sample in the tap itself for browsers that require a user gesture.
+      const unlock = ac.createBufferSource();
+      unlock.buffer = ac.createBuffer(1, 1, ac.sampleRate);
+      unlock.connect(ac.destination);
+      unlock.start();
     } catch {
       audio.current = null;
     }

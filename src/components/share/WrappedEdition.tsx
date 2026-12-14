@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ChevronDown } from "@/components/icons";
 import { useT } from "@/i18n";
 import { loadWrappedScore } from "@/lib/wrapped-audio";
 
@@ -16,10 +17,15 @@ export function useWrappedScore(full: boolean, enabled = true) {
 
 export function WrappedEdition({ full, select }: { full: boolean; select: (full: boolean) => void }) {
   const t = useT();
-  return <div className="flex shrink-0 justify-center gap-1">
-    {[t("Quick · 27s"), t("Full · 61s")].map((label, i) =>
-      <button type="button" key={label} aria-pressed={full === !!i}
-        className="min-h-11 rounded-full px-4 text-xs font-semibold aria-pressed:bg-accent-solid aria-pressed:text-black"
-        onClick={() => { if (full !== !!i) select(!!i); }}>{label}</button>)}
-  </div>;
+  return (
+    <label className="relative inline-flex min-h-11 items-center">
+      <select aria-label={t("Slideshow duration")} value={full ? "full" : "quick"}
+        onChange={e => select(e.target.value === "full")}
+        className="h-11 appearance-none rounded-full bg-transparent pl-3 pr-7 text-xs font-semibold text-white [color-scheme:dark]">
+        <option value="quick">{t("Quick · 27s")}</option>
+        <option value="full">{t("Full · 61s")}</option>
+      </select>
+      <ChevronDown aria-hidden="true" size={14} className="pointer-events-none absolute right-2" />
+    </label>
+  );
 }

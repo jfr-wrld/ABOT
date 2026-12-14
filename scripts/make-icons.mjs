@@ -135,6 +135,9 @@ const MAP = {
   WifiOff: ["wi-fi-router-minimalistic"],
   X: ["close", "l"],
   Zap: ["bolt"],
+  FullScreen: ["full-screen", "l"],
+  VolumeOn: ["volume-loud"],
+  VolumeOff: ["volume-cross"],
   ZoomIn: ["magnifer-zoom-in"],
   ZoomOut: ["magnifer-zoom-out"],
 };

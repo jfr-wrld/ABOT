@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Image as ImageIcon, Share2, X } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { useStoryPreview } from "@/components/share/StoryPreview";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useNow } from "@/lib/useNow";
@@ -61,7 +62,7 @@ function Studio({ onClose }: { onClose: () => void }) {
   const [fonts, setFonts] = useState<StoryFonts | null>(null);
   const [png, setPng] = useState<{ theme: StreakThemeId; blob: Blob } | null>(null);
   const [message, setMessage] = useState<Message | null>(null);
-  const preview = useRef<HTMLCanvasElement>(null);
+  const { preview, expanded, studioClass, frameClass, canvasClass, toggle } = useStoryPreview();
   const thumbs = useRef<Partial<Record<StreakThemeId, HTMLCanvasElement | null>>>({});
   // Cards are drawn in the lifter's colour (Settings > Appearance).
   const accent = useSettingsStore((s) => s.accentColor);
@@ -96,7 +97,7 @@ function Studio({ onClose }: { onClose: () => void }) {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [fonts, data, opts, format, reduceMotion]);
+  }, [preview, fonts, data, opts, format, reduceMotion]);
 
   useEffect(() => {
     let alive = true;
@@ -124,7 +125,7 @@ function Studio({ onClose }: { onClose: () => void }) {
       }
     });
     return () => cancelAnimationFrame(raf);
-  }, [fonts, data, opts, format, reduceMotion]);
+  }, [preview, fonts, data, opts, format, reduceMotion]);
 
   // The PNG is made ahead of the tap: some browsers only open the share sheet inside the tap itself.
   useEffect(() => {
@@ -181,7 +182,7 @@ function Studio({ onClose }: { onClose: () => void }) {
   const current = STREAK_THEMES.find((x) => x.id === theme)!;
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[520px] flex-col pt-[env(safe-area-inset-top)] pb-[calc(12px+env(safe-area-inset-bottom))]">
+    <div className={studioClass}>
       <header className="flex h-14 shrink-0 items-center justify-between gap-2 px-2">
         <button type="button" onClick={onClose} aria-label={t("Close")} className="flex size-11 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-text">
           <X aria-hidden="true" size={22} />
@@ -206,29 +207,30 @@ function Studio({ onClose }: { onClose: () => void }) {
 
       <FormatSwitch value={format} onChange={setFormat} />
 
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-2">
+      <div data-preview className={frameClass}>
         <canvas
           ref={preview}
           width={STORY_WIDTH}
           height={STORY_HEIGHT}
           role="img"
           aria-label={t("{theme} streak card: {n}-week streak", { theme: current.name, n: data.weeks })}
-          className="block h-full max-h-full w-auto max-w-full rounded-card border border-line bg-surface shadow-2xl"
+          className={canvasClass}
           style={{ aspectRatio: `${STORY_WIDTH} / ${STORY_HEIGHT}` }}
         />
+        {toggle}
         {!fonts && (
           <p role="status" className="absolute inset-0 flex items-center justify-center text-sm text-text-muted">
             {t("Preparing the card")}
           </p>
         )}
-        {format === "video" && (clip.video.kind === "error" || clip.note) && (
+        {!expanded && format === "video" && (clip.video.kind === "error" || clip.note) && (
           <div className="absolute inset-x-6 bottom-4 rounded-ctl border border-line bg-black/85 px-3 py-2 backdrop-blur">
             <p role={clip.video.kind === "error" || clip.note?.kind === "error" ? "alert" : "status"} className="text-xs">
               {clip.video.kind === "error" ? clip.video.text : clip.note?.text}
             </p>
           </div>
         )}
-        {format === "image" && message && (
+        {!expanded && format === "image" && message && (
           <div className="absolute inset-x-6 bottom-4 flex items-center gap-2 rounded-ctl border border-line bg-black/85 px-3 py-2 backdrop-blur">
             <p role={message.kind === "error" ? "alert" : "status"} className={`min-w-0 flex-1 text-xs ${message.kind === "error" ? "text-failure" : "text-text"}`}>
               {message.text}

@@ -53,6 +53,12 @@ test("the studio switches between every layout and downloads a 1080 x 1920 PNG",
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await expect(dialog.getByRole("img", { name: new RegExp(`^${name} story card`) })).toBeVisible();
+    await dialog.getByRole("button", { name: "Full screen preview" }).click();
+    await expect(dialog.getByRole("tablist")).toBeHidden();
+    await expect(dialog.locator("canvas").first()).toHaveCSS("height", "640px");
+    if (name === "Clean") await page.keyboard.press("Escape");
+    else await dialog.getByRole("button", { name: "Exit full screen" }).click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
   }
   await expect(dialog.getByRole("button", { pressed: true })).toHaveCount(1);
 
@@ -370,6 +376,9 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
   for (const layout of ["Wrapped", "Folio", "Orbit", "Bloom"]) {
     await dialog.getByRole("button", { name: layout, exact: true }).click();
     await expect(dialog.getByRole("img", { name: new RegExp(layout + " story card") })).toBeVisible();
+    await dialog.getByRole("button", { name: "Full screen preview" }).click();
+    await expect(dialog.getByRole("list", { name: "Layouts" })).toBeHidden();
+    await dialog.getByRole("button", { name: "Exit full screen" }).click();
     const base = `abot-wrapped-${year}` + (layout === "Wrapped" ? "" : "-" + layout.toLowerCase());
     const [photo] = await Promise.all([
       page.waitForEvent("download"),
@@ -383,6 +392,8 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
   await dialog.getByRole("img").first().screenshot({ path: testInfo.outputPath("plate.png") });
   for (const format of ["Video", "Image"]) {
     await dialog.getByRole("radio", { name: format }).click();
+    await dialog.getByRole("button", { name: "Full screen preview" }).click();
+    await dialog.getByRole("button", { name: "Exit full screen" }).click();
     const thumbs = dialog.getByRole("list", { name: "Layouts" }).locator("canvas");
     await expect.poll(() => thumbs.evaluateAll(nodes => nodes.length > 0 && nodes.every(node => {
       const canvas = node as HTMLCanvasElement;
@@ -430,8 +441,14 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
   await dialog.getByRole("button", { name: "Slideshow", exact: true }).click();
   await expect(dialog.getByRole("checkbox", { name: "Music and effects" })).toBeChecked();
   await dialog.getByRole("button", { name: "Play slideshow" }).click();
+  await dialog.getByRole("button", { name: "Full screen preview" }).click();
   await expect(dialog.getByText(/Slide 2 of 14/)).toBeVisible();
   await dialog.getByRole("button", { name: "Pause slideshow" }).click();
+  const progress = dialog.getByRole("slider", { name: "Slideshow" });
+  const paused = await progress.inputValue();
+  await dialog.screenshot({ path: testInfo.outputPath("fullscreen.png") });
+  await page.keyboard.press("Escape");
+  await expect(progress).toHaveValue(paused);
   await expectNoHorizontalOverflow(page);
   await dialog.getByRole("button", { name: "Make video" }).click();
   const saveSlides = dialog.getByRole("button", { name: "Save video" }).first();
@@ -439,7 +456,8 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
   const [slides] = await Promise.all([page.waitForEvent("download"), saveSlides.click()]);
   expect(slides.suggestedFilename()).toMatch(/-slideshow[.](mp4|webm)$/);
   await slides.saveAs(testInfo.outputPath(slides.suggestedFilename()));
-  await dialog.getByRole("button", { name: "Full · 61s" }).click();
+  await dialog.getByRole("combobox", { name: "Slideshow duration" }).selectOption("full");
+  await dialog.getByRole("button", { name: "Full screen preview" }).click();
   const seek = dialog.getByRole("slider", { name: "Slideshow" });
   await expect(seek).toHaveAttribute("max", "61");
   // Check the chapter drawn after seeking, not just the time shown by the controls.
@@ -449,6 +467,8 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
       canvas.getContext("2d")!.getImageData(32, 320, 1, 1).data.slice(0, 3).join(",")
     )).toBe(color);
   }
+  await dialog.getByRole("button", { name: "Exit full screen" }).click();
+  await expect(seek).toHaveValue("37");
   await dialog.getByRole("button", { name: "Make video" }).click();
   await expect(saveSlides).toBeEnabled({ timeout: 120_000 });
   const [full] = await Promise.all([page.waitForEvent("download"), saveSlides.click()]);
@@ -476,11 +496,40 @@ test("Home opens the latest Wrapped and remembers closing its banner for the yea
     await expect(panel).toHaveCSS("background-color", theme === "light" ? "rgb(255, 255, 255)" : "rgb(18, 18, 21)");
     await panel.screenshot({ path: testInfo.outputPath(`banner-${theme}.png`) });
   }
+  // Hold audio suspended until after the viewer has loaded, then sample the real score.
+  await page.evaluate(() => {
+    const resume = AudioContext.prototype.resume;
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioContext.prototype.resume = function () {
+      AudioContext.prototype.resume = resume;
+      const pending = this.suspend();
+      window.addEventListener("release-audio", () => pending.then(() => resume.call(this)), { once: true });
+      return pending;
+    };
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.buffer?.duration === 61) {
+        const analyser = this.context.createAnalyser();
+        this.connect(analyser);
+        Object.assign(window, { analyser });
+      }
+      return start.apply(this, args);
+    };
+  });
   await banner.click();
   const viewer = page.getByRole("dialog", { name: `ABOT Wrapped ${year}` });
   await expect(viewer.getByRole("button", { name: "Share story" })).toHaveCount(0);
   await expect(viewer.getByText("Countdown")).toBeVisible();
-  await viewer.getByRole("button", { name: "Full · 61s" }).click();
+  await expect(viewer.getByText("Loading ABOT")).toBeHidden();
+  await page.waitForFunction(() => "analyser" in window);
+  await page.evaluate(() => window.dispatchEvent(new Event("release-audio")));
+  await expect.poll(() => page.evaluate(() => {
+    const analyser = (window as Window & { analyser?: AnalyserNode }).analyser;
+    if (!analyser) return false;
+    const samples = new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(samples);
+    return samples.some(n => Math.abs(n) > 0.001);
+  })).toBe(true);
+  await expect(viewer.getByRole("combobox", { name: "Slideshow duration" })).toHaveValue("full");
   await viewer.getByRole("button", { name: "Skip intro" }).click();
   await expect(viewer.getByText("Slide 1 of 14")).toBeVisible();
   await viewer.getByRole("button", { name: "Next slide" }).click();
@@ -488,7 +537,7 @@ test("Home opens the latest Wrapped and remembers closing its banner for the yea
   await viewer.getByRole("button", { name: "Open training log" }).click();
   await expect(viewer.getByText("Longest weekly streak")).toBeVisible();
   await viewer.getByRole("button", { name: "Back to story" }).click();
-  await viewer.getByRole("button", { name: "Quick · 27s" }).click();
+  await viewer.getByRole("combobox", { name: "Slideshow duration" }).selectOption("quick");
   await expect(viewer.getByText("Slide 2 of 14")).toBeVisible();
   await viewer.getByRole("button", { name: "Pause slideshow" }).click();
   await viewer.screenshot({ path: testInfo.outputPath("viewer.png") });
@@ -513,6 +562,9 @@ test("Home opens the latest Wrapped and remembers closing its banner for the yea
   const studio = page.getByRole("dialog", { name: "Share to Instagram Story" });
   await expect(studio.getByRole("button", { name: "Play slideshow" })).toBeEnabled();
   await studio.getByRole("button", { name: "Close", exact: true }).click();
+  await banner.click();
+  await expect(viewer.getByRole("combobox", { name: "Slideshow duration" })).toHaveValue("full");
+  await viewer.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("button", { name: "Dismiss ABOT Wrapped" }).click();
   await expect(banner).toHaveCount(0);
   await page.reload();

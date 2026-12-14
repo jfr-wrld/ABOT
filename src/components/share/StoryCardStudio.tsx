@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/Button";
 import { formatDuration } from "@/lib/calc";
 import { formatVolume } from "@/lib/units";
 import type { StoryData } from "@/lib/story-data";
+import { useStoryPreview } from "@/components/share/StoryPreview";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import {
   OVERLAY_RANGE,
@@ -219,7 +220,8 @@ function Studio({
   const [fonts, setFonts] = useState<StoryFonts | null>(null);
   const [fontsFailed, setFontsFailed] = useState(false);
   const [photo, setPhoto] = useState<EditableStoryPhoto | null>(null);
-  const editingPhoto = tab === "photo" && !!photo;
+  const { preview, expanded, studioClass, frameClass, canvasClass, toggle } = useStoryPreview();
+  const editingPhoto = !expanded && tab === "photo" && !!photo;
   const gestures = useStoryPhotoGestures(editingPhoto ? photo : null, setPhoto);
   const closePhoto = photo?.close;
   useEffect(() => closePhoto, [closePhoto]);
@@ -236,7 +238,6 @@ function Studio({
   const accent = useSettingsStore((st) => st.accentColor);
   const card = useMemo<StoryData>(() => ({ ...data, handle: handle || null }), [data, handle]);
 
-  const preview = useRef<HTMLCanvasElement>(null);
   const thumbs = useRef<Partial<Record<StoryPresetId, HTMLCanvasElement | null>>>({});
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -298,14 +299,14 @@ function Studio({
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [card, opts, fonts, format, reduceMotion, slides, editingPhoto]);
+  }, [preview, card, opts, fonts, format, reduceMotion, slides, editingPhoto]);
 
   // Preview: redraw on the next frame, so dragging the slider never queues stale frames.
   useEffect(() => {
     if (slides) {
       const ctx = preview.current?.getContext("2d");
       if (ctx && drawFrame) {
-        if (tab !== "layout") drawFrame(ctx, summaryTime(full));
+        if (!expanded && tab !== "layout") drawFrame(ctx, summaryTime(full));
         else if (!score) drawFrame(ctx, 0);
       }
       return;
@@ -321,7 +322,7 @@ function Studio({
       }
     });
     return () => cancelAnimationFrame(raf);
-  }, [card, opts, fonts, setStatus, t, format, reduceMotion, slides, drawFrame, tab, score, full, editingPhoto]);
+  }, [preview, card, opts, fonts, setStatus, t, format, reduceMotion, slides, drawFrame, tab, score, full, expanded, editingPhoto]);
 
   // Thumbnails show each layout with the same data and photo, so the choice is made on the real thing.
   // The thumbnail canvases remount after leaving Slideshow or another tab.
@@ -448,18 +449,18 @@ function Studio({
   const gate = !slides && presetLocked ? "story_studio_pro_presets" : video && !proActive ? "story_video" : null;
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[520px] flex-col pt-[env(safe-area-inset-top)] pb-[calc(12px+env(safe-area-inset-bottom))]">
+    <div className={studioClass}>
       <header className="flex h-14 shrink-0 items-center justify-between gap-2 px-2">
         <button type="button" onClick={onClose} aria-label={t("Close")} className="flex size-11 items-center justify-center rounded-full text-text-muted hover:bg-surface-2 hover:text-text">
           <X aria-hidden="true" size={22} />
         </button>
-        <div className="min-w-0 text-center">
+        {slides ? <WrappedEdition full={full} select={setFull} /> : <div className="min-w-0 text-center">
           <h2 className="text-sm font-semibold">{t("Share story")}</h2>
           <p className="truncate text-xs text-text-muted">
-            {slides ? t("Slideshow") : current.name}
+            {current.name}
             {handle ? ` · @${handle}` : ""}
           </p>
-        </div>
+        </div>}
         <button
           type="button"
           onClick={() => (gate ? openPaywall(gate) : video ? void clip.download() : void actions.download())}
@@ -485,9 +486,8 @@ function Studio({
         )}
       </div>
 
-      {slides && tab === "layout" && <WrappedEdition full={full} select={setFull} />}
       {/* The preview takes whatever height is left, at 9:16. */}
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-2">
+      <div data-preview className={frameClass}>
         <canvas
           ref={preview}
           {...gestures}
@@ -495,7 +495,7 @@ function Studio({
           height={STORY_HEIGHT}
           role="img"
           aria-label={slides ? data.title : description}
-          className={`block h-full max-h-full w-auto max-w-full rounded-card border border-line bg-surface shadow-2xl ${editingPhoto ? "touch-none select-none cursor-grab active:cursor-grabbing focus-visible:outline-accent" : ""}`}
+          className={`${canvasClass} ${editingPhoto ? "touch-none select-none cursor-grab active:cursor-grabbing focus-visible:outline-accent" : ""}`}
           style={{ aspectRatio: `${STORY_WIDTH} / ${STORY_HEIGHT}` }}
         />
         {!slides && presetLocked && (
@@ -512,12 +512,13 @@ function Studio({
             </button>
           </div>
         )}
+        {toggle}
         {!fonts && (
           <p role="status" className="absolute inset-0 flex items-center justify-center text-sm text-text-muted">
             {t("Preparing the card")}
           </p>
         )}
-        {message && (
+        {!expanded && message && (
           <div className="absolute inset-x-6 bottom-4 flex items-center gap-2 rounded-ctl border border-line bg-black/85 px-3 py-2 backdrop-blur">
             <p role={message.kind === "error" ? "alert" : "status"} className={`min-w-0 flex-1 text-xs ${message.kind === "error" ? "text-failure" : "text-text"}`}>
               {message.text}
@@ -539,8 +540,10 @@ function Studio({
       </div>
 
       {/* One panel at a time, fixed height, so nothing below the preview scrolls. */}
-      <div className="h-[152px] shrink-0 px-4 pt-2">
-        {slides && score && tab === "layout" && (
+      <div data-preview={slides ? "" : undefined} className={expanded
+        ? "absolute inset-x-0 bottom-0 mx-auto max-w-[520px] bg-gradient-to-t from-black via-black/80 to-transparent px-4 pt-5 pb-[max(12px,env(safe-area-inset-bottom))]"
+        : "h-[152px] shrink-0 px-4 pt-2"}>
+        {slides && score && (expanded || tab === "layout") && (
           <SlideControls key={String(full)} full={full} preview={preview} draw={drawFrame} audio={audio} setSfx={setSfx} />
         )}
         {tab === "layout" && !slides && (
@@ -579,7 +582,7 @@ function Studio({
           </ul>
         )}
 
-        {tab === "text" && preset === "clean" && (
+        {!expanded && tab === "text" && preset === "clean" && (
           <CleanTextControls
             position={textPosition}
             onPosition={setTextPosition}
@@ -592,7 +595,7 @@ function Studio({
           />
         )}
 
-        {tab === "pro" && (
+        {!expanded && tab === "pro" && (
           <div className="flex h-full flex-col justify-center gap-2">
             <ProRow
               label={t("Hide ABOT watermark")}
@@ -613,7 +616,7 @@ function Studio({
           </div>
         )}
 
-        {tab === "photo" && (
+        {!expanded && tab === "photo" && (
           <div className="flex h-full flex-col justify-center gap-1">
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4">
               {photoThumbs.length > 0 && (

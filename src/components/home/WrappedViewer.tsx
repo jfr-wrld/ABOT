@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useReducedMotionConfig } from "framer-motion";
-import { ChevronLeft, ChevronRight, Pause, Play, X } from "@/components/icons";
+import { ChevronLeft, ChevronRight, Pause, Play, VolumeOff, VolumeOn, X } from "@/components/icons";
 import { muscleLabel } from "@/components/exercise/MuscleTags";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { useT } from "@/i18n";
@@ -35,7 +35,7 @@ export function WrappedViewer({ card, sessions, byId, audio, onClose, onShare }:
   const [paused, setPaused] = useState(false);
   const [log, setLog] = useState(false);
   const [sound, setSound] = useState(true);
-  const [full, setFull] = useState(false);
+  const [full, setFull] = useState(true);
   const score = useWrappedScore(full);
   const { seconds, starts, order } = timeline(full);
   const total = order.length;
@@ -70,7 +70,9 @@ export function WrappedViewer({ card, sessions, byId, audio, onClose, onShare }:
     const ctx = canvas.current?.getContext("2d");
     if (!fonts || !ctx || !score) return;
     const ac = audio.current;
-    const clock = playing && sound && ac?.state === "running" ? ac : null;
+    // resume() may still be pending when fonts and music finish loading. Queue the
+    // score now so both the first frame and the music advance on the same clock.
+    const clock = playing && sound && ac && ac.state !== "closed" ? ac : null;
     const now = () => clock ? clock.currentTime : performance.now() / 1000;
     const start = now() - elapsed.current;
     const source = clock?.createBufferSource();
@@ -105,26 +107,31 @@ export function WrappedViewer({ card, sessions, byId, audio, onClose, onShare }:
   return (
     <dialog ref={dialog} aria-label={card.title} onClose={onClose}
       onCancel={e => { if (log) { e.preventDefault(); setLog(false); } }}
+      onPointerDownCapture={() => {
+        if (sound && audio.current?.state === "suspended") void audio.current.resume().catch(() => {});
+      }}
       onKeyDown={e => {
-        if (log) return;
+        if (log || e.target instanceof HTMLSelectElement) return;
         if (e.key === "ArrowRight" && !done) go(slide + 1);
         if (e.key === "ArrowLeft" && slide > 0) go(slide - 1);
       }}
-      className="force-dark m-0 h-dvh max-h-dvh w-full max-w-none bg-[#09090b] text-white backdrop:bg-black">
-      <div className="mx-auto flex h-full max-w-[520px] flex-col px-3 pt-[env(safe-area-inset-top)] pb-[calc(12px+env(safe-area-inset-bottom))]">
-        <header className="flex h-14 shrink-0 items-center justify-between gap-2">
-          <span aria-live="polite" className="pl-2 text-sm font-semibold">{intro ? t("Countdown") : t("Slide {n} of {total}", { n: current + 1, total: total })}</span>
-          <button type="button" className="ml-auto min-h-11 px-2 text-sm font-bold" aria-label={t("Music and effects")} aria-pressed={sound}
-            onClick={() => { if (!sound) void audio.current?.resume(); setSound(!sound); }}>
-            <span className={sound ? "text-accent" : "line-through opacity-60"}>♫ SFX</span>
+      className="force-dark m-0 h-dvh max-h-dvh w-full max-w-none bg-black p-0 text-white backdrop:bg-black">
+      <div className="relative flex h-full w-full flex-col">
+        <header className="absolute inset-x-0 top-0 z-10 flex items-center gap-1 bg-gradient-to-b from-black/85 to-transparent px-2 pt-[env(safe-area-inset-top)] pb-2">
+          <span aria-live="polite" className="mr-auto pl-2 text-xs font-semibold tabular-nums">
+            {intro ? t("Countdown") : t("Slide {n} of {total}", { n: current + 1, total })}
+          </span>
+          {!log && !done && <WrappedEdition full={full} select={value => { setFull(value); go(-1); }} />}
+          <button type="button" className={control} aria-label={t("Music and effects")} aria-pressed={sound}
+            onClick={() => { if (!sound) void audio.current?.resume().catch(() => {}); setSound(!sound); }}>
+            {sound ? <VolumeOn size={18} /> : <VolumeOff size={18} />}
           </button>
           <button type="button" className={control} aria-label={t("Close")} onClick={onClose}><X size={20} /></button>
         </header>
-        {!log && !done && <WrappedEdition full={full} select={value => { setFull(value); go(-1); }} />}
         <div className="relative flex min-h-0 flex-1 items-center justify-center">
           {(!fonts || !score) && <span role="status" className="absolute text-sm">{t("Loading ABOT")}</span>}
           <canvas ref={canvas} role="img" aria-label={intro ? t("Countdown") : title} width={STORY_WIDTH} height={STORY_HEIGHT}
-            className="h-full max-h-full max-w-full rounded-xl object-contain" />
+            className="h-full w-full object-contain" />
           {!log && (
             <div className="absolute inset-0 flex" aria-hidden="true">
               <button type="button" tabIndex={-1} className="w-1/4" disabled={slide <= 0} aria-label={t("Previous slide")} onClick={() => go(slide - 1)} />
@@ -134,7 +141,7 @@ export function WrappedViewer({ card, sessions, byId, audio, onClose, onShare }:
           )}
           {log && <TrainingLog card={card} byId={byId} sessions={sessions} title={title} index={category} />}
         </div>
-        <footer className="flex shrink-0 items-center justify-center gap-2 pt-3">
+        <footer className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-gradient-to-t from-black/90 to-transparent pt-4 pb-[max(8px,env(safe-area-inset-bottom))]">
           {log ? <button type="button" className={primary} onClick={() => setLog(false)}>{t("Back to story")}</button>
             : done ? <>
               <button type="button" className="min-h-11 px-3 text-sm font-semibold" onClick={() => go(-1)}>{t("Watch again")}</button>
@@ -171,7 +178,7 @@ function TrainingLog({ card, sessions, byId, title, index }: Year & { title: str
         index === 1 ? formatDuration(sessionDurationSec(s)) : index === 2 ? formatVolume(sessionVolume(s, byId), card.unit, t.locale)
           : t.n(countSets(s).completed, "{n} set", "{n} sets")]);
   return (
-    <section className="absolute inset-0 overflow-y-auto overscroll-contain rounded-xl bg-surface px-4">
+    <section className="absolute inset-x-0 top-[calc(48px+env(safe-area-inset-top))] bottom-[calc(60px+env(safe-area-inset-bottom))] mx-auto max-w-[520px] overflow-y-auto overscroll-contain rounded-xl bg-surface px-4">
       <header className="sticky top-0 bg-surface py-4">
         <p className="text-sm font-semibold text-accent">{card.title}</p>
         <h2 className="text-2xl font-bold">{title}</h2>
