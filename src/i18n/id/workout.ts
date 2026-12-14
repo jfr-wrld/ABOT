@@ -40,6 +40,8 @@ export const workout: Record<string, string> = {
   "Peak hour": "Jam favorit",
   Assistance: "Bantuan",
   "Balanced primary muscles": "Otot utama terlatih seimbang",
+  "Every rep": "Setiap rep",
+  "tells a story.": "punya cerita.",
   Countdown: "Hitung mundur",
   "Top training day": "Hari paling aktif",
   "Top muscle group": "Otot paling sering dilatih",

@@ -370,7 +370,15 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
   expect(slides.suggestedFilename()).toMatch(/-slideshow[.](mp4|webm)$/);
   await slides.saveAs(testInfo.outputPath(slides.suggestedFilename()));
   await dialog.getByRole("button", { name: "Full · 61s" }).click();
-  await expect(dialog.getByRole("slider", { name: "Slideshow" })).toHaveAttribute("max", "61");
+  const seek = dialog.getByRole("slider", { name: "Slideshow" });
+  await expect(seek).toHaveAttribute("max", "61");
+  // Check the chapter drawn after seeking, not just the time shown by the controls.
+  for (const [second, color] of [["16", "87,201,255"], ["22", "255,98,57"], ["37", "255,203,68"]]) {
+    await seek.fill(second);
+    await expect.poll(() => dialog.locator("canvas").first().evaluate((canvas: HTMLCanvasElement) =>
+      canvas.getContext("2d")!.getImageData(32, 320, 1, 1).data.slice(0, 3).join(",")
+    )).toBe(color);
+  }
   await dialog.getByRole("button", { name: "Make video" }).click();
   await expect(saveSlides).toBeEnabled({ timeout: 120_000 });
   const [full] = await Promise.all([page.waitForEvent("download"), saveSlides.click()]);
