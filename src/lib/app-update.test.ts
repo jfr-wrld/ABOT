@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AUTO_CHECK_MS, changelogLines, checkDue, checkForUpdate, compareBuild, parseRelease, putOff } from "./app-update";
+
+const request = vi.hoisted(() => vi.fn());
+vi.mock("@capacitor/core", () => ({ CapacitorHttp: { request } }));
 
 const release = {
   tag_name: "abot-130",
@@ -52,6 +55,29 @@ describe("app updates", () => {
     expect(await checkForUpdate(1, res(500, {}))).toEqual({ kind: "error" });
     expect((await checkForUpdate(120, res(200, [release]))).kind).toBe("available");
     expect(await checkForUpdate(1, (async () => { throw new Error("offline"); }) as unknown as typeof fetch)).toEqual({ kind: "error" });
+  });
+
+  it.each([403, 429])("uses the published tag when REST returns %i", async status => {
+    const url = "https://github.com/jfr-wrld/ABOT/releases/tag/abot-386";
+    request.mockResolvedValueOnce({ status: 200, url });
+    const result = await checkForUpdate(385, async () => new Response(null, { status }));
+    expect(request).toHaveBeenCalledWith(expect.objectContaining({
+      method: "HEAD", url: "https://github.com/jfr-wrld/ABOT/releases/latest",
+    }));
+    expect(result).toMatchObject({ kind: "available", release: {
+      build: 386, apkUrl: "https://github.com/jfr-wrld/ABOT/releases/download/abot-386/abot-1.0.386.apk",
+    } });
+  });
+
+  it("does not offer a downgrade if the API is unreachable", async () => {
+    request.mockResolvedValueOnce({ status: 200, url: "https://github.com/jfr-wrld/ABOT/releases/tag/abot-385" });
+    expect(await checkForUpdate(386, async () => { throw new Error("offline"); })).toEqual({ kind: "current", build: 386 });
+  });
+
+  it.each(["other/ABOT/releases/tag/abot-400", "jfr-wrld/ABOT/releases/tag/apk-400",
+    "jfr-wrld/ABOT/releases/tag/abot-400/other"])("rejects unexpected redirect %s", async path => {
+    request.mockResolvedValueOnce({ status: 200, url: "https://github.com/" + path });
+    expect(await checkForUpdate(385, async () => new Response(null, { status: 403 }))).toEqual({ kind: "error" });
   });
 
   it("finds the newest abot- release behind older apk- ones, in GitHub's order", async () => {

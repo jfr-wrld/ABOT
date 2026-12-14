@@ -66,16 +66,44 @@ export function compareBuild(releases: LatestRelease | LatestRelease[] | null, i
   return newer.length > 0 ? { kind: "available", release: newer[0]!, changes: newer } : { kind: "current", build: installedBuild };
 }
 
-export async function checkForUpdate(installedBuild: number, fetcher: typeof fetch = fetch): Promise<UpdateCheck> {
+// GitHub's release page redirects to the published tag independently of REST API quotas.
+// Native HTTP can read the final URL across origins. HEAD never downloads the APK.
+async function latestPublishedBuild(installedBuild: number): Promise<UpdateCheck> {
   try {
-    const res = await fetcher(`https://api.github.com/repos/${UPDATE_REPO}/releases?per_page=30`, { headers: { Accept: "application/vnd.github+json" } });
+    const { CapacitorHttp } = await import("@capacitor/core");
+    const base = `https://github.com/${UPDATE_REPO}/releases`;
+    const response = await CapacitorHttp.request({
+      url: `${base}/latest`, method: "HEAD", connectTimeout: 5000, readTimeout: 5000,
+    });
+    const prefix = `${base}/tag/abot-`;
+    if (response.status !== 200 || !response.url.startsWith(prefix)) return { kind: "error" };
+    const id = response.url.slice(prefix.length);
+    if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) return { kind: "error" };
+    const name = `abot-1.0.${id}.apk`;
+    const release = parseRelease({
+      tag_name: `abot-${id}`,
+      assets: [{ name, browser_download_url: `${base}/download/abot-${id}/${name}` }],
+    });
+    return compareBuild(release, installedBuild);
+  } catch {
+    return { kind: "error" };
+  }
+}
+
+export async function checkForUpdate(installedBuild: number, fetcher: typeof fetch = fetch): Promise<UpdateCheck> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetcher(`https://api.github.com/repos/${UPDATE_REPO}/releases?per_page=30`, { signal: controller.signal, headers: { Accept: "application/vnd.github+json" } });
     if (res.status === 404) return { kind: "none" };
-    if (!res.ok) return { kind: "error" };
+    if (!res.ok) return latestPublishedBuild(installedBuild);
     const body: unknown = await res.json();
     const list = (Array.isArray(body) ? body : [body]).map(parseRelease).filter((r): r is LatestRelease => r !== null);
     return compareBuild(list, installedBuild);
   } catch {
-    return { kind: "error" };
+    return latestPublishedBuild(installedBuild);
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
