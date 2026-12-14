@@ -9,12 +9,14 @@
  * encoder (open-source Chromium), VP9 in MP4. Without WebCodecs, MediaRecorder records the
  * canvas in real time (WebM, or MP4 where the browser records it). Otherwise there is no video.
  */
+import { SAMPLE_RATE } from "./wrapped-audio";
 import { ArrayBufferTarget, Muxer } from "mp4-muxer";
 
 export interface VideoJob {
   width: number;
   height: number;
   seconds: number;
+  audio?: Float32Array;
   fps: number;
   /** Draws the frame at `time` seconds onto the context. */
   draw: (ctx: CanvasRenderingContext2D, time: number) => void;
@@ -85,12 +87,57 @@ async function encodeFrames(
   config: VideoEncoderConfig,
   mux: "avc" | "vp9",
 ): Promise<MadeVideo> {
+  let audioCodec: "aac" | "opus" | undefined;
+  const audioOptions = { numberOfChannels: 1, sampleRate: SAMPLE_RATE, bitrate: 96000 };
+  if (job.audio) {
+    if (typeof AudioEncoder !== "undefined") {
+      for (const codec of ["mp4a.40.2", "opus"]) {
+        const support = await AudioEncoder.isConfigSupported({ ...audioOptions, codec }).catch(() => null);
+        if (support?.supported) {
+          audioCodec = codec === "opus" ? "opus" : "aac";
+          break;
+        }
+      }
+    }
+    if (!audioCodec) {
+      const type = recorderType();
+      if (type) return recordCanvas(job, canvas, ctx, type);
+      throw new Error("Audio encoding unavailable");
+    }
+  }
   const muxer = new Muxer({
+    audio: audioCodec ? { codec: audioCodec, numberOfChannels: 1, sampleRate: SAMPLE_RATE } : undefined,
+    firstTimestampBehavior: "offset",
     target: new ArrayBufferTarget(),
     video: { codec: mux, width: job.width, height: job.height, frameRate: job.fps },
     fastStart: "in-memory",
   });
   let failure: unknown = null;
+  if (audioCodec && job.audio) {
+    const audio = new AudioEncoder({
+      output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+      error: error => { failure = error; },
+    });
+    try {
+      audio.configure({ ...audioOptions, codec: audioCodec === "aac" ? "mp4a.40.2" : "opus" });
+      const block = audioCodec === "aac" ? 1024 : 960;
+      for (let i = 0; i < job.audio.length; i += block) {
+        aborted(job.signal);
+        const data = job.audio.slice(i, i + block);
+        const packet = new AudioData({
+          format: "f32", numberOfChannels: 1, sampleRate: SAMPLE_RATE, numberOfFrames: data.length,
+          timestamp: Math.round(i * 1e6 / SAMPLE_RATE), data,
+        });
+        audio.encode(packet);
+        packet.close();
+        if (audio.encodeQueueSize > 40) await yieldToPage();
+      }
+      await audio.flush();
+      if (failure) throw failure;
+    } finally {
+      if (audio.state !== "closed") audio.close();
+    }
+  }
   const encoder = new VideoEncoder({
     output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
     error: (e) => {
@@ -126,12 +173,23 @@ async function encodeFrames(
 /** Real-time fallback: plays the animation on the canvas while MediaRecorder records it. */
 async function recordCanvas(job: VideoJob, canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, type: string): Promise<MadeVideo> {
   const stream = canvas.captureStream(job.fps);
+  const ac = job.audio ? new AudioContext() : null;
+  const source = ac?.createBufferSource();
+  if (ac && source && job.audio) {
+    await ac.resume();
+    const dest = ac.createMediaStreamDestination();
+    source.buffer = ac.createBuffer(1, job.audio.length, SAMPLE_RATE);
+    source.buffer.getChannelData(0).set(job.audio);
+    source.connect(dest);
+    stream.addTrack(dest.stream.getAudioTracks()[0]);
+  }
   const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: BITRATE });
   const chunks: Blob[] = [];
   recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
   const done = new Promise<void>((resolve) => (recorder.onstop = () => resolve()));
   job.draw(ctx, 0);
   recorder.start(250);
+  source?.start();
   const start = performance.now();
   try {
     await new Promise<void>((resolve, reject) => {
@@ -147,6 +205,7 @@ async function recordCanvas(job: VideoJob, canvas: HTMLCanvasElement, ctx: Canva
     });
   } finally {
     recorder.stop();
+    void ac?.close();
     stream.getTracks().forEach((t) => t.stop());
   }
   await done;

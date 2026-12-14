@@ -18,6 +18,8 @@ import { canShareFiles, saveFile, shareFile, type SaveResult, type ShareResult }
 import { MARK_PATH } from "@/components/brand/mark-path";
 import { LIFT_SHAPES, type ObjectLayer, type ObjectTone } from "@/lib/story-objects";
 import { AXES, AXIS_MUSCLES, type Axis } from "@/lib/symmetry-analyzer";
+import { insightCard } from "./wrapped-copy";
+import { COUNT_IN, timeline, slideAt } from "./wrapped-audio";
 import { END_CARD_AT, STILL_TIME, backOut, beat, clamp01, countUp, easeInOut, easeOut, linear, stagger } from "@/lib/story-motion";
 
 /**
@@ -29,6 +31,7 @@ const TL = (key: string, params?: Record<string, string | number>) => tl(key, pa
 
 /** Every text the stories pass to tl/TL, for the translation coverage test (i18n/dynamic-keys). */
 export const STORY_KEYS = [
+  "Workout", "Training day", "Busiest month", "Workouts by month", "Most frequent exercise", "Training days", "Workouts", "Duration",
   "Front", "Back (side)", "Fewer sets", "No muscle sets logged", "{n} working sets", "Volume", "Time", "Sets",
   "Thermal matrix // muscle load", "Lift log", "Strength receipt", "... +{n} more set", "... +{n} more sets",
   "{n} new record", "{n} new records", "{n} sets on file", "Keep this slip.", "Next time, beat it.", "Trophy vault",
@@ -49,7 +52,21 @@ export const STORY_KEYS = [
 export const STORY_WIDTH = 1080;
 export const STORY_HEIGHT = 1920;
 
-export type StoryPresetId = "clean" | "headline" | "top-set" | "sidebar" | "lineup" | "grid" | "thermal-matrix" | "medal";
+export const WRAPPED_PRESETS = [
+  { id: "wrapped", name: "Wrapped", blurb: "Your year in training" },
+  { id: "photo-first", name: "Photo First", blurb: "Full photo with three stats at the bottom" },
+  { id: "folio", name: "Folio", blurb: "Monthly workouts on warm paper" },
+  { id: "orbit", name: "Orbit", blurb: "A ring of workouts from January to December" },
+  { id: "bloom", name: "Bloom", blurb: "One petal per month, longer for more workouts" },
+] as const;
+
+type WrappedId = (typeof WRAPPED_PRESETS)[number]["id"];
+
+export function isWrappedPreset(id: StoryPresetId): id is WrappedId {
+  return WRAPPED_PRESETS.some(p => p.id === id);
+}
+
+export type StoryPresetId = WrappedId | "clean" | "headline" | "top-set" | "sidebar" | "lineup" | "grid" | "thermal-matrix" | "medal";
 
 /**
  * The layouts, each its own look: typeface, palette, texture and the way it moves. Clean is always
@@ -316,6 +333,7 @@ function toGrayscale(source: HTMLCanvasElement): HTMLCanvasElement {
 
 export function storyFileName(data: StoryData, preset: StoryPresetId): string {
   const d = new Date(data.startedAt);
+  if (isWrappedPreset(preset)) return `abot-wrapped-${d.getFullYear()}${preset === "wrapped" ? "" : "-" + preset}.png`;
   const day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   return `abot-story-${day}-${preset}.png`;
 }
@@ -719,6 +737,11 @@ interface HandleSpot {
  */
 const HANDLE_SPOTS: Record<StoryPresetId, HandleSpot | null> = {
   // These draw the handle inside their own layout.
+  wrapped: null,
+  "photo-first": null,
+  folio: null,
+  orbit: null,
+  bloom: null,
   clean: null,
   headline: null,
   "top-set": null,
@@ -1683,7 +1706,614 @@ function clean(s: Scene) {
   ctx.restore();
 }
 
+function wrapped(s: Scene) {
+  const { ctx, data, time } = s;
+  const stats = data.wrapped;
+  if (!stats) return;
+  const locale = currentT().locale;
+  cinematic(s);
+  if (s.opts.photo) {
+    ctx.fillStyle = "rgba(0,0,0,.56)";
+    ctx.fillRect(0, 0, W, H);
+  }
+  premiumHeader(s, 72);
+  arrive(s, 0, () => {
+    text(s, "WRAPPED", 72, 410, { family: "display", size: 176, tracking: 1 });
+    text(s, String(new Date(data.startedAt).getFullYear()), 1008, 410, { family: "display", size: 108, align: "right", color: VOLT });
+  });
+  const total = String(countUp(data.workouts, beat(time, 0.2, 1.25)));
+  text(s, total, 68, 763, { family: "display", size: fitSize(s, total, 925, 344, 130, 400, "display"), color: VOLT });
+  const peak = Math.max(1, ...stats.months);
+  if (data.workouts < 1000 && stats.months.filter(n => n === peak).length === 1) {
+    const month = new Date(2020, stats.months.indexOf(peak), 1).toLocaleString(locale, { month: "long" });
+    arrive(s, 0.65, () => {
+      label(s, tl("Busiest month"), 1008, 652, { align: "right", tracking: 2 });
+      text(s, month, 1008, 760, { align: "right", family: "display", size: fitSize(s, month, 415, 90, 42, 400, "display") });
+    });
+  }
+  label(s, data.workouts === 1 ? tl("Workout") : tl("Workouts"), 76, 828, { size: 35, color: TEXT });
+  const metrics = [
+    [stats.days === 1 ? tl("Training day") : tl("Training days"), String(stats.days)],
+    [tl("Sets"), String(data.setsDone)],
+    [tl("Duration"), formatDuration(data.durationSec)],
+    [tl("Total volume"), bigVolume(data.volumeKg, s.unit, locale).join(" ")],
+  ];
+  metrics.forEach(([name, value], i) => arrive(s, 1 + i * 0.22, () => {
+    const x = 72 + (i % 2) * 480;
+    const y = 925 + Math.floor(i / 2) * 150;
+    label(s, name, x, y);
+    text(s, value, x, y + 82, { family: "display", size: fitSize(s, value, 445, 72, 32, 400, "display") });
+  }));
+  arrive(s, 2, () => label(s, tl("Workouts by month"), 72, 1250));
+  stats.months.forEach((n, i) => {
+    const x = 72 + i * 79;
+    const h = 155 * n / peak * beat(time, 2.1 + i * 0.09, 0.65);
+    ctx.fillStyle = n ? VOLT : SOFT;
+    ctx.fillRect(x, 1450 - h, 65, h || 2);
+    const month = new Date(2020, i, 1).toLocaleString(locale, { month: "short" });
+    text(s, month, x + 32, 1492, { align: "center", size: 25, color: SOFT });
+  });
+  const fav = stats.favorite;
+  if (fav) arrive(s, 3.55, () => {
+    label(s, tl("Most frequent exercise"), 72, 1590);
+    text(s, fav.name, 72, 1668, { family: "grotesk", weight: 700, size: fitSize(s, fav.name, 768, 62, 35, 700, "grotesk"), maxWidth: 768 });
+    text(s, `${fav.sessions}×`, 1008, 1668, { family: "display", size: 55, align: "right", color: VOLT });
+  });
+  if (data.handle) text(s, `@${data.handle}`, 72, 1750, { size: 34, color: SOFT });
+}
+
+function drawWrappedPlate(s: Scene, index: number) {
+  const { ctx, time } = s;
+  ctx.save();
+  ctx.translate(index % 2 ? 300 : 780, 730);
+  ctx.rotate((index % 2 ? -1 : 1) * (0.32 + 0.18 * beat(time, 0, 2.8)));
+  const steel = ctx.createLinearGradient(-560, -560, 500, 500);
+  steel.addColorStop(0, "#8a9095");
+  steel.addColorStop(0.44, "#22262b");
+  steel.addColorStop(0.8, "#4b5257");
+  steel.addColorStop(1, "#16181c");
+  const ring = (radius: number, width: number, color: string | CanvasGradient) => {
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  };
+  ring(352, 548, "#1c1f22");
+  ring(596, 66, steel);
+  ring(558, 10, OBSIDIAN);
+  ring(530, 5, VOLT);
+  ring(276, 25, steel);
+  ring(120, 88, steel);
+  ring(78, 6, "#c4c8cb");
+  for (const y of [-388, 388]) {
+    ctx.save();
+    ctx.translate(0, y);
+    if (y > 0) ctx.rotate(Math.PI);
+    text(s, String(new Date(s.data.startedAt).getFullYear()), 0, 0, {
+      size: 142, family: "display", color: "#60666a", align: "center", baseline: "middle",
+    });
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// The same frame functions drive live playback, scrubbing and offline video encoding.
+const chapterColors = ["#ccff00", "#60c9ff", "#ff9252", "#ff83aa", "#bf9aff", "#40efcd", "#ffce65", "#ccff00",
+  "#70eda1", "#ff675e", "#64afff", "#f5ad51", "#da9cff", "#ccff00"];
+
+function kinetic(s: Scene, id: number, delay: number, draw: () => void) {
+  const { ctx, time } = s;
+  const p = beat(time, delay, 0.62);
+  const d = 1 - p;
+  ctx.save();
+  ctx.globalAlpha *= Math.min(1, 3 * p);
+  ctx.translate(540, 1330);
+  switch (id) {
+    case 0: ctx.translate(-220*d, 0); break;
+    case 1: ctx.rotate(-0.32*d); break;
+    case 2: ctx.scale(1 + 0.42*d, 1 + 0.42*d); break;
+    case 3: ctx.translate(260*d, 0); break;
+    case 4: ctx.transform(1, 0, -0.7*d, 1, 0, 125*d); break;
+    case 5: ctx.scale(1-0.8*d, 1); break;
+    case 6: ctx.scale(1, 1-0.9*d); break;
+    case 8: ctx.translate(0, -175*d); break;
+    case 9: ctx.translate(0, 230*d); ctx.scale(1+0.2*d,1); break;
+    case 10: ctx.beginPath(); ctx.rect(-540,-1200,W*p,2200); ctx.clip(); break;
+    case 11: ctx.translate(-180*d,180*d); break;
+    case 12: ctx.scale(0.6+0.4*p,0.6+0.4*p); ctx.rotate(0.18*d); break;
+    case 13: ctx.translate(0, -330*d); ctx.scale(1,1+0.7*d); break;
+  }
+  ctx.translate(-540,-1330);
+  draw();
+  ctx.restore();
+}
+
+function chapterCut(ctx: Ctx, id: number, p: number) {
+  if (p <= 0) return;
+  ctx.save();
+  ctx.fillStyle = VOLT;
+  ctx.beginPath();
+  switch (id) {
+    case 0: ctx.transform(1,0,-0.28,1,0,0); ctx.rect(0,0,(W+H*0.28)*p,H); break;
+    case 1: ctx.moveTo(540,677); ctx.arc(540,677,1500,-Math.PI/2,2*Math.PI*p-Math.PI/2); break;
+    case 2:
+      ctx.rect(0,0,W*p/2,H);
+      ctx.rect(W*(1-p/2),0,W*p/2,H);
+      break;
+    case 9:
+      ctx.rect(0,0,W,H*p/2);
+      ctx.rect(0,H*(1-p/2),W,H*p/2);
+      break;
+    case 3: case 8:
+      for (let i=0;i<6;i++) {
+        const w = W*clamp01(p*1.5-i/10);
+        ctx.rect(id === 3 ? W-w : 0, i*320, w,321);
+      }
+      break;
+    case 4: for (let i=0;i<7;i++) ctx.rect(i*155,H,156,-H*clamp01(p*1.6-i/10)); break;
+    case 5: ctx.arc(540,800,1300*p,0,2*Math.PI); break;
+    case 6: ctx.translate(540,960); ctx.rotate(Math.PI/4); ctx.rect(-1100*p,-1100*p,2200*p,2200*p); break;
+    case 7: ctx.rect(0,0,W,H*p); break;
+    case 10: ctx.rect(W*(1-p),0,W*p,H); break;
+    case 11: ctx.transform(1,-0.5,0,1,0,0); ctx.rect(0,2500*(1-p),W,2500*p); break;
+    case 12: ctx.rect(0,960*(1-p),W,H*p); break;
+  }
+  ctx.fill();
+  ctx.restore();
+}
+
+function bookend(s: Scene, opening: boolean) {
+  const { ctx, data, time } = s;
+  const year = String(new Date(data.startedAt).getFullYear());
+  ctx.save();
+  ctx.fillStyle = OBSIDIAN;
+  ctx.fillRect(0,0,W,H);
+  if (opening) {
+    ctx.save();
+    ctx.translate(540,780);
+    ctx.rotate(time*0.43);
+    ctx.scale(1.3-time*0.05,1.3-time*0.05);
+    ctx.translate(-780,-730);
+    drawWrappedPlate(s,0);
+    ctx.restore();
+    ctx.fillStyle = withAlpha(OBSIDIAN, 0.52);
+    ctx.fillRect(0,0,W,H);
+    wordmark(s,76,258,68,VOLT,"#ffffff");
+    const p = beat(time,0,4.4,linear);
+    ctx.fillStyle = VOLT;
+    ctx.fillRect(76,1550,928*clamp01(time/COUNT_IN),12);
+    text(s,"WRAPPED",70+140*(1-p),1060,{ family:"display",size:242,maxWidth:940 });
+    year.split("").forEach((n,i) => arrive(s,1.46+i*0.73,() =>
+      text(s,n,76+i*227,1490,{family:"display",size:410,color:VOLT}),180));
+    if (time>5.86) arrive(s,5.86,() => label(s,currentT()("Year in review"),76,1660,{size:46}));
+  } else {
+    kinetic(s,13,0,() => text(s,"ABOT",540,1050,{family:"display",size:428,color:VOLT,align:"center"}));
+    arrive(s,0.45,() => label(s,"WRAPPED  /  "+year,540,1190,{size:56,align:"center",tracking:7}));
+  }
+  ctx.restore();
+}
+
+export function renderWrappedSlides(ctx: Ctx, data: StoryData, opts: StoryOptions, fonts: StoryFonts, seconds: number, full = false) {
+  if (!data.wrapped) return;
+  const { starts, order, seconds: duration } = timeline(full);
+  const position = slideAt(seconds, full);
+  const index = order[position] ?? -1;
+  const length = (starts[position+1] ?? duration) - (starts[position] ?? 0);
+  const time = seconds - (starts[position] ?? 0);
+  setStoryAccent(chapterColors[index] ?? opts.accent);
+  const s: Scene = { ctx, data, opts, fonts, time, unit: data.unit, onPhoto: !!opts.photo };
+  const t = currentT();
+  if (index < 0) {
+    if (full && seconds < COUNT_IN) {
+      bookend(s, true);
+      setStoryAccent(opts.accent);
+      return;
+    }
+    const vocal = seconds - (full ? COUNT_IN : 0);
+    // Vocal attacks measured from the trimmed score, in seconds.
+    const cues = [0, 0.76, 1.53, 1.9, 2.26, 2.64];
+    const cue = cues.filter(at => at <= vocal).length - 1;
+    const punch = beat(vocal, cues[cue], 0.16);
+    ctx.save();
+    ctx.fillStyle = cue === 5 ? VOLT : OBSIDIAN;
+    ctx.fillRect(0, 0, W, H);
+    s.onPhoto = false;
+    const color = cue === 5 ? ON_VOLT : VOLT;
+    label(s, data.title, W / 2, 410, { align: "center", color, size: 46 });
+    text(s, cue === 5 ? "GO" : String(cue + 1), W / 2, 952, {
+      family: "display", size: (cue === 5 ? 540 : 770) * (1.1 - punch * 0.1), align: "center", baseline: "middle", color,
+    });
+    for (let n = 0; n < cues.length; n++) {
+      ctx.fillStyle = withAlpha(color, n <= cue ? 1 : 0.2);
+      ctx.fillRect(184 + n * 122, 1520, 102, 14);
+    }
+    ctx.restore();
+    setStoryAccent(opts.accent);
+    return;
+  }
+  const extra = insightCard(data, index);
+  const { insights, favorites } = data.wrapped;
+  const { weekdays, records } = data.wrapped;
+  const maxDay = Math.max(...weekdays);
+  const day = weekdays.indexOf(maxDay);
+  const muscle = data.muscles[0];
+  const prCount = records.reduce((n, record) => n + record.count, 0);
+  const fav = data.wrapped.favorite;
+  const paper = index === 1 || index === 4 || index === 6 || index === 11;
+  const ink = paper ? "#10131d" : "#f7f7f2";
+  const surface = VOLT;
+  if (paper) VOLT = ink;
+  const [caption, value, detail] = extra ? [extra.title, extra.main, extra.detail] : [
+    [t("Workouts"), String(countUp(data.workouts, beat(time, 0.15, 1))), t.n(data.wrapped.days, "{n} training day", "{n} training days")],
+    [t("Duration"), formatDuration(data.durationSec), t.n(data.workouts, "{n} workout", "{n} workouts")],
+    [t("Total volume"), bigVolume(data.volumeKg, data.unit, t.locale).join(" "), full && data.volumeKg >= 1500 ? t("≈ {n} cars at 1,500 kg each", { n: Math.round(data.volumeKg / 1500) }) : t.n(data.setsDone, "{n} set", "{n} sets")],
+    fav ? [t("Most frequent exercise"), fav.name, t.n(fav.sessions, "{n} workout", "{n} workouts")]
+      : [t("Sets"), String(data.setsDone), t.n(data.workouts, "{n} workout", "{n} workouts")],
+    [t("Top training day"), new Date(2023, 0, 1 + day).toLocaleString(t.locale, { weekday: "long" }), t.n(maxDay, "{n} workout", "{n} workouts") + (full ? " · " + t("Peak hour") + " " + pad(insights.hour) + ":00" : "")],
+    [t("Top muscle group"), muscle ? t(MUSCLE_GROUP_LABELS[muscle.muscle]) : "—", muscle ? t.n(muscle.sets, "{n} set", "{n} sets") : t("No muscle data")],
+    [t("Personal records"), String(prCount), prCount ? t("Record sessions") + " · " + records.length : t("No new records this year")],
+  ][index] ?? [];
+  ctx.save();
+  ctx.fillStyle = OBSIDIAN;
+  ctx.fillRect(0, 0, W, H);
+  if (index === 13) bookend(s, false);
+  else if (index === 7) {
+    if (opts.photo) photoFirst(s);
+    else wrapped({ ...s, time: time * 2.6 });
+  } else {
+    s.onPhoto = false;
+    const x = 74;
+    const travel = clamp01(time / length);
+    const chart = index === 1 || index === 2 || index >= 4;
+    if (chart) {
+      ctx.fillStyle = paper ? surface : withAlpha(VOLT, index === 12 ? 0.49 : 0.24);
+      ctx.fillRect(0, 0, W, H);
+    } else if (opts.photo) {
+      const scale = 1 + 0.07 * (index % 2 ? 1 - travel : travel);
+      const layer = opts.photo.layer(true);
+      const left = W * (1 - scale) / 2;
+      const top = H * (1 - scale) / 2;
+      ctx.drawImage(layer, left, top, W * scale, H * scale);
+      if (!opts.grayscale) {
+        ctx.globalAlpha = 0.22;
+        ctx.drawImage(opts.photo.layer(false), left, top, W * scale, H * scale);
+        ctx.globalAlpha = 1;
+      }
+    } else {
+      drawWrappedPlate(s, index);
+    }
+    const shade = ctx.createLinearGradient(0, 0, 0, H);
+    shade.addColorStop(0, withAlpha(OBSIDIAN, 0.88));
+    shade.addColorStop(0.29, withAlpha(OBSIDIAN, 0.02));
+    shade.addColorStop(0.45, withAlpha(OBSIDIAN, 0.15 * opts.overlay));
+    shade.addColorStop(0.64, withAlpha(OBSIDIAN, 0.6 + opts.overlay * 0.35));
+    shade.addColorStop(0.84, OBSIDIAN);
+    ctx.fillStyle = shade;
+    if (!paper) ctx.fillRect(0, 0, W, H);
+    wordmark(s, x, 242, 52, VOLT, ink);
+    label(s, data.title.replace(/^ABOT /, ""), W - x, 255, { size: 34, color: ink, align: "right" });
+
+    const progress = beat(time, 0, 1.15);
+    if (extra) {
+      const points = extra.points;
+      if (points?.length) {
+        const low = Math.min(...points), high = Math.max(...points);
+        const step = 912 / points.length;
+        ctx.fillStyle = VOLT;
+        if (index === 8 || !insights.improvement && index === 11) {
+          points.forEach((v,i) => ctx.fillRect(84+i*step,850,step-9,-Math.max(6,410*v/Math.max(1,high)*beat(time,i*0.055,0.4))));
+        } else {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(60,320,960*beat(time,0,1.45),600);
+          ctx.clip();
+          ctx.strokeStyle = VOLT;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          points.forEach((v,i) => ctx.lineTo(86+i*908/(points.length-1),810-360*(v-low)/Math.max(0.001,high-low)));
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else if (index === 12) {
+        ctx.save();
+        ctx.translate(540,650);
+        ctx.rotate(time*0.15);
+        for (let i=0;i<24;i++) {
+          ctx.rotate(Math.PI/12);
+          ctx.fillStyle = VOLT;
+          ctx.fillRect(-12,100,24,beat(time,i*0.035,0.5)*(i%3 ? 100 : 180));
+        }
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.translate(0,-70);
+        ctx.globalAlpha = 0.35;
+        drawWrappedPlate(s,index);
+        ctx.restore();
+      }
+      kinetic(s,index,0.28,() => text(s,extra.sub,x,1010,{color:ink,size:fitSize(s,extra.sub,932,60,30,700,"grotesk"),weight:700,family:"grotesk",maxWidth:932}));
+    } else if (index === 1) {
+      // Sweep a stopwatch around the actual logged time.
+      ctx.save();
+      ctx.translate(540, 677);
+      for (let i = 0; i < 60; i++) {
+        ctx.fillStyle = i < 60 * progress ? VOLT : withAlpha(ink,0.28);
+        ctx.fillRect(-4, -310, 8, i % 5 ? 22 : 53);
+        ctx.rotate(Math.PI / 30);
+      }
+      ctx.rotate(2 * Math.PI * progress);
+      ctx.fillStyle = ink;
+      ctx.fillRect(-6, -235, 12, 262);
+      ctx.restore();
+    } else if (index === 2) {
+      const steel = ctx.createLinearGradient(0, 635, 0, 725);
+      steel.addColorStop(0, "#50555b");
+      steel.addColorStop(0.36, ink);
+      steel.addColorStop(1, "#272a30");
+      ctx.fillStyle = steel;
+      ctx.fillRect(0, 635, W, 90);
+      for (const side of [-1, 1]) {
+        for (let n = 0; n < 4; n++) {
+          const h = 568 - 80 * n;
+          const gap = 522 * (1 - beat(time, n * 0.17, 0.4));
+          const cx = W / 2 + side * (202 + n * 79 + gap);
+          ctx.fillStyle = n === 0 ? VOLT : ["", "#888e91", "#565d62", "#363d42"][n];
+          ctx.beginPath();
+          ctx.roundRect(cx - 35, 680 - h / 2, 70, h, 12);
+          ctx.fill();
+        }
+      }
+    } else if (index === 3) {
+      if (full && favorites.length) {
+        ctx.fillStyle = withAlpha(OBSIDIAN,0.8);
+        ctx.fillRect(52,363,976,55+116*favorites.length);
+        favorites.forEach((item,i) => kinetic(s,index,0.13*i,() => {
+          const y = 470+i*116;
+          text(s,pad(i+1),80,y,{size:58,family:"display",color:VOLT});
+          text(s,item.name,177,y,{size:47,maxWidth:670,weight:700});
+          text(s,String(item.sessions),992,y,{size:58,family:"display",align:"right"});
+        }));
+      } else text(s, "#1", 75, 600, { size: 250, family: "display", color: VOLT });
+    } else if (index === 4) {
+      weekdays.forEach((n, i) => {
+        const cx = 138 + 134 * i;
+        const h = 395 * n / Math.max(1, maxDay) * beat(time, i * 0.08, 0.55);
+        ctx.fillStyle = n === maxDay ? VOLT : withAlpha(ink,0.32);
+        ctx.fillRect(cx - 46, 860, 92, -Math.max(5, h));
+        text(s, String(n), cx, 830 - h, { size: 44, color: ink, weight: 700, align: "center" });
+        text(s, new Date(2023, 0, i + 1).toLocaleString(t.locale, { weekday: "short" }), cx, 928, { size: 34, color: ink, align: "center" });
+      });
+    } else if (index === 5) {
+      ctx.save();
+      ctx.globalAlpha = progress;
+      drawBody(ctx, 175, 332, 730, regionHeat(data).heat);
+      ctx.restore();
+    } else if (index === 6) {
+      const gold = ink;
+      ctx.save();
+      ctx.translate(540, 678);
+      ctx.scale(0.8 + progress * 0.2, 0.8 + progress * 0.2);
+      for (let i = 0; i < 48; i++) {
+        ctx.fillStyle = gold;
+        ctx.fillRect(-4, -289, 8, i % 2 ? 34 : 60);
+        ctx.rotate(Math.PI / 24);
+      }
+      text(s, "PR", 0, 0, { size: 244, family: "display", baseline: "middle", align: "center", color: gold });
+      ctx.restore();
+    }
+    const name = index === 3 && fav ? value.match(/^(.+?)\s+\(([^()]+)\)$/) : null;
+    const main = (name?.[1] ?? value).toLocaleUpperCase(t.locale);
+    const secondary = name ? name[2] + "  /  " + detail : detail;
+    const size = fitSize(s, main, 930, extra ? 235 : chart ? 288 : 344, 58, 400, "display");
+    const bottom = 1470;
+    arrive(s, 0.04, () => {
+      const y = bottom - size - 48;
+      ctx.save();
+      ctx.translate(x + 10, y - 34);
+      ctx.transform(1, 0, -0.28, 1, 0, 0);
+      ctx.fillStyle = VOLT;
+      ctx.fillRect(0, 0, 14, 36);
+      ctx.fillRect(22, 0, 14, 36);
+      ctx.restore();
+      label(s, caption, x + 66, y, { size: 40, weight: 700, color: VOLT, tracking: 3, maxWidth: 865 });
+    });
+    kinetic(s, index, 0.12, () => {
+      text(s, main, x, bottom, { size, family: "display", color: ink, maxWidth: 932 });
+    });
+    arrive(s, 0.42, () => {
+      hline(ctx, x, W - x, 1540, withAlpha(ink, 0.35));
+      text(s, secondary, x, 1630, { size: fitSize(s,secondary,790,54,31,500,"grotesk"), family: "grotesk", color: ink, weight: 500, maxWidth: 790 });
+      text(s, pad(position + 1), W - x, 1630, { family: "display", size: 62, color: VOLT, align: "right" });
+    });
+  }
+  drawFounderBadge(s);
+  for (let i = 0; i < order.length; i++) {
+    const width = (W - 144) / order.length;
+    const x = 72 + i * width;
+    ctx.fillStyle = withAlpha(ink, 0.28);
+    ctx.fillRect(x, 100, width - 10, 8);
+    ctx.fillStyle = VOLT;
+    ctx.fillRect(x, 100, (width - 10) * clamp01(position + time / length - i), 8);
+  }
+  if (position < order.length - 1) chapterCut(ctx, index, beat(time, length - 0.32, 0.32, easeInOut));
+  ctx.restore();
+  setStoryAccent(opts.accent);
+}
+
+function photoFirst(s: Scene) {
+  const { ctx, opts, data } = s;
+  if (opts.photo) {
+    ctx.drawImage(opts.photo.layer(opts.grayscale), 0, 0, W, H);
+    // Keep the subject untouched. Only shade the lower third behind the caption.
+    const shade = ctx.createLinearGradient(0, H * 0.67, 0, H);
+    shade.addColorStop(0, "transparent");
+    shade.addColorStop(0.32, withAlpha("#000000", opts.overlay));
+    shade.addColorStop(1, withAlpha("#000000", Math.min(1, opts.overlay * 1.65)));
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, H * 0.67, W, H * 0.33);
+  } else {
+    cinematic(s);
+  }
+
+  arrive(s, 0, () => {
+    const width = wordmark(s, 72, 1495, 42, VOLT);
+    text(s, "Wrapped " + new Date(data.startedAt).getFullYear(), width ? 96 + width : 72, 1495, {
+      size: 38, family: "grotesk", weight: 500, baseline: "middle",
+    });
+    if (data.handle) text(s, "@" + data.handle, 1008, 1495, {
+      size: 32, align: "right", baseline: "middle", maxWidth: 425,
+    });
+    hline(ctx, 72, 1008, 1543, "rgba(255,255,255,.5)");
+  });
+  const columns = [
+    [data.workouts === 1 ? tl("Workout") : tl("Workouts"), String(data.workouts)],
+    [tl("Duration"), formatDuration(data.durationSec)],
+    [tl("Total volume"), bigVolume(data.volumeKg, s.unit, currentT().locale).join(" ")],
+  ];
+  const positions = [72, 323, 650];
+  const widths = [230, 305, 358];
+  const size = Math.min(...columns.map(([, value], i) => fitSize(s, value, widths[i], 66, 32, 600, "grotesk")));
+  columns.forEach(([name, value], i) => arrive(s, 0.35 + i * 0.2, () => {
+    text(s, value, positions[i], 1627, { size, family: "grotesk", weight: 600, maxWidth: widths[i] });
+    label(s, name, positions[i], 1680, { size: 26, tracking: 2, color: TEXT });
+  }));
+}
+
+function yearPoster(scene: Scene) {
+  const s = { ...scene, onPhoto: false };
+  const { ctx, data, time, opts } = s;
+  const stats = data.wrapped;
+  if (!stats) return;
+  const folio = opts.preset === "folio";
+  const orbit = opts.preset === "orbit";
+  const [paper, ink, accent] = folio ? ["#f6f0e5", "#322923", "#a84323"]
+    : orbit ? ["#071d21", "#edf9f2", "#7de9c4"] : ["#eee6fa", "#341d46", "#7134aa"];
+  const secondary = withAlpha(ink, 0.74);
+  const line = withAlpha(ink, 0.24);
+  const face = orbit ? "grotesk" : "serif";
+  const locale = currentT().locale;
+  const year = String(new Date(data.startedAt).getFullYear());
+  const total = String(countUp(data.workouts, beat(time, 0.15, 1.45)));
+  const unit = data.workouts === 1 ? tl("Workout") : tl("Workouts");
+  const peak = Math.max(1, ...stats.months);
+  const title = (value: string, x: number, y: number, width: number, max: number, align: CanvasTextAlign = "left", color = ink) =>
+    text(s, value, x, y, { family: face, size: fitSize(s, value, width, max, 32, 500, face), weight: 500, maxWidth: width, align, color });
+  const note = (value: string, x: number, y: number, align: CanvasTextAlign = "left") =>
+    label(s, value, x, y, { color: secondary, size: 26, tracking: 3, align });
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, W, H);
+  if (opts.photo) {
+    ctx.save();
+    ctx.globalAlpha = 0.25 - opts.overlay * 0.18;
+    ctx.drawImage(opts.photo.layer(opts.grayscale), 0, 0, W, H);
+    ctx.restore();
+  }
+  wordmark(s, 80, 180, 42, accent, ink);
+  if (folio) {
+    hline(ctx, 80, 1000, 237, ink);
+    arrive(s, 0, () => {
+      title("Wrapped", 76, 407, 680, 146);
+      title(year, 1000, 405, 245, 86, "right", accent);
+    });
+    title(total, 64, 756, 900, 350, "left", accent);
+    note(unit, 84, 832);
+    note(tl("Workouts by month"), 1000, 832, "right");
+    const points = stats.months.map((n, i) => ({
+      x: 100 + 80 * i,
+      y: 1120 - 210 * n / peak * beat(time, 1 + i * 0.09, 0.8),
+    }));
+    ctx.beginPath();
+    ctx.moveTo(100, points[0].y);
+    points.slice(1).forEach(({ x, y }, i) => ctx.bezierCurveTo(x - 40, points[i].y, x - 40, y, x, y));
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.lineTo(980, 1135);
+    ctx.lineTo(100, 1135);
+    const shade = ctx.createLinearGradient(0, 900, 0, 1135);
+    shade.addColorStop(0, withAlpha(accent, 0.26));
+    shade.addColorStop(1, withAlpha(accent, 0));
+    ctx.fillStyle = shade;
+    ctx.fill();
+    points.forEach(({ x, y }, i) => {
+      ctx.beginPath();
+      ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+      text(s, pad(i + 1), x, 1180, { size: 26, color: secondary, align: "center" });
+      arrive(s, 2.4, () => text(s, String(stats.months[i]), x, y - 23, { size: 28, color: ink, align: "center" }));
+    });
+  } else {
+    title("Wrapped " + year, 540, 330, 900, orbit ? 82 : 96, "center");
+    const cx = 540, cy = 774;
+    stats.months.forEach((n, i) => {
+      const angle = i * Math.PI / 6;
+      const p = beat(time, 0.25 + i * 0.12, 1);
+      const length = n / peak * p;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      if (orbit) {
+        for (let tick = -5; tick <= 5; tick++) {
+          ctx.save();
+          ctx.rotate(tick * Math.PI / 75);
+          ctx.fillStyle = line;
+          ctx.fillRect(-3, -347, 6, 139);
+          ctx.fillStyle = accent;
+          ctx.fillRect(-3, -208, 6, -139 * length);
+          ctx.restore();
+        }
+      } else {
+        const radius = 165 + 184 * length;
+        ctx.beginPath();
+        ctx.moveTo(0, -156);
+        ctx.bezierCurveTo(-46, -175, -100, -radius, 0, -radius);
+        ctx.bezierCurveTo(100, -radius, 46, -175, 0, -156);
+        ctx.fillStyle = withAlpha(accent, 0.16 + 0.8 * length);
+        ctx.fill();
+      }
+      ctx.restore();
+      const month = new Date(2020, i, 1).toLocaleString(locale, { month: "short" });
+      text(s, month, cx + 390 * Math.sin(angle), cy - 390 * Math.cos(angle), {
+        size: 26, color: n === peak ? accent : secondary, align: "center", baseline: "middle", weight: 600,
+      });
+    });
+    title(total, cx, cy + 20, orbit ? 345 : 264, orbit ? 164 : 135, "center");
+    note(unit, cx, cy + 79, "center");
+  }
+
+  const metrics = [
+    [stats.days === 1 ? tl("Training day") : tl("Training days"), String(stats.days)],
+    [tl("Sets"), String(data.setsDone)],
+    [tl("Duration"), formatDuration(data.durationSec)],
+    [tl("Total volume"), bigVolume(data.volumeKg, s.unit, locale).join(" ")],
+  ];
+  metrics.forEach(([name, value], i) => arrive(s, 2.6 + i * 0.15, () => {
+    const x = 80 + 476 * (i % 2);
+    const y = 1240 + 153 * Math.floor(i / 2);
+    hline(ctx, x, x + 444, y, line);
+    note(name, x, y + 46);
+    title(value, x, y + 121, 440, 66);
+  }));
+  const fav = stats.favorite;
+  if (fav) arrive(s, 3.5, () => {
+    hline(ctx, 80, 1000, 1546, line);
+    note(tl("Most frequent exercise"), 80, 1596);
+    title(fav.name, 80, 1675, 726, 58);
+    title(fav.sessions + "×", 1000, 1675, 180, 58, "right", accent);
+  });
+  hline(ctx, 80, 1000, 1730, ink);
+  if (data.handle) text(s, "@" + data.handle, 80, 1790, { color: ink, size: 32, maxWidth: 480 });
+  note(dateLabel(data), 1000, 1790, "right");
+}
+
 const PAINTERS: Record<StoryPresetId, (s: Scene) => void> = {
+  wrapped,
+  "photo-first": photoFirst,
+  folio: yearPoster,
+  orbit: yearPoster,
+  bloom: yearPoster,
   clean,
   headline,
   "top-set": topSet,

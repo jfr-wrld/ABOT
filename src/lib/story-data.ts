@@ -1,3 +1,4 @@
+import { wrappedInsights } from "./wrapped-insights";
 import {
   EQUIPMENT_LABELS,
   type Exercise,
@@ -9,6 +10,7 @@ import {
   type WorkoutSession,
 } from "@/types/workout";
 import {
+  beatenCounts,
   buildPRTable,
   countSets,
   exerciseHistory,
@@ -54,6 +56,7 @@ export interface StoryTrendPoint {
 }
 
 export interface StoryData {
+  wrapped?: { insights: ReturnType<typeof wrappedInsights>; favorites: { name: string; sessions: number }[]; weekdays: number[]; records: { id: string; date: number; count: number }[]; months: number[]; days: number; favorite?: { name: string; sessions: number } };
   /** One workout, or every workout in a date range (the Progress page). */
   kind: "session" | "period";
   /** Workout id, or a stable id for the range (drives the receipt ticket and barcode). */
@@ -311,5 +314,41 @@ export function buildPeriodStoryData(
     muscles,
     equipment: [...equipmentCount.entries()].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count),
     trend,
+  };
+}
+
+export function wrappedFrequency(logged: WorkoutSession[], byId: Record<string, Exercise>) {
+  const frequency = new Map<string, number>();
+  for (const session of logged) {
+    const lifts = new Set(session.exercises.filter(ex => ex.sets.some(set => set.completed && set.type !== "warmup")).map(ex => ex.exerciseId));
+    for (const id of lifts) {
+      if (byId[id]) frequency.set(id, (frequency.get(id) ?? 0) + 1);
+    }
+  }
+  return frequency;
+}
+
+export function buildWrapped(sessions: WorkoutSession[], year: number, now: number, byId: Record<string, Exercise>, unit: WeightUnit, firstDay: 0 | 1 = 1): StoryData {
+  const from = new Date(year, 0, 1).getTime();
+  const to = Math.min(now, new Date(year + 1, 0, 1).getTime() - 1);
+  const logged = sessions.filter(s => s.status === "completed" && s.startedAt >= from && s.startedAt <= to);
+  const months = Array<number>(12).fill(0);
+  const days = new Set<string>();
+  const weekdays = Array<number>(7).fill(0);
+  const counts = beatenCounts(sessions, byId);
+  const records = logged.filter(s => counts[s.id] > 0)
+    .map(s => ({ id: s.id, date: s.startedAt, count: counts[s.id] }))
+    .sort((a, b) => b.date - a.date);
+  for (const session of logged) {
+    const date = new Date(session.startedAt);
+    months[date.getMonth()]++;
+    weekdays[date.getDay()]++;
+    days.add(date.toDateString());
+  }
+  const frequency = wrappedFrequency(logged, byId);
+  const favorites = [...frequency].sort(([a, n], [b, m]) => m - n || a.localeCompare(b)).slice(0, 5).map(([id, sessions]) => ({ name: byId[id].name, sessions }));
+  return {
+    ...buildPeriodStoryData(logged, from, to, byId, unit, `ABOT Wrapped ${year}`),
+    wrapped: { months, weekdays, records, days: days.size, favorite: favorites[0], favorites, insights: wrappedInsights(logged, byId, firstDay) },
   };
 }

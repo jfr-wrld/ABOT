@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Select } from "@/components/ui/Select";
+import { useState, type ReactNode } from "react";
 import { m as motion, type Variants } from "framer-motion";
 import { CalendarDays, ChevronRight, Flame, Hammer, TrendingUp } from "@/components/icons";
 import { PHASE_ICON } from "@/components/phase/PhaseCommandCard";
@@ -21,7 +22,7 @@ import { RANGES, useProgressRange } from "@/store/useProgressRange";
 import { startOfDay, startOfWeek } from "@/lib/analytics";
 import { muscleSplit } from "@/lib/calc";
 import { relativeDay } from "@/lib/home";
-import { buildPeriodStoryData } from "@/lib/story-data";
+import { buildPeriodStoryData, buildWrapped } from "@/lib/story-data";
 import { useT } from "@/i18n";
 import { EmptyArt } from "@/components/ui/EmptyArt";
 
@@ -59,7 +60,9 @@ export function ProgressPanel() {
   const last = d.completed.reduce<number | null>((m, s) => (m === null || s.startedAt > m ? s.startedAt : m), null);
   const trainedWeeks = d.buckets.filter((b) => b.workouts > 0).length;
 
-  // Drawn on the story card, which stays English by design.
+  const [selected, setSelected] = useState<number>();
+  const years = [...new Set(d.completed.filter(s => s.startedAt <= d.now).map(s => new Date(s.startedAt).getFullYear()))].sort((a, b) => b - a);
+  const year = selected && years.includes(selected) ? selected : years[0];
   const shareTitle = `Last ${d.weeks} weeks`;
 
   return (
@@ -100,6 +103,19 @@ export function ProgressPanel() {
         <ProgressHero weeks={d.weeks} totals={d.totals} change={d.change} buckets={d.buckets} unit={d.unit} />
       </motion.div>
         </>
+      )}
+
+      {year && (
+        <section className="panel p-4" aria-label="ABOT Wrapped">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xl font-bold">ABOT <span className="text-accent">Wrapped</span></h2>
+            {years.length > 1 ? (
+              <Select aria-label={t("Wrapped year")} value={year} options={years.map(value => ({ value, label: String(value) }))} onChange={setSelected} className="max-w-28" />
+            ) : <span className="num text-xl font-bold">{year}</span>}
+          </div>
+          <p className="my-3 text-sm text-text-muted">{t("Your training year in a photo or video. Preview before sharing.")}</p>
+          <StoryShareButton key={year} className="w-full" label={t("View Wrapped")} makeData={() => buildWrapped(d.completed, year, d.now, d.byId, d.unit, d.firstDay)} />
+        </section>
       )}
 
       <motion.nav custom={2} variants={section} initial={play ? "hidden" : false} animate="show" aria-label={t("Progress details")} className="flex flex-col gap-2">

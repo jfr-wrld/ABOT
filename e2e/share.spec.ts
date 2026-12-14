@@ -1,3 +1,4 @@
+import { finishedSession, seedDb } from "./seed-db";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { addExercise, expectNoHorizontalOverflow, freshStart, logSet, startEmptyWorkout, reachSummary, waitForSavedSetting } from "./helpers";
@@ -277,4 +278,164 @@ test("Video makes the card in motion as a short MP4, saved and shared from the s
   // A different layout drops the video: it shows another card.
   await dialog.getByRole("button", { name: "Thermal Matrix", exact: true }).click();
   await expect(dialog.getByRole("button", { name: "Make video" })).toBeVisible();
+});
+
+test("Wrapped opens from Profile and exports the selected year as photo and video", async ({ page }, testInfo) => {
+  test.setTimeout(210_000);
+  await page.goto("/profile");
+  await expect(page.getByRole("heading", { name: "Progress", exact: true }).or(page.getByText("Nothing to chart yet.", { exact: false })).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /View Wrapped/ })).toHaveCount(0);
+  const year = new Date().getFullYear() - 1;
+  const sessions = [9, 12, 8, 11, 15, 10, 13, 9, 14, 18, 12, 10].flatMap((count, month) =>
+    Array.from({ length: count }, (_, day) => finishedSession({
+      "bench-press-barbell": [[60 + month, 8], [65 + month, 6], [70 + month, 5]],
+      "squat-barbell": [[90, 8], [95, 6], [100 + month, 5]],
+    }, { now: new Date(year, month, day + 1, 12).getTime(), daysAgo: 0 })),
+  );
+  sessions.push(finishedSession({}, { now: new Date(year - 1, 5, 1).getTime() }));
+  await seedDb(page, { sessions });
+  await page.goto("/profile");
+  const select = page.getByRole("combobox", { name: "Wrapped year" });
+  await select.click();
+  await page.getByRole("option", { name: String(year - 1) }).click();
+  await expect(select).toContainText(String(year - 1));
+  await select.click();
+  await page.getByRole("option", { name: String(year) }).click();
+  await page.getByRole("button", { name: /View Wrapped/ }).click();
+  const dialog = page.getByRole("dialog", { name: "Share to Instagram Story" });
+  await expect(dialog.getByRole("img", { name: new RegExp("Wrapped story card.*" + year) })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  for (const layout of ["Wrapped", "Folio", "Orbit", "Bloom"]) {
+    await dialog.getByRole("button", { name: layout, exact: true }).click();
+    await expect(dialog.getByRole("img", { name: new RegExp(layout + " story card") })).toBeVisible();
+    const base = `abot-wrapped-${year}` + (layout === "Wrapped" ? "" : "-" + layout.toLowerCase());
+    const [photo] = await Promise.all([
+      page.waitForEvent("download"),
+      dialog.getByRole("button", { name: "Download High-Res PNG" }).click(),
+    ]);
+    expect(photo.suggestedFilename()).toBe(base + ".png");
+    await photo.saveAs(testInfo.outputPath(layout + ".png"));
+  }
+  await dialog.getByRole("button", { name: "Slideshow", exact: true }).click();
+  await expect(dialog.getByRole("button", { name: "Play slideshow" })).toBeEnabled();
+  await dialog.getByRole("img").first().screenshot({ path: testInfo.outputPath("plate.png") });
+  await dialog.getByRole("radio", { name: "Image" }).click();
+  await dialog.getByRole("button", { name: "Photo First" }).click();
+  await dialog.getByRole("tab", { name: /^Photo/ }).click();
+  const [picker] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    dialog.getByRole("button", { name: "Gallery", exact: true }).click(),
+  ]);
+  await picker.setFiles(path.join(__dirname, "../public/thumbs/deadlift-barbell.webp"));
+  const slider = dialog.getByLabel("Darken photo");
+  await expect(slider).toBeVisible();
+  const preview = dialog.getByRole("img", { name: /141 workouts/ });
+  const sample = () => preview.evaluate((canvas: HTMLCanvasElement) => {
+    const ctx = canvas.getContext("2d")!;
+    return [650, 1800].map(y => Array.from(ctx.getImageData(540, y, 1, 1).data));
+  });
+  await slider.fill("0");
+  const download = dialog.getByRole("button", { name: "Download High-Res PNG" });
+  await expect(download).toBeEnabled();
+  const original = await sample();
+  await slider.fill("0.55");
+  await expect(download).toBeEnabled();
+  const shaded = await sample();
+  expect(shaded[0]).toEqual(original[0]);
+  expect(shaded[1]).not.toEqual(original[1]);
+  const [photo] = await Promise.all([page.waitForEvent("download"), download.click()]);
+  expect(photo.suggestedFilename()).toBe(`abot-wrapped-${year}-photo-first.png`);
+  await photo.saveAs(testInfo.outputPath("Photo-First.png"));
+  await dialog.getByRole("tab", { name: /^Layout/ }).click();
+  await dialog.getByRole("radio", { name: "Video" }).click();
+  for (const layout of ["Photo First", "Bloom", "Orbit", "Folio"]) {
+    await dialog.getByRole("button", { name: layout, exact: true }).click();
+    await dialog.getByRole("button", { name: "Make video" }).click();
+    const save = dialog.getByRole("button", { name: "Save video" }).first();
+    await expect(save).toBeEnabled({ timeout: 90_000 });
+    const [video] = await Promise.all([page.waitForEvent("download"), save.click()]);
+    expect(video.suggestedFilename()).toMatch(new RegExp(`^abot-wrapped-${year}-${layout.toLowerCase().replace(" ", "-")}[.](mp4|webm)$`));
+    await video.saveAs(testInfo.outputPath(video.suggestedFilename()));
+  }
+  await dialog.getByRole("button", { name: "Slideshow", exact: true }).click();
+  await expect(dialog.getByRole("checkbox", { name: "Music and effects" })).toBeChecked();
+  await dialog.getByRole("button", { name: "Play slideshow" }).click();
+  await expect(dialog.getByText(/Slide 2 of 8/)).toBeVisible();
+  await dialog.getByRole("button", { name: "Pause slideshow" }).click();
+  await expectNoHorizontalOverflow(page);
+  await dialog.getByRole("button", { name: "Make video" }).click();
+  const saveSlides = dialog.getByRole("button", { name: "Save video" }).first();
+  await expect(saveSlides).toBeEnabled({ timeout: 90_000 });
+  const [slides] = await Promise.all([page.waitForEvent("download"), saveSlides.click()]);
+  expect(slides.suggestedFilename()).toMatch(/-slideshow[.](mp4|webm)$/);
+  await slides.saveAs(testInfo.outputPath(slides.suggestedFilename()));
+  await dialog.getByRole("button", { name: "Full · 61s" }).click();
+  await expect(dialog.getByRole("slider", { name: "Slideshow" })).toHaveAttribute("max", "61");
+  await dialog.getByRole("button", { name: "Make video" }).click();
+  await expect(saveSlides).toBeEnabled({ timeout: 120_000 });
+  const [full] = await Promise.all([page.waitForEvent("download"), saveSlides.click()]);
+  expect(full.suggestedFilename()).toMatch(/-full-slideshow[.](mp4|webm)$/);
+  await full.saveAs(testInfo.outputPath(full.suggestedFilename()));
+});
+
+test("Home opens the latest Wrapped and remembers closing its banner for the year", async ({ page }, testInfo) => {
+  const banner = page.getByRole("button", { name: /^ABOT Wrapped [0-9]/ });
+  await expect(banner).toHaveCount(0);
+  const year = new Date().getFullYear() - 1;
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await seedDb(page, { sessions: [finishedSession({ "deadlift-barbell": [[80, 5]] }, { now: new Date(year, 10, 2).getTime() })] });
+  await expect(banner).toContainText(String(year));
+  await expectNoHorizontalOverflow(page);
+  await expect(page.getByRole("status", { name: "Loading ABOT" })).toHaveCount(0);
+  const panel = banner.locator("..");
+  const plate = panel.locator('[aria-hidden="true"]').first();
+  const rotation = () => plate.evaluate(el => getComputedStyle(el).transform);
+  const initial = await rotation();
+  await expect.poll(rotation).not.toBe(initial);
+  for (const theme of ["light", "dark"]) {
+    const toggle = page.getByRole("button", { name: `Switch to ${theme} mode` });
+    if (await toggle.isVisible()) await toggle.click();
+    await expect(panel).toHaveCSS("background-color", theme === "light" ? "rgb(255, 255, 255)" : "rgb(18, 18, 21)");
+    await panel.screenshot({ path: testInfo.outputPath(`banner-${theme}.png`) });
+  }
+  await banner.click();
+  const viewer = page.getByRole("dialog", { name: `ABOT Wrapped ${year}` });
+  await expect(viewer.getByRole("button", { name: "Share story" })).toHaveCount(0);
+  await expect(viewer.getByText("Countdown")).toBeVisible();
+  await viewer.getByRole("button", { name: "Full · 61s" }).click();
+  await viewer.getByRole("button", { name: "Skip intro" }).click();
+  await expect(viewer.getByText("Slide 1 of 14")).toBeVisible();
+  await viewer.getByRole("button", { name: "Next slide" }).click();
+  await viewer.getByRole("button", { name: "Next slide" }).click();
+  await viewer.getByRole("button", { name: "Open training log" }).click();
+  await expect(viewer.getByText("Longest weekly streak")).toBeVisible();
+  await viewer.getByRole("button", { name: "Back to story" }).click();
+  await viewer.getByRole("button", { name: "Quick · 27s" }).click();
+  await expect(viewer.getByText("Slide 2 of 8")).toBeVisible();
+  await viewer.getByRole("button", { name: "Pause slideshow" }).click();
+  await viewer.screenshot({ path: testInfo.outputPath("viewer.png") });
+  await viewer.getByRole("button", { name: "Previous slide" }).click();
+  for (const value of ["1 set", "45m 00s", "400 kg", "Deadlift (Barbell)", "Monday", "Top muscle group", "No new records this year", "November"]) {
+    const box = await viewer.locator("canvas").boundingBox();
+    if (!box) throw new Error("Wrapped canvas is missing");
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(viewer.getByText(value, { exact: true }).first()).toBeVisible();
+    if (value === "November") await viewer.screenshot({ path: testInfo.outputPath("journal.png") });
+    await viewer.getByRole("button", { name: "Back to story" }).click();
+    await expect(viewer.getByRole("button", { name: "Share story" })).toHaveCount(0);
+    if (value !== "November") await viewer.getByRole("button", { name: "Next slide" }).click();
+  }
+  await expect(viewer.getByRole("button", { name: "Watch again" })).toBeVisible();
+  await viewer.screenshot({ path: testInfo.outputPath("end.png") });
+  await viewer.getByRole("button", { name: "Share story" }).click();
+  const studio = page.getByRole("dialog", { name: "Share to Instagram Story" });
+  await expect(studio.getByRole("button", { name: "Play slideshow" })).toBeEnabled();
+  await studio.getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByRole("button", { name: "Dismiss ABOT Wrapped" }).click();
+  await expect(banner).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "ABOT", exact: true })).toBeVisible();
+  await expect(banner).toHaveCount(0);
+  await page.goto("/profile");
+  await expect(page.getByRole("button", { name: /View Wrapped/ })).toBeVisible();
 });

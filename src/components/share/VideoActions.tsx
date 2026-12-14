@@ -8,7 +8,7 @@ import { useT } from "@/i18n";
 import type { useStoryVideo } from "./useStoryVideo";
 
 /** Image or Video: the same card, still or in motion. `videoPro` marks Video with the PRO badge. */
-export function FormatSwitch({ value, onChange, videoPro = false }: { value: "image" | "video"; onChange: (v: "image" | "video") => void; videoPro?: boolean }) {
+export function FormatSwitch({ value, onChange, videoPro = false }: { value: "image" | "video" | null; onChange: (v: "image" | "video") => void; videoPro?: boolean }) {
   const t = useT();
   const options = [
     ["image", t("Image"), ImageIcon],

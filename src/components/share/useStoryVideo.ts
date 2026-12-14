@@ -23,8 +23,12 @@ export function useStoryVideo({
   draw,
   fileName,
   shareText,
+  seconds = STORY_SECONDS,
+  audio,
 }: {
   /** The card the video shows; a different object means a different video. */
+  seconds?: number;
+  audio?: Float32Array;
   key: object;
   draw: ((ctx: CanvasRenderingContext2D, time: number) => void) | null;
   /** The name without extension, e.g. "abot-story-2026-11-13-clean". */
@@ -51,7 +55,8 @@ export function useStoryVideo({
       const made = await makeVideo({
         width: STORY_WIDTH,
         height: STORY_HEIGHT,
-        seconds: STORY_SECONDS,
+        seconds,
+        audio,
         fps: STORY_FPS,
         draw,
         signal: ctl.signal,

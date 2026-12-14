@@ -17,6 +17,7 @@ import { ExerciseThumb } from "@/components/exercise/ExerciseThumb";
 import { CountFromZero, Rise, useEntrance, usePlayEntrance } from "@/components/motion/Entrance";
 import { RecoveryMap } from "@/components/anatomy/RecoveryMap";
 import { PhaseCommandCard } from "@/components/phase/PhaseCommandCard";
+import { WrappedBanner } from "./WrappedBanner";
 import { GetAppBanner } from "@/components/get-app/GetAppBanner";
 import { AnnouncementBanner } from "@/components/remote/AnnouncementBanner";
 import { REGIONS, regionsFor } from "@/components/anatomy/regions";
@@ -105,6 +106,7 @@ export function HomeDashboard() {
           <NotificationsBell />
         </div>
         <AnnouncementBanner />
+        <WrappedBanner sessions={sessions} now={now} byId={allById} unit={weightUnit} />
         <WeekRail
           days={days}
           sessions={sessions}

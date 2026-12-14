@@ -6,6 +6,8 @@ import { Camera, Download, Film, Gem, Image as ImageIcon, ImagePlus, LayoutTempl
 import { useReducedMotionConfig } from "framer-motion";
 import { useStoryVideo } from "./useStoryVideo";
 import { FormatSwitch, VideoActions } from "./VideoActions";
+import { WrappedEdition, useWrappedScore } from "./WrappedEdition";
+import { SAMPLE_RATE, timeline, slideAt } from "@/lib/wrapped-audio";
 import { STILL_TIME, STORY_SECONDS } from "@/lib/story-motion";
 import { canShareFiles } from "@/lib/native/files";
 import { useEntitlements } from "@/store/useEntitlements";
@@ -20,6 +22,8 @@ import {
   OVERLAY_RANGE,
   STORY_HEIGHT,
   STORY_PRESETS,
+  WRAPPED_PRESETS,
+  isWrappedPreset,
   STORY_WIDTH,
   canShareStoryFiles,
   createStoryPhoto,
@@ -27,6 +31,7 @@ import {
   exportStoryPng,
   loadStoryFonts,
   renderStory,
+  renderWrappedSlides,
   shareStoryPng,
   workoutShareText,
   storyFileName,
@@ -66,11 +71,15 @@ export interface StudioPhoto {
 
 export function StoryCardStudio({
   open,
+  initialFull = false,
+  startWithSlides = false,
   onClose,
   data,
   photos,
 }: {
   open: boolean;
+  initialFull?: boolean;
+  startWithSlides?: boolean;
   onClose: () => void;
   data: StoryData | null;
   /** The workout's own photos: offered as backgrounds, and the first one is used to start with. */
@@ -99,7 +108,7 @@ export function StoryCardStudio({
       }}
       className="force-dark m-0 h-dvh max-h-dvh w-full max-w-none bg-bg p-0 text-text backdrop:bg-black/80"
     >
-      {open && data && <Studio data={data} workoutPhotos={photos} status={status} setStatus={setStatus} shareable={shareable} onClose={() => ref.current?.close()} />}
+      {open && data && <Studio initialFull={initialFull} startWithSlides={startWithSlides && !!data.wrapped} data={data} workoutPhotos={photos} status={status} setStatus={setStatus} shareable={shareable} onClose={() => ref.current?.close()} />}
     </dialog>
   );
 }
@@ -176,7 +185,11 @@ function reason(err: unknown): string {
   return err instanceof Error && err.message ? `: ${err.message.replace(/\.$/, "")}` : "";
 }
 
+const WRAPPED_LAYOUTS = [...WRAPPED_PRESETS, ...STORY_PRESETS];
+
 function Studio({
+  initialFull,
+  startWithSlides,
   data,
   workoutPhotos = [],
   status,
@@ -184,6 +197,8 @@ function Studio({
   shareable,
   onClose,
 }: {
+  initialFull: boolean;
+  startWithSlides: boolean;
   data: StoryData;
   workoutPhotos?: StudioPhoto[];
   status: Status;
@@ -194,7 +209,8 @@ function Studio({
   // The PNG remembers which card it was made from; any other card means it is being remade.
   const [made, setMade] = useState<{ from: object | null; blob: Blob | null; fileName: string }>({ from: null, blob: null, fileName: "" });
   const [tab, setTab] = useState<Tab>("layout");
-  const [preset, setPreset] = useState<StoryPresetId>("clean");
+  const layouts = data.wrapped ? WRAPPED_LAYOUTS : STORY_PRESETS;
+  const [preset, setPreset] = useState<StoryPresetId>(data.wrapped ? "wrapped" : "clean");
   const [textPosition, setTextPosition] = useState<TextPosition>("bottom-left");
   const [cleanExtra, setCleanExtra] = useState<CleanExtra>("none");
   const [textScale, setTextScale] = useState<number>(SIZE_RANGE.initial);
@@ -236,19 +252,27 @@ function Studio({
     () => ({ preset, photo, overlay, grayscale, hideWatermark: hideWatermark && proActive, founderBadge, textPosition, cleanExtra, textScale, extraScale, accent }),
     [preset, photo, overlay, grayscale, hideWatermark, proActive, founderBadge, textPosition, cleanExtra, textScale, extraScale, accent],
   );
-  const exportKey = useMemo(() => ({ card, opts }), [card, opts]);
+  const [slides, setSlides] = useState(startWithSlides);
+  const [sfx, setSfx] = useState(true);
+  const [full, setFull] = useState(initialFull);
+  const score = useWrappedScore(full, slides);
+  const { seconds, starts } = timeline(full);
+  const audio = slides && sfx ? score : undefined;
+  const exportKey = useMemo(() => ({ card, opts, slides, full, audio }), [card, opts, slides, full, audio]);
   // Image (the PNG, as before) or Video (the same card in motion, PRO for a workout).
-  const [format, setFormat] = useState<"image" | "video">("image");
+  const [format, setFormat] = useState<"image" | "video">(startWithSlides ? "video" : "image");
   const reduceMotion = useReducedMotionConfig();
   const drawFrame = useMemo(
-    () => (fonts ? (ctx: CanvasRenderingContext2D, time: number) => renderStory(ctx, card, opts, fonts, time) : null),
-    [card, opts, fonts],
+    () => (fonts ? (ctx: CanvasRenderingContext2D, time: number) => (slides ? renderWrappedSlides(ctx, card, opts, fonts, time, full) : renderStory(ctx, card, opts, fonts, time)) : null),
+    [card, opts, fonts, slides, full],
   );
   const videoFile = storyFileName(card, opts.preset).replace(/\.png$/, "");
   const clip = useStoryVideo({
     key: exportKey,
     draw: drawFrame,
-    fileName: videoFile,
+    seconds: slides ? seconds : STORY_SECONDS,
+    audio,
+    fileName: slides ? `abot-wrapped-${new Date(data.startedAt).getFullYear()}-${full ? "full-" : ""}slideshow` : videoFile,
     shareText: workoutShareText(t),
   });
   const [videoShareable] = useState(() => canShareFiles(new File([new Uint8Array(1)], "abot.mp4", { type: "video/mp4" })));
@@ -258,7 +282,7 @@ function Studio({
   // Video preview: the card plays in a loop, with a short hold on the last frame. With reduced
   // motion it stays on the finished card.
   useEffect(() => {
-    if (!fonts || format !== "video" || reduceMotion) return;
+    if (slides || !fonts || format !== "video" || reduceMotion) return;
     let raf = 0;
     const start = performance.now();
     const loop = (now: number) => {
@@ -269,10 +293,15 @@ function Studio({
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [card, opts, fonts, format, reduceMotion]);
+  }, [card, opts, fonts, format, reduceMotion, slides]);
 
   // Preview: redraw on the next frame, so dragging the slider never queues stale frames.
   useEffect(() => {
+    if (slides) {
+      const ctx = preview.current?.getContext("2d");
+      if (tab !== "layout" && ctx && drawFrame) drawFrame(ctx, full ? starts[12] + 3 : seconds);
+      return;
+    }
     if (!fonts || (format === "video" && !reduceMotion)) return;
     const raf = requestAnimationFrame(() => {
       const ctx = preview.current?.getContext("2d");
@@ -284,14 +313,14 @@ function Studio({
       }
     });
     return () => cancelAnimationFrame(raf);
-  }, [card, opts, fonts, setStatus, t, format, reduceMotion]);
+  }, [card, opts, fonts, setStatus, t, format, reduceMotion, slides, drawFrame, tab, seconds, starts, full]);
 
   // Thumbnails show each layout with the same data and photo, so the choice is made on the real thing.
   // The Layout panel unmounts on the other tabs, so its fresh canvases are drawn again on return.
   useEffect(() => {
     if (!fonts || tab !== "layout") return;
     const raf = requestAnimationFrame(() => {
-      for (const p of STORY_PRESETS) {
+      for (const p of layouts) {
         const c = thumbs.current[p.id];
         const ctx = c?.getContext("2d");
         if (!c || !ctx) continue;
@@ -360,16 +389,21 @@ function Studio({
     pickWorkoutPhoto(0);
   }, [workoutPhotos, pickWorkoutPhoto]);
 
-  const current = STORY_PRESETS.find((p) => p.id === preset) ?? STORY_PRESETS[0];
+  const current = layouts.find((p) => p.id === preset) ?? STORY_PRESETS[0];
   const description =
-    t("{layout} story card: {title}, {volume}, {duration}, {sets} sets", {
+    (preset === "photo-first" ? t("{title}, {workouts}, {duration}, {volume}", {
+      title: data.title,
+      workouts: t.n(data.workouts, "{n} workout", "{n} workouts"),
+      duration: formatDuration(data.durationSec),
+      volume: formatVolume(data.volumeKg, data.unit),
+    }) : t("{layout} story card: {title}, {volume}, {duration}, {sets} sets", {
       layout: current.name,
       title: data.title,
       volume: formatVolume(data.volumeKg, data.unit),
       duration: formatDuration(data.durationSec),
       sets: data.setsDone,
-    }) +
-    (data.prs.length ? t(", {n} new records", { n: data.prs.length }) : "") +
+    })) +
+    (!isWrappedPreset(preset) && data.prs.length ? t(", {n} new records", { n: data.prs.length }) : "") +
     (handle ? `, @${handle}` : "") +
     ".";
 
@@ -398,7 +432,7 @@ function Studio({
           ? { kind: actions.shown.kind, text: actions.shown.text }
           : null;
   // Gates, in order: a PRO layout, then the video itself (PRO for a workout).
-  const gate = presetLocked ? "story_studio_pro_presets" : video && !proActive ? "story_video" : null;
+  const gate = !slides && presetLocked ? "story_studio_pro_presets" : video && !proActive ? "story_video" : null;
 
   return (
     <div className="mx-auto flex h-full w-full max-w-[520px] flex-col pt-[env(safe-area-inset-top)] pb-[calc(12px+env(safe-area-inset-bottom))]">
@@ -409,7 +443,7 @@ function Studio({
         <div className="min-w-0 text-center">
           <h2 className="text-sm font-semibold">{t("Share story")}</h2>
           <p className="truncate text-xs text-text-muted">
-            {current.name}
+            {slides ? t("Slideshow") : current.name}
             {handle ? ` · @${handle}` : ""}
           </p>
         </div>
@@ -425,8 +459,20 @@ function Studio({
       </header>
 
       {/* Image or video: the same card, still or in motion. */}
-      <FormatSwitch value={format} onChange={setFormat} videoPro={!proActive} />
+      <div className="mx-auto flex shrink-0 items-center gap-1">
+        <FormatSwitch value={slides ? null : format} onChange={v => { setSlides(false); setFormat(v); }} videoPro={!proActive} />
+        {data.wrapped && (
+          <button type="button" aria-pressed={slides} onClick={() => {
+            setSlides(true);
+            setFormat("video");
+            setTab("layout");
+          }} className="min-h-11 rounded-full bg-surface-2 px-3 text-xs font-semibold aria-pressed:bg-accent-solid aria-pressed:text-black">
+            {t("Slideshow")}
+          </button>
+        )}
+      </div>
 
+      {slides && tab === "layout" && <WrappedEdition full={full} select={setFull} />}
       {/* The preview takes whatever height is left, at 9:16. */}
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-2">
         <canvas
@@ -434,11 +480,11 @@ function Studio({
           width={STORY_WIDTH}
           height={STORY_HEIGHT}
           role="img"
-          aria-label={description}
+          aria-label={slides ? data.title : description}
           className="block h-full max-h-full w-auto max-w-full rounded-card border border-line bg-surface shadow-2xl"
           style={{ aspectRatio: `${STORY_WIDTH} / ${STORY_HEIGHT}` }}
         />
-        {presetLocked && (
+        {!slides && presetLocked && (
           <div className="force-dark absolute inset-x-8 top-1/2 flex -translate-y-1/2 flex-col items-center gap-2 rounded-card border border-accent/50 bg-black/85 p-4 text-center backdrop-blur">
             <p className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-accent-text">
               <Lock aria-hidden="true" size={12} /> {t("PRO layout preview")}
@@ -480,9 +526,12 @@ function Studio({
 
       {/* One panel at a time, fixed height, so nothing below the preview scrolls. */}
       <div className="h-[152px] shrink-0 px-4 pt-2">
-        {tab === "layout" && (
+        {slides && score && tab === "layout" && (
+          <SlideControls key={String(full)} full={full} preview={preview} draw={drawFrame} audio={audio} setSfx={setSfx} />
+        )}
+        {tab === "layout" && !slides && (
           <ul aria-label={t("Layouts")} className="-mx-4 flex h-full snap-x gap-2 overflow-x-auto px-4 pb-1">
-            {STORY_PRESETS.map((p) => {
+            {layouts.map((p) => {
               const selected = p.id === preset;
               const pro = isProPreset(p.id);
               return (
@@ -654,8 +703,8 @@ function Studio({
         }}
       />
 
-      <div role="tablist" aria-label={t("Edit")} className={`mx-4 mt-2 grid shrink-0 gap-1 rounded-ctl bg-surface-2 p-1 ${preset === "clean" ? "grid-cols-4" : "grid-cols-3"}`}>
-        {TABS.filter(({ id }) => id !== "text" || preset === "clean").map(({ id, label, icon: Icon }) => (
+      <div role="tablist" aria-label={t("Edit")} className={`mx-4 mt-2 grid shrink-0 gap-1 rounded-ctl bg-surface-2 p-1 ${!slides && preset === "clean" ? "grid-cols-4" : "grid-cols-3"}`}>
+        {TABS.filter(({ id }) => id !== "text" || (!slides && preset === "clean")).map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
@@ -667,7 +716,7 @@ function Studio({
             }`}
           >
             <Icon aria-hidden="true" size={15} />
-            {t(label)}
+            {slides && id === "layout" ? t("Slideshow") : t(label)}
             {id === "photo" && photo && <span aria-label={t("(added)")} className="size-1.5 rounded-full bg-accent" />}
           </button>
         ))}
@@ -675,7 +724,7 @@ function Studio({
 
       <div className="shrink-0 px-4 pt-3">
         {video ? (
-          <VideoActions clip={clip} gate={gate} onGate={() => gate && openPaywall(gate)} shareable={videoShareable} ready={drawFrame !== null} />
+          <VideoActions clip={clip} gate={gate} onGate={() => gate && openPaywall(gate)} shareable={videoShareable} ready={drawFrame !== null && (!slides || !sfx || !!score)} />
         ) : (
           <>
             <Button
@@ -696,6 +745,90 @@ function Studio({
   );
 }
 
+function SlideControls({ preview, draw, audio, setSfx, full }: {
+  full: boolean;
+  preview: React.RefObject<HTMLCanvasElement | null>;
+  draw: ((ctx: CanvasRenderingContext2D, time: number) => void) | null;
+  audio?: Float32Array;
+  setSfx: (enabled: boolean) => void;
+}) {
+  const t = useT();
+  const { seconds: duration, order } = timeline(full);
+  const [position, setPosition] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const clock = useRef<AudioContext | null>(null);
+  const offset = useRef(0);
+  const [error, setError] = useState(false);
+
+  const still = playing ? null : position;
+  useEffect(() => () => { void clock.current?.close(); }, []);
+  useEffect(() => {
+    const ctx = preview.current?.getContext("2d");
+    if (!ctx || !draw) return;
+    if (still !== null) {
+      draw(ctx, still);
+      return;
+    }
+    const ac = clock.current;
+    let frame = 0;
+    const tick = () => {
+      const seconds = Math.min(duration, (ac ? ac.currentTime : performance.now() / 1000) - offset.current);
+      draw(ctx, seconds);
+      setPosition(seconds);
+      if (seconds >= duration) setPlaying(false);
+      else frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [preview, draw, still, duration]);
+
+  function pause() {
+    void clock.current?.close();
+    clock.current = null;
+    setPlaying(false);
+  }
+  function play() {
+    const start = position >= duration ? 0 : position;
+    pause();
+    setError(false);
+    if (audio) {
+      try {
+        const ac = new AudioContext();
+        clock.current = ac;
+        void ac.resume();
+        const source = ac.createBufferSource();
+        source.buffer = ac.createBuffer(1, audio.length, SAMPLE_RATE);
+        source.buffer.getChannelData(0).set(audio);
+        source.connect(ac.destination);
+        source.start(0, start);
+      } catch {
+        pause();
+        setError(true);
+        return;
+      }
+    }
+    offset.current = (clock.current ? clock.current.currentTime : performance.now() / 1000) - start;
+    setPlaying(true);
+  }
+  return (
+    <div className="flex h-full flex-col justify-center gap-2">
+      <div className="flex items-center justify-between text-sm">
+        <button type="button" className="min-h-11 rounded-full bg-surface-2 px-5 font-semibold" disabled={!draw} onClick={playing ? pause : play}>
+          {playing ? t("Pause slideshow") : t("Play slideshow")}
+        </button>
+        <label className="flex min-h-11 items-center gap-2">
+          <input type="checkbox" checked={!!audio} onChange={e => { pause(); setSfx(e.target.checked); }} />
+          {t("Music and effects")}
+        </label>
+      </div>
+      <input type="range" aria-label={t("Slideshow")} min={0} max={duration} step={0.01} value={position}
+        onChange={e => { pause(); setPosition(Number(e.target.value)); }} />
+      <p className="text-center text-xs text-text-muted">{error ? t("Turn off sound effects to preview.") :
+        (slideAt(position, full) < 0 ? t("Countdown") : t("Slide {n} of {total}", { n: slideAt(position, full) + 1, total: order.length })) + " · " + Math.floor(position) + " / " + duration + "s"}</p>
+    </div>
+  );
+}
+
 type Tab = "layout" | "text" | "photo" | "pro";
 const TABS: { id: Tab; label: string; icon: typeof Camera }[] = [
   { id: "layout", label: "Layout", icon: LayoutTemplate },
@@ -710,7 +843,7 @@ const TABS: { id: Tab; label: string; icon: typeof Camera }[] = [
  * Control sets it) are ABOT Pro. Counting Clean apart keeps the first two sport layouts free.
  */
 function isProPreset(id: StoryPresetId): boolean {
-  if (id === "clean") return false;
+  if (id === "clean" || isWrappedPreset(id)) return false;
   return STORY_PRESETS.filter((p) => p.id !== "clean").findIndex((p) => p.id === id) >= tunables().story.freePresets;
 }
 

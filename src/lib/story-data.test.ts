@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPeriodStoryData, buildStoryData } from "./story-data";
+import { buildPeriodStoryData, buildStoryData, buildWrapped } from "./story-data";
 import type { GymLocation, WorkoutSession, WorkoutSet } from "@/types/workout";
 import { SEED_EXERCISES_BY_ID as byId } from "@/data/exercises";
 
@@ -113,4 +113,61 @@ describe("buildPeriodStoryData", () => {
   it("uses an id of letters and digits only", () => {
     expect(data.sessionId).toMatch(/^R\d{16}$/);
   });
+});
+
+it("Wrapped counts distinct local days and one appearance per lift per completed session", () => {
+  const jan = new Date(2026, 0, 1).getTime();
+  const bench = "bench-press-barbell";
+  const workouts = [
+    session("old", jan - 1, []),
+    session("a", jan, [[bench, [set(60, 5)]], [bench, [set(65, 5)]]]),
+    session("b", jan + 3600000, [[bench, [set(50, 5)]]]),
+    session("active", jan, [], { status: "active" }),
+    session("later", t0 + DAY, []),
+    session("nov", t0, [["squat-barbell", [set(40, 8, { type: "warmup" })]]]),
+  ];
+  const card = buildWrapped(workouts, 2026, t0, byId, "lbs");
+  expect(card.workouts).toBe(3);
+  expect(card.volumeKg).toBe(875);
+  expect(card.wrapped).toMatchObject({
+    months: [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    days: 2, favorite: { name: "Bench Press (Barbell)", sessions: 2 },
+  });
+});
+
+it("Wrapped counts PR lifts once per session against previous years and groups workouts by local weekday", () => {
+  const when = new Date(2026, 0, 5, 12).getTime();
+  const lift = "bench-press-barbell";
+  const history = [
+    session("base", when - 21 * DAY, [[lift, [set(40, 8)]]]),
+    session("break", when, [[lift, [set(60, 8), set(70, 8)]]]),
+    session("repeat", when + 7 * DAY, [[lift, [set(70, 8)]]]),
+  ];
+  const card = buildWrapped(history, 2026, when + 8 * DAY, byId, "kg");
+  expect(card.wrapped?.records).toEqual([{ id: "break", date: when, count: 1 }]);
+  expect(card.wrapped?.weekdays).toEqual([0, 2, 0, 0, 0, 0, 0]);
+  expect(card.muscles[0]).toMatchObject({ muscle: "chest", sets: 3 });
+});
+
+it("Wrapped compares the best matching working sets and respects the calendar week preference", () => {
+  const id = "bench-press-barbell";
+  const sunday = new Date(2026, 0, 4, 12).getTime();
+  const history = [
+    session("latest", sunday + DAY, [[id, [set(75, 8), set(95, 5), set(120, 8, { type: "warmup" })]]]),
+    session("first", sunday, [[id, [set(50, 8), set(60, 8), set(90, 5, { loadMode: "per_hand" })]]]),
+  ];
+  const insights = buildWrapped(history, 2026, t0, byId, "lbs").wrapped!.insights;
+  expect(insights).toMatchObject({ weeks: 2, streak: 2, reps: 34, heaviest: { kg: 95, reps: 5 },
+    improvement: { first: 60, latest: 75, gain: 0.25 } });
+  expect(buildWrapped(history, 2026, t0, byId, "kg", 0).wrapped!.insights.weeks).toBe(1);
+});
+
+it("Wrapped distinguishes more bodyweight reps from less assistance", () => {
+  const history = [0,1].map(i => session(String(i), t0 + i*DAY, [["pull-up", [
+    set(null, 5 + i, { bodyLoadKg: 75 }), set(-20 + i*10, 6, { bodyLoadKg: 75 }),
+  ]]]));
+  const a = buildWrapped(history, 2026, t0 + DAY, byId, "kg").wrapped!.insights;
+  expect(a.improvement).toMatchObject({ metric: "assistance", gain: 0.5 });
+  expect(a.evolution).toMatchObject({ metric: "reps", gain: 0.2 });
+  expect(a.heaviest).toBeUndefined();
 });
