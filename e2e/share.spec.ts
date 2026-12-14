@@ -319,7 +319,15 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
   await dialog.getByRole("button", { name: "Slideshow", exact: true }).click();
   await expect(dialog.getByRole("button", { name: "Play slideshow" })).toBeEnabled();
   await dialog.getByRole("img").first().screenshot({ path: testInfo.outputPath("plate.png") });
-  await dialog.getByRole("radio", { name: "Image" }).click();
+  for (const format of ["Video", "Image"]) {
+    await dialog.getByRole("radio", { name: format }).click();
+    const thumbs = dialog.getByRole("list", { name: "Layouts" }).locator("canvas");
+    await expect.poll(() => thumbs.evaluateAll(nodes => nodes.length > 0 && nodes.every(node => {
+      const canvas = node as HTMLCanvasElement;
+      return canvas.getContext("2d")!.getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data[3] > 0;
+    }))).toBe(true);
+    if (format === "Video") await dialog.getByRole("button", { name: "Slideshow", exact: true }).click();
+  }
   await dialog.getByRole("button", { name: "Photo First" }).click();
   await dialog.getByRole("tab", { name: /^Photo/ }).click();
   const [picker] = await Promise.all([
@@ -360,7 +368,7 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
   await dialog.getByRole("button", { name: "Slideshow", exact: true }).click();
   await expect(dialog.getByRole("checkbox", { name: "Music and effects" })).toBeChecked();
   await dialog.getByRole("button", { name: "Play slideshow" }).click();
-  await expect(dialog.getByText(/Slide 2 of 8/)).toBeVisible();
+  await expect(dialog.getByText(/Slide 2 of 14/)).toBeVisible();
   await dialog.getByRole("button", { name: "Pause slideshow" }).click();
   await expectNoHorizontalOverflow(page);
   await dialog.getByRole("button", { name: "Make video" }).click();
@@ -419,11 +427,15 @@ test("Home opens the latest Wrapped and remembers closing its banner for the yea
   await expect(viewer.getByText("Longest weekly streak")).toBeVisible();
   await viewer.getByRole("button", { name: "Back to story" }).click();
   await viewer.getByRole("button", { name: "Quick · 27s" }).click();
-  await expect(viewer.getByText("Slide 2 of 8")).toBeVisible();
+  await expect(viewer.getByText("Slide 2 of 14")).toBeVisible();
   await viewer.getByRole("button", { name: "Pause slideshow" }).click();
   await viewer.screenshot({ path: testInfo.outputPath("viewer.png") });
   await viewer.getByRole("button", { name: "Previous slide" }).click();
-  for (const value of ["1 set", "45m 00s", "400 kg", "Deadlift (Barbell)", "Monday", "Top muscle group", "No new records this year", "November"]) {
+  for (const value of [
+    "1 set", "45m 00s", "Longest weekly streak", "400 kg", "Monday", "Deadlift (Barbell)",
+    "Top muscle group", "Heaviest external load", "No new records this year", "Longest workout",
+    "Most active month", "The Starter", "November",
+  ]) {
     const box = await viewer.locator("canvas").boundingBox();
     if (!box) throw new Error("Wrapped canvas is missing");
     await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
@@ -431,7 +443,7 @@ test("Home opens the latest Wrapped and remembers closing its banner for the yea
     if (value === "November") await viewer.screenshot({ path: testInfo.outputPath("journal.png") });
     await viewer.getByRole("button", { name: "Back to story" }).click();
     await expect(viewer.getByRole("button", { name: "Share story" })).toHaveCount(0);
-    if (value !== "November") await viewer.getByRole("button", { name: "Next slide" }).click();
+    await viewer.getByRole("button", { name: "Next slide" }).click();
   }
   await expect(viewer.getByRole("button", { name: "Watch again" })).toBeVisible();
   await viewer.screenshot({ path: testInfo.outputPath("end.png") });

@@ -7,7 +7,7 @@ import { useReducedMotionConfig } from "framer-motion";
 import { useStoryVideo } from "./useStoryVideo";
 import { FormatSwitch, VideoActions } from "./VideoActions";
 import { WrappedEdition, useWrappedScore } from "./WrappedEdition";
-import { SAMPLE_RATE, timeline, slideAt } from "@/lib/wrapped-audio";
+import { SAMPLE_RATE, timeline, slideAt, summaryTime } from "@/lib/wrapped-audio";
 import { STILL_TIME, STORY_SECONDS } from "@/lib/story-motion";
 import { canShareFiles } from "@/lib/native/files";
 import { useEntitlements } from "@/store/useEntitlements";
@@ -256,7 +256,7 @@ function Studio({
   const [sfx, setSfx] = useState(true);
   const [full, setFull] = useState(initialFull);
   const score = useWrappedScore(full, slides);
-  const { seconds, starts } = timeline(full);
+  const { seconds } = timeline(full);
   const audio = slides && sfx ? score : undefined;
   const exportKey = useMemo(() => ({ card, opts, slides, full, audio }), [card, opts, slides, full, audio]);
   // Image (the PNG, as before) or Video (the same card in motion, PRO for a workout).
@@ -299,7 +299,10 @@ function Studio({
   useEffect(() => {
     if (slides) {
       const ctx = preview.current?.getContext("2d");
-      if (tab !== "layout" && ctx && drawFrame) drawFrame(ctx, full ? starts[12] + 3 : seconds);
+      if (ctx && drawFrame) {
+        if (tab !== "layout") drawFrame(ctx, summaryTime(full));
+        else if (!score) drawFrame(ctx, 0);
+      }
       return;
     }
     if (!fonts || (format === "video" && !reduceMotion)) return;
@@ -313,12 +316,12 @@ function Studio({
       }
     });
     return () => cancelAnimationFrame(raf);
-  }, [card, opts, fonts, setStatus, t, format, reduceMotion, slides, drawFrame, tab, seconds, starts, full]);
+  }, [card, opts, fonts, setStatus, t, format, reduceMotion, slides, drawFrame, tab, score, full]);
 
   // Thumbnails show each layout with the same data and photo, so the choice is made on the real thing.
-  // The Layout panel unmounts on the other tabs, so its fresh canvases are drawn again on return.
+  // The thumbnail canvases remount after leaving Slideshow or another tab.
   useEffect(() => {
-    if (!fonts || tab !== "layout") return;
+    if (!fonts || slides || tab !== "layout") return;
     const raf = requestAnimationFrame(() => {
       for (const p of layouts) {
         const c = thumbs.current[p.id];
@@ -332,7 +335,7 @@ function Studio({
     return () => cancelAnimationFrame(raf);
     // The preset itself does not change any thumbnail.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [card, photo, overlay, grayscale, fonts, tab, textPosition, cleanExtra, textScale, extraScale, accent]);
+  }, [card, photo, overlay, grayscale, fonts, tab, slides, layouts, textPosition, cleanExtra, textScale, extraScale, accent, founderBadge, hideWatermark, proActive]);
 
   // The PNG is made ahead of the tap: Safari only opens the share sheet inside the tap itself.
   useEffect(() => {

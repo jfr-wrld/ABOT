@@ -6,7 +6,7 @@ import type { StoryData } from "./story-data";
 import { formatDuration } from "./calc";
 import { beat, clamp01, easeInOut } from "./story-motion";
 import { insightCard } from "./wrapped-copy";
-import { COUNT_IN, slideAt, timeline } from "./wrapped-audio";
+import { COUNT_IN, chapterTime, timeline } from "./wrapped-audio";
 
 type Ctx = CanvasRenderingContext2D;
 type Fill = string | CanvasGradient;
@@ -105,11 +105,9 @@ export function paintWrappedMotion(
 ) {
   const stats = data.wrapped;
   if (!stats) return;
-  const { order, starts, seconds: duration } = timeline(full);
-  const pos = slideAt(seconds, full);
+  const { order } = timeline(full);
+  const { pos, elapsed, length } = chapterTime(seconds, full);
   const id = order[pos] ?? -1;
-  const elapsed = seconds - (starts[pos] ?? 0);
-  const length = (starts[pos + 1] ?? duration) - (starts[pos] ?? 0);
   const t = currentT();
   const upper = (v: string) => v.toLocaleUpperCase(t.locale);
   const year = String(new Date(data.startedAt).getFullYear());
@@ -441,7 +439,7 @@ export function paintWrappedMotion(
     txt(n, X, 1267, 259, black, 904);
     pop(upper(t("Total volume") + " · " + unit), 1496, 113, black, 0.49);
     const detail =
-      full && data.volumeKg >= 1500
+      data.volumeKg >= 1500
         ? t("≈ {n} cars at 1,500 kg each", { n: Math.round(data.volumeKg / 1500) })
         : t.n(data.setsDone, "{n} set", "{n} sets");
     tag(detail, 1644, black, 41);
@@ -457,7 +455,7 @@ export function paintWrappedMotion(
     }
     const top = favorites[0];
     tag(top ? t("Most frequent exercise") : t("Sets"), 269, pink);
-    if (full && top) {
+    if (top) {
       box(56, 364, 968, 74 + favorites.length * 120, "#0a0b0ee6", 18);
       favorites.forEach((lift, i) => {
         const y = 460 + i * 120;
@@ -470,8 +468,6 @@ export function paintWrappedMotion(
           }),
         );
       });
-    } else if (top) {
-      layer(281, 765, -0.12, beat(elapsed, 0, 0.4), () => txt("#1", 0, 0, 337, pink));
     }
     const name = top?.name.match(/^(.+?)\s+\(([^()]+)\)$/);
     if (name) tag(name[2], 1114, pink);
@@ -495,7 +491,7 @@ export function paintWrappedMotion(
     pop(upper(date(weekdays.indexOf(max), "long")), 1356, 253, black, 0.34);
     tag(
       t.n(max, "{n} workout", "{n} workouts") +
-        (full ? " · " + t("Peak hour") + " " + String(insights.hour).padStart(2, "0") + ":00" : ""),
+        " · " + t("Peak hour") + " " + String(insights.hour).padStart(2, "0") + ":00",
       1616,
       black,
     );

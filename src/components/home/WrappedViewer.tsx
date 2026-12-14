@@ -12,7 +12,7 @@ import { wrappedFrequency, type StoryData } from "@/lib/story-data";
 import { loadStoryFonts, renderWrappedSlides, STORY_HEIGHT, STORY_WIDTH, type StoryFonts } from "@/lib/story-exporter";
 import { WrappedEdition, useWrappedScore } from "@/components/share/WrappedEdition";
 import { insightCard } from "@/lib/wrapped-copy";
-import { COUNT_IN, SAMPLE_RATE, timeline, slideAt } from "@/lib/wrapped-audio";
+import { COUNT_IN, SAMPLE_RATE, timeline, slideAt, settledTime } from "@/lib/wrapped-audio";
 import type { Exercise, WorkoutSession } from "@/types/workout";
 
 type Year = { card: StoryData; sessions: WorkoutSession[]; byId: Record<string, Exercise> };
@@ -91,7 +91,7 @@ export function WrappedViewer({ card, sessions, byId, audio, onClose, onShare }:
       elapsed.current = time;
       const settled = index >= 0 && (reduce || !playing);
       renderWrappedSlides(ctx, card, { preset: "wrapped", photo: null, grayscale: false, overlay: 0.55, accent },
-        fonts, settled ? starts[index] + 2.6 : reduce && full && time < COUNT_IN ? 8 : time, full);
+        fonts, settled ? settledTime(index, full) : reduce && full && time < COUNT_IN ? 8 : time, full);
       if (playing && time < seconds) frame = requestAnimationFrame(paint);
     };
     frame = requestAnimationFrame(paint);
@@ -100,7 +100,7 @@ export function WrappedViewer({ card, sessions, byId, audio, onClose, onShare }:
       source?.stop();
       source?.disconnect();
     };
-  }, [accent, audio, card, fonts, playing, reduce, score, seek, sound, seconds, starts, total, full]);
+  }, [accent, audio, card, fonts, playing, reduce, score, seek, sound, seconds, total, full]);
 
   return (
     <dialog ref={dialog} aria-label={card.title} onClose={onClose}
