@@ -6,6 +6,7 @@ import { Camera, Download, Film, Gem, Image as ImageIcon, ImagePlus, LayoutTempl
 import { useReducedMotionConfig } from "framer-motion";
 import { useStoryVideo } from "./useStoryVideo";
 import { FormatSwitch, VideoActions } from "./VideoActions";
+import { StoryPhotoControls, useStoryPhotoGestures } from "./StoryPhotoControls";
 import { WrappedEdition, useWrappedScore } from "./WrappedEdition";
 import { SAMPLE_RATE, timeline, slideAt, summaryTime } from "@/lib/wrapped-audio";
 import { STILL_TIME, STORY_SECONDS } from "@/lib/story-motion";
@@ -37,7 +38,7 @@ import {
   storyFileName,
   type StoryFonts,
   type StoryOptions,
-  type StoryPhoto,
+  type EditableStoryPhoto,
   type StoryPresetId,
   SIZE_RANGE,
   type TextPosition,
@@ -217,7 +218,11 @@ function Studio({
   const [extraScale, setExtraScale] = useState<number>(SIZE_RANGE.initial);
   const [fonts, setFonts] = useState<StoryFonts | null>(null);
   const [fontsFailed, setFontsFailed] = useState(false);
-  const [photo, setPhoto] = useState<StoryPhoto | null>(null);
+  const [photo, setPhoto] = useState<EditableStoryPhoto | null>(null);
+  const editingPhoto = tab === "photo" && !!photo;
+  const gestures = useStoryPhotoGestures(editingPhoto ? photo : null, setPhoto);
+  const closePhoto = photo?.close;
+  useEffect(() => closePhoto, [closePhoto]);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [overlay, setOverlay] = useState<number>(OVERLAY_RANGE.initial);
   const [grayscale, setGrayscale] = useState(false);
@@ -282,7 +287,7 @@ function Studio({
   // Video preview: the card plays in a loop, with a short hold on the last frame. With reduced
   // motion it stays on the finished card.
   useEffect(() => {
-    if (slides || !fonts || format !== "video" || reduceMotion) return;
+    if (slides || editingPhoto || !fonts || format !== "video" || reduceMotion) return;
     let raf = 0;
     const start = performance.now();
     const loop = (now: number) => {
@@ -293,7 +298,7 @@ function Studio({
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [card, opts, fonts, format, reduceMotion, slides]);
+  }, [card, opts, fonts, format, reduceMotion, slides, editingPhoto]);
 
   // Preview: redraw on the next frame, so dragging the slider never queues stale frames.
   useEffect(() => {
@@ -305,7 +310,7 @@ function Studio({
       }
       return;
     }
-    if (!fonts || (format === "video" && !reduceMotion)) return;
+    if (!fonts || (format === "video" && !reduceMotion && !editingPhoto)) return;
     const raf = requestAnimationFrame(() => {
       const ctx = preview.current?.getContext("2d");
       if (!ctx) return;
@@ -316,7 +321,7 @@ function Studio({
       }
     });
     return () => cancelAnimationFrame(raf);
-  }, [card, opts, fonts, setStatus, t, format, reduceMotion, slides, drawFrame, tab, score, full]);
+  }, [card, opts, fonts, setStatus, t, format, reduceMotion, slides, drawFrame, tab, score, full, editingPhoto]);
 
   // Thumbnails show each layout with the same data and photo, so the choice is made on the real thing.
   // The thumbnail canvases remount after leaving Slideshow or another tab.
@@ -357,16 +362,22 @@ function Studio({
     };
   }, [exportKey, card, opts, fonts, setStatus, t]);
 
+  const photoRequest = useRef(0);
+  const usedInitial = useRef(false);
+  useEffect(() => () => { photoRequest.current++; usedInitial.current = false; }, []);
   const pickPhoto = useCallback(async (file: File | undefined) => {
     if (!file) return;
+    const request = ++photoRequest.current;
     setPhotoBusy(true);
     setStatus({ kind: "idle" });
     try {
-      setPhoto(await createStoryPhoto(file));
+      const next = await createStoryPhoto(file);
+      if (photoRequest.current === request) setPhoto(next);
+      else next.close();
     } catch (err) {
-      setStatus({ kind: "error", text: err instanceof Error ? t(err.message) : t("This photo could not be read.") });
+      if (photoRequest.current === request) setStatus({ kind: "error", text: err instanceof Error ? t(err.message) : t("This photo could not be read.") });
     } finally {
-      setPhotoBusy(false);
+      if (photoRequest.current === request) setPhotoBusy(false);
       if (fileInput.current) fileInput.current.value = "";
     }
   }, [setStatus, t]);
@@ -385,7 +396,6 @@ function Studio({
     },
     [workoutPhotos, pickPhoto],
   );
-  const usedInitial = useRef(false);
   useEffect(() => {
     if (workoutPhotos.length === 0 || usedInitial.current) return;
     usedInitial.current = true;
@@ -480,11 +490,12 @@ function Studio({
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 py-2">
         <canvas
           ref={preview}
+          {...gestures}
           width={STORY_WIDTH}
           height={STORY_HEIGHT}
           role="img"
           aria-label={slides ? data.title : description}
-          className="block h-full max-h-full w-auto max-w-full rounded-card border border-line bg-surface shadow-2xl"
+          className={`block h-full max-h-full w-auto max-w-full rounded-card border border-line bg-surface shadow-2xl ${editingPhoto ? "touch-none select-none cursor-grab active:cursor-grabbing focus-visible:outline-accent" : ""}`}
           style={{ aspectRatio: `${STORY_WIDTH} / ${STORY_HEIGHT}` }}
         />
         {!slides && presetLocked && (
@@ -603,7 +614,7 @@ function Studio({
         )}
 
         {tab === "photo" && (
-          <div className="flex h-full flex-col justify-center gap-2">
+          <div className="flex h-full flex-col justify-center gap-1">
             <div className="-mx-4 flex gap-2 overflow-x-auto px-4">
               {photoThumbs.length > 0 && (
                 <div role="radiogroup" aria-label={t("Photos from this workout")} className="flex shrink-0 gap-2">
@@ -649,6 +660,7 @@ function Studio({
                     setPhoto(null);
                     setChosen(null);
                   }}
+                  disabled={photoBusy}
                   aria-label={t("Remove background photo")}
                   className="shrink-0 px-3"
                 >
@@ -656,6 +668,7 @@ function Studio({
                 </Button>
               )}
             </div>
+            {photo && <StoryPhotoControls photo={photo} setPhoto={setPhoto} />}
             {photo ? (
               <div className="flex items-center gap-3">
                 <label htmlFor="story-overlay" className="shrink-0 text-xs text-text-muted">

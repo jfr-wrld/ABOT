@@ -149,6 +149,68 @@ test("a background photo brings the overlay and grayscale controls", async ({ pa
   await expect(dialog.getByRole("button", { name: "Camera", exact: true })).toBeVisible();
 });
 
+test("background photo framing follows drag, zoom, rotation and reset into the exported PNG", async ({ page }, testInfo) => {
+  await finishOneSet(page);
+  const dialog = await openStudio(page);
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 1200;
+    c.height = 800;
+    const ctx = c.getContext("2d")!;
+    ["red", "lime", "blue"].forEach((color, i) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(i * 400, 0, 400, 800);
+    });
+    return c.toDataURL().split(",")[1];
+  });
+  const file = { name: "bands.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") };
+  const input = dialog.locator('input[type="file"]');
+  await input.setInputFiles(file);
+  const zoom = dialog.getByRole("slider", { name: "Zoom" });
+  await expect(zoom).toHaveValue("1");
+  await dialog.getByLabel("Darken photo").fill("0");
+  const preview = dialog.getByRole("img", { name: /story card/ });
+  const pixel = () => preview.evaluate((el: HTMLCanvasElement) =>
+    Array.from(el.getContext("2d")!.getImageData(540, 360, 1, 1).data));
+  await expect.poll(pixel).toEqual([0, 255, 0, 255]);
+  const bounds = (await preview.boundingBox())!;
+  const x = bounds.x + bounds.width / 2;
+  const y = bounds.y + bounds.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + bounds.width * 0.75, y, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(pixel).toEqual([255, 0, 0, 255]);
+  await zoom.fill("2");
+  await expect(dialog.getByText("2.00×")).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await dialog.screenshot({ path: testInfo.outputPath("photo-controls.png") });
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    dialog.getByRole("button", { name: "Download High-Res PNG" }).click(),
+  ]);
+  const stream = await download.createReadStream();
+  const bytes = [];
+  for await (const chunk of stream) bytes.push(chunk);
+  const exported = await page.evaluate(async encoded => {
+    const img = new Image();
+    img.src = "data:image/png;base64," + encoded;
+    await img.decode();
+    const ctx = document.createElement("canvas").getContext("2d")!;
+    ctx.drawImage(img, -540, -360);
+    return Array.from(ctx.getImageData(0, 0, 1, 1).data);
+  }, Buffer.concat(bytes).toString("base64"));
+  expect(exported).toEqual([255, 0, 0, 255]);
+  await dialog.getByRole("button", { name: "Rotate photo left" }).click();
+  await expect.poll(pixel).toEqual([0, 0, 255, 255]);
+  await dialog.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect.poll(pixel).toEqual([0, 255, 0, 255]);
+  await expect(zoom).toHaveValue("1");
+  await zoom.fill("4");
+  await input.setInputFiles(file);
+  await expect(zoom).toHaveValue("1");
+});
+
 test("the background can come from the camera or the gallery", async ({ page }) => {
   await finishOneSet(page);
   const dialog = await openStudio(page);

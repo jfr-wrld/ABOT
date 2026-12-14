@@ -6,6 +6,7 @@
  * photographing the DOM keeps it offline and dependency-free, and avoids DOM renderers that
  * cannot read Tailwind v4's oklch() colours.
  */
+import { clampView, coverScale, initialView, type CropView, type Size } from "./crop";
 import { formatClock, formatDuration } from "@/lib/calc";
 import { formatVolume, formatWeight } from "@/lib/units";
 import { MUSCLE_GROUP_LABELS, type WeightUnit } from "@/types/workout";
@@ -100,7 +101,16 @@ export interface StoryFonts {
 
 type Family = keyof StoryFonts;
 
-/** A user photo cropped to cover 1080x1920 once, with its grayscale version made on demand. */
+export const STORY_FRAME = { w: STORY_WIDTH, h: STORY_HEIGHT };
+
+export interface EditableStoryPhoto extends StoryPhoto {
+  size: Size;
+  view: CropView;
+  turns: number;
+  frame(view?: CropView, turns?: number): EditableStoryPhoto;
+  close(): void;
+}
+
 export interface StoryPhoto {
   layer(grayscale: boolean): CanvasImageSource;
 }
@@ -276,7 +286,7 @@ export async function loadStoryFonts(): Promise<StoryFonts> {
 }
 
 /** Reads a picked image on the device and crops it to fill the story. Nothing leaves the phone. */
-export async function createStoryPhoto(file: File): Promise<StoryPhoto> {
+export async function createStoryPhoto(file: File): Promise<EditableStoryPhoto> {
   if (!file.type.startsWith("image/")) throw new Error("Pick a photo (JPEG, PNG or WebP).");
   let bitmap: ImageBitmap;
   try {
@@ -292,20 +302,35 @@ export async function createStoryPhoto(file: File): Promise<StoryPhoto> {
     bitmap.close();
     throw new Error("This browser cannot draw photos.");
   }
-  const scale = Math.max(W / bitmap.width, H / bitmap.height);
-  const dw = bitmap.width * scale;
-  const dh = bitmap.height * scale;
-  ctx.drawImage(bitmap, (W - dw) / 2, (H - dh) / 2, dw, dh);
-  bitmap.close();
-
+  // Keep the uncropped source until Studio closes. All views reuse one full-size output buffer.
+  const close = () => bitmap.close();
+  let rendered: CropView | undefined;
   let gray: HTMLCanvasElement | null = null;
-  return {
-    layer(grayscale) {
-      if (!grayscale) return color;
-      if (!gray) gray = toGrayscale(color);
-      return gray;
-    },
+  const frame = (next?: CropView, turns = 0): EditableStoryPhoto => {
+    const size = turns % 2 ? { w: bitmap.height, h: bitmap.width } : { w: bitmap.width, h: bitmap.height };
+    const view = next ? clampView(next, size, STORY_FRAME) : initialView(size, STORY_FRAME);
+    return {
+      size, view, turns, close,
+      frame: (v, rotation = turns) => frame(v, rotation),
+      layer(grayscale) {
+        if (rendered !== view) {
+          const scale = coverScale(size, STORY_FRAME) * view.zoom;
+          ctx.clearRect(0, 0, W, H);
+          ctx.save();
+          ctx.translate(view.x + size.w * scale / 2, view.y + size.h * scale / 2);
+          ctx.rotate(-turns * Math.PI / 2);
+          ctx.scale(scale, scale);
+          ctx.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
+          ctx.restore();
+          rendered = view;
+          gray = null;
+        }
+        if (!grayscale) return color;
+        return gray ??= toGrayscale(color);
+      },
+    };
   };
+  return frame();
 }
 
 /** Pixel-level grayscale, because CanvasRenderingContext2D.filter is missing in older Safari. */
