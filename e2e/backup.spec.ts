@@ -71,9 +71,11 @@ test("Delete my data: this phone only clears everything and starts over", async 
   await page.getByRole("dialog", { name: "Delete my data" }).getByRole("button", { name: "Delete from phone" }).click();
   // A fresh device: the intro again, and no workouts.
   await page.waitForURL("**/onboarding");
-  // Only what the app writes again on start (the theme, colour and component-style mirrors) is back.
+  // A web build with analytics also writes today's Jakarta date on the onboarding page.
+  const day = await page.evaluate(() => localStorage.getItem("abot.visit-day"));
+  if (day !== null) expect(day).toBe(new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10));
   const left = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("abot.")));
-  expect(left.filter((k) => !["abot.theme", "abot.accent", "abot.style"].includes(k))).toEqual([]);
+  expect(left.filter((k) => !["abot.theme", "abot.accent", "abot.style", "abot.visit-day"].includes(k))).toEqual([]);
   await page.evaluate(() => localStorage.setItem("abot.onboarded", "1"));
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Start an empty workout" })).toBeVisible();
@@ -115,4 +117,20 @@ test("a replace import brings back the reminder week and live notification choic
       }),
   );
   expect(saved).toMatchObject({ enabled: true, time: "06:15", leadMinutes: 15 });
+});
+
+test("warns about a damaged active session before replacing data", async ({ page }) => {
+  await startEmptyWorkout(page);
+  await page.goto("/settings?section=data");
+  await page.getByLabel("Import backup").setInputFiles({
+    name: "broken.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ app: "ABOT", schemaVersion: 1, data: { sessions: [], activeWorkout: { startedAt: 1 } } })),
+  });
+  await expect(page.getByText("The workout in progress in this backup could not be read.")).toBeVisible();
+  await page.getByRole("button", { name: "Replace all my data" }).click();
+  const dialog = page.getByRole("dialog", { name: "Replace all data on this device?" });
+  await expect(dialog.getByText(/Replacing will remove/)).toBeVisible();
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await page.goto("/workout");
+  await expect(page.getByLabel("Workout name")).toBeVisible();
 });

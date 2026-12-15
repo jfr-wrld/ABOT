@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gymSetup, plateKey, setupPatch, standardSetup } from "./gym-equipment";
+import { coachPlateLoad, gymSetup, plateKey, setupPatch, standardSetup } from "./gym-equipment";
 import { calculatePlates } from "./plate-calculator";
 import type { GymLocation } from "@/types/workout";
 
@@ -41,5 +41,21 @@ describe("gym equipment", () => {
     const load = calculatePlates(100, 20, [20], [1]);
     expect(load.loaded).toBe(60);
     expect(load.remainder).toBe(40);
+  });
+});
+
+describe("Coach plate choices", () => {
+  it("counts the bar once and respects pair limits", () => {
+    const limited = { ...gym, plateInventoryKg: [10], platePairs: { [plateKey(10)]: 1 } };
+    expect(coachPlateLoad(limited, 42.5)).toMatchObject({ loadedKg: 40, remainder: 2.5 });
+    expect(coachPlateLoad(limited, 60)?.loadedKg).toBe(40);
+    expect(coachPlateLoad(limited, 15)?.belowBar).toBe(true);
+    expect(coachPlateLoad({ ...gym, plateInventoryKg: [] }, 60)).toBeNull();
+  });
+
+  it("uses the marks on the plates and returns the load in kg", () => {
+    const load = coachPlateLoad({ ...gym, ...setupPatch(standardSetup("lbs"), "lbs") }, 62)!;
+    expect(load.loaded).toBe(135);
+    expect(load.loadedKg).toBeCloseTo(61.235, 3);
   });
 });

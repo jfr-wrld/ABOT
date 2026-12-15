@@ -251,6 +251,35 @@ describe("supersets", () => {
     return useWorkoutStore.getState().active!.exercises.map((e) => e.id) as [string, string, string];
   }
 
+  it("defers a whole superset, skips bulk completion and restores the original order", () => {
+    const [a, b, c] = three();
+    const s = useWorkoutStore.getState();
+    s.linkSuperset(a, b);
+    const rows = () => useWorkoutStore.getState().active!.exercises;
+    s.updateSet(a, rows()[0]!.sets[0]!.id, { reps: 7 });
+    expect(s.deferExercise(b)).toBe(c);
+    expect(rows().map(e => e.id)).toEqual([c, a, b]);
+    expect(s.completeAllRemaining()).toBe(0);
+    s.deferExercise(a, true);
+    expect(rows().map(e => e.id)).toEqual([a, b, c]);
+    expect(s.completeAllRemaining()).toBe(1);
+  });
+
+  it("splits completed sets unless the user explicitly corrects the movement", () => {
+    const { exId, setIds } = setup();
+    const s = useWorkoutStore.getState();
+    s.updateSet(exId, setIds[0]!, { reps: 8, weightKg: 40 });
+    s.completeSet(exId, setIds[0]!, true);
+    s.addSet(exId);
+    s.replaceExercise(exId, "bench-press-dumbbell");
+    const rows = () => useWorkoutStore.getState().active!.exercises;
+    expect(rows().map(e => e.exerciseId)).toEqual(["bench-press-barbell", "bench-press-dumbbell"]);
+    expect(rows()[0]!.sets[0]).toMatchObject({ completed: true, weightKg: 40 });
+    expect(rows()[1]!.sets[0]!.weightKg).toBeNull();
+    s.replaceExercise(exId, "bench-press-dumbbell", true);
+    expect(rows()[0]!.sets[0]!.loadMode).toBe("per_hand");
+  });
+
   it("linking two exercises gives them one superset; a third joins the same one", () => {
     const [a, b, c] = three();
     useWorkoutStore.getState().linkSuperset(a, b);

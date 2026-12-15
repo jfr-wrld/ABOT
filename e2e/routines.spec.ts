@@ -152,3 +152,28 @@ test("the Workout tab leads with today's routine and says when each was last don
   await expect(page.getByText("Last done today").first()).toBeVisible();
   await expect(page.getByText(/^Next after /)).toBeVisible();
 });
+
+test("choose a time budget, preview priorities and resume the timed routine", async ({ page }) => {
+  await page.goto("/routines");
+  await page.getByRole("button", { name: "Choose duration for Push A: Strength" }).click();
+  const preview = page.getByRole("dialog", { name: "Choose duration" });
+  const chooseTime = (name: string) => preview.getByRole("button", { name, exact: true }).click();
+  await expect(preview.getByRole("button", { name: "30 min", pressed: true })).toBeVisible();
+  await chooseTime("45 min");
+  await chooseTime("Full");
+  await expect(preview.getByText("Skip today")).toHaveCount(0);
+  await chooseTime("20 min");
+  await expect(preview.getByText("Skip today").first()).toBeVisible();
+  const last = preview.getByRole("radio").last();
+  await last.check();
+  await expect(last).toBeChecked();
+  await expectNoHorizontalOverflow(page);
+  await chooseTime("Start workout");
+  await page.waitForURL("**/workout");
+  const clock = page.getByRole("progressbar", { name: "Workout time" });
+  await expect(clock).toHaveAttribute("max", "1200");
+  await expect(page.getByRole("heading", { name: /Lateral Raise/ }).first()).toBeVisible();
+  await page.reload();
+  await expect(clock).toHaveAttribute("max", "1200");
+  await expectNoHorizontalOverflow(page);
+});

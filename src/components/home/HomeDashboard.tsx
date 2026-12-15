@@ -1,5 +1,7 @@
 "use client";
 
+import { TimeWorkout } from "@/components/routines/TimeWorkout";
+
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -822,7 +824,7 @@ function DayHero({ day, next, byId, now }: { day: ReturnType<typeof weekStrip>[n
             <HeroMuscles routine={routine} byId={byId} />
           </div>
           <HeroLifts routine={routine} byId={byId} />
-          <div className="relative grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+          <div className={missed ? "relative grid grid-cols-[minmax(0,1fr)_auto] gap-2" : "relative grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2"}>
             {missed ? (
               // Trained that day without the app? It can still be logged on its own day.
               <Button variant="primary" onClick={() => router.push(historyEditPath(undefined, day.start + dayMinutes(schedule.time)))} className="min-h-12 text-base">
@@ -835,6 +837,7 @@ function DayHero({ day, next, byId, now }: { day: ReturnType<typeof weekStrip>[n
                 {t("Start")}
               </Button>
             )}
+            {!missed && <TimeWorkout compact name={routine.name} routine={routine} />}
             <Button onClick={empty} aria-label={t("Start an empty workout")} className="size-12 !bg-transparent !px-0">
               <Plus aria-hidden="true" size={20} />
             </Button>

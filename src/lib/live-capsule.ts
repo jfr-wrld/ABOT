@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { Exercise, WeightUnit, WorkoutSession, WorkoutSet } from "@/types/workout";
-import { previousFor, previousSets, sessionVolume } from "@/lib/calc";
+import { historyForBlock, previousFor, previousSets, sessionVolume } from "@/lib/calc";
 import { supersetNext, type SupersetHandoff } from "@/lib/superset";
 import { formatVolume, formatWeight } from "@/lib/units";
 import { currentT, type T } from "@/i18n";
@@ -87,7 +87,7 @@ function target(session: WorkoutSession, sessions: WorkoutSession[], byId: Recor
   const st = ex.sets[i]!;
   const before =
     st.reps === null || st.weightKg === null
-      ? previousFor(ex.sets, i, previousSets(ex.exerciseId, sessions, session.id, { byId, locationId: session.locationId }))
+      ? previousFor(ex.sets, i, historyForBlock(session.exercises, ex, previousSets(ex.exerciseId, sessions, session.id, { byId, locationId: session.locationId })))
       : undefined;
   const ticked = session.exercises.map((e) => (e.id === ex.id ? { ...e, sets: e.sets.map((s, j) => (j === i ? { ...s, completed: true } : s)) } : e));
   return {

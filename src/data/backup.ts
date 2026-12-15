@@ -57,6 +57,7 @@ export interface BackupCounts {
   exercises: number;
   locations: number;
   /** Rows in the file that were malformed and skipped. */
+  invalidActive?: boolean;
   dropped: number;
 }
 
@@ -397,6 +398,7 @@ export function parseBackup(
       exercises: exercises.rows.length,
       locations: locations.rows.length,
       photos: photos?.rows.length ?? 0,
+      ...(data.activeWorkout != null && !active ? { invalidActive: true } : {}),
       dropped: sessions.dropped + routines.dropped + exercises.dropped + locations.dropped + (photos?.dropped ?? 0),
     },
   };

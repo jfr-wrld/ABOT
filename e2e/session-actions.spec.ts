@@ -80,3 +80,37 @@ test("a past workout is renamed and saved as a routine from its page", async ({ 
   await page.getByRole("button", { name: "Save as routine" }).click();
   await expect(page.getByRole("link", { name: "Saved to My Routines · Open" })).toBeVisible();
 });
+
+test("defer and undo without losing sets, copy and replace only the remaining sets", async ({ page }) => {
+  await startEmptyWorkout(page);
+  await addExercise(page, "Squat (Barbell)");
+  await addExercise(page, "Bench Press (Barbell)");
+  await logSet(page, 1, "40", "8");
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  await button("Skip rest").click();
+  await page.getByRole("button", { name: /^Copy last set/ }).click();
+  await expect(page.getByLabel("Set 2 reps")).toHaveValue("8");
+  await button("Options for Bench Press (Barbell)").click();
+  await button("Do later").click();
+  await expect(button("Options for Squat (Barbell)")).toBeVisible();
+  await button("Finish").click();
+  await expect(page.getByText("Still deferred · Bench Press (Barbell)")).toBeVisible();
+  await button("Keep going").click();
+  await button("Open Bench Press (Barbell)").click();
+  await button("Undo").click();
+  await button("Options for Bench Press (Barbell)").click();
+  await button("Replace remaining sets").click();
+  await page.getByRole("region", { name: "Similar to Bench Press (Barbell)" }).getByRole("button", { name: /^Bench Press \(Dumbbell\)/ }).click();
+  const original = page.getByRole("button", { name: /Bench Press \(Barbell\) 1 set · 320 kg Done/ });
+  await expect(original).toBeVisible();
+  const replacement = page.getByRole("region", { name: "Bench Press (Dumbbell)", exact: true });
+  await expect(replacement.getByLabel(/^Set 1 weight in /)).toHaveValue("");
+  await logSet(page, 1, "15", "10", "Bench Press (Dumbbell)");
+  await button("Finish").click();
+  await button("Finish workout").click();
+  await reachSummary(page);
+  await page.reload();
+  await expect(page.getByText("620 kg").first()).toBeVisible();
+  await expect(page.getByText("Bench Press (Barbell)", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Bench Press (Dumbbell)", { exact: true }).first()).toBeVisible();
+});

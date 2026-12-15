@@ -1,5 +1,5 @@
 import type { GymLocation, WeightUnit } from "@/types/workout";
-import { PLATE_SETS } from "./plate-calculator";
+import { calculatePlates, PLATE_SETS } from "./plate-calculator";
 
 /**
  * A gym's bar and plates in the unit they are marked in. They are stored in kg like every
@@ -59,4 +59,12 @@ export function setupPatch(setup: GymSetup, unit: WeightUnit): Pick<GymLocation,
 export function standardSetup(unit: WeightUnit): GymSetup {
   const set = PLATE_SETS[unit];
   return { bar: set.bars[0]!.weight, plates: [...set.plates], pairs: set.plates.map(() => undefined) };
+}
+
+export function coachPlateLoad(gym: GymLocation, targetKg: number) {
+  if (!gym.plateInventoryKg.length || targetKg <= 0 || !Number.isFinite(targetKg)) return null;
+  const unit = equipmentUnit(gym);
+  const setup = gymSetup(gym, unit)!;
+  const load = calculatePlates(fromKg(targetKg, unit), setup.bar, setup.plates, setup.pairs);
+  return { ...load, unit, bar: setup.bar, loadedKg: toKg(load.loaded, unit) };
 }

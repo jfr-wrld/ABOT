@@ -9,6 +9,7 @@ import { getActivePersistence, getActiveRepository, hydrateStores, snapshotFromS
 import { InfoTip } from "@/components/ui/InfoTip";
 import { saveFile } from "@/lib/native/files";
 import { applyDevicePrefs, currentDevicePrefs } from "@/lib/device-prefs";
+import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useT } from "@/i18n";
 
 type Pending = { backup: AbotBackup; counts: BackupCounts; fileName: string };
@@ -21,6 +22,8 @@ export function BackupSection() {
   const [busy, setBusy] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const t = useT();
+  const hasActive = useWorkoutStore(s => !!s.active);
+  const warning = pending?.counts.invalidActive ? t("The workout in progress in this backup could not be read.") : null;
   // Workout photos on this device: how many, and roughly how much they add to the file.
   const [photoStats, setPhotoStats] = useState<{ count: number; bytes: number } | null>(null);
   const [withPhotos, setWithPhotos] = useState(true);
@@ -165,6 +168,9 @@ export function BackupSection() {
               ].join(", "),
             })}
           </p>
+          <p className="mt-2 text-sm" role={warning ? "alert" : undefined}>
+            {warning ?? (pending.backup.data.activeWorkout ? t("Backup includes a workout in progress.") : t("No workout in progress in this backup."))}
+          </p>
           {pending.counts.dropped > 0 && (
             <p className="mt-1 text-xs text-text-muted">
               {t.n(pending.counts.dropped, "{n} damaged row will be skipped.", "{n} damaged rows will be skipped.")}
@@ -177,6 +183,7 @@ export function BackupSection() {
             <Button variant="danger" onClick={() => setConfirmReplace(true)} disabled={busy}>
               {t("Replace all my data")}
             </Button>
+            <Button variant="ghost" onClick={() => setPending(null)} disabled={busy}>{t("Cancel")}</Button>
           </div>
           <p className="mt-2 text-xs text-text-muted">
             {t("Merge adds what is missing and keeps your workout in progress. Replace makes this device match the file.")}
@@ -203,6 +210,8 @@ export function BackupSection() {
           </div>
         }
       >
+        {warning && <p role="alert" className="mb-2 text-sm">{warning}</p>}
+        {hasActive && <p className="mb-2 text-sm font-semibold">{t("Replacing will remove your current workout. Merge to keep it.")}</p>}
         <p className="text-sm text-text-muted">
           {t(
             "Every workout, routine and setting here is removed and replaced with the file. Export a backup first if you might need the current data.",

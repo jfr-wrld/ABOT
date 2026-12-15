@@ -4,6 +4,7 @@ import {
   detectSessionPRs,
   estimate1RM,
   muscleSplit,
+  historyForBlock,
   previousSets,
   sessionVolume,
   setLoadKg,
@@ -102,6 +103,13 @@ describe("PR detection", () => {
 });
 
 describe("previousSets", () => {
+  it("keeps completed sets from repeated blocks in order", () => {
+    const a = session("a", 1, [set({ id: "w", type: "warmup" })]);
+    a.exercises.push({ ...a.exercises[0]!, id: "second", sets: [set({ id: "work" }), set({ id: "skip", completed: false })] });
+    const history = previousSets("bench-press-barbell", [a]);
+    expect(history?.map(st => st.id)).toEqual(["w", "work"]);
+    expect(historyForBlock(a.exercises, a.exercises[1]!, history)?.map(st => st.id)).toEqual(["work"]);
+  });
   it("returns completed sets from the most recent session containing the exercise", () => {
     const a = session("a", 1, [set({ id: "a1", weightKg: 80, reps: 8 })]);
     const b = session("b", 2, [set({ id: "b1", weightKg: 85, reps: 6 })]);

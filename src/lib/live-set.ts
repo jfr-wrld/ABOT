@@ -1,6 +1,6 @@
 import type { SessionExercise, WorkoutSession, WorkoutSet } from "@/types/workout";
 import { setNumbers } from "./sets";
-import { previousFor, previousSets, type VariantOptions } from "./calc";
+import { historyForBlock, previousFor, previousSets, type VariantOptions } from "./calc";
 
 export interface LiveSet {
   exercise: SessionExercise;
@@ -27,7 +27,7 @@ export function liveSet(session: WorkoutSession, sessions: WorkoutSession[] = []
       set: exercise.sets[i]!,
       number: numbers[i] ?? null,
       of: numbers.filter((n) => n !== null).length,
-      last: previousFor(exercise.sets, i, previousSets(exercise.exerciseId, sessions, session.id, opts)) ??
+      last: previousFor(exercise.sets, i, historyForBlock(session.exercises, exercise, previousSets(exercise.exerciseId, sessions, session.id, opts))) ??
         exercise.sets.slice(0, i).reverse().find((s) => (s.type === "warmup") === (exercise.sets[i]!.type === "warmup") && (s.weightKg !== null || s.reps !== null || !!s.durationSec)) ?? null,
     };
   }

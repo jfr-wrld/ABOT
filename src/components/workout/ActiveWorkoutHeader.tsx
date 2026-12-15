@@ -117,6 +117,7 @@ export function ActiveWorkoutHeader({
         <Stat label={t("Sets")} value={String(completed)} small={`/${total}`} />
         <WorkoutMuscles session={session} byId={byId} />
       </dl>
+      {session.timeBudgetMin && <TimeBudget session={session} minutes={session.timeBudgetMin} />}
       <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title={t("Workout options")}>
         <div className="flex flex-col gap-2">
           <Button
@@ -251,6 +252,19 @@ function StartTimeSheet({ startedAt, paused, onClose }: { startedAt: number; pau
 }
 
 /** The ticking clock on its own, so only this button re-renders each second, not the header. */
+function TimeBudget({ session, minutes }: { session: WorkoutSession; minutes: number }) {
+  const t = useT();
+  const elapsed = sessionDurationSec(session, useNow(1000, session.pausedAt === undefined));
+  const remaining = minutes * 60 - elapsed;
+  return (
+    <div className="mt-3 flex items-center gap-3 text-xs font-semibold num">
+      <span>{t("{n} min", { n: minutes })}</span>
+      <progress className="h-1.5 min-w-0 flex-1 accent-accent" aria-label={t("Workout time")} value={Math.min(elapsed, minutes * 60)} max={minutes * 60} />
+      <span>{remaining > 0 ? t("{time} left", { time: formatDuration(remaining) }) : t("Time target reached")}</span>
+    </div>
+  );
+}
+
 function DurationButton({ session, paused, onOpen }: { session: WorkoutSession; paused: boolean; onOpen: () => void }) {
   const t = useT();
   const duration = sessionDurationSec(session, useNow(1000, !paused));

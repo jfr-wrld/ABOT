@@ -9,6 +9,7 @@ import { useSettingsStore } from "@/store/useSettingsStore";
 import { PHASE_LABEL, templateFitsPhase } from "@/lib/phase-engine";
 import { SEED_EXERCISES_BY_ID } from "@/data/exercises";
 import { ROUTINE_TEMPLATES, SPLITS, estimateMinutes, templateMuscles, templateToRoutine, type RoutineTemplate, type Split } from "@/lib/seed-routines";
+import { TimeWorkout } from "@/components/routines/TimeWorkout";
 import { Button } from "@/components/ui/Button";
 import { LiftList } from "@/components/routines/RoutineCard";
 import { MuscleIcon } from "@/components/icons/MuscleIcon";
@@ -107,6 +108,7 @@ function TemplateCard({
         <p className="num mt-0.5 text-xs text-text-muted">
           {[splitLabel ? t(splitLabel) : "", `~${t("{n} min", { n: estimateMinutes(tpl) })}`].filter(Boolean).join(" · ")}
         </p>
+        <TimeWorkout name={tpl.name} routine={() => templateToRoutine(tpl)} />
         <div className="mt-auto flex gap-2 pt-3">
           <Button variant="primary" onClick={onStart} aria-label={t("Start workout: {name}", { name: tpl.name })} className="min-h-10 min-w-0 flex-1 whitespace-nowrap">
             <Play aria-hidden="true" size={16} /> {t("Start")}
@@ -174,7 +176,8 @@ function TemplateCard({
         }))}
       />
 
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-4 grid grid-cols-[auto_1fr_1fr] gap-2">
+        <TimeWorkout compact name={tpl.name} routine={() => templateToRoutine(tpl)} />
         <Button variant="primary" onClick={onStart} aria-label={t("Start workout: {name}", { name: tpl.name })} className="whitespace-nowrap">
           <Play aria-hidden="true" size={16} /> {t("Start")}
         </Button>

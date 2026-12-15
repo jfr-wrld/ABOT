@@ -34,7 +34,8 @@ export function FinishDialog({
 }) {
   const t = useT();
   const { total, completed } = countSets(session);
-  const markable = session.exercises.reduce(
+  const pending = session.exercises.filter(e => e.deferredFrom !== undefined && e.sets.some(st => !st.completed));
+  const markable = session.exercises.filter(e => e.deferredFrom === undefined).reduce(
     (n, ex) => n + ex.sets.filter((s) => !s.completed && s.reps !== null && s.reps > 0).length,
     0,
   );
@@ -61,6 +62,9 @@ export function FinishDialog({
         <Stat label={t("Sets done")} value={String(completed)} />
       </dl>
 
+      {pending.length > 0 && (
+        <p className="mt-4 text-sm font-semibold">{t("Still deferred")} · {pending.map(e => exercisesById[e.exerciseId]?.name ?? e.exerciseId).join(", ")}</p>
+      )}
       {completed === 0 ? (
         <p className="mt-4 text-sm text-text-muted">
           {t(

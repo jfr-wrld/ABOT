@@ -97,16 +97,14 @@ export function SetRow({
     if (!previous) return;
     if (timed) {
       onUpdate({
-        durationSec: set.durationSec ?? previous.durationSec ?? null,
-        distanceM: set.distanceM ?? previous.distanceM ?? null,
-        rpe: set.rpe ?? previous.rpe,
+        durationSec: previous.durationSec ?? null,
+        distanceM: previous.distanceM ?? null,
       });
       return;
     }
     onUpdate({
-      weightKg: set.weightKg ?? previous.weightKg,
-      reps: set.reps ?? previous.reps,
-      rpe: set.rpe ?? previous.rpe,
+      weightKg: previous.weightKg,
+      reps: previous.reps,
     });
   }
 

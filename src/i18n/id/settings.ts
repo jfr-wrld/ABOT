@@ -1,5 +1,9 @@
 /** Profile, Settings, sign-in and sync, the intro, the permissions step and shared UI. */
 export const settings: Record<string, string> = {
+  "The workout in progress in this backup could not be read.": "Sesi latihan aktif dalam cadangan ini tidak bisa dibaca.",
+  "Backup includes a workout in progress.": "Cadangan berisi sesi latihan aktif.",
+  "No workout in progress in this backup.": "Tidak ada sesi latihan aktif dalam cadangan ini.",
+  "Replacing will remove your current workout. Merge to keep it.": "Mengganti semua data akan menghapus sesi aktif di perangkat ini. Pilih Gabungkan untuk mempertahankannya.",
   // Settings home and sections
   General: "Umum",
   Notifications: "Notifikasi",

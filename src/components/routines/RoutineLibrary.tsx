@@ -8,6 +8,7 @@ import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useAllExercises } from "@/store/useExerciseStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { TimeWorkout } from "@/components/routines/TimeWorkout";
 import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
 import type { Routine } from "@/types/workout";
@@ -113,10 +114,13 @@ export function RoutineLibrary() {
             <p className="mt-0.5 text-xs text-text-muted">
               {[t.n(next.routine.exercises.length, "{n} exercise", "{n} exercises"), lastDoneText(lastDone[next.routine.id], now, t)].join(" · ")}
             </p>
-            <Button variant="primary" onClick={() => start(next.routine)} aria-label={t("Start today: {name}", { name: next.routine.name })} className="mt-3 min-h-12 w-full text-base">
+            <div className="mt-3 flex gap-2">
+            <Button variant="primary" onClick={() => start(next.routine)} aria-label={t("Start today: {name}", { name: next.routine.name })} className="min-h-12 flex-1 text-base">
               <Play aria-hidden="true" size={18} />
               {t("Start")}
             </Button>
+            <TimeWorkout compact name={next.routine.name} routine={next.routine} />
+            </div>
           </section>
         )}
         <Button

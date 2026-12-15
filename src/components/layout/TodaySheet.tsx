@@ -5,6 +5,7 @@ import { CalendarDays, Play } from "@/components/icons";
 import { MuscleMap } from "@/components/anatomy/MuscleMap";
 import { LiftList } from "@/components/routines/RoutineCard";
 import { Sheet } from "@/components/ui/Sheet";
+import { TimeWorkout } from "@/components/routines/TimeWorkout";
 import { Button } from "@/components/ui/Button";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
@@ -30,6 +31,7 @@ export function TodaySheet({ open, onClose, routine, doneToday }: { open: boolea
       title={title}
       footer={
         routine ? (
+          <div className="flex gap-2">
           <Button
             variant="primary"
             className="min-h-12 w-full text-base"
@@ -42,6 +44,8 @@ export function TodaySheet({ open, onClose, routine, doneToday }: { open: boolea
             <Play aria-hidden="true" size={18} />
             {active ? t("Continue workout") : t("Start")}
           </Button>
+          <TimeWorkout compact routine={routine} name={routine.name} onStarted={onClose} />
+          </div>
         ) : (
           // Nothing planned: the two ways forward, so the dock's big button never leads nowhere.
           <div className="grid grid-cols-2 gap-2">

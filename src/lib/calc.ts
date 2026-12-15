@@ -1,6 +1,7 @@
 import type {
   PersonalRecord,
   PRKind,
+  SessionExercise,
   WorkoutSession,
   WorkoutSet,
   ExerciseHistoryPoint,
@@ -308,13 +309,29 @@ export function previousSets(
     .filter((s) => s.status === "completed" && s.id !== excludeSessionId && matchesVariant(exerciseId, s, opts))
     .sort((a, b) => b.startedAt - a.startedAt);
   for (const s of ordered) {
-    const ex = s.exercises.find((e) => e.exerciseId === exerciseId);
-    if (ex) {
-      const done = ex.sets.filter((set) => set.completed && !legacyAssistance(set, opts?.byId?.[exerciseId]));
-      if (done.length) return done;
-    }
+    const done = s.exercises
+      .filter((e) => e.exerciseId === exerciseId)
+      .flatMap((e) => e.sets.filter((set) => set.completed && !legacyAssistance(set, opts?.byId?.[exerciseId])));
+    if (done.length) return done;
   }
   return null;
+}
+
+/** Earlier blocks of the same movement have already used their own history slots. */
+export function historyForBlock(blocks: SessionExercise[], block: SessionExercise, history: WorkoutSet[] | null) {
+  if (!history) return null;
+  let warmups = 0;
+  let work = 0;
+  for (const earlier of blocks) {
+    if (earlier.id === block.id) break;
+    if (earlier.exerciseId !== block.exerciseId) continue;
+    for (const set of earlier.sets) {
+      if (set.type === "warmup") warmups++;
+      else work++;
+    }
+  }
+  if (!warmups && !work) return history;
+  return history.filter(set => set.type === "warmup" ? warmups-- <= 0 : work-- <= 0);
 }
 
 /**

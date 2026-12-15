@@ -139,6 +139,7 @@ export interface SessionExercise {
   restSeconds: number;
   notes?: string;
   supersetId?: string;
+  deferredFrom?: number;
   /** Grip, stance or angle chosen for this workout (a key from data/variations.ts). */
   variation?: string;
   /** Bodyweight exercises: the weight column is assistance (a band or machine), stored negative. */
@@ -154,6 +155,7 @@ export interface WorkoutSession {
   name: string;
   /** Routine this session was started from, if any. */
   routineId?: string;
+  timeBudgetMin?: 20 | 30 | 45;
   /** Gym the workout was done at; drives per-location records for machine exercises. */
   locationId?: string;
   startedAt: number;

@@ -5,7 +5,8 @@ import { setNumbers } from "@/lib/sets";
 import { Select } from "@/components/ui/Select";
 import { memo, useEffect, useRef, useState, type ComponentProps } from "react";
 import { setGridColumns } from "./setGrid";
-import { distanceUnit } from "@/lib/set-metrics";
+import { scrollToExercise } from "@/lib/scroll-to-exercise";
+import { distanceUnit, setText } from "@/lib/set-metrics";
 import { ArrowDown, ArrowLeftRight, ArrowUp, ArrowUpDown, BookOpen, Check, ChevronDown, ChevronUp, Flame, Link2, Link2Off, MoreHorizontal, Plus, Repeat, Timer, Trash2, ChevronRight } from "@/components/icons";
 import { useLocationStore } from "@/store/useLocationStore";
 import { gymSetup } from "@/lib/gym-equipment";
@@ -69,6 +70,7 @@ function ExerciseCardView({
   unit,
   showRpe,
   prBySet,
+  canDefer,
   canMoveUp,
   canMoveDown,
   movedOn = false,
@@ -97,6 +99,7 @@ function ExerciseCardView({
   unit: WeightUnit;
   showRpe: boolean;
   prBySet: Record<string, PRKind[]>;
+  canDefer?: boolean;
   canMoveUp: boolean;
   canMoveDown: boolean;
 }) {
@@ -107,7 +110,8 @@ function ExerciseCardView({
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [howToOpen, setHowToOpen] = useState(false);
-  const [replaceOpen, setReplaceOpen] = useState(false);
+  const [picker, setPicker] = useState<"replace" | "correct" | null>(null);
+  const [correction, setCorrection] = useState<Exercise | null>(null);
   const [swapOpen, setSwapOpen] = useState(false);
   const [reorderOpen, setReorderOpen] = useState(false);
   const [supersetOpen, setSupersetOpen] = useState(false);
@@ -168,6 +172,18 @@ function ExerciseCardView({
   const range = item.repRange ? t("{lo}-{hi} reps", { lo: item.repRange[0], hi: item.repRange[1] }) : null;
 
   const allDone = item.sets.length > 0 && item.sets.every((x) => x.completed);
+  const doneCount = item.sets.filter(st => st.completed).length;
+  const last = nextSet && item.sets.slice(0, nextIndex).findLast(st =>
+    st.completed && (st.type === "warmup") === (nextSet.type === "warmup") &&
+    (!exercise?.isBodyweight || !st.weightKg || (st.weightKg < 0) === (item.assisted ?? exercise.defaultAssisted ?? false)));
+  function defer(undo = false) {
+    const id = store.deferExercise(item.id, undo);
+    setMenuOpen(false);
+    if (id) {
+      onFocus?.(id);
+      requestAnimationFrame(() => scrollToExercise(id));
+    }
+  }
   const foldable = allDone && movedOn;
   // Removing the last open set can fold the card or move focus on at once; the Undo for it stays
   // under the card in every form until it times out (it used to vanish with the open card).
@@ -203,7 +219,7 @@ function ExerciseCardView({
         <div className="flex min-h-14 items-center gap-2.5 px-1">
           {exercise && <ExercisePhotoLink exercise={exercise} size={preview === "next" ? 40 : 32} />}
           <div className="min-w-0 flex-1">
-            {preview === "next" && <p className="field-label !text-accent">{t("Up next")}</p>}
+            {item.deferredFrom !== undefined ? <p className="field-label !text-accent">{t("Deferred")}</p> : preview === "next" && <p className="field-label !text-accent">{t("Up next")}</p>}
             {superset && (
               <p className="field-label ss-text !text-[10px]" style={{ "--ss": ssColor } as React.CSSProperties}>
                 {superset.size > 2 ? t("Giant set") : t("Superset")} {"//"} <span className="num">{`${superset.letter}${superset.order}`}</span>
@@ -330,6 +346,11 @@ function ExerciseCardView({
         </button>
       </header>
 
+      {item.deferredFrom !== undefined && !allDone && (
+        <div className="flex items-center justify-between text-sm text-accent">
+          {t("Deferred")}<Button variant="ghost" onClick={() => defer(true)}>{t("Undo")}</Button>
+        </div>
+      )}
       <ExerciseExtras item={item} exercise={exercise} name={name} />
       <OverloadBanner item={item} exercise={exercise} unit={unit} />
       <BodyweightLoad item={item} exercise={exercise} unit={unit} />
@@ -424,6 +445,15 @@ function ExerciseCardView({
         ))}
       </ol>
       {undoBar}
+      {last && nextSet && (
+        <button type="button" className="mt-1 flex min-h-11 w-full items-center justify-center gap-2 rounded-ctl bg-surface-2 px-2 text-sm font-semibold"
+          onClick={() => store.updateSet(item.id, nextSet.id, {
+            weightKg: last.weightKg, reps: last.reps, durationSec: last.durationSec, distanceM: last.distanceM,
+          })}>
+          <Repeat size={16} aria-hidden="true" className="text-accent" />
+          {t("Copy last set")} · {setText(last, logType, unit, { isBodyweight: exercise?.isBodyweight, reps: n => t.n(n, "{n} rep", "{n} reps") })}
+        </button>
+      )}
 
       <div className={`mt-2 grid gap-2 ${warmups.length ? "grid-cols-[minmax(0,1fr)_auto]" : ""}`}>
         <button
@@ -454,10 +484,22 @@ function ExerciseCardView({
         <ExerciseHowToSheet exercise={exercise} locationId={locationId} open={howToOpen} onClose={() => setHowToOpen(false)} />
       )}
 
-      {replaceOpen && (
+      {correction && (
+        <Sheet open onClose={() => setCorrection(null)} title={t("Correct exercise")}>
+          <p className="text-sm">{t("Move {n} completed sets from {from} to {to}? Check the load and reps after correcting.", { n: doneCount, from: name, to: correction.name })}</p>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <Button onClick={() => setCorrection(null)}>{t("Cancel")}</Button>
+            <Button variant="primary" onClick={() => {
+              store.replaceExercise(item.id, correction.id, true);
+              setCorrection(null);
+            }}>{t("Correct exercise")}</Button>
+          </div>
+        </Sheet>
+      )}
+      {picker && (
         <ExercisePicker
           open
-          title={t("Replace {name}", { name })}
+          title={picker === "correct" ? t("Correct exercise") : t("Replace {name}", { name })}
           suggestionsTitle={t("Similar to {name}", { name })}
           suggestions={
             exercise
@@ -472,10 +514,11 @@ function ExerciseCardView({
                 }))
               : []
           }
-          onClose={() => setReplaceOpen(false)}
+          onClose={() => setPicker(null)}
           onPick={(ex) => {
-            store.replaceExercise(item.id, ex.id);
-            setReplaceOpen(false);
+            if (picker === "correct" && ex.id !== item.exerciseId) setCorrection(ex);
+            else store.replaceExercise(item.id, ex.id);
+            setPicker(null);
           }}
         />
       )}
@@ -511,15 +554,19 @@ function ExerciseCardView({
             />
           </div>
 
-          {/* The two moves lifters reach for mid-workout, ahead of the finer controls. */}
+          {canDefer && !allDone && item.deferredFrom === undefined && (
+            <Button onClick={() => defer()}>
+              <Timer aria-hidden="true" size={18} className={ACTION_ICON} /> {superset ? t("Do superset later") : t("Do later")}
+            </Button>
+          )}
           <div className="grid grid-cols-2 gap-2">
             <Button
               onClick={() => {
                 setMenuOpen(false);
-                setReplaceOpen(true);
+                setPicker(allDone ? "correct" : "replace");
               }}
             >
-              <Repeat aria-hidden="true" size={18} className={ACTION_ICON} /> {t("Replace exercise")}
+              <Repeat aria-hidden="true" size={18} className={ACTION_ICON} /> {allDone ? t("Correct exercise") : doneCount ? t("Replace remaining sets") : t("Replace exercise")}
             </Button>
             <Button
               onClick={() => {
@@ -596,6 +643,9 @@ function ExerciseCardView({
             </Button>
           </div>
 
+          {doneCount > 0 && !allDone && (
+            <Button onClick={() => { setMenuOpen(false); setPicker("correct"); }}>{t("Correct exercise")}</Button>
+          )}
           {confirmRemove ? (
             <div className="rounded-ctl border border-failure/60 p-3">
               <p className="text-sm">{t("Remove {name} and its {n} sets from this workout?", { name, n: item.sets.length })}</p>

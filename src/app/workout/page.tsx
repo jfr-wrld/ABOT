@@ -18,7 +18,7 @@ import { ExercisePicker } from "@/components/workout/ExercisePicker";
 import { FinishDialog } from "@/components/workout/FinishDialog";
 import { Sheet } from "@/components/ui/Sheet";
 import { RoutineLibrary } from "@/components/routines/RoutineLibrary";
-import { detectSessionPRs, previousSets, priorPRTable } from "@/lib/calc";
+import { detectSessionPRs, historyForBlock, previousSets, priorPRTable } from "@/lib/calc";
 import { supersetLabels } from "@/lib/superset";
 import { liveSet } from "@/lib/live-set";
 import { scrollToExercise } from "@/lib/scroll-to-exercise";
@@ -153,12 +153,12 @@ function WorkoutScreen() {
   // focus. A tapped choice holds until that exercise is done; a new exercise takes focus, since it
   // was added to be done next. Kept per workout.
   const [picked, setPicked] = useState<{ session: string; id: string } | null>(null);
-  const [seen, setSeen] = useState<{ session: string; count: number } | null>(null);
+  const [seen, setSeen] = useState<{ session: string; ids: string[] } | null>(null);
   const focusOn = useCallback((id: string) => setPicked(activeId ? { session: activeId, id } : null), [activeId]);
-  if (active && (seen?.session !== active.id || seen.count !== active.exercises.length)) {
-    const added = seen?.session === active.id && active.exercises.length > seen.count;
-    setSeen({ session: active.id, count: active.exercises.length });
-    if (added) setPicked({ session: active.id, id: active.exercises[active.exercises.length - 1]!.id });
+  if (active && (seen?.session !== active.id || seen.ids.length !== active.exercises.length)) {
+    const added = seen?.session === active.id && active.exercises.findLast(e => !seen.ids.includes(e.id));
+    setSeen({ session: active.id, ids: active.exercises.map(e => e.id) });
+    if (added) setPicked({ session: active.id, id: added.id });
   }
 
   if (!active) return <RoutineLibrary />;
@@ -198,10 +198,11 @@ function WorkoutScreen() {
             key={item.id}
             item={item}
             exercise={byId[item.exerciseId]}
-            previous={previousByExercise[item.exerciseId] ?? null}
+            previous={historyForBlock(active.exercises, item, previousByExercise[item.exerciseId] ?? null)}
             unit={weightUnit}
             showRpe={showRpe}
             prBySet={prByCard[item.id] ?? NO_PRS}
+            canDefer={active.exercises.some(e => !inFocus.has(e.id) && e.sets.some(st => !st.completed))}
             canMoveUp={i > 0}
             // In focus mode every finished card outside the focus folds, wherever it sits.
             movedOn={i < furthest || !inFocus.has(item.id)}

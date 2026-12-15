@@ -68,6 +68,7 @@ export interface OverloadSuggestion {
   deltaReps: number;
   /** Sessions the call was based on. */
   basedOn: number;
+  last: SessionSummary;
   /** One line on why, for the pill's accessible label. */
   why: string;
   /** The pill's title when a body phase changed the call; KIND_LABEL otherwise. */
@@ -159,7 +160,7 @@ function baseSuggestion(
   const reps = Math.max(...last.topReps);
   const loaded = last.topKg > 0;
   const coach = tunables().coach;
-  const basedOn = history.length;
+  const evidence = { basedOn: history.length, last };
   const phase = activePhase()?.phaseType ?? null;
   const compound = ex.category === "compound";
 
@@ -167,7 +168,7 @@ function baseSuggestion(
   // `now` is the workout's start; callers without one (previews) skip this.
   if (loaded && opts.now !== undefined && opts.now - last.startedAt >= COMEBACK_DAYS * 86_400_000) {
     const weightKg = roundLoad(last.topKg * (1 - coach.deloadPct / 100), ex, opts.unit, "down");
-    return { kind: "comeback", weightKg, reps, deltaKg: weightKg - last.topKg, deltaReps: 0, basedOn, why: WHY.comeback };
+    return { kind: "comeback", weightKg, reps, deltaKg: weightKg - last.topKg, deltaReps: 0, ...evidence, why: WHY.comeback };
   }
 
   // Fatigue first: a lifter grinding down should not be told to add weight.
@@ -177,7 +178,7 @@ function baseSuggestion(
   const stuck = history.length >= 3 && history.every((s) => s.topKg === last.topKg) && !history.some(clean);
   if (loaded && (falling || grinding || stuck)) {
     // Cutting: fatigue is answered with volume, not load, so strength is kept.
-    if (phase === "CUTTING") return { kind: "trim", weightKg: last.topKg, reps, deltaKg: 0, deltaReps: 0, basedOn, why: WHY.trim };
+    if (phase === "CUTTING") return { kind: "trim", weightKg: last.topKg, reps, deltaKg: 0, deltaReps: 0, ...evidence, why: WHY.trim };
     const weightKg = roundLoad(last.topKg * (1 - coach.deloadPct / 100), ex, opts.unit, "down");
     return {
       kind: "deload",
@@ -185,7 +186,7 @@ function baseSuggestion(
       reps,
       deltaKg: weightKg - last.topKg,
       deltaReps: 0,
-      basedOn,
+      ...evidence,
       why: falling ? WHY.falling : grinding ? WHY.grinding : WHY.stuck,
     };
   }
@@ -195,17 +196,17 @@ function baseSuggestion(
     const label = PHASE_PILL_LABEL.peak;
     if (reps > 5) {
       const weightKg = roundLoad(estimate1RM(last.topKg, reps) / (1 + 5 / 30), ex, opts.unit, "down");
-      return { kind: "load", weightKg, reps: 5, deltaKg: weightKg - last.topKg, deltaReps: 5 - reps, basedOn, why: WHY.peak, label };
+      return { kind: "load", weightKg, reps: 5, deltaKg: weightKg - last.topKg, deltaReps: 5 - reps, ...evidence, why: WHY.peak, label };
     }
     if (!clean(last)) return null;
     const weightKg = roundLoad(last.topKg + step(ex, opts.unit, last.topKg), ex, opts.unit);
     const target = Math.max(3, reps);
-    return { kind: "load", weightKg, reps: target, deltaKg: weightKg - last.topKg, deltaReps: target - reps, basedOn, why: WHY.peak, label };
+    return { kind: "load", weightKg, reps: target, deltaKg: weightKg - last.topKg, deltaReps: target - reps, ...evidence, why: WHY.peak, label };
   }
 
   // Cutting: a hard session is not pushed; holding the weight is the target.
   if (phase === "CUTTING" && loaded && !clean(last) && last.avgRpe !== null && last.avgRpe >= coach.cleanRpe) {
-    return { kind: "hold", weightKg: last.topKg, reps, deltaKg: 0, deltaReps: 0, basedOn, why: WHY.hold };
+    return { kind: "hold", weightKg: last.topKg, reps, deltaKg: 0, deltaReps: 0, ...evidence, why: WHY.hold };
   }
 
   if (!clean(last)) return null;
@@ -214,12 +215,12 @@ function baseSuggestion(
   // Lean bulk: a clean compound adds weight at the same reps.
   if (phase === "BULKING" && loaded && compound && ex.logType !== "reps_only") {
     const weightKg = roundLoad(last.topKg + step(ex, opts.unit, last.topKg), ex, opts.unit);
-    return { kind: "load", weightKg, reps, deltaKg: weightKg - last.topKg, deltaReps: 0, basedOn, why: WHY.surplus, label: PHASE_PILL_LABEL.surplus };
+    return { kind: "load", weightKg, reps, deltaKg: weightKg - last.topKg, deltaReps: 0, ...evidence, why: WHY.surplus, label: PHASE_PILL_LABEL.surplus };
   }
 
   if (!loaded || ex.logType === "reps_only") {
     const add = easy ? 2 : 1;
-    return { kind: "reps", weightKg: last.topKg !== 0 ? last.topKg : null, reps: reps + add, deltaKg: 0, deltaReps: add, basedOn, why: WHY.clean };
+    return { kind: "reps", weightKg: last.topKg !== 0 ? last.topKg : null, reps: reps + add, deltaKg: 0, deltaReps: add, ...evidence, why: WHY.clean };
   }
 
   const lowerCompound =
@@ -228,12 +229,12 @@ function baseSuggestion(
   if (lowerCompound) {
     const jump = opts.unit === "lbs" ? lbsToKg(easy ? 10 : 5) : easy ? 5 : 2.5;
     const weightKg = roundLoad(last.topKg + jump, ex, opts.unit);
-    return { kind: "load", weightKg, reps, deltaKg: weightKg - last.topKg, deltaReps: 0, basedOn, why: WHY.clean };
+    return { kind: "load", weightKg, reps, deltaKg: weightKg - last.topKg, deltaReps: 0, ...evidence, why: WHY.clean };
   }
 
   if (reps < coach.repCeiling) {
     const add = Math.min(easy ? 2 : 1, coach.repCeiling - reps);
-    return { kind: "reps", weightKg: last.topKg, reps: reps + add, deltaKg: 0, deltaReps: add, basedOn, why: WHY.clean };
+    return { kind: "reps", weightKg: last.topKg, reps: reps + add, deltaKg: 0, deltaReps: add, ...evidence, why: WHY.clean };
   }
   const weightKg = roundLoad(last.topKg + step(ex, opts.unit, last.topKg), ex, opts.unit);
   return {
@@ -242,7 +243,7 @@ function baseSuggestion(
     reps: coach.repFloor,
     deltaKg: weightKg - last.topKg,
     deltaReps: coach.repFloor - reps,
-    basedOn,
+    ...evidence,
     why: WHY.top,
   };
 }

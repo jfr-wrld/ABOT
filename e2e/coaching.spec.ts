@@ -24,6 +24,12 @@ test("the Coach Pill suggests one more rep after a clean session, and APPLY fill
   const pill = page.getByRole("group", { name: "Coach: Volume target" });
   await expect(pill).toContainText("80 kg × 9");
   await expect(pill).toContainText("+1 rep");
+  await pill.getByRole("button", { name: "Why this target?" }).click();
+  const reason = page.getByRole("dialog", { name: "Why this target?" });
+  await expect(reason).toContainText("Last top sets · 80 kg × 8, 8");
+  await expect(reason).toContainText("Every set reached its reps");
+  await page.keyboard.press("Escape");
+  await expect(reason).toBeHidden();
   await expectNoHorizontalOverflow(page);
   await pill.getByRole("button", { name: "Apply 80 kg × 9 to the sets left" }).click();
   for (const n of [1, 2, 3]) {
@@ -71,4 +77,24 @@ test("the balance radar reads push-heavy training and says what to add", async (
   await card.getByRole("button", { name: "90 days" }).click();
   await expect(card.getByRole("status")).toContainText("Balance score");
   await expectNoHorizontalOverflow(page);
+});
+
+test("Coach offers the closest lighter bar without changing completed sets", async ({ page }) => {
+  await benchSession(page, "42.5", "8");
+  await page.goto("/settings?section=gyms");
+  await page.getByLabel("New gym name").fill("Iron Barn");
+  await page.getByRole("button", { name: "Add gym" }).click();
+  await page.getByRole("button", { name: "1.25 kg", exact: true, pressed: true }).click();
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  await logSet(page, 1, "35", "8");
+  await page.getByRole("button", { name: "Skip rest" }).click();
+  await page.getByRole("button", { name: "Check plates" }).click();
+  const sheet = page.getByRole("dialog", { name: "Why this target?" });
+  await expect(sheet).toContainText("Per side · 1 × 10 kg");
+  await expectNoHorizontalOverflow(page);
+  await sheet.getByRole("button", { name: "Use 40 kg × 9" }).click();
+  await expect(page.getByLabel("Set 1 weight in kg")).toHaveValue("35");
+  await expect(page.getByLabel("Set 2 weight in kg")).toHaveValue("40");
+  await expect(page.getByLabel("Set 3 reps")).toHaveValue("9");
 });

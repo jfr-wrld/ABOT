@@ -29,6 +29,15 @@ async function seeded() {
 }
 
 describe("export and parse", () => {
+  it("flags an unreadable active workout and preserves the local session on merge", async () => {
+    const repo = await seeded();
+    const raw = await exportBackup(repo);
+    const parsed = parseBackup(JSON.stringify({ ...raw, data: { ...raw.data, activeWorkout: { startedAt: 1000 } } }));
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(parsed.counts.invalidActive).toBe(true);
+    await importBackup(repo, parsed.backup, "merge");
+    expect((await repo.snapshot()).activeWorkout?.id).toBe("current");
+  });
   it("round trips the snapshot", async () => {
     const repo = await seeded();
     const backup = await exportBackup(repo);

@@ -6,6 +6,7 @@ import { ChevronDown, Copy, ListOrdered, MoreHorizontal, Pencil, Play, Timer, Tr
 import type { Exercise, Routine } from "@/types/workout";
 import { routineSummary, type RoutineSummary } from "@/lib/routine-summary";
 import { supersetLabels } from "@/lib/superset";
+import { TimeWorkout } from "@/components/routines/TimeWorkout";
 import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
 import { MuscleIcon } from "@/components/icons/MuscleIcon";
@@ -51,6 +52,7 @@ export function RoutineCard({
         <p className="num mt-0.5 text-xs text-text-muted">
           {empty ? t("No exercises yet") : [t.n(r.exercises.length, "{n} exercise", "{n} exercises"), sum.minutes > 0 ? `~${t("{n} min", { n: sum.minutes })}` : ""].filter(Boolean).join(" · ")}
         </p>
+        {!empty && <TimeWorkout routine={r} name={r.name} />}
         <div className="mt-auto flex gap-2 pt-3">
           <Button variant="primary" onClick={onStart} disabled={empty} aria-label={t("Start {name}", { name: r.name })} className="min-h-10 min-w-0 flex-1 whitespace-nowrap">
             <Play aria-hidden="true" size={16} /> {t("Start")}
@@ -88,6 +90,7 @@ export function RoutineCard({
         <Button variant="primary" onClick={onStart} disabled={empty} aria-label={t("Start {name}", { name: r.name })} className="min-w-0 flex-1 whitespace-nowrap">
           <Play aria-hidden="true" size={16} /> {t("Start")}
         </Button>
+        {!empty && <TimeWorkout routine={r} name={r.name} compact />}
         <RoutineMenu routine={r} onDuplicate={onDuplicate} onDelete={onDelete} />
       </div>
       {empty && <p className="mt-1.5 text-center text-xs text-text-muted">{t("Add an exercise before starting.")}</p>}
