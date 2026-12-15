@@ -32,7 +32,7 @@ export function ExerciseExtras({ item, exercise, name }: { item: SessionExercise
             onClick={() => setVariationOpen(true)}
             aria-haspopup="dialog"
             aria-label={item.variation ? t("Variation: {variation}. Change", { variation: t(variationLabel(item.variation)) }) : t("Choose a variation")}
-            className={`flex min-h-9 items-center gap-1 rounded-full border px-3 text-xs font-semibold ${
+            className={`flex min-h-11 items-center gap-1 rounded-full border px-3 text-xs font-semibold ${
               item.variation ? "border-accent/50 bg-accent-tint text-text" : "raised text-text-muted hover:text-text"
             }`}
           >
@@ -47,7 +47,7 @@ export function ExerciseExtras({ item, exercise, name }: { item: SessionExercise
             onClick={() => setNoteOpen(true)}
             aria-haspopup="dialog"
             aria-label={t("Add a note for {name}", { name })}
-            className="flex min-h-9 items-center gap-1 rounded-full raised px-3 text-xs font-semibold text-text-muted hover:text-text"
+            className="flex min-h-11 items-center gap-1 rounded-full raised px-3 text-xs font-semibold text-text-muted hover:text-text"
           >
             <NotebookPen aria-hidden="true" size={14} />
             {t("Note")}

@@ -112,3 +112,18 @@ test("the rest timer sits just above the dock, within thumb reach", async ({ pag
   expect(t.y + t.height).toBeLessThanOrEqual(dock.y + 12);
   expect(dock.y - (t.y + t.height)).toBeLessThan(40);
 });
+
+test("compact logger keeps load guidance accessible and clears the rest timer", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  const weight = page.getByRole("button", { name: "Weight", exact: true });
+  await weight.click();
+  await expect(page.getByText(/including the bar and all plates/)).toBeVisible();
+  await weight.click();
+  await logSet(page, 1, "60", "5");
+  const timer = page.getByRole("timer");
+  await expect(timer).toBeVisible();
+  const main = (await page.getByRole("main").boundingBox())!;
+  expect(main.y + main.height).toBeLessThanOrEqual((await timer.boundingBox())!.y);
+});

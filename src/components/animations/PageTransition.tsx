@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { m as motion } from "framer-motion";
 import { FirstVisitProvider } from "@/components/motion/Entrance";
 
 /** Pages opened so far this session, so a page's entrance plays only the first time. */
@@ -30,9 +29,9 @@ function Page({ path, children }: { path: string; children: React.ReactNode }) {
   }, [path]);
   return (
     <FirstVisitProvider value={first}>
-      <motion.div className="flex flex-1 flex-col" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15, ease: "easeOut" }}>
+      <div className="page-enter flex flex-1 flex-col">
         {children}
-      </motion.div>
+      </div>
     </FirstVisitProvider>
   );
 }

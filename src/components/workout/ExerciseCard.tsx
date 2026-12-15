@@ -112,6 +112,7 @@ function ExerciseCardView({
   const [howToOpen, setHowToOpen] = useState(false);
   const [picker, setPicker] = useState<"replace" | "correct" | null>(null);
   const [correction, setCorrection] = useState<Exercise | null>(null);
+  const [showLoad, setShowLoad] = useState(false);
   const [swapOpen, setSwapOpen] = useState(false);
   const [reorderOpen, setReorderOpen] = useState(false);
   const [supersetOpen, setSupersetOpen] = useState(false);
@@ -164,6 +165,15 @@ function ExerciseCardView({
     [...item.sets].reverse().find((x) => x.weightKg !== null)?.weightKg ??
     null;
 
+  const loadHint = exercise?.isBodyweight && exercise.equipment === "band"
+    ? t("Band assistance varies. Log reps; no fixed kg load is assumed.")
+    : exercise?.loadMode === "unilateral"
+      ? t("Enter the total load held while training one side. Reps are per side; complete both sides. With two dumbbells, add their weights.")
+      : exercise?.equipment === "barbell" || exercise?.equipment === "smith_machine"
+        ? t("Enter total weight including the bar and all plates. Use the actual bar weight for this equipment.")
+        : exercise?.loadMode === "per_hand"
+          ? t("Enter the weight of one dumbbell and reps per hand. Volume counts both hands.")
+          : null;
   const name = exercise?.name ?? t("Unknown exercise");
   const subtitle = exercise
     ? `${exercise.primaryMuscles.map((m) => muscleText(MUSCLE_GROUP_LABELS[m], t)).join(" / ")} · ${t(EQUIPMENT_LABELS[exercise.equipment])}`
@@ -354,20 +364,18 @@ function ExerciseCardView({
       <ExerciseExtras item={item} exercise={exercise} name={name} />
       <OverloadBanner item={item} exercise={exercise} unit={unit} />
       <BodyweightLoad item={item} exercise={exercise} unit={unit} />
-      {exercise?.isBodyweight && exercise.equipment === "band" && <p className="mt-2 text-xs text-text-muted">{t("Band assistance varies. Log reps; no fixed kg load is assumed.")}</p>}
-      {exercise?.loadMode === "unilateral" ? (
-        <p className="mt-2 text-xs text-text-muted">{t("Enter the total load held while training one side. Reps are per side; complete both sides. With two dumbbells, add their weights.")}</p>
-      ) : exercise?.equipment === "barbell" || exercise?.equipment === "smith_machine" ? (
-        <p className="mt-2 text-xs text-text-muted">{t("Enter total weight including the bar and all plates. Use the actual bar weight for this equipment.")}</p>
-      ) : exercise?.loadMode === "per_hand" ? (
-        <p className="mt-2 text-xs text-text-muted">{t("Enter the weight of one dumbbell and reps per hand. Volume counts both hands.")}</p>
-      ) : null}
-
-      <div className="mt-2 flex items-center gap-1 px-1 text-xs text-text-muted">
+      <div className="flex flex-wrap items-center gap-1 px-1 text-xs text-text-muted">
         <Timer aria-hidden="true" size={14} />
         <span>
           {t("Rest")} <span className="num">{item.restSeconds === 0 ? t("off") : formatClock(item.restSeconds)}</span>
         </span>
+        {loadHint && (
+          <button type="button" aria-expanded={showLoad} onClick={() => setShowLoad(!showLoad)}
+            className="flex min-h-11 items-center gap-1 px-2 font-semibold hover:text-text">
+            {t("Weight")}
+            {showLoad ? <ChevronUp aria-hidden="true" size={14} /> : <ChevronDown aria-hidden="true" size={14} />}
+          </button>
+        )}
         {exercise && (
           <button
             type="button"
@@ -381,6 +389,7 @@ function ExerciseCardView({
           </button>
         )}
       </div>
+      {showLoad && loadHint && <p className="mb-2 px-1 text-xs text-text-muted">{loadHint}</p>}
       {exercise && swapOpen && <ExerciseSwapModal open={swapOpen} onClose={() => setSwapOpen(false)} item={item} exercise={exercise} unit={unit} />}
       {loadsPlates && (
         <PlateCalculatorModal

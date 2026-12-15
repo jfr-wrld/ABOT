@@ -45,7 +45,7 @@ export function ActiveWorkoutHeader({
 
   return (
     <header className="px-4 pt-4">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-1.5">
         <div className="min-w-0 flex-1">
           <label htmlFor="workout-name" className="sr-only">
             {t("Workout name")}
@@ -54,7 +54,7 @@ export function ActiveWorkoutHeader({
             id="workout-name"
             value={session.name}
             onChange={(e) => rename(e.target.value)}
-            className="h-11 w-full rounded-ctl bg-transparent px-1 text-xl font-bold tracking-tight text-text hover:bg-surface focus:bg-surface"
+            className="h-11 w-full rounded-ctl bg-transparent px-1 text-lg font-bold tracking-tight text-text hover:bg-surface focus:bg-surface"
           />
         </div>
         <button
@@ -70,7 +70,7 @@ export function ActiveWorkoutHeader({
           type="button"
           onClick={onFinish}
           {...press}
-          className={`min-h-11 shrink-0 rounded-xl px-5 text-sm font-extrabold transition-[filter,background-color] duration-150 ${
+          className={`min-h-11 shrink-0 rounded-xl px-4 text-sm font-extrabold transition-[filter,background-color] duration-150 ${
             ready ? "bg-accent text-on-accent shadow-volt hover:brightness-110" : "raised text-text"
           }`}
         >
@@ -104,8 +104,8 @@ export function ActiveWorkoutHeader({
 
       {/* Three figures and, right of Sets, the muscles worked so far as a small map: four tiles
           of one size, so the row reads as a set (volume shortens to "12.4k" past 10,000). */}
-      <dl className="mt-3 grid grid-cols-4 gap-2">
-        <div className="tile min-w-0 rounded-xl border border-ink/10 bg-surface px-2 py-2.5">
+      <dl className="mt-1 grid grid-cols-4 gap-2">
+        <div className="tile min-w-0 rounded-xl border border-ink/10 bg-surface px-2 py-1.5">
           {/* While paused the label says so in place of "Duration": a chip beside it overflowed
               the quarter-width tile on phones. */}
           <dt className={`field-label truncate ${paused ? "!text-accent-text" : ""}`}>{paused ? t("Paused") : t("Duration")}</dt>
@@ -149,7 +149,7 @@ function Stat({ label, value, small }: { label: string; value: string; small?: s
   // quarter of a 360 px screen.
   const m = small !== undefined ? [value, value, small] : /^(.*) (kg|lbs)$/.exec(value);
   return (
-    <div className="tile min-w-0 rounded-xl border border-ink/10 bg-surface px-2 py-2.5">
+    <div className="tile min-w-0 rounded-xl border border-ink/10 bg-surface px-2 py-1.5">
       <dt className="field-label truncate">{label}</dt>
       <dd className="num flex min-h-11 items-baseline truncate pt-2 text-lg font-bold tracking-tight text-text">
         {m ? (

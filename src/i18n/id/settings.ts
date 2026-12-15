@@ -722,7 +722,6 @@ export const settings: Record<string, string> = {
   "Pick your days and where you train. ABOT makes the workouts, fills My Routines and reminds you.": "Pilih hari dan tempat latihan. ABOT menyusun latihan dan mengingatkanmu.",
   "Set up my week": "Atur mingguku",
   "{n} days at {time}": "{n} hari, jam {time}",
-  "Set up your week": "Atur minggumu",
   "Adjust": "Atur",
   "done": "selesai",
   "Edit the workouts in My Routines": "Ubah latihannya di My Routines",
@@ -774,7 +773,6 @@ export const settings: Record<string, string> = {
   "No workout this day.": "Tidak ada latihan.",
   "Train anyway: {name}": "Tetap latihan: {name}",
   "Train anyway": "Tetap latihan",
-  "Or plan your week and ABOT reminds you.": "Atau atur minggumu: ABOT menyusun latihannya dan mengingatkanmu.",
   "Next: {name}": "Berikutnya: {name}",
   // Route error screen
   "Something went wrong": "Ada yang salah",

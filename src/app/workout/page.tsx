@@ -178,12 +178,12 @@ function WorkoutScreen() {
   const nextId = active.exercises.find((e, i) => i > lastInFocus && !inFocus.has(e.id) && open(e))?.id;
 
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-var(--dock-h,96px)-var(--live-bar,0px))] overflow-y-auto pb-4">
       <ActiveWorkoutHeader session={active} unit={weightUnit} onFinish={() => setFinishOpen(true)} onDiscard={() => setDiscardOpen(true)} />
 
       <h1 className="sr-only">{t("Active workout: {name}", { name: active.name })}</h1>
 
-      <div className="flex flex-col gap-3 px-3 pt-4">
+      <div className="flex flex-col gap-3 px-3 pt-2">
         {active.exercises.length === 0 && (
           <div className="panel flex flex-col gap-3 px-4 py-6 text-center">
             <EmptyArt icon={Dumbbell} />

@@ -177,3 +177,10 @@ test("choose a time budget, preview priorities and resume the timed routine", as
   await expect(clock).toHaveAttribute("max", "1200");
   await expectNoHorizontalOverflow(page);
 });
+
+test("routine controls are opaque on direct entry with reduced motion", async ({ page }) => {
+  await page.goto("/routines");
+  const create = page.getByRole("button", { name: "New routine" });
+  await expect(create).toBeVisible();
+  await expect.poll(() => create.evaluate((el) => el.checkVisibility({ opacityProperty: true }))).toBe(true);
+});

@@ -5,7 +5,8 @@ import { expect, type Locator, type Page } from "@playwright/test";
  * marked as seen (e2e/onboarding.spec.ts covers it) so tests land on Home.
  */
 export async function freshStart(page: Page, opts: { intro?: boolean } = {}): Promise<void> {
-  await page.goto("/");
+  // Use a static same-origin document so onboarding cannot redirect during storage setup.
+  await page.goto("/sw.js");
   await page.evaluate(async (intro) => {
     localStorage.clear();
     if (!intro) localStorage.setItem("abot.onboarded", "1");
@@ -14,7 +15,7 @@ export async function freshStart(page: Page, opts: { intro?: boolean } = {}): Pr
       req.onsuccess = req.onerror = req.onblocked = () => resolve();
     });
   }, opts.intro ?? false);
-  await page.reload();
+  await page.goto("/");
   if (opts.intro) return;
   await expect(page.getByRole("heading", { level: 1, name: "ABOT" })).toBeVisible();
   await expect(page).toHaveTitle("ABOT");

@@ -889,7 +889,6 @@ function DayHero({ day, next, byId, now }: { day: ReturnType<typeof weekStrip>[n
             <h2 id="hero-heading" className="mt-1 text-2xl font-bold tracking-tight">
               {t("Free session")}
             </h2>
-            <p className="mt-1 text-sm text-text-muted">{t("Or plan your week and ABOT reminds you.")}</p>
           </div>
           <div className="relative grid grid-cols-[minmax(0,1fr)_auto] gap-2">
             <Button variant="primary" onClick={empty} className="min-h-12 text-base">
@@ -905,10 +904,6 @@ function DayHero({ day, next, byId, now }: { day: ReturnType<typeof weekStrip>[n
               <Layers aria-hidden="true" size={20} />
             </Link>
           </div>
-          <Link href="/plan" className="relative -mb-1 flex min-h-11 items-center justify-center gap-1.5 text-sm font-semibold text-accent">
-            <CalendarDays aria-hidden="true" size={16} />
-            {t("Set up your week")}
-          </Link>
         </>
       );
     }
