@@ -115,36 +115,23 @@ export function OverloadBanner({ item, exercise, unit }: { item: SessionExercise
     }
   }
 
-  // A raised card in the page's own material, tinted with the call's colour: the call and its
-  // change in words on top, the target in figures under it, and Apply as a raised key.
   return (
     <div
       role="group"
       aria-label={t("Coach: {label}", { label: t(look.label) })}
-      className="tile mx-1 mt-2 flex items-center gap-3 rounded-card border py-2 pl-2.5 pr-2"
-      style={{
-        backgroundColor: `color-mix(in oklab, ${look.color} 9%, var(--color-surface))`,
-        borderColor: `color-mix(in oklab, ${look.color} 30%, transparent)`,
-      }}
+      className="session-coach mx-1 flex items-center gap-2 border-b border-line"
     >
-      <span
-        aria-hidden="true"
-        className="flex size-9 shrink-0 items-center justify-center rounded-full"
-        style={{ color: look.color, backgroundColor: `color-mix(in oklab, ${look.color} 16%, transparent)` }}
-      >
-        <look.Icon size={20} />
-      </span>
       <button type="button" className="min-h-11 min-w-0 flex-1 text-left" aria-haspopup="dialog"
         aria-label={t("Why this target?")} onClick={() => setDetails(true)}>
         <span className="flex flex-wrap items-center gap-x-1.5 text-xs font-semibold" style={{ color: look.color }}>
           {t(look.label)}
           <ProBadge />
         </span>
-        <span className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5">
+        <span className="flex flex-wrap items-baseline gap-x-1.5">
           <span className="num text-base font-bold text-text">{target}</span>
           {delta && <span className="num text-xs font-semibold" style={{ color: look.color }}>{delta}</span>}
         </span>
-        <span className="block text-xs text-text-muted underline underline-offset-2">{t("Why this target?")}</span>
+        <span className="sr-only">{t("Why this target?")}</span>
       </button>
       <button
         type="button"

@@ -213,7 +213,7 @@ function NavBar({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label={t("Primary")}
-      className="fixed inset-x-0 bottom-0 z-20 px-3 pb-[calc(10px+env(safe-area-inset-bottom))]"
+      className="abot-dock fixed inset-x-0 bottom-0 z-20 px-3 pb-[calc(10px+env(safe-area-inset-bottom))]"
     >
       <div className="relative mx-auto max-w-[616px]">
       {/* Today's workout, raised in the gap between the two pairs of tabs; after the stores load,

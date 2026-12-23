@@ -189,7 +189,7 @@ function WorkoutScreen() {
   const nextId = active.exercises.find((e, i) => i > lastInFocus && !inFocus.has(e.id) && open(e))?.id;
 
   return (
-    <main className="max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-var(--dock-h,96px)-var(--live-bar,0px))] overflow-y-auto pb-4">
+    <main className="session-scroll scroll-py-3 overscroll-contain max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-var(--dock-h,96px)-var(--live-bar,0px))] overflow-y-auto pb-4">
       <ActiveWorkoutHeader session={active} unit={weightUnit} onFinish={() => setFinishOpen(true)} onDiscard={() => setDiscardOpen(true)} />
 
       <h1 className="sr-only">{t("Active workout: {name}", { name: active.name })}</h1>

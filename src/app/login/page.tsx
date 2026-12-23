@@ -66,11 +66,11 @@ export default function LoginPage() {
         </motion.div>
         <motion.p variants={rise} className="mt-4 text-xs text-text-muted">
           {t("By signing in you agree to the")}{" "}
-          <Link href="/terms" className="font-semibold text-text underline underline-offset-2">
+          <Link href="/terms" className="inline-flex min-h-11 items-center font-semibold text-text underline underline-offset-2">
             {t("Terms of Use")}
           </Link>{" "}
           {t("and the")}{" "}
-          <Link href="/privacy" className="font-semibold text-text underline underline-offset-2">
+          <Link href="/privacy" className="inline-flex min-h-11 items-center font-semibold text-text underline underline-offset-2">
             {t("Privacy Policy")}
           </Link>
           .

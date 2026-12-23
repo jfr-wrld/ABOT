@@ -153,14 +153,14 @@ export function ExercisePicker({
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={t("Name, muscle or equipment")}
+          placeholder={t("Search exercises")}
           autoComplete="off"
           className="h-11 min-w-0 flex-1 search-pill px-3 text-base placeholder:text-text-muted"
         />
         <ViewToggle value={view} onChange={setView} />
       </div>
 
-      <div className="-mx-4 mt-3 overflow-x-auto px-4" role="group" aria-label={t("Filter by muscle")}>
+      <div className="-mx-4 mt-2 overflow-x-auto px-4" role="group" aria-label={t("Filter by muscle")}>
         <div className="flex w-max gap-1.5 pb-1">
           <FilterChip pressed={muscle === null} onClick={() => setMuscle(null)}>
             <MuscleIcon size={20} />

@@ -57,7 +57,7 @@ export default function ExercisesPage() {
 
 const CatalogPreview = dynamic(() => import("@/components/exercise/CatalogPreview"));
 
-function OptionalCatalog() {
+function OptionalCatalog({ query }: { query: string }) {
   const [preview, setPreview] = useState(false);
   const t = useT();
   const state = useExerciseStore(s => s.packState);
@@ -65,9 +65,9 @@ function OptionalCatalog() {
   const change = useExerciseStore(s => s.changePack);
   const busy = state === "busy" || state === "checking";
   return (
-    <div className="mx-4 mt-3 flex items-center justify-between gap-3">
+    <div className="mx-4 mt-1 flex items-center justify-between gap-3">
       <div>
-        <p className="text-sm font-semibold">{t("Optional catalog")}</p>
+        <p className="text-xs font-semibold">{t("Optional catalog")}</p>
         <p aria-live="polite" className="text-xs text-text-muted">
           {state === "error" ? t("Catalog unavailable. Try again.") : installed ? t("Saved on this device") : "Free Exercise DB · Atlas"}
         </p>
@@ -82,7 +82,7 @@ function OptionalCatalog() {
           if (useExerciseStore.getState().packState === "ready") setPreview(false);
         }}>{busy ? t("Downloading…") : t("Download")}</Button>}>
         {state === "error" && <p role="alert" className="px-4">{t("Catalog unavailable. Try again.")}</p>}
-        {preview && <CatalogPreview />}
+        {preview && <CatalogPreview initialQuery={query} />}
       </Sheet>
     </div>
   );
@@ -194,7 +194,6 @@ function LibraryScreen() {
         }
       />
 
-      <OptionalCatalog />
       <div className="px-4 pt-4">
         <label htmlFor="lib-search" className="sr-only">
           {t("Search exercises")}
@@ -213,8 +212,10 @@ function LibraryScreen() {
         </div>
       </div>
 
+      <OptionalCatalog query={query} />
+
       {/* What to show, one tap each: everything, the favourites, or one muscle. */}
-      <div role="group" aria-label={t("Show")} className="mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1">
+      <div role="group" aria-label={t("Show")} className="mt-1 flex gap-1.5 overflow-x-auto px-4 pb-1">
         <Pill pressed={!favoritesOnly && muscle === ""} onClick={() => { setFavoritesOnly(false); setMuscle(""); }}>
           {t("All")}
         </Pill>

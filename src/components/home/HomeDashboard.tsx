@@ -109,7 +109,6 @@ export function HomeDashboard() {
           </h1>
           <NotificationsBell />
         </div>
-        <AnnouncementBanner />
         <WrappedBanner sessions={sessions} now={now} byId={allById} unit={weightUnit} />
         <WeekRail
           days={days}
@@ -119,7 +118,6 @@ export function HomeDashboard() {
           selected={day.start}
           onSelect={(start) => setPicked(days.find((d) => d.start === start)?.isToday ? null : start)}
         />
-        <GetAppBanner />
       </header>
 
       {!active && <WelcomeBack now={now} />}
@@ -141,6 +139,8 @@ export function HomeDashboard() {
       <Rise step={0.07} order={3}>
         <RecentWorkouts unit={weightUnit} byId={byId} now={now} />
       </Rise>
+      <AnnouncementBanner />
+      <GetAppBanner />
     </main>
   );
 }
@@ -365,7 +365,7 @@ function WalletStack({
             }
             onClickCapture={swallow}
           >
-            <div className={isFront ? "wallet-front" : ""} style={shown(full)} inert={!full} aria-hidden={!full || undefined}>
+            <div className={isFront ? "wallet-front" : "absolute inset-x-0 top-0"} style={shown(full)} inert={!full} aria-hidden={!full || undefined}>
               {faces[side].full}
             </div>
             <div className="absolute inset-0 flex flex-col" style={shown(!full)} inert={full} aria-hidden={full || undefined}>
@@ -1243,7 +1243,7 @@ export function RecentCard({
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="min-w-0 truncate text-base font-semibold">{s.name}</span>
+              <span className="min-w-0 line-clamp-2 break-words text-base font-semibold">{s.name}</span>
               {prChip}
               <span className="ml-auto">{when}</span>
             </div>

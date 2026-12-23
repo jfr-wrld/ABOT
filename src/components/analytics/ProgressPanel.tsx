@@ -13,6 +13,7 @@ import { toDisplay } from "@/lib/units";
 import type { MuscleGroup } from "@/types/workout";
 import { RangeTabs } from "@/components/progress/RangeTabs";
 import { usePlayEntrance } from "@/components/motion/Entrance";
+import { LiftComparison } from "@/components/progress/LiftComparison";
 import { ProgressHero } from "@/components/progress/ProgressHero";
 import { useProgressData } from "@/components/progress/useProgressData";
 import { MuscleIcon } from "@/components/icons/MuscleIcon";
@@ -105,18 +106,7 @@ export function ProgressPanel() {
         </>
       )}
 
-      {year && (
-        <section className="panel p-4" aria-label="ABOT Wrapped">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-xl font-bold">ABOT <span className="text-accent">Wrapped</span></h2>
-            {years.length > 1 ? (
-              <Select aria-label={t("Wrapped year")} value={year} options={years.map(value => ({ value, label: String(value) }))} onChange={setSelected} className="max-w-28" />
-            ) : <span className="num text-xl font-bold">{year}</span>}
-          </div>
-          <p className="my-3 text-sm text-text-muted">{t("Your training year in a photo or video. Preview before sharing.")}</p>
-          <StoryShareButton key={year} className="w-full" label={t("View Wrapped")} makeData={() => buildWrapped(d.completed, year, d.now, d.byId, d.unit, d.firstDay)} />
-        </section>
-      )}
+      <LiftComparison data={d} />
 
       <motion.nav custom={2} variants={section} initial={play ? "hidden" : false} animate="show" aria-label={t("Progress details")} className="flex flex-col gap-2">
         <SummaryTile
@@ -156,6 +146,19 @@ export function ProgressPanel() {
         />
         <PhaseTile now={d.now} />
       </motion.nav>
+
+      {year && (
+        <section className="panel p-4" aria-label="ABOT Wrapped">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xl font-bold">ABOT <span className="text-accent">Wrapped</span></h2>
+            {years.length > 1 ? (
+              <Select aria-label={t("Wrapped year")} value={year} options={years.map(value => ({ value, label: String(value) }))} onChange={setSelected} className="max-w-28" />
+            ) : <span className="num text-xl font-bold">{year}</span>}
+          </div>
+          <p className="my-3 text-sm text-text-muted">{t("Your training year in a photo or video. Preview before sharing.")}</p>
+          <StoryShareButton key={year} className="w-full" label={t("View Wrapped")} makeData={() => buildWrapped(d.completed, year, d.now, d.byId, d.unit, d.firstDay)} />
+        </section>
+      )}
     </div>
   );
 }
@@ -163,7 +166,7 @@ export function ProgressPanel() {
 /** One summary row: icon, what it is, the headline figure, one supporting line, and where it goes. */
 function SummaryTile({ href, title, icon, headline, line, aside }: { href: string; title: string; icon: ReactNode; headline: string; line: string; aside?: ReactNode }) {
   return (
-    <Link href={href} className="tap panel flex min-h-[72px] items-center gap-3 px-3 py-3 hover:border-line-hover active:bg-surface-2">
+    <Link href={href} className="tap flex min-h-[72px] items-center gap-3 border-b border-line px-1 py-3 hover:bg-surface-2 active:bg-surface-2">
       <span className="tile flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-2">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="field-label block">{title}</span>

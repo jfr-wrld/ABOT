@@ -44,11 +44,11 @@ export function GetAppBanner() {
       <button
         type="button"
         onClick={show}
-        className="tap min-h-10 shrink-0 rounded-lg bg-accent px-3 text-sm font-bold text-on-accent"
+        className="tap min-h-11 shrink-0 rounded-lg bg-accent px-3 text-sm font-bold text-on-accent"
       >
         {cta}
       </button>
-      <button type="button" onClick={later} aria-label={t("Hide for now")} className="tap flex size-10 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-ink/[0.05]">
+      <button type="button" onClick={later} aria-label={t("Hide for now")} className="tap flex size-11 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-ink/[0.05]">
         <X aria-hidden="true" size={16} />
       </button>
     </section>

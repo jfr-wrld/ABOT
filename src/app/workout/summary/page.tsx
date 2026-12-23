@@ -137,7 +137,7 @@ function Summary() {
 
       <div className="flex flex-col gap-3 px-4 pt-5">
         <Rise order={7}>
-          <dl className="grid grid-cols-2 gap-2">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line">
             <Tile icon={<Timer size={16} />} label={t("Duration")} value={sessionDurationSec(session)} format={(n) => formatDuration(Math.round(n))} />
             <Tile icon={<Dumbbell size={16} />} label={t("Volume")} value={volume} format={(n) => formatVolume(n, weightUnit)} />
             <Tile icon={<Layers size={16} />} label={t("Sets")} value={sets} format={(n) => String(Math.round(n))} />
@@ -148,10 +148,6 @@ function Summary() {
               format={(n) => String(Math.round(n))}
             />
           </dl>
-        </Rise>
-
-        <Rise order={8}>
-          <Calories session={session} byId={byId} unit={weightUnit} />
         </Rise>
 
         {/* The first finished workout: the moment the app's lock-screen workout would have helped. */}
@@ -225,6 +221,10 @@ function Summary() {
           </Rise>
         )}
 
+        <Rise order={8}>
+          <Calories session={session} byId={byId} unit={weightUnit} />
+        </Rise>
+
         <Rise order={12}>
           <WorkoutPhotos state={photos} sessionName={session.name} />
         </Rise>
@@ -234,29 +234,21 @@ function Summary() {
         <UpdateRoutineCard session={session} />
       </div>
 
-      {/* Room for the action bar, so the last block scrolls clear of it. */}
-      <div className="h-56" aria-hidden="true" />
-      <RenameWorkoutSheet session={session} open={renameOpen} onClose={() => setRenameOpen(false)} />
-
-      <div className="fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-[640px] flex-col gap-2 border-t border-line bg-bg/85 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
-        <ShareStoryButton session={session} photos={photos.photos} variant="primary" className="min-h-12 w-full text-base" />
+      <div className="grid gap-2 px-4 pt-3">
+        <Link href={historyPath(session.id)}
+          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold hover:bg-surface-2">
+          <ListOrdered aria-hidden="true" size={16} />
+          {t("See every set")}
+        </Link>
         <SaveAsRoutineButton session={session} className="w-full" />
-        <div className="grid grid-cols-2 gap-2">
-          <Link
-            href={historyPath(session.id)}
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-ink/[0.12] bg-surface-2 px-3 text-sm font-semibold text-text hover:border-ink/25"
-          >
-            <ListOrdered aria-hidden="true" size={16} />
-            {t("See every set")}
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-text-muted hover:bg-ink/[0.05] hover:text-text"
-          >
-            <House aria-hidden="true" size={16} />
-            {t("Back to Home")}
-          </Link>
-        </div>
+      </div>
+      <RenameWorkoutSheet session={session} open={renameOpen} onClose={() => setRenameOpen(false)} />
+      <div className="sticky bottom-0 z-20 mt-4 grid grid-cols-2 gap-2 border-t border-line bg-bg/95 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
+        <ShareStoryButton session={session} photos={photos.photos} variant="secondary" className="min-h-12 !px-2" />
+        <Link href="/" className="tap flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-accent px-2 text-center text-sm font-bold text-on-accent">
+          <House aria-hidden="true" size={16} />
+          {t("Back to Home")}
+        </Link>
       </div>
     </main>
   );
@@ -278,7 +270,7 @@ function Celebration({ record }: { record: boolean }) {
     return { x: Math.cos(a) * d, y: Math.sin(a) * d, size: 7 + (i % 3) * 3, rot: (i % 2 ? 1 : -1) * (90 + i * 20) };
   });
   return (
-    <div aria-hidden="true" className="relative flex size-36 items-center justify-center">
+    <div aria-hidden="true" className="relative flex size-24 items-center justify-center">
       {!reduce &&
         shards.map((p, i) => (
           <motion.svg
@@ -304,7 +296,7 @@ function Celebration({ record }: { record: boolean }) {
             <path d={HEX} fill={i % 3 === 0 ? "var(--color-text)" : color} />
           </motion.svg>
         ))}
-      <svg viewBox="0 0 100 100" className="size-28 overflow-visible">
+      <svg viewBox="0 0 100 100" className="size-20 overflow-visible">
         <motion.path
           d={HEX}
           fill={color}
@@ -385,7 +377,7 @@ function Calories({ session, byId, unit }: { session: WorkoutSession; byId: Reco
         ) : (
           <>
             {t("Worked out for {kg} kg. Set your body weight for a closer figure.", { kg: est.bodyweightKg })}{" "}
-            <Link href="/settings?section=health" className="font-semibold text-text underline underline-offset-4">
+            <Link href="/settings?section=health" className="inline-flex min-h-11 items-center font-semibold text-text underline underline-offset-4">
               {t("Set body weight")}
             </Link>
           </>
@@ -424,8 +416,8 @@ function Calories({ session, byId, unit }: { session: WorkoutSession; byId: Reco
 
 function Tile({ icon, label, value, format }: { icon: React.ReactNode; label: string; value: number; format: (n: number) => string }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5">
-      <span aria-hidden="true" className="tile hidden size-9 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-text-muted min-[360px]:flex">
+    <div className="flex items-center gap-2 bg-surface px-3 py-2">
+      <span aria-hidden="true" className="hidden size-6 shrink-0 items-center justify-center text-text-muted min-[360px]:flex">
         {icon}
       </span>
       <div className="min-w-0">

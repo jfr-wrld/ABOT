@@ -326,7 +326,7 @@ function ExerciseCardView({
                 type="button"
                 onClick={() => setHowToOpen(true)}
                 aria-haspopup="dialog"
-                className="block max-w-full truncate text-left underline-offset-4 hover:underline"
+                className="block min-h-11 max-w-full truncate text-left underline-offset-4 hover:underline"
               >
                 {name}
               </button>
@@ -367,7 +367,9 @@ function ExerciseCardView({
           {t("Deferred")}<Button variant="ghost" onClick={() => defer(true)}>{t("Undo")}</Button>
         </div>
       )}
-      <ExerciseExtras item={item} exercise={exercise} name={name} />
+      <div className="session-extras">
+        <ExerciseExtras item={item} exercise={exercise} name={name} />
+      </div>
       <OverloadBanner item={item} exercise={exercise} unit={unit} />
       <BodyweightLoad item={item} exercise={exercise} unit={unit} />
       <div className="flex flex-wrap items-center gap-1 px-1 text-xs text-text-muted">
@@ -463,7 +465,15 @@ function ExerciseCardView({
               store.removeSet(item.id, set.id);
               setRemoved({ set, index: i });
             }}
-            onComplete={(c) => store.completeSet(item.id, set.id, c)}
+            onComplete={(c) => {
+              store.completeSet(item.id, set.id, c);
+              if (!c || item.supersetId) return;
+              requestAnimationFrame(() => {
+                const card = document.getElementById("ex-" + item.id)?.closest("section");
+                const next = card?.querySelector<HTMLElement>("[data-next-set]");
+                next?.scrollIntoView({ block: "nearest", behavior: "instant" });
+              });
+            }}
             weightStep={i === nextIndex ? weightStep(exercise, unit) : undefined}
           />
         ))}

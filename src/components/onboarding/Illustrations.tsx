@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { m as motion, useReducedMotionConfig } from "framer-motion";
 import { Check, ClipboardList, CloudCheck, DumbbellLarge, Home, Search, Trophy, WifiOff } from "@/components/icons";
 import { AbotMark } from "@/components/brand/AbotMark";
+import { useSettingsStore } from "@/store/useSettingsStore";
 import { useT } from "@/i18n";
 
 /*
@@ -114,6 +115,8 @@ function SetRow({ n, last, kg, reps, done, record, pressing }: { n: number; last
  * lights and a record pops in gold where last time's numbers were.
  */
 export function LogSetScene() {
+  const unit = useSettingsStore(s => s.weightUnit);
+  const [before, target] = unit === "kg" ? ["80", "82.5"] : ["175", "180"];
   const t = useT();
   // 0 idle, 1 the finger arrives, 2 it presses: done, 3-4 the record shows.
   const step = useStory(5, 650);
@@ -132,15 +135,15 @@ export function LogSetScene() {
       <div className="mb-1 grid grid-cols-[40px_1fr_64px_48px_44px] gap-1.5 px-1 text-[11px] text-text-muted">
         <span className="text-center">{t("Set")}</span>
         <span>{t("Last time")}</span>
-        <span className="text-center">kg</span>
+        <span className="text-center">{unit}</span>
         <span className="text-center">{t("Reps")}</span>
         <span />
       </div>
       <div className="flex flex-col gap-1.5">
-        <SetRow n={1} last="80 × 8" kg="80" reps="8" done />
-        <SetRow n={2} last="80 × 8" kg="82.5" reps="8" done={done} record={step >= 3} pressing={step === 2} />
+        <SetRow n={1} last={`${before} × 8`} kg={before} reps="8" done />
+        <SetRow n={2} last={`${before} × 8`} kg={target} reps="8" done={done} record={step >= 3} pressing={step === 2} />
         <div className="opacity-50">
-          <SetRow n={3} last="80 × 7" kg="82.5" reps="8" />
+          <SetRow n={3} last={`${before} × 7`} kg={target} reps="8" />
         </div>
       </div>
       {/* A fingertip: comes in from below, presses the check, leaves. */}
@@ -200,6 +203,8 @@ function MiniDock({ lit }: { lit: number }) {
  * dock and counts down, inside the thumb's reach.
  */
 export function RestScene() {
+  const unit = useSettingsStore(s => s.weightUnit);
+  const [before, target] = unit === "kg" ? ["80", "82.5"] : ["175", "180"];
   const t = useT();
   const reduce = useReducedMotionConfig();
   // Counts 1:30 down a second at a time for a while, then holds.
@@ -230,9 +235,9 @@ export function RestScene() {
           <span className="text-xl font-bold">Bench Press</span>
         </div>
         <div className="flex flex-col gap-1.5 px-3 pb-4">
-          <SetRow n={2} last="80 × 8" kg="82.5" reps="8" done />
-          <SetRow n={3} last="80 × 7" kg="82.5" reps="8" />
-          <SetRow n={4} last="80 × 6" kg="82.5" reps="8" />
+          <SetRow n={2} last={`${before} × 8`} kg={target} reps="8" done />
+          <SetRow n={3} last={`${before} × 7`} kg={target} reps="8" />
+          <SetRow n={4} last={`${before} × 6`} kg={target} reps="8" />
         </div>
         <motion.div
           className="glass-capsule relative mx-3 mb-6 flex h-16 items-center gap-3 overflow-hidden rounded-full border border-accent/25 px-6 text-text"

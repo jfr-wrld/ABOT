@@ -48,7 +48,7 @@ test.describe("Android browser, language change", () => {
     await page.getByRole("radiogroup", { name: "Language" }).getByText("Bahasa Indonesia").click();
     await waitForSavedSetting(page, "language", "id");
     await page.goto("/");
-    await expect(page.getByRole("region", { name: "App ABOT" }).getByRole("button", { name: "Ambil app" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "App ABOT" }).getByRole("button", { name: "Unduh aplikasi" })).toBeVisible();
     await page.reload();
     await expect(page.getByRole("region", { name: "App ABOT" })).toBeVisible();
   });

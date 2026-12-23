@@ -110,15 +110,15 @@ function TemplateCard({
         </p>
         <TimeWorkout name={tpl.name} routine={() => templateToRoutine(tpl)} />
         <div className="mt-auto flex gap-2 pt-3">
-          <Button variant="primary" onClick={onStart} aria-label={t("Start workout: {name}", { name: tpl.name })} className="min-h-10 min-w-0 flex-1 whitespace-nowrap">
+          <Button variant="secondary" onClick={onStart} aria-label={t("Start workout: {name}", { name: tpl.name })} className="min-h-11 min-w-0 flex-1 whitespace-nowrap">
             <Play aria-hidden="true" size={16} /> {t("Start")}
           </Button>
           {savedId ? (
-            <Link href={routineEditPath(savedId)} aria-label={t("Saved, edit")} className="tap flex size-10 shrink-0 items-center justify-center rounded-lg raised text-accent">
+            <Link href={routineEditPath(savedId)} aria-label={t("Saved, edit")} className="tap flex size-11 shrink-0 items-center justify-center rounded-lg raised text-accent">
               <Check aria-hidden="true" size={16} />
             </Link>
           ) : (
-            <button type="button" onClick={onSave} aria-label={t("Save to My Routines: {name}", { name: tpl.name })} className="tap flex size-10 shrink-0 items-center justify-center rounded-lg raised text-text-muted hover:text-text">
+            <button type="button" onClick={onSave} aria-label={t("Save to My Routines: {name}", { name: tpl.name })} className="tap flex size-11 shrink-0 items-center justify-center rounded-lg raised text-text-muted hover:text-text">
               <Copy aria-hidden="true" size={16} />
             </button>
           )}
@@ -129,7 +129,7 @@ function TemplateCard({
   return (
     <article
       aria-labelledby={`${tpl.id}-title`}
-      className="rounded-card border bg-surface p-4"
+      className="border-b border-line px-1 pb-4 pt-2"
     >
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -176,9 +176,9 @@ function TemplateCard({
         }))}
       />
 
-      <div className="mt-4 grid grid-cols-[auto_1fr_1fr] gap-2">
+      <div className="mt-2 grid grid-cols-[auto_1fr_1fr] gap-2">
         <TimeWorkout compact name={tpl.name} routine={() => templateToRoutine(tpl)} />
-        <Button variant="primary" onClick={onStart} aria-label={t("Start workout: {name}", { name: tpl.name })} className="whitespace-nowrap">
+        <Button variant="secondary" onClick={onStart} aria-label={t("Start workout: {name}", { name: tpl.name })} className="whitespace-nowrap">
           <Play aria-hidden="true" size={16} /> {t("Start")}
         </Button>
         {savedId ? (

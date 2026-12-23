@@ -154,7 +154,7 @@ export function SetRow({
     // One pull removes the set: the row follows the finger left; once it is past 40% of the
     // way the phone ticks, and letting go removes it (a quick flick does too). Less springs
     // back. The set-type menu still offers Remove for anyone not swiping.
-    <li className="relative overflow-hidden rounded-xl">
+    <li data-next-set={weightStep !== undefined ? "" : undefined} className="relative scroll-my-2 overflow-hidden rounded-xl">
       {/* Shown only as the row moves left; at rest it is fully transparent. Inset a pixel so the
           rounded corners never show a red edge. */}
       <motion.span

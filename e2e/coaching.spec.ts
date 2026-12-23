@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { addExercise, expectNoHorizontalOverflow, finishWorkout, freshStart, logSet, startEmptyWorkout } from "./helpers";
+import { waitForSavedRow, addExercise, expectNoHorizontalOverflow, finishWorkout, freshStart, logSet, startEmptyWorkout } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
@@ -85,6 +85,8 @@ test("Coach offers the closest lighter bar without changing completed sets", asy
   await page.getByLabel("New gym name").fill("Iron Barn");
   await page.getByRole("button", { name: "Add gym" }).click();
   await page.getByRole("button", { name: "1.25 kg", exact: true, pressed: true }).click();
+  // startEmptyWorkout performs a full navigation. Wait for the edited gym to reach IndexedDB.
+  await waitForSavedRow(page, "locations", "Iron Barn", { plateInventoryKg: [25, 20, 15, 10, 5, 2.5] });
   await startEmptyWorkout(page);
   await addExercise(page, "Bench Press (Barbell)");
   await logSet(page, 1, "35", "8");

@@ -78,6 +78,9 @@ test("preview includes old photos and no-photo rows without installing either", 
   }
   await page.getByRole("button", { name: "Preview", exact: true }).click();
   const sheet = page.getByRole("dialog", { name: "Optional catalog" });
+  await expect(sheet.getByLabel("Search catalog")).toHaveValue("Adductor Ball Squeeze");
+  await expect(sheet.getByText("Adductor Ball Squeeze", { exact: true })).toBeVisible();
+  await sheet.getByLabel("Search catalog").clear();
   await expect(sheet.getByText("958 exercises")).toBeVisible();
   await sheet.getByLabel("Search catalog").fill("Iso Row");
   await expect(sheet.getByText("Iso Row (Machine)", { exact: true })).toBeVisible();

@@ -148,11 +148,13 @@ function Detail() {
         }
       />
 
-      <div className="px-4 pt-4">
-        <Rise order={1}>
-          <QuickStats exercise={exercise} done={done} unit={weightUnit} />
-        </Rise>
-      </div>
+      {done.length > 0 && (
+        <div className="px-4 pt-4">
+          <Rise order={1}>
+            <QuickStats exercise={exercise} done={done} unit={weightUnit} />
+          </Rise>
+        </div>
+      )}
 
       <div className="flex flex-col gap-3 px-4 pt-3">
         <Tabs id="ex-detail" label={t("Exercise details")} tabs={DETAIL_TABS.map((d) => ({ ...d, label: t(d.label) }))} value={tab} onChange={setTab} />
@@ -400,12 +402,12 @@ function QuickStats({ exercise, done, unit }: { exercise: Exercise; done: Workou
     { icon: <Repeat size={16} />, label: t("Workouts"), value: done.length, format: (n: number) => String(Math.round(n)) },
   ];
   return (
-    <dl className="grid grid-cols-2 gap-2">
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line">
       {tiles.map((tile) => (
-        <div key={tile.label} className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5">
+        <div key={tile.label} className="flex items-center gap-2 bg-surface px-3 py-2">
           <span
             aria-hidden="true"
-            className={`tile hidden size-9 shrink-0 items-center justify-center rounded-lg min-[360px]:flex ${tile.pr ? "bg-pr/10 text-pr" : "bg-surface-2 text-text-muted"}`}
+            className={`hidden size-6 shrink-0 items-center justify-center rounded-lg min-[360px]:flex ${tile.pr ? "bg-pr/10 text-pr" : "bg-surface-2 text-text-muted"}`}
           >
             {tile.icon}
           </span>
@@ -417,8 +419,8 @@ function QuickStats({ exercise, done, unit }: { exercise: Exercise; done: Workou
           </div>
         </div>
       ))}
-      <div className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5">
-        <span aria-hidden="true" className="tile hidden size-9 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-text-muted min-[360px]:flex">
+      <div className="flex items-center gap-2 bg-surface px-3 py-2">
+        <span aria-hidden="true" className="hidden size-6 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-text-muted min-[360px]:flex">
           <CalendarClock size={16} />
         </span>
         <div className="min-w-0">

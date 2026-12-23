@@ -22,6 +22,10 @@ test("Settings opens from Profile and goes back there", async ({ page }) => {
 
 test("browsing exercises says how many more there are without a photo", async ({ page }) => {
   await page.goto("/exercises");
+  // Only the optional catalog contains exercises without illustrations.
+  await page.getByRole("button", { name: "Preview", exact: true }).click();
+  await page.getByRole("button", { name: "Download", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Remove", exact: true })).toBeVisible();
   // Scroll to the end of the browsing list, as a lifter would.
   for (let i = 0; i < 60; i++) {
     const more = page.getByRole("button", { name: /^Show \d+ more without/ });

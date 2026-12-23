@@ -8,9 +8,9 @@ import { EQUIPMENT_LABELS, type Equipment, type MuscleGroup } from "@/types/work
 import { muscleLabel } from "./MuscleTags";
 import { MuscleIcon } from "@/components/icons/MuscleIcon";
 
-export default function CatalogPreview() {
+export default function CatalogPreview({ initialQuery }: { initialQuery: string }) {
   const t = useT();
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const search = query.trim().toLowerCase();
   const results = rows.filter(row => !search || [
     row.name, t(EQUIPMENT_LABELS[row.equipment as Equipment]), muscleLabel(row.muscle as MuscleGroup, t),

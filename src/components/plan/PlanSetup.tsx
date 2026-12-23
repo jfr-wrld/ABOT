@@ -125,7 +125,7 @@ export function PlanSetup({
               value={a.level}
               onChange={(level) => set({ level })}
               options={[
-                ["new", t("New")],
+                ["new", t("Just starting")],
                 ["some", t("Under 2 years")],
                 ["experienced", t("2 years +")],
               ]}

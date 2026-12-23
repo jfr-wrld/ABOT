@@ -66,13 +66,14 @@ function Inbox() {
               const n = f.value === "all" ? items.length : items.filter((i) => i.kind === f.value).length;
               const Icon = f.value === "all" ? LayoutGrid : ICON[f.value].Icon;
               const on = kind === f.value;
+              if (!on && !n && f.value !== "all") return null;
               return (
                 <button
                   key={f.value}
                   type="button"
                   aria-pressed={on}
                   onClick={() => setKind(f.value)}
-                  className={`chip flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold ${on ? "border-accent bg-accent-tint text-text" : "text-text-muted"}`}
+                  className={`chip flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold ${on ? "border-accent bg-accent-tint text-text" : "text-text-muted"}`}
                 >
                   <Icon aria-hidden="true" size={16} className={f.value === "all" ? "" : ICON[f.value].tone} />
                   {t(f.label)}

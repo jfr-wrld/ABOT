@@ -93,11 +93,6 @@ export function SettingsHome() {
   return (
     <div className="flex flex-col gap-5 px-4 pb-8 pt-4">
       {search}
-      {/* The founder plate is for founders (and the simulator in development builds): everyone
-          else starts at their account and settings, not at a card that says they have none. */}
-      {(isFounder || DEV_TOOLS) && <FounderPassCard />}
-      <GetAppRow />
-
       <Group title={t("Account")}>
         <Row
           to={href("data")}
@@ -106,7 +101,7 @@ export function SettingsHome() {
           value={signedIn ? (email ?? t("Google account")) : t("Optional")}
         />
       </Group>
-      <BillingSection />
+
 
       <Group title={t("Preferences")}>
         <Row to={href("general")} icon={SlidersHorizontal} title={t(SECTION_TITLE.general)} value={`${language} · ${t(THEME_LABEL[s.theme])} · ${s.weightUnit}`} />
@@ -120,6 +115,11 @@ export function SettingsHome() {
         />
         <Row to={href("health")} icon={HeartPulse} title={t(SECTION_TITLE.health)} value={native ? (s.healthAutoSync ? t("Auto-sync on") : "Health Connect") : t("Export and body weight")} />
       </Group>
+
+      {(isFounder || DEV_TOOLS) && <FounderPassCard />}
+      <GetAppRow />
+
+      <BillingSection />
 
       <Group title={t("Support")}>
         <Row to={href("faq")} icon={CircleHelp} title={t(SECTION_TITLE.faq)} />

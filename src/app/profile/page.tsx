@@ -95,9 +95,9 @@ function ProfileScreen() {
             onClick={photo.open}
             disabled={photo.busy}
             aria-label={s.profilePhoto ? t("Change photo") : t("Add photo")}
-            className="relative -mt-11 shrink-0 rounded-full transition-transform active:scale-95 disabled:opacity-50"
+            className="relative -mt-8 shrink-0 rounded-full transition-transform active:scale-95 disabled:opacity-50"
           >
-            <ProfileAvatar name={s.profileName} photo={s.profilePhoto} size={88} ringed />
+            <ProfileAvatar name={s.profileName} photo={s.profilePhoto} size={68} ringed />
             {/* Set off from the hexagon by a ring of the page colour, inside its box. */}
             <span
               aria-hidden="true"

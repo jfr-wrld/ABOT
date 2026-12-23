@@ -16,7 +16,7 @@ export const settings: Record<string, string> = {
   Light: "Terang",
   Account: "Akun",
   "Backup & sync": "Backup & sinkronisasi",
-  "Sign in to back up": "Masuk untuk backup",
+  "Sign in to back up": "Masuk untuk mencadangkan",
   "Google account": "Akun Google",
   Optional: "Opsional",
   Preferences: "Preferensi",
@@ -29,7 +29,7 @@ export const settings: Record<string, string> = {
   "Sign out of ABOT?": "Keluar dari ABOT?",
   "Stay signed in": "Tetap masuk",
   "Your workouts stay on this phone and in your backup. New workouts are not backed up until you sign in again.":
-    "Latihanmu tetap di HP ini. Latihan baru belum di-backup sampai kamu masuk lagi.",
+    "Latihanmu tetap di HP ini. Latihan baru belum dicadangkan sampai kamu masuk lagi.",
 
   // General
   Language: "Bahasa",
@@ -260,7 +260,7 @@ export const settings: Record<string, string> = {
   "Version {version}": "Versi {version}",
   "Your data": "Datamu",
   "Your training stays on this phone. Sign in to back it up. Nothing is sold.":
-    "Latihanmu tetap di HP ini. Masuk untuk backup. Data tidak dijual dan tidak dilihat orang lain.",
+    "Latihanmu tetap di HP ini. Masuk untuk mencadangkan. Data tidak dijual dan tidak dilihat orang lain.",
   Credits: "Kredit",
   "Exercise data and photos: free-exercise-db (public domain).": "Data dan foto gerakan: free-exercise-db (domain publik).",
   "Muscle map shapes: react-muscle-highlighter (MIT License).": "Bentuk peta otot: react-muscle-highlighter (MIT License).",
@@ -270,7 +270,7 @@ export const settings: Record<string, string> = {
   "Backup & Sync": "Backup & Sinkronisasi",
   "backup and sync": "backup dan sinkronisasi",
   "Optional. Sign in to back up and sync your phones. Signing out keeps your data here.":
-    "Opsional. Masuk untuk backup dan sinkron antar-HP. Keluar tidak menghapus data di HP ini.",
+    "Opsional. Masuk untuk mencadangkan dan sinkron antar-HP. Keluar tidak menghapus data di HP ini.",
   "Cloud sync is not set up for this build. Your training is saved on this device; use Export backup below to keep a copy.":
     "Sinkron cloud belum aktif di versi ini. Data aman di HP ini; ekspor backup di bawah.",
   "Sign in with Google to Backup & Sync": "Masuk dengan Google untuk Backup & Sinkronisasi",
@@ -298,7 +298,7 @@ export const settings: Record<string, string> = {
   "{n} change waiting to back up": "{n} perubahan menunggu backup",
   "{n} changes waiting to back up": "{n} perubahan menunggu backup",
   "Backed up {when}": "Di-backup {when}",
-  "Not backed up yet": "Belum di-backup",
+  "Not backed up yet": "Belum dicadangkan",
   "Google sign-in was cancelled. Nothing changed on this phone.": "Masuk dengan Google dibatalkan. Tidak ada yang berubah di HP ini.",
   "Couldn't reach Google. Check your connection and try again.": "Tidak bisa terhubung ke Google. Cek koneksimu dan coba lagi.",
   "Google sign-in didn't finish. Your training is still on this phone; try again in a moment.":
@@ -363,7 +363,7 @@ export const settings: Record<string, string> = {
   "Waiting to back up": "Menunggu backup",
   Offline: "Offline",
   "Backup failed": "Backup gagal",
-  "Guest, not backed up": "Tamu, belum di-backup",
+  "Guest, not backed up": "Tamu, belum dicadangkan",
   "Back up now": "Backup sekarang",
   "Guest on this device": "Tamu di perangkat ini",
   "Saved on this phone only.": "Hanya tersimpan di HP ini.",
@@ -401,7 +401,7 @@ export const settings: Record<string, string> = {
   Next: "Lanjut",
   "Back up and sync": "Backup dan sinkronisasi",
   "ABOT works fully without an account. Signing in will copy your workouts to your own cloud space, so a new phone can restore them.":
-    "ABOT bisa dipakai tanpa akun. Masuk untuk backup, agar bisa dipulihkan di HP baru.",
+    "ABOT bisa dipakai tanpa akun. Masuk untuk mencadangkan, agar bisa dipulihkan di HP baru.",
   "Export backup in Settings": "Ekspor backup di Pengaturan",
   "Sign in with Google": "Masuk dengan Google",
   "Cloud sync is not set up for this build. Keep a copy with": "Sinkronisasi cloud belum disiapkan di versi ini. Simpan salinan lewat",
@@ -800,10 +800,10 @@ export const settings: Record<string, string> = {
   "Add ABOT to your Home Screen: full screen, offline, one tap away.": "Simpan ABOT di Layar Utama: layar penuh, offline, sekali ketuk.",
   "The app rings your rest timer with the screen off.": "App-nya membunyikan timer istirahat walau layar mati.",
   "How": "Caranya",
-  "Get the app": "Ambil app",
+  "Get the app": "Unduh aplikasi",
   "ABOT app": "App ABOT",
   "Hide for now": "Sembunyikan dulu",
-  "Get the Android app": "Ambil app Android",
+  "Get the Android app": "Unduh aplikasi Android",
   "Don't show again": "Jangan tampilkan lagi",
   "ABOT on your iPhone": "ABOT di iPhone-mu",
   "ABOT for Android": "ABOT untuk Android",
@@ -878,7 +878,7 @@ export const settings: Record<string, string> = {
   "{n} new records in {name}": "{n} rekor baru di {name}",
   "Backup failed. Tap to try again.": "Backup gagal. Ketuk untuk coba lagi.",
   "ABOT {version} is out. Tap to update.": "ABOT {version} sudah tersedia. Ketuk untuk memperbarui.",
-  "{n} workouts are not backed up": "{n} latihan belum di-backup",
+  "{n} workouts are not backed up": "{n} latihan belum dicadangkan",
   "You're all caught up.": "Semua sudah dibaca.",
   "New": "Baru",
   "Earlier": "Sebelumnya",

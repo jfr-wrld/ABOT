@@ -23,9 +23,9 @@ export function ProfileCover({ weeks }: { weeks: number[] }) {
   const kind = coverKind(cover);
   return (
     // 3:1, the shape a cover image is cropped to, so the crop is what shows.
-    <div className="relative aspect-[3/1] overflow-hidden rounded-card border border-line bg-surface">
+    <div className={`relative overflow-hidden rounded-card border border-line bg-surface ${kind.kind === "skyline" ? "h-20" : "aspect-[3/1]"}`}>
       <CoverFill value={cover} weeks={weeks} />
-      {kind.kind === "skyline" && <span className="field-label absolute left-4 top-3">{t("12 wk volume")}</span>}
+      {kind.kind === "skyline" && <span className="field-label absolute left-4 top-2">{t("12 wk volume")}</span>}
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -69,10 +69,10 @@ function Skyline({ weeks }: { weeks: number[] }) {
   const max = Math.max(...weeks, 0);
   if (max <= 0) return null;
   return (
-    <svg aria-hidden="true" viewBox={`0 0 ${weeks.length * 10} 100`} preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-24 w-full">
+    <svg aria-hidden="true" viewBox={`0 0 ${weeks.length * 10} 100`} preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-full w-full">
       {weeks.map((v, i) => {
         const h = Math.max(2, (v / max) * 92);
-        return <rect key={i} x={i * 10 + 1.5} y={100 - h} width={7} height={h} rx={1.5} fill="var(--color-accent)" opacity={i === weeks.length - 1 ? 0.55 : 0.16} />;
+        return <rect key={i} x={i * 10 + 1.5} y={100 - h} width={7} height={h} rx={1.5} fill="var(--color-accent)" opacity={i === weeks.length - 1 ? 0.32 : 0.10} />;
       })}
     </svg>
   );

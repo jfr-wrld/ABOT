@@ -35,6 +35,7 @@ export function ActiveWorkoutHeader({
   const volume = sessionVolume(session, byId);
   const { total, completed } = countSets(session);
   const [startOpen, setStartOpen] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   // One loud action at a time: while sets wait, Done set (on the island and each row) leads;
   // Finish takes the accent once every set is ticked.
@@ -42,9 +43,18 @@ export function ActiveWorkoutHeader({
   const paused = session.pausedAt !== undefined;
   const locations = useLocationStore((s) => s.locations);
   const setLocation = useWorkoutStore((s) => s.setLocation);
+  const gymLink = locations.length === 0 && (
+    <Link
+      href="/settings?section=gyms"
+      className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-ctl px-1 text-sm text-text-muted hover:text-text"
+    >
+      <MapPin aria-hidden="true" size={16} />
+      {t("Add your gym to tag workouts")}
+    </Link>
+  );
 
   return (
-    <header className="px-4 pt-4">
+    <header data-logger-focus={focused} className="px-3 pt-2">
       <div className="flex items-start justify-between gap-1.5">
         <div className="min-w-0 flex-1">
           <label htmlFor="workout-name" className="sr-only">
@@ -57,6 +67,11 @@ export function ActiveWorkoutHeader({
             className="h-11 w-full rounded-ctl bg-transparent px-1 text-lg font-bold tracking-tight text-text hover:bg-surface focus:bg-surface"
           />
         </div>
+        <button type="button" aria-pressed={focused}
+          onClick={() => setFocused(!focused)}
+          className="tap min-h-11 rounded-ctl px-2 text-xs font-semibold text-text-muted aria-pressed:bg-accent-tint aria-pressed:text-accent-text">
+          {t("Focus")}
+        </button>
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
@@ -78,6 +93,7 @@ export function ActiveWorkoutHeader({
         </motion.button>
       </div>
 
+      {session.exercises.length === 0 && gymLink}
       {locations.length > 0 && (
         <div className="mt-2 flex items-center gap-2">
           <label htmlFor="workout-gym" className="text-sm text-text-muted">
@@ -92,20 +108,9 @@ export function ActiveWorkoutHeader({
           />
         </div>
       )}
-      {locations.length === 0 && (
-        <Link
-          href="/settings?section=gyms"
-          className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-ctl px-1 text-sm text-text-muted hover:text-text"
-        >
-          <MapPin aria-hidden="true" size={16} />
-          {t("Add your gym to tag workouts")}
-        </Link>
-      )}
-
-      {/* Three figures and, right of Sets, the muscles worked so far as a small map: four tiles
-          of one size, so the row reads as a set (volume shortens to "12.4k" past 10,000). */}
-      <dl className="mt-1 grid grid-cols-4 gap-2">
-        <div className="tile min-w-0 rounded-xl border border-ink/10 bg-surface px-2 py-1.5">
+      {/* Keep the readings and muscle map together, including on narrow screens. */}
+      <dl className="session-metrics mt-1 grid grid-cols-4 items-center rounded-xl border border-line bg-surface">
+        <div className="min-w-0 px-2 py-1">
           {/* While paused the label says so in place of "Duration": a chip beside it overflowed
               the quarter-width tile on phones. */}
           <dt className={`field-label truncate ${paused ? "!text-accent-text" : ""}`}>{paused ? t("Paused") : t("Duration")}</dt>
@@ -128,6 +133,7 @@ export function ActiveWorkoutHeader({
           >
             <Timer aria-hidden="true" size={18} /> {t("Workout timer")}
           </Button>
+          {session.exercises.length > 0 && gymLink}
           <Button
             variant="danger"
             onClick={() => {
@@ -149,9 +155,9 @@ function Stat({ label, value, small }: { label: string; value: string; small?: s
   // quarter of a 360 px screen.
   const m = small !== undefined ? [value, value, small] : /^(.*) (kg|lbs)$/.exec(value);
   return (
-    <div className="tile min-w-0 rounded-xl border border-ink/10 bg-surface px-2 py-1.5">
+    <div className="min-w-0 px-2 py-1">
       <dt className="field-label truncate">{label}</dt>
-      <dd className="num flex min-h-11 items-baseline truncate pt-2 text-lg font-bold tracking-tight text-text">
+      <dd className="num flex min-h-8 items-baseline truncate pt-1 text-lg font-bold tracking-tight text-text">
         {m ? (
           <>
             {m[1]}
