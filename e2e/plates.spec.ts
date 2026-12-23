@@ -59,6 +59,7 @@ test("Smith starting resistance is explicit and applied once, including empty eq
   const weight = page.getByLabel("Set 1 weight in kg");
   await expect(weight).toHaveValue("7.5");
   await toggle.click();
+  await page.getByRole("button", { name: "Type weight" }).click();
   await page.getByLabel("All plates combined (kg)").fill("20");
   await page.getByRole("button", { name: "Use 27.5 kg for set 1" }).click();
   await expect(weight).toHaveValue("27.5");

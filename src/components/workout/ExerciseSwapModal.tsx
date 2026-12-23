@@ -7,6 +7,7 @@ import { ExerciseThumb } from "@/components/exercise/ExerciseThumb";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useWorkoutCatalog } from "@/components/exercise/useWorkoutCatalog";
 import { FILTER_LABEL, convertLoad, lastTopWeight, swapCandidates, swapInRoutine, type EquipmentFilter } from "@/lib/exercise-swapper";
+import { useLocationStore } from "@/store/useLocationStore";
 import { useRoutineStore } from "@/store/useRoutineStore";
 import { Button } from "@/components/ui/Button";
 import { formatWeight } from "@/lib/units";
@@ -44,6 +45,9 @@ export function ExerciseSwapModal({
   const sessions = useWorkoutStore((s) => s.sessions);
   const activeId = useWorkoutStore((s) => s.active?.id);
   const locationId = useWorkoutStore((s) => s.active?.locationId);
+  const gym = useLocationStore(s => s.locations.find(g => g.id === locationId));
+  const [limitToGym, setLimitToGym] = useState(true);
+  const equipment = limitToGym ? gym?.availableEquipment : undefined;
   const swap = useWorkoutStore((s) => s.swapExercise);
   const routineId = useWorkoutStore((s) => s.active?.routineId);
   const routine = useRoutineStore((s) => (routineId ? s.routines.find((r) => r.id === routineId) : undefined));
@@ -73,12 +77,12 @@ export function ExerciseSwapModal({
   const rows = useMemo(
     () =>
       open
-        ? swapCandidates(exercise, list, filter, SHOWN).map((c) => ({
+        ? swapCandidates(exercise, equipment?.length ? list.filter(e => equipment.includes(e.equipment)) : list, filter, SHOWN).map((c) => ({
             ...c,
             load: convertLoad(base, exercise, c.exercise, { sessions, unit, excludeSessionId: activeId, locationId }),
           }))
         : [],
-    [open, exercise, list, filter, base, sessions, unit, activeId, locationId],
+    [open, exercise, list, equipment, filter, base, sessions, unit, activeId, locationId],
   );
 
   const muscle = (m?: string) => (m ? muscleText(MUSCLE_GROUP_LABELS[m as keyof typeof MUSCLE_GROUP_LABELS], t) : "");
@@ -105,6 +109,10 @@ export function ExerciseSwapModal({
       }
     >
       <div className="flex flex-col gap-3">
+        {!!gym?.availableEquipment?.length && <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
+          <input type="checkbox" className="size-5 accent-accent" checked={limitToGym} onChange={e => setLimitToGym(e.target.checked)} />
+          {t("Equipment at {gym}", { gym: gym.name })}
+        </label>}
         <div role="group" aria-label={t("Equipment")} className="grid grid-cols-2 gap-1.5">
           {FILTERS.map((f) => (
             <button

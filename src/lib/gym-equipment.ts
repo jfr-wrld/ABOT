@@ -33,11 +33,12 @@ export interface GymSetup {
  * The gym's bar and plates in `unit`, or null when the gym's equipment is marked in the other
  * unit (a 20 kg plate cannot be loaded as a whole number of pounds).
  */
-export function gymSetup(gym: GymLocation, unit: WeightUnit): GymSetup | null {
+export function gymSetup(gym: GymLocation, unit: WeightUnit, exerciseId?: string): GymSetup | null {
   if (equipmentUnit(gym) !== unit) return null;
   const plates = [...gym.plateInventoryKg].sort((a, b) => b - a);
+  const base = exerciseId ? gym.startingKg?.[exerciseId] : undefined;
   return {
-    bar: fromKg(gym.barWeightKg, unit),
+    bar: fromKg(typeof base === 'number' ? base : gym.barWeightKg, unit),
     plates: plates.map((kg) => fromKg(kg, unit)),
     pairs: plates.map((kg) => gym.platePairs?.[plateKey(kg)]),
   };
@@ -61,10 +62,10 @@ export function standardSetup(unit: WeightUnit): GymSetup {
   return { bar: set.bars[0]!.weight, plates: [...set.plates], pairs: set.plates.map(() => undefined) };
 }
 
-export function coachPlateLoad(gym: GymLocation, targetKg: number) {
+export function coachPlateLoad(gym: GymLocation, targetKg: number, exerciseId?: string) {
   if (!gym.plateInventoryKg.length || targetKg <= 0 || !Number.isFinite(targetKg)) return null;
   const unit = equipmentUnit(gym);
-  const setup = gymSetup(gym, unit)!;
+  const setup = gymSetup(gym, unit, exerciseId)!;
   const load = calculatePlates(fromKg(targetKg, unit), setup.bar, setup.plates, setup.pairs);
   return { ...load, unit, bar: setup.bar, loadedKg: toKg(load.loaded, unit) };
 }

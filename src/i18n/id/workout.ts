@@ -1,5 +1,15 @@
 /** The workout logger, Home, the workout summary and history, the live bar and notifications. */
 export const workout: Record<string, string> = {
+  "Plates per side": "Plate per sisi",
+  "Forget saved weight · {gym}": "Hapus beban tersimpan · {gym}",
+  "Save starting weight · {gym}": "Simpan beban awal · {gym}",
+  "Saved {n} {unit}. Check the equipment before changing it.": "Tersimpan {n} {unit}. Cek alat sebelum mengubahnya.",
+  "Add 30s after failure or RPE 9–10": "Tambah 30 detik setelah set failure atau RPE 9–10",
+  "Keypad": "Keypad",
+  "Backspace": "Hapus angka terakhir",
+  "Complete set": "Selesaikan set",
+  "{n} {unit} volume": "Volume {n} {unit}",
+  "vs last time": "dibanding sebelumnya",
   "For plates, check the starting resistance on the machine or ask staff. For a weight stack, log the selected number directly.": "Cek angka starting resistance pada mesin atau tanya staf gym. Kalau pakai pin, langsung catat angka yang dipilih.",
   "Log the selected stack weight. Do not add the handle or count the stack twice.": "Catat angka yang dipilih dengan pin. Jangan tambahkan berat pegangan atau menghitung beban dua kali.",
   "Check the marking on the bar end or ask staff. Bars vary.": "Berat tiap bar berbeda. Cek angka di ujung bar atau tanya staf gym.",

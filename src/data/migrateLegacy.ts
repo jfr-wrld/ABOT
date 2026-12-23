@@ -73,6 +73,12 @@ export async function migrateFromLocalStorage(
       componentStyle: DEFAULT_SETTINGS.componentStyle,
       appIcon: DEFAULT_SETTINGS.appIcon,
       tapFeedback: DEFAULT_SETTINGS.tapFeedback,
+      checkIn: DEFAULT_SETTINGS.checkIn,
+      weeklyGoal: DEFAULT_SETTINGS.weeklyGoal,
+      showRecent: DEFAULT_SETTINGS.showRecent,
+      reduceMotion: DEFAULT_SETTINGS.reduceMotion,
+      tapVibration: DEFAULT_SETTINGS.tapVibration,
+
       healthAutoSync: DEFAULT_SETTINGS.healthAutoSync,
       lastSleep: DEFAULT_SETTINGS.lastSleep,
       entitlement: DEFAULT_SETTINGS.entitlement,

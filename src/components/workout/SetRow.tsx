@@ -4,7 +4,8 @@ import { useRef, useState } from "react";
 import { setGridColumns } from "./setGrid";
 import { Trash2, Trophy } from "@/components/icons";
 import { animate, m as motion, useMotionValue, useReducedMotionConfig, useTransform } from "framer-motion";
-import type { LogType, PRKind, SetType, WeightUnit, WorkoutSet } from "@/types/workout";
+import { setLoadMode, setLoadKg, setVolume } from "@/lib/calc";
+import type { Exercise, LogType, PRKind, SetType, WeightUnit, WorkoutSet } from "@/types/workout";
 import { NumberField } from "@/components/ui/NumberField";
 import { TimeField } from "@/components/ui/TimeField";
 import { clockText, distanceUnit, fromDistance, hasMeasure, isTimed, setText, toDistance } from "@/lib/set-metrics";
@@ -29,6 +30,7 @@ export function SetRow({
   set,
   number,
   previous,
+  exercise,
   unit,
   showRpe,
   isBodyweight,
@@ -49,6 +51,7 @@ export function SetRow({
   weightStep?: number;
   set: WorkoutSet;
   number: number | null;
+  exercise?: Exercise;
   previous: WorkoutSet | undefined;
   unit: WeightUnit;
   showRpe: boolean;
@@ -148,6 +151,13 @@ export function SetRow({
     onComplete(true);
   }
 
+  const comparable = !timed && set.completed && previous?.completed && set.type === previous.type &&
+    set.type !== "warmup" && setLoadMode(set, exercise) === setLoadMode(previous, exercise) &&
+    (set.bodyLoadKg === undefined) === (previous.bodyLoadKg === undefined);
+  const repDelta = comparable && set.reps && previous.reps && setLoadKg(set) === setLoadKg(previous)
+    ? set.reps - previous.reps : 0;
+  const volumeDelta = comparable && setVolume(previous, exercise) && setVolume(set, exercise)
+    ? toInput(setVolume(set, exercise) - setVolume(previous, exercise), unit) : 0;
   const a11yName = setTypeA11yName(set.type, number, t);
 
   return (
@@ -352,6 +362,14 @@ export function SetRow({
         </svg>
       </motion.button>
 
+      {(repDelta !== 0 || volumeDelta !== 0) && (
+        <p className="num col-span-full pb-1 text-center text-xs text-text-muted">
+          {t("vs last time")} · {[
+            repDelta ? t("{n} reps", { n: (repDelta > 0 ? "+" : "") + repDelta }) : "",
+            volumeDelta ? t("{n} {unit} volume", { n: (volumeDelta > 0 ? "+" : "") + volumeDelta, unit }) : "",
+          ].filter(Boolean).join(" · ")}
+        </p>
+      )}
       {error && (
         <p role="alert" className="col-span-full px-1 pb-1 text-xs text-failure">
           {error}
@@ -362,7 +380,7 @@ export function SetRow({
       {weightStep !== undefined && !timed && !set.completed && (
         // Above the swipe backing, which spans the whole row: taps here must reach the buttons.
         <div className="relative z-[1] flex items-center justify-between gap-2 bg-surface px-1 pb-1 pt-1.5">
-          {logType === "weight_reps" ? (
+          {logType === "weight_reps" && !repsOnly ? (
             <div role="group" aria-label={t("Weight steppers, {set}", { set: a11yName })} className="flex items-center gap-1">
               <StepButton
                 label={t("{n} {unit} less on {set}", { set: a11yName, n: weightStep, unit })}

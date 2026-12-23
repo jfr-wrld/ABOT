@@ -62,7 +62,7 @@ export function OverloadBanner({ item, exercise, unit }: { item: SessionExercise
   const gym = useLocationStore(state => state.locations.find(g => g.id === active?.locationId));
   const kg = s?.kind !== "trim" ? s?.weightKg : null;
   const plates = useMemo(() => gym && kg && exercise?.equipment === "barbell"
-    ? coachPlateLoad(gym, kg) : null, [gym, kg, exercise?.equipment]);
+    ? coachPlateLoad(gym, kg, exercise?.id) : null, [gym, kg, exercise?.equipment, exercise?.id]);
   const mismatch = plates && (plates.belowBar || plates.remainder > 0);
   const alternative = mismatch && !plates.belowBar && plates.loadedKg > 0 ? plates.loadedKg : null;
   const todo = item.sets.filter((x) => !x.completed && x.type !== "warmup");

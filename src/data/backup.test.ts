@@ -225,6 +225,20 @@ describe("profile fields in backups", () => {
       data: { sessions: [], routines: [], exercises: [], locations: [], settings, activeWorkout: null },
     });
 
+  it("restores optional check-ins and preferences, ignoring malformed values", () => {
+    const checkIn = { at: 1700000000000, sleep: 1, energy: 2, soreness: 3 };
+    const settings = { checkIn, weeklyGoal: 4, showRecent: false, reduceMotion: true, tapVibration: false };
+    const valid = parseBackup(withSettings(settings));
+    if (!valid.ok) throw new Error(valid.error);
+    expect(valid.backup.data.settings).toMatchObject(settings);
+
+    const invalid = parseBackup(withSettings({ checkIn: { ...checkIn, sleep: 0 }, weeklyGoal: 8 }));
+    if (!invalid.ok) throw new Error(invalid.error);
+    expect(invalid.backup.data.settings).toMatchObject({
+      checkIn: null, weeklyGoal: 0, showRecent: true, reduceMotion: false, tapVibration: true,
+    });
+  });
+
   it("keeps a valid name, bodyweight and height", () => {
     const parsed = parseBackup(withSettings({ profileName: "  Jafar  ", bodyweightKg: 72.5, heightCm: 170 }));
     if (!parsed.ok) throw new Error(parsed.error);
@@ -377,4 +391,17 @@ describe("devicePrefs (reminders and live notification)", () => {
     const parsed = parseBackup(JSON.stringify({ app: "ABOT", schemaVersion: 1, exportedAt: "", data: {} }));
     expect(parsed.ok && parsed.backup.devicePrefs).toBeUndefined();
   });
+});
+
+it("restores only valid equipment weights and adaptive rest", async () => {
+  const repo = createMemoryRepository();
+  const active = live("active");
+  active.exercises[0].adaptiveRest = true;
+  const raw = await exportBackup(repo);
+  const gym = { id: "g", name: "Gym", availableEquipment: ["cable", "invalid", "cable"], startingKg: { smith: 7.5, invalid: -1, bad: "20", sled: 0 } };
+  const parsed = parseBackup(JSON.stringify({ ...raw, data: { ...raw.data, locations: [gym], activeWorkout: active } }));
+  if (!parsed.ok) throw Error(parsed.error);
+  expect(parsed.backup.data.locations[0].availableEquipment).toEqual(["cable"]);
+  expect(parsed.backup.data.locations[0].startingKg).toEqual({ smith: 7.5, sled: 0 });
+  expect(parsed.backup.data.activeWorkout?.exercises[0].adaptiveRest).toBe(true);
 });

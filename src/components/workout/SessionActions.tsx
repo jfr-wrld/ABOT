@@ -24,7 +24,7 @@ export function UpdateRoutineCard({ session, className = "" }: { session: Workou
   const routine = useRoutineStore((s) => s.routines.find((r) => r.id === session.routineId));
   const [updated, setUpdated] = useState(false);
   const changes = useMemo(() => (routine ? routineChanges(routine, session) : null), [routine, session]);
-  if (!routine || session.timeBudgetMin) return null;
+  if (!routine || session.adaptedRoutine || session.timeBudgetMin) return null;
   if (updated) {
     return (
       <Link

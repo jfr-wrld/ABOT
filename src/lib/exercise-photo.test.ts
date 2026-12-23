@@ -52,5 +52,5 @@ it("ships all mapped poses against actual library IDs and respects personal phot
   const mine = { id: "bench-press-barbell", media: { motionUrls: ["data:image/jpeg;base64,AAAA"] } };
   expect(illustrationFrames(mine)).toBeUndefined();
   expect(localPhoto(mine)).toBe(mine.media.motionUrls[0]);
-  expect(catalog.filter(hasPhoto)).toHaveLength(953);
+  expect(catalog.filter(hasPhoto)).toHaveLength(958);
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MotionConfig, m as motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotionConfig } from "framer-motion";
 import { Share2 } from "@/components/icons";
 import dynamic from "next/dynamic";
 
@@ -66,7 +66,7 @@ export function StreakMoment({
   const t = useT();
   // The moment plays even under Lite effects (it is short and rare); only the phone's own
   // "remove animations" setting stills it. Lite does drop the endless loops (embers, flicker).
-  const reduce = useReducedMotion() ?? false;
+  const reduce = useReducedMotionConfig() ?? false;
   const effects = useEffectsMode();
   const loops = !reduce && effects === "full";
   const button = useRef<HTMLButtonElement>(null);
@@ -101,7 +101,7 @@ export function StreakMoment({
 
   return (
     // "user": the app's Lite setting turns motion off app-wide; here only the phone's setting counts.
-    <MotionConfig reducedMotion="user">
+    <>
     <div
       role="dialog"
       aria-modal="true"
@@ -221,7 +221,7 @@ export function StreakMoment({
       </motion.div>
       {shared && <StreakStudio open={sharing} onClose={() => setSharing(false)} />}
     </div>
-    </MotionConfig>
+    </>
   );
 }
 

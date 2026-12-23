@@ -55,7 +55,7 @@ interface WorkoutState {
   handoff: SupersetHandoff | null;
 
   startEmpty: (defaultRest: number) => void;
-  startFromRoutine: (routine: Routine, timeBudgetMin?: WorkoutSession["timeBudgetMin"]) => void;
+  startFromRoutine: (routine: Routine, timeBudgetMin?: WorkoutSession["timeBudgetMin"], adaptedRoutine?: boolean) => void;
   renameActive: (name: string) => void;
   /** Which gym this workout is at; undefined when no gym is set. */
   setLocation: (locationId: string | undefined) => void;
@@ -80,6 +80,7 @@ interface WorkoutState {
   linkSuperset: (sessionExerciseId: string, withSessionExerciseId: string) => void;
   /** Takes an exercise out of its superset; a superset left with one exercise dissolves. */
   unlinkSuperset: (sessionExerciseId: string) => void;
+  setAdaptiveRest: (id: string, enabled: boolean) => void;
   setExerciseRest: (sessionExerciseId: string, restSeconds: number) => void;
   setExerciseNotes: (sessionExerciseId: string, notes: string) => void;
   /** Grip, stance or angle for this exercise in this workout; undefined clears it. */
@@ -198,7 +199,7 @@ export const useWorkoutStore = create<WorkoutState>()(
         });
       },
 
-      startFromRoutine: (routine, timeBudgetMin) => {
+      startFromRoutine: (routine, timeBudgetMin, adaptedRoutine) => {
         if (get().active) return;
         const locationId = defaultLocationId();
         const exercises: SessionExercise[] = routine.exercises.map((re) => ({
@@ -236,6 +237,7 @@ export const useWorkoutStore = create<WorkoutState>()(
             id: newId(),
             name: routine.name,
             routineId: routine.id,
+            ...(adaptedRoutine ? { adaptedRoutine: true } : {}),
             ...(timeBudgetMin ? { timeBudgetMin } : {}),
             locationId,
             startedAt: Date.now(),
@@ -367,6 +369,8 @@ export const useWorkoutStore = create<WorkoutState>()(
 
       resumeActive: () => set((s) => (s.active ? { active: resumed(s.active, Date.now()) } : {})),
 
+      setAdaptiveRest: (id, adaptiveRest) =>
+        set((s) => patchActive(s, (a) => patchExercise(a, id, (ex) => ({ ...ex, adaptiveRest })))),
       setExerciseRest: (id, restSeconds) =>
         set((s) => patchActive(s, (a) => patchExercise(a, id, (ex) => ({ ...ex, restSeconds })))),
 
@@ -479,11 +483,12 @@ export const useWorkoutStore = create<WorkoutState>()(
           // In a superset the lifter moves straight to the next exercise with a set left; rest comes
           // after the last one.
           const handoff = completed ? supersetNext(active.exercises, id) : null;
+          const logged = ex.sets.find((st) => st.id === setId);
+          const hard = logged && logged.type !== "warmup" && (logged.type === "failure" || (logged.rpe ?? 0) >= 9);
+          const seconds = completed && !handoff ? restFor(ex) + (ex.adaptiveRest && ex.restSeconds > 0 && hard ? 30 : 0) : 0;
           const restTimer: RestTimer | null = completed
-            ? handoff
-              ? null
-              : restFor(ex) > 0
-              ? { endsAt: Date.now() + restFor(ex) * 1000, totalSec: restFor(ex), sessionExerciseId: id }
+            ? seconds > 0
+              ? { endsAt: Date.now() + seconds * 1000, totalSec: seconds, sessionExerciseId: id }
               : null
             : s.restTimer?.sessionExerciseId === id
               ? null

@@ -98,11 +98,12 @@ test("the workout card shows the movement next to its name", async ({ page }) =>
   await expect(page.locator("main section").first().locator("[data-thumb]")).toBeVisible();
 });
 
-test("exercise detail: no dock, quick stats, and a workout started from it", async ({ page }) => {
+test("exercise detail: no dock, empty history, and a workout started from it", async ({ page }) => {
   await page.goto("/exercises/detail?id=squat-barbell");
   await expect(page.getByRole("navigation", { name: "Primary" })).toHaveCount(0);
-  await expect(page.getByText("Last done")).toBeVisible();
-  await expect(page.getByText("Never", { exact: true })).toBeVisible();
+  await expect(page.getByText("Last done")).toHaveCount(0);
+  await page.getByRole("tab", { name: "History" }).click();
+  await expect(page.getByText("Not logged yet.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Start a workout with this" }).click();
   await page.waitForURL("**/workout");
   await expect(page.getByRole("heading", { name: "Squat (Barbell)", exact: true })).toBeVisible();

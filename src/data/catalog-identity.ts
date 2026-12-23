@@ -1,5 +1,5 @@
 import { illustrations } from "./exercise-illustrations";
-import type { Exercise } from "@/types/workout";
+import type { Exercise, Equipment, MuscleGroup } from "@/types/workout";
 
 // Order breaks ties only for unused exercises. Never rewrite a session or routine ID.
 export const catalogGroups = [
@@ -29,10 +29,21 @@ export function catalogDisplay(e: Exercise): Exercise {
   return name ? { ...e, equipment: "smith_machine", name } : e;
 }
 
+export interface PackFilter {
+  equipment?: Equipment;
+  muscle?: MuscleGroup;
+}
+
+export function matchesPack(row: { equipment: string; muscle?: string }, filter: PackFilter) {
+  return (!filter.equipment || row.equipment === filter.equipment) && (!filter.muscle || row.muscle === filter.muscle);
+}
+
 export function visibleCatalog(
-  list: Exercise[], installed: boolean, lastDone: Record<string, number>, favorites: ReadonlySet<string>,
+  list: Exercise[], installed: boolean | PackFilter, lastDone: Record<string, number>, favorites: ReadonlySet<string>,
 ) {
-  const available = installed ? list : list.filter(e => e.isCustom || (!e.id.startsWith("fedb-") && illustrations.has(e.id)));
+  const available = installed === true ? list : list.filter(e =>
+    e.isCustom || (!e.id.startsWith("fedb-") && illustrations.has(e.id)) ||
+    (installed && matchesPack({ equipment: e.equipment, muscle: e.primaryMuscles[0] }, installed)));
   const ids = new Set(available.map(e => e.id));
   for (const group of catalogGroups) {
     const matches = group.filter(id => ids.has(id));

@@ -24,6 +24,9 @@ import { EQUIPMENT_LABELS, MUSCLE_GROUP_LABELS } from "@/types/workout";
 import { ExerciseThumb } from "@/components/exercise/ExerciseThumb";
 import { EquipmentIcon } from "@/components/icons/EquipmentIcon";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
+import { loadGuide } from "@/lib/load-guide";
+import { LoadSum } from "./LoadSum";
+import { SetKeypad } from "./SetKeypad";
 import { SetRow } from "./SetRow";
 import { Sheet } from "@/components/ui/Sheet";
 import { ExerciseHowToSheet } from "./ExerciseHowToSheet";
@@ -112,6 +115,7 @@ function ExerciseCardView({
   const [howToOpen, setHowToOpen] = useState(false);
   const [picker, setPicker] = useState<"replace" | "correct" | null>(null);
   const [correction, setCorrection] = useState<Exercise | null>(null);
+  const [keypadId, setKeypadId] = useState<string | null>(null);
   const [showLoad, setShowLoad] = useState(false);
   const [swapOpen, setSwapOpen] = useState(false);
   const [reorderOpen, setReorderOpen] = useState(false);
@@ -152,7 +156,7 @@ function ExerciseCardView({
     0;
   const warmups =
     exercise && !item.sets.some((x) => x.type === "warmup")
-      ? warmupSets(workKg, exercise, { unit, gym: gym ? gymSetup(gym, unit) : null })
+      ? warmupSets(workKg, exercise, { unit, gym: gym ? gymSetup(gym, unit, exercise.equipment === "barbell" ? exercise.id : undefined) : null })
       : [];
   const logType = exercise?.logType ?? "weight_reps";
   // Plate calculator: barbells only, starting from the next set waiting to be done.
@@ -161,25 +165,23 @@ function ExerciseCardView({
   const loadsPlates = canCalculate && exercise.equipment === "barbell";
   const nextIndex = item.sets.findIndex((x) => !x.completed);
   const nextSet = nextIndex >= 0 ? item.sets[nextIndex] : undefined;
+  const assisted = !!exercise?.isBodyweight && (item.assisted ?? exercise.defaultAssisted ?? false);
+  const repsOnly = exercise?.isBodyweight ? exercise.equipment === "band" : logType === "reps_only";
+  function complete(setId: string, done: boolean) {
+    store.completeSet(item.id, setId, done);
+    if (!done || item.supersetId) return;
+    requestAnimationFrame(() => {
+      const card = document.getElementById("ex-" + item.id)?.closest("section");
+      card?.querySelector<HTMLElement>("[data-next-set]")?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
+  }
   const plateTarget =
     nextSet?.weightKg ??
     (nextIndex >= 0 ? previousFor(item.sets, nextIndex, previous)?.weightKg : null) ??
     [...item.sets].reverse().find((x) => x.weightKg !== null)?.weightKg ??
     null;
 
-  const loadHint = canCalculate && exercise.equipment !== "barbell"
-    ? t("For plates, check the starting resistance on the machine or ask staff. For a weight stack, log the selected number directly.")
-    : exercise?.equipment === "cable" && !exercise.isBodyweight && logType === "weight_reps"
-    ? t("Log the selected stack weight. Do not add the handle or count the stack twice.")
-    : exercise?.isBodyweight && exercise.equipment === "band"
-    ? t("Band assistance varies. Log reps; no fixed kg load is assumed.")
-    : exercise?.loadMode === "unilateral"
-      ? t("Enter the total load held while training one side. Reps are per side; complete both sides. With two dumbbells, add their weights.")
-      : exercise?.equipment === "barbell" || exercise?.equipment === "smith_machine"
-        ? t("Enter total weight including the bar and all plates. Use the actual bar weight for this equipment.")
-        : exercise?.loadMode === "per_hand"
-          ? t("Enter the weight of one dumbbell and reps per hand. Volume counts both hands.")
-          : null;
+  const loadHint = exercise ? loadGuide(exercise, t) : null;
   const name = exercise?.name ?? t("Unknown exercise");
   const subtitle = exercise
     ? `${exercise.primaryMuscles.map((m) => muscleText(MUSCLE_GROUP_LABELS[m], t)).join(" / ")} · ${t(EQUIPMENT_LABELS[exercise.equipment])}`
@@ -378,11 +380,15 @@ function ExerciseCardView({
           {t("Rest")} <span className="num">{item.restSeconds === 0 ? t("off") : formatClock(item.restSeconds)}</span>
         </span>
         {loadHint && (
-          <button type="button" aria-expanded={showLoad} onClick={() => setShowLoad(!showLoad)}
+          <button type="button" aria-haspopup={canCalculate && nextSet ? "dialog" : undefined} aria-expanded={showLoad} onClick={() => setShowLoad(!showLoad)}
             className="flex min-h-11 items-center gap-1 px-2 font-semibold hover:text-text">
             {t("Weight")}
             {showLoad ? <ChevronUp aria-hidden="true" size={14} /> : <ChevronDown aria-hidden="true" size={14} />}
           </button>
+        )}
+        {nextSet && (logType === "weight_reps" || logType === "reps_only") && (
+          <button type="button" aria-haspopup="dialog" className="min-h-11 px-2 font-semibold text-text"
+            onClick={() => setKeypadId(nextSet.id)}>{t("Keypad")}</button>
         )}
         {exercise && (
           <button
@@ -397,9 +403,24 @@ function ExerciseCardView({
           </button>
         )}
       </div>
-      {showLoad && loadHint && <p className="mb-2 px-1 text-xs text-text-muted">{loadHint}</p>}
+      {nextSet && keypadId === nextSet.id && <SetKeypad
+        key={[nextSet.id, exercise?.id, unit, assisted, locationId].join(":")}
+        title={name + " · " + t("Set {n}", { n: numbers[nextIndex] ?? nextIndex + 1 })}
+        set={nextSet} unit={unit} assisted={assisted}
+        weightLabel={repsOnly ? undefined : weightColumnLabel(exercise, unit, t, assisted)}
+        previous={previousFor(item.sets, nextIndex, previous)}
+        close={() => setKeypadId(null)}
+        submit={patch => {
+          setKeypadId(null);
+          store.updateSet(item.id, nextSet.id, patch);
+          feedback.setComplete();
+          complete(nextSet.id, true);
+        }}
+      />}
+      {showLoad && loadHint && !(canCalculate && nextSet) && <p className="mb-2 px-1 text-xs text-text-muted">{loadHint}</p>}
       {canCalculate && nextSet && (
         <LoadSum key={[exercise.id, locationId, unit].join(":")} open={showLoad} unit={unit}
+          gym={gym} exerciseId={exercise.id} close={() => setShowLoad(false)} hint={loadHint ?? ""}
           bar={exercise.equipment === "barbell"} unilateral={exercise.loadMode === "unilateral"}
           setNumber={numbers[nextIndex] ?? nextIndex + 1}
           apply={total => {
@@ -413,6 +434,7 @@ function ExerciseCardView({
           open={platesOpen}
           onClose={() => setPlatesOpen(false)}
           unit={unit}
+          exerciseId={exercise?.id}
           locationId={locationId}
           initialTarget={plateTarget === null ? null : Number(toInput(plateTarget, unit))}
           onUse={nextSet ? (w) => store.updateSet(item.id, nextSet.id, { weightKg: fromDisplay(w, unit) }) : undefined}
@@ -455,7 +477,8 @@ function ExerciseCardView({
             unit={unit}
             showRpe={showRpe}
             isBodyweight={exercise?.isBodyweight ?? false}
-            repsOnly={exercise?.isBodyweight && exercise.equipment === "band"}
+            exercise={exercise}
+            repsOnly={repsOnly}
             assisted={set.completed ? (set.weightKg ?? 0) < 0 : item.assisted ?? exercise?.defaultAssisted ?? false}
             logType={logType}
             prKinds={prBySet[set.id] ?? []}
@@ -465,15 +488,7 @@ function ExerciseCardView({
               store.removeSet(item.id, set.id);
               setRemoved({ set, index: i });
             }}
-            onComplete={(c) => {
-              store.completeSet(item.id, set.id, c);
-              if (!c || item.supersetId) return;
-              requestAnimationFrame(() => {
-                const card = document.getElementById("ex-" + item.id)?.closest("section");
-                const next = card?.querySelector<HTMLElement>("[data-next-set]");
-                next?.scrollIntoView({ block: "nearest", behavior: "instant" });
-              });
-            }}
+            onComplete={(c) => complete(set.id, c)}
             weightStep={i === nextIndex ? weightStep(exercise, unit) : undefined}
           />
         ))}
@@ -572,6 +587,11 @@ function ExerciseCardView({
               options={REST_OPTIONS.map((s) => ({ value: s, label: s === 0 ? t("Off") : formatClock(s) }))}
               className="w-full !text-base"
             />
+            <label className="mt-2 flex min-h-11 items-center gap-3 text-sm">
+              <input type="checkbox" className="size-5 shrink-0 accent-accent" checked={!!item.adaptiveRest} disabled={!item.restSeconds}
+                onChange={e => store.setAdaptiveRest(item.id, e.target.checked)} />
+              {t("Add 30s after failure or RPE 9–10")}
+            </label>
           </div>
 
           <div>
@@ -746,37 +766,3 @@ function sameCard(a: CardProps, b: CardProps): boolean {
 }
 
 export const ExerciseCard = memo(ExerciseCardView, sameCard);
-
-// Keep the calculator local to this equipment. Set weights already include the base.
-function LoadSum({ open, unit, bar, unilateral, setNumber, apply }: {
-  open: boolean; unit: WeightUnit; bar: boolean; unilateral: boolean;
-  setNumber: number; apply: (total: number) => void;
-}) {
-  const t = useT();
-  const [base, setBase] = useState("");
-  const [plates, setPlates] = useState("0");
-  if (!open) return null;
-  const parse = (v: string) => /^\d+([.,]\d{1,2})?$/.test(v) ? Number(v.replace(",", ".")) : NaN;
-  const total = Math.round((parse(base) + parse(plates)) * 100) / 100;
-  const valid = total > 0 && total <= 2000;
-  const field = "mt-1 min-h-11 w-full rounded-ctl bg-surface-2 px-3 text-base text-text";
-  return (
-    <div className="mb-3 px-1 text-xs text-text-muted">
-      {bar && <p className="mb-2">{t("Check the marking on the bar end or ask staff. Bars vary.")}</p>}
-      {unilateral && <p className="mb-2">{t("Count only the load moved by one side.")}</p>}
-      <div className="grid grid-cols-2 gap-3">
-        <label>{bar ? t("Empty bar") : t("Starting resistance")} ({unit})
-          <input className={field} inputMode="decimal" value={base} onChange={e => setBase(e.target.value)} />
-        </label>
-        <label>{t("All plates combined")} ({unit})
-          <input className={field} inputMode="decimal" value={plates} onChange={e => setPlates(e.target.value)} />
-        </label>
-      </div>
-      <p className="mt-2">{t("No plates? Enter 0 for plates. If the starting weight is unknown, log plates only and note it.")}</p>
-      <button type="button" disabled={!valid} onClick={() => apply(total)}
-        className="min-h-11 w-full font-semibold text-text disabled:opacity-60">
-        {valid ? t("Use {total} {unit} for set {n}", { total, unit, n: setNumber }) : !base ? t("Enter the starting weight") : t("Enter a total between 0.01 and 2000")}
-      </button>
-    </div>
-  );
-}

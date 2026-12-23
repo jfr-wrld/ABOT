@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { timeWorkout } from "./time-workout";
+import { adaptSession, timeWorkout } from "./time-workout";
 import { ROUTINE_TEMPLATES, templateToRoutine } from "./seed-routines";
 import { SEED_EXERCISES_BY_ID as library } from "@/data/exercises";
 
@@ -33,4 +33,20 @@ it("keeps the chosen movement, warns when even one round with warm-ups exceeds t
   const plan = timeWorkout(routine, 20, library, last.id);
   expect(plan.over).toBe(true);
   expect(plan.routine.exercises[0]?.sets.map(s => s.type)).toEqual(["warmup", "normal"]);
+});
+
+it("keeps rest and warm-ups in a one-off deload, without copying a different lift's weight", () => {
+  const routine = templateToRoutine(ROUTINE_TEMPLATES[0]!);
+  const ex = routine.exercises[0]!;
+  ex.sets = Array.from({ length: 5 }, (_, i) => ({ id: String(i), type: i ? "normal" : "warmup", targetWeightKg: 90, targetReps: 8 }));
+  const adapted = adaptSession(routine, 50, new Map([[ex.id, "other"]]));
+  const first = adapted.exercises[0]!;
+  expect(first.sets.map(s => s.type)).toEqual(["warmup", "normal", "normal"]);
+  expect(first.sets.every(s => s.targetWeightKg === null)).toBe(true);
+  expect(first.restSeconds).toBe(ex.restSeconds);
+  expect(ex.sets).toHaveLength(5);
+  expect(ex.sets[1].targetWeightKg).toBe(90);
+  const short = timeWorkout(adapted, 15, library, ex.id);
+  expect(short.minutes).toBeLessThanOrEqual(15);
+  expect(short.routine.exercises[0].sets[0].type).toBe("warmup");
 });

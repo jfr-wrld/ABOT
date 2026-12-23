@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { LayoutGroup, MotionConfig, m as motion } from "framer-motion";
+import { LayoutGroup, m as motion } from "framer-motion";
 import { ArrowUpRight, Check, Crosshair, Pause, Play, Plus, X, Zap } from "@/components/icons";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
@@ -75,7 +75,7 @@ function Island() {
   if (!shown || !active) return null;
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <div className="pointer-events-none fixed inset-x-0 bottom-[calc(max(16px,var(--dock-h,96px)-12px)+var(--action-bar,0px)+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-[640px] justify-center px-3">
         <LayoutGroup>
           {timer ? (
@@ -87,7 +87,7 @@ function Island() {
           )}
         </LayoutGroup>
       </div>
-    </MotionConfig>
+    </>
   );
 }
 

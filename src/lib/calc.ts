@@ -166,7 +166,7 @@ export function buildPRTable(
 }
 
 /** Folds one session's sets into `table`, in place. Sessions must come oldest first. */
-function addToPRTable(table: PRTable, session: WorkoutSession, byId?: Record<string, Exercise>, allGyms?: boolean): void {
+export function addToPRTable(table: PRTable, session: WorkoutSession, byId?: Record<string, Exercise>, allGyms?: boolean): void {
   {
     for (const ex of session.exercises) {
       for (const set of ex.sets) {

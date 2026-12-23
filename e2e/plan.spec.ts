@@ -126,3 +126,23 @@ test("switching mode restores the original weekday without replacing routines", 
   await page.goto("/routines");
   await expect(page.getByRole("heading", { name: "My plan · 3 days" })).toHaveCount(1);
 });
+
+test("carry a missed Monday into Wednesday after confirmation", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.clock.setFixedTime(new Date(2026, 10, 16, 9));
+  await freshStart(page);
+  await page.goto("/plan");
+  await setUpWeek(page, "3", /^Gym/);
+  await page.getByRole("button", { name: "Go to Home" }).click();
+  await page.clock.setFixedTime(new Date(2026, 10, 18, 9));
+  await page.goto("/");
+  const rail = page.getByRole("list", { name: "This week" });
+  await rail.getByRole("button", { name: /Monday/ }).click();
+  await page.getByRole("button", { name: "Make up this workout" }).click();
+  await page.getByRole("button", { name: "Enable flexible schedule" }).click();
+  await rail.getByRole("button", { name: /Wednesday/ }).click();
+  const first = page.getByRole("heading", { name: "Full Body Day 1" });
+  await expect(first).toBeVisible();
+  await page.reload();
+  await expect(first).toBeVisible();
+});

@@ -120,7 +120,7 @@ test("compact logger keeps load guidance accessible and clears the rest timer", 
   const weight = page.getByRole("button", { name: "Weight", exact: true });
   await weight.click();
   await expect(page.getByText(/including the bar and all plates/)).toBeVisible();
-  await weight.click();
+  await page.getByRole("dialog").getByRole("button", { name: "Close", exact: true }).click();
   await logSet(page, 1, "60", "5");
   const timer = page.getByRole("timer");
   await expect(timer).toBeVisible();

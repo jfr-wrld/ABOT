@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
 import { ExerciseForm } from "@/components/exercises/ExerciseForm";
 import { SmartExerciseMedia } from "@/components/exercise/SmartExerciseMedia";
+import { Alternatives } from "@/components/exercise/Alternatives";
 import { ExerciseGuide } from "@/components/exercise/ExerciseGuide";
 import { RecordsSummary } from "@/components/exercise/RecordsSummary";
 import { SetTypeChip } from "@/components/workout/SetTypeChip";
@@ -163,6 +164,7 @@ function Detail() {
           <div {...tabPanelProps("ex-detail", "summary")} className="flex flex-col gap-3 outline-none">
             <MusclesWorked exercise={exercise} />
             <RecordsSummary exercise={exercise} />
+            <Alternatives key={exercise.id} exercise={exercise} />
             {!exercise.isBodyweight && (
               <figure className="panel p-3">
                 <figcaption className="flex items-center justify-between gap-2 text-sm font-semibold">

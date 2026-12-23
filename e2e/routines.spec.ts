@@ -184,3 +184,18 @@ test("routine controls are opaque on direct entry with reduced motion", async ({
   await expect(create).toBeVisible();
   await expect.poll(() => create.evaluate((el) => el.checkVisibility({ opacityProperty: true }))).toBe(true);
 });
+
+test("shortened deload keeps the time budget on reload", async ({ page }) => {
+  await page.goto("/routines");
+  await page.getByRole("button", { name: "Choose duration for Push A: Strength" }).click();
+  const preview = page.getByRole("dialog", { name: "Choose duration" });
+  await preview.getByText("Adjust this session").click();
+  for (const name of ["−50%", "15 min", "Start workout"]) {
+    await preview.getByRole("button", { name, exact: true }).click();
+  }
+  await page.waitForURL("**/workout");
+  const clock = page.getByRole("progressbar", { name: "Workout time" });
+  await expect(clock).toHaveAttribute("max", "900");
+  await page.reload();
+  await expect(clock).toHaveAttribute("max", "900");
+});

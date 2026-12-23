@@ -71,6 +71,11 @@ in again after installing.
 - Start an empty workout or one from a routine; add exercises, then log weight, reps and
   optional RPE per set. Warm-up, drop and failure sets are marked by letter.
 - Previous numbers for each set, plates and bar per gym, supersets, reorder and replace.
+- Tap Weight on a barbell lift, select the empty bar and tap a plate size once for each
+  pair. Use Both sides to count individual plates. Save confirmed starting resistance
+  per exercise at a selected gym.
+- Tap Keypad to enter weight and reps for the next set. In exercise options, you can
+  add 30 seconds of rest after failure sets or RPE 9–10 for this workout.
 - A rest timer starts when you tick a set; it sits above the tab bar within thumb reach.
 - Between sets the same bar names where you are: the set you are on with its weight and reps
   (or the set before it while this one is empty), the exercise, the clock and sets done, with a
@@ -111,6 +116,12 @@ in again after installing.
   shows the count, the last twelve weeks, the workouts since the streak began and your @username.
 
 ### Routines and templates
+- On Home, open a missed day to train today or preview how a flexible schedule would
+  move upcoming workouts. Confirm the change to apply it.
+- Choose duration offers 15, 20, 30 or 45 minutes and a full session. Adjust this session
+  can reduce work sets by roughly 25% or 50%, keeping warm-ups and at least one work
+  set per lift that has one. Review suggested substitutions for missing gym equipment
+  before opting in. These adjustments leave the saved routine intact.
 - Your own routines, plus a Template Vault of ready programs (PPL, Upper/Lower, Full Body,
   Calisthenics) to start or copy.
 - Choose Full Body or Upper / Lower / Full Body for three days, Upper / Lower A and B
@@ -122,6 +133,13 @@ in again after installing.
   while ABOT is closed, with Start and Snooze buttons. The schedule also exports to your calendar.
 
 ### Progress and records
+- Open Training insights under Profile → Progress for daily estimated strength, records,
+  weekly muscle volume and monthly totals. Machine strength is tracked per gym.
+  A possible plateau means the last four comparable training days span at least two
+  weeks with estimates within 2% and no gap longer than three weeks.
+- Muscle recovery offers an optional sleep, energy and soreness check-in. Only the
+  latest response is kept in settings, including backups and optional sync. Clear it
+  from the same screen. The suggestion leaves the training plan unchanged.
 - Home: this week at a glance, volume, training days, muscle recovery and recent workouts.
 - Records count once per lift per workout: heaviest weight, best estimated 1RM (Epley) and most
   volume in a set. The first time you log a lift is your baseline, not a record.
@@ -150,9 +168,14 @@ in again after installing.
 - The targets are estimates, not medical advice.
 
 ### Exercises
-- 138 built-in exercises with start and end photos that play like a short loop, steps and form
-  cues, and a muscle map. About 800 more from the full catalog, downloaded once on request.
-- The catalog opens from a button on Exercises, and each muscle section has its own figure.
+- 208 illustrated exercises are available by default. On a movement with multiple poses,
+  tap a frame number to pause on that pose. Compare alternatives in Summary and check
+  how to record the weight under How to.
+- Preview 953 optional exercises. Choose a primary muscle and equipment to save a smaller
+  selection on this device. Search narrows the preview only. Replacing the selection
+  keeps past workout entries.
+- In Sort & filter, select a saved gym and tap the equipment available there.
+  The library and workout swap suggestions can use that list. An empty list allows all equipment.
 - Your own exercises, with a video link if you like.
 
 ### Share to Instagram Stories
@@ -169,6 +192,9 @@ in again after installing.
   by itself (Android, with location allowed), and the summary and history show the gym tag.
 
 ### Settings
+- Under General, set a weekly training goal, hide recent workouts or reduce motion.
+  A training day counts once when a finished session includes a completed work set.
+  Under Workout, vibration can be turned off separately from tap sounds.
 - General: language (Phone, English, Bahasa Indonesia; Phone follows the phone's language),
   theme (System, Dark, Light), kg or lbs, first day of the week.
 - The whole interface is translated. Exercise names, instructions and the story card layouts

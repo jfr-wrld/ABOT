@@ -1,6 +1,6 @@
 import type { Exercise, Routine, RoutineExercise } from "@/types/workout";
 
-export type WorkoutMinutes = 20 | 30 | 45;
+export type WorkoutMinutes = 15 | 20 | 30 | 45;
 export type Block = RoutineExercise[];
 
 function blocksOf(routine: Routine) {
@@ -70,4 +70,21 @@ export function timeWorkout(routine: Routine, minutes: WorkoutMinutes | null, by
     minutes: Math.ceil(elapsed / 60), over: elapsed > limit,
     sets: exercises.reduce((n, e) => n + e.sets.length, 0),
   };
+}
+
+/** A one-session copy. A new movement must never inherit the original equipment's load. */
+export function adaptSession(routine: Routine, reduction: 0 | 25 | 50, swaps?: ReadonlyMap<string, string>): Routine {
+  const exercises = routine.exercises.map(block => {
+    const replacement = swaps?.get(block.id);
+    const work = block.sets.filter(set => set.type !== "warmup").length;
+    const keep = Math.max(1, Math.round(work * (1 - reduction / 100)));
+    let index = 0;
+    const sets = block.sets.filter(set => set.type === "warmup" || ++index <= keep);
+    if (!replacement) return { ...block, sets };
+    return {
+      ...block, exerciseId: replacement, variation: undefined, notes: undefined,
+      sets: sets.map(set => ({ ...set, targetWeightKg: null })),
+    };
+  });
+  return { ...routine, exercises };
 }

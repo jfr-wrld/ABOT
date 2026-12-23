@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { monthlyRecap, steadyStrength, trainingInsights } from "./training-insights";
 import { percentChange, periodTotals, rangeStart } from "./progress";
 import type { WorkoutSession, WorkoutSet } from "@/types/workout";
 import { SEED_EXERCISES_BY_ID as byId } from "@/data/exercises";
@@ -54,5 +55,33 @@ describe("percentChange", () => {
     expect(percentChange(120, 100)).toBe(20);
     expect(percentChange(90, 100)).toBe(-10);
     expect(percentChange(50, 0)).toBeNull();
+  });
+});
+
+describe("training insights", () => {
+  const lift = "bench-press-barbell";
+  const log = (day: number, kg: number) => session(String(day), now - day * DAY, [[lift, [set(String(day), kg, 5)]]]);
+  it("compares to earlier records and ignores unfinished and future work", () => {
+    const logs = [log(50, 70), log(20, 65), log(2, 75), log(-1, 100), { ...log(1, 99), status: "active" as const }];
+    const result = trainingInsights(logs, byId, now - 28 * DAY, now, 1);
+    expect(result.records.map(r => r.sessionId)).toEqual(["2","2","2"]);
+    expect(result.trends[0][1].points).toHaveLength(2);
+    expect(result.muscles.find(([m]) => m === "chest")?.[1].size).toBe(2);
+    expect(monthlyRecap(logs, byId, now, now)).toMatchObject({ days: 1, workouts: 1, volumeKg: 375 });
+  });
+  it("requires repeated comparable training days and drops the signal after a break", () => {
+    const logs = [log(21,70),log(14,70),log(7,70),log(0,70),log(0,65)];
+    const series = trainingInsights(logs,byId,now - 28*DAY,now,1).trends[0][1];
+    expect(series.points).toHaveLength(4);
+    expect(steadyStrength(series.points, now)).toBe(true);
+    expect(steadyStrength(series.points.slice(1), now)).toBe(false);
+    expect(steadyStrength(series.points, now + 28*DAY)).toBe(false);
+  });
+  it("keeps machine gyms separate and excludes deloads from strength trends", () => {
+    const gymLift = "lat-pulldown-cable";
+    const logs = [0,1,2].map(i => ({ ...session(String(i), now - i*DAY, [[gymLift,[set(String(i),50,6)]]]),
+      locationId: i ? "a" : "b", adaptedRoutine: i === 2 }));
+    expect(byId[gymLift].isMachineDependent).toBe(true);
+    expect(trainingInsights(logs, byId, 0, now, 1).trends).toHaveLength(0);
   });
 });

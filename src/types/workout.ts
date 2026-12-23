@@ -132,6 +132,7 @@ export interface WorkoutSet {
 }
 
 export interface SessionExercise {
+  adaptiveRest?: boolean;
   id: string;
   exerciseId: string;
   sets: WorkoutSet[];
@@ -155,7 +156,8 @@ export interface WorkoutSession {
   name: string;
   /** Routine this session was started from, if any. */
   routineId?: string;
-  timeBudgetMin?: 20 | 30 | 45;
+  adaptedRoutine?: boolean;
+  timeBudgetMin?: 15 | 20 | 30 | 45;
   /** Gym the workout was done at; drives per-location records for machine exercises. */
   locationId?: string;
   startedAt: number;
@@ -203,6 +205,9 @@ export interface GymLocation {
   id: string;
   name: string;
   barWeightKg: number;
+  /** Confirmed empty equipment load by exercise ID, in kg. */
+  availableEquipment?: Equipment[];
+  startingKg?: Record<string, number>;
   /** Plate sizes available, heaviest first. */
   plateInventoryKg: number[];
   isDefault: boolean;
@@ -286,6 +291,12 @@ export interface UserSettings {
   appIcon: AppIconId;
   /** Tick, latch and PR sounds with matching vibration on taps (Phase 2 tactile feedback). */
   tapFeedback: boolean;
+  checkIn: import("@/lib/check-in").CheckIn | null;
+  weeklyGoal: number;
+  showRecent: boolean;
+  reduceMotion: boolean;
+  tapVibration: boolean;
+
   /** Send each finished workout to Health Connect (Android app). */
   healthAutoSync: boolean;
   /** Last night's sleep from Health Connect; scales the recovery map. */
@@ -373,6 +384,12 @@ export const DEFAULT_SETTINGS: UserSettings = {
   componentStyle: "3d",
   appIcon: "classic",
   tapFeedback: true,
+  checkIn: null,
+  weeklyGoal: 0,
+  showRecent: true,
+  reduceMotion: false,
+  tapVibration: true,
+
   healthAutoSync: false,
   lastSleep: null,
   entitlement: DEFAULT_ENTITLEMENT,

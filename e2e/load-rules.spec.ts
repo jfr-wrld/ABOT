@@ -18,10 +18,18 @@ for (const example of [
   {name:"Pullover (Dumbbell)",kg:"20",volume:"200 kg"},
   {name:"Bench Press (Dumbbell)",kg:"20",volume:"400 kg"},
   {name:"Bulgarian Split Squat",kg:"40",volume:"800 kg"},
-  {name:"Seated One-Arm Row (Cable)",kg:"20",volume:"400 kg"},
+  {name:"Single Arm Seated Row (Cable)",kg:"20",volume:"400 kg",optional:true},
 ]) {
   test(`${example.name} uses its load convention`, async ({page}) => {
     await freshStart(page);
+    if (example.optional) {
+      await page.goto("/exercises");
+      await page.getByRole("button", { name: "Preview", exact: true }).click();
+      await page.getByLabel("Search catalog").fill(example.name);
+      await expect(page.getByText(example.name, { exact: true })).toBeVisible();
+      await page.getByRole("button", { name: "Download", exact: true }).click();
+      await expect(page.getByRole("button", { name: "Remove", exact: true })).toBeVisible();
+    }
     await startEmptyWorkout(page);
     await page.getByRole("button",{name:"Add exercise",exact:true}).click();
     await page.getByLabel("Search exercises").fill(example.name);

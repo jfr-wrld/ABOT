@@ -49,6 +49,12 @@ function pickSettings(s: SettingsState): StoredSettings {
     componentStyle: s.componentStyle,
     appIcon: s.appIcon,
     tapFeedback: s.tapFeedback,
+    checkIn: s.checkIn,
+    weeklyGoal: s.weeklyGoal,
+    showRecent: s.showRecent,
+    reduceMotion: s.reduceMotion,
+    tapVibration: s.tapVibration,
+
     healthAutoSync: s.healthAutoSync,
     lastSleep: s.lastSleep,
     entitlement: s.entitlement,

@@ -4,6 +4,8 @@ import { useMemo, useState, type ReactNode } from "react";
 import { ArrowLeft, Bell, CalendarDays, Check, ChevronDown, Dumbbell, Home as HomeIcon, ListOrdered, PersonStanding, Play, Timer } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
+import { muscleLabel } from "@/components/exercise/MuscleTags";
+import type { MuscleGroup } from "@/types/workout";
 import { ExerciseThumb } from "@/components/exercise/ExerciseThumb";
 import { SEED_EXERCISES_BY_ID } from "@/data/exercises";
 import { feedback } from "@/lib/feedback";
@@ -304,6 +306,17 @@ function WeekPreview({ a, firstDay, onSplit }: { a: PlanAnswers; firstDay: 0 | 1
   const [open, setOpen] = useState<Weekday | null>(null);
   const splits = splitsFor(a.days, a.level, a.place);
   const routineOf = (tpl: string) => built.routines.find((r) => r.templateId === tpl)?.routine;
+  const groups = new Map<MuscleGroup, number>();
+  let total = 0;
+  for (const tpl of Object.values(built.assignment)) {
+    for (const block of (tpl && routineOf(tpl)?.exercises) || []) {
+      const sets = block.sets.filter(s => s.type !== "warmup").length;
+      total += sets;
+      for (const m of SEED_EXERCISES_BY_ID[block.exerciseId]?.primaryMuscles ?? []) {
+        groups.set(m, (groups.get(m) ?? 0) + sets);
+      }
+    }
+  }
 
   return (
     <>
@@ -333,6 +346,15 @@ function WeekPreview({ a, firstDay, onSplit }: { a: PlanAnswers; firstDay: 0 | 1
         </fieldset>
       )}
 
+      <details className="rounded-xl bg-well px-3 shadow-[var(--sink)]">
+        <summary className="cursor-pointer py-3 text-sm font-semibold">{t("{n} work sets this week", { n: total })}</summary>
+        <p className="text-xs text-text-muted">{t("A set counts for each primary muscle.")}</p>
+        <ul className="py-2 text-sm">
+          {[...groups].sort((a,b) => b[1] - a[1]).map(([m,n]) => <li className="flex justify-between py-1" key={m}>
+            {muscleLabel(m,t)}<strong className="num">{n}</strong>
+          </li>)}
+        </ul>
+      </details>
       <ul aria-label={t("Your week")} className="flex flex-col gap-1.5">
         {orderWeekdays([0, 1, 2, 3, 4, 5, 6], firstDay).map((wd) => {
           const tpl = built.assignment[wd];

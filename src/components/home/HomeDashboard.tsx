@@ -1,5 +1,8 @@
 "use client";
 
+import { DailyCheckIn } from "./DailyCheckIn";
+import { WeeklyChallenge } from "./WeeklyChallenge";
+import { MissedOptions } from "./MissedOptions";
 import { TimeWorkout } from "@/components/routines/TimeWorkout";
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -76,6 +79,7 @@ const SPRING = { type: "spring", stiffness: 300, damping: 26 } as const;
  * finished workouts on this device.
  */
 export function HomeDashboard() {
+  const showRecent = useSettingsStore(s => s.showRecent);
   const sessions = useWorkoutStore((s) => s.sessions);
   const active = useWorkoutStore((s) => s.active);
   const routines = useRoutineStore((s) => s.routines);
@@ -137,9 +141,10 @@ export function HomeDashboard() {
         <PhaseCommandCard now={now} onlyWhenRunning />
       </Rise>
 
-      <Rise step={0.07} order={3}>
+      {showRecent && <Rise step={0.07} order={3}>
         <RecentWorkouts unit={weightUnit} byId={byId} now={now} />
-      </Rise>
+      </Rise>}
+      <WeeklyChallenge now={now} />
       <AnnouncementBanner />
     </main>
   );
@@ -851,6 +856,7 @@ function DayHero({ day, next, byId, now }: { day: ReturnType<typeof weekStrip>[n
               <Plus aria-hidden="true" size={20} />
             </Button>
           </div>
+          {missed && <MissedOptions key={day.start} day={day.start} now={now} routine={routine} />}
           {original && (
             <Button variant="ghost" className="relative min-h-11 w-full" onClick={() => start(original)}>
               {t("Follow today's schedule: {name}", { name: original.name })}
@@ -1263,6 +1269,7 @@ function RecoveryBody({ recovery, now }: { recovery: ReturnType<typeof regionTel
   const speed = sleepFactor(sleep, now);
   return (
     <>
+      <DailyCheckIn now={now} />
       <RecoveryMap data={recovery} now={now} />
       {speed !== 1 && sleep && (
         <p className="mt-3 text-xs font-semibold tabular-nums">

@@ -4,6 +4,9 @@ import { useDeferredValue, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { LayoutGrid, List, Plus, Search, SlidersHorizontal, Star, X } from "@/components/icons";
+import { Select } from "@/components/ui/Select";
+import { useLocationStore } from "@/store/useLocationStore";
+import type { PackFilter } from "@/data/catalog-identity";
 import { Sheet } from "@/components/ui/Sheet";
 import { feedback } from "@/lib/feedback";
 import { useActionBarSpace } from "@/components/layout/useActionBarSpace";
@@ -61,28 +64,37 @@ function OptionalCatalog({ query }: { query: string }) {
   const [preview, setPreview] = useState(false);
   const t = useT();
   const state = useExerciseStore(s => s.packState);
-  const installed = useExerciseStore(s => s.extended.some(e => e.id.startsWith("fedb-")));
+  const installed = useExerciseStore(s => s.packFilter);
+  const [selection, setSelection] = useState<PackFilter>({});
+  const [packSize, setPackSize] = useState(0);
   const change = useExerciseStore(s => s.changePack);
   const busy = state === "busy" || state === "checking";
+  function openPreview() {
+    setPackSize(0);
+    setSelection(installed ?? {});
+    setPreview(true);
+  }
   return (
     <div className="mx-4 mt-1 flex items-center justify-between gap-3">
       <div>
         <p className="text-xs font-semibold">{t("Optional catalog")}</p>
         <p aria-live="polite" className="text-xs text-text-muted">
-          {state === "error" ? t("Catalog unavailable. Try again.") : installed ? t("Saved on this device") : "Free Exercise DB · Atlas"}
+          {state === "error" ? t("Catalog unavailable. Try again.") : installed ? [installed.muscle && muscleLabel(installed.muscle, t), installed.equipment && t(EQUIPMENT_LABELS[installed.equipment])].filter(Boolean).join(" · ") || t("Saved on this device") : "Free Exercise DB · Atlas"}
         </p>
       </div>
-      <button type="button" disabled={busy} onClick={() => installed ? void change("remove") : setPreview(true)}
+      {installed && <button type="button" className="ml-auto min-h-11 text-sm font-semibold" disabled={busy}
+        onClick={openPreview}>{t("Change pack")}</button>}
+      <button type="button" disabled={busy} onClick={() => installed ? void change("remove") : openPreview()}
         className="min-h-11 px-2 text-sm font-semibold underline underline-offset-4 disabled:opacity-50">
         {busy ? "…" : installed ? t("Remove") : t("Preview")}
       </button>
       <Sheet open={preview} onClose={() => setPreview(false)} title={t("Optional catalog")}
-        footer={<Button className="w-full" variant="primary" disabled={busy} onClick={async () => {
-          await change("download");
+        footer={<Button className="w-full" variant="primary" disabled={busy || !packSize} onClick={async () => {
+          await change("download", selection);
           if (useExerciseStore.getState().packState === "ready") setPreview(false);
-        }}>{busy ? t("Downloading…") : t("Download")}</Button>}>
+        }}>{busy ? t("Downloading…") : installed ? t("Replace pack") : t("Download")}</Button>}>
         {state === "error" && <p role="alert" className="px-4">{t("Catalog unavailable. Try again.")}</p>}
-        {preview && <CatalogPreview initialQuery={query} />}
+        {preview && <CatalogPreview initialQuery={query} filter={selection} onChange={setSelection} onCount={setPackSize} />}
       </Sheet>
     </div>
   );
@@ -92,7 +104,11 @@ function LibraryScreen() {
   const addCustom = useExerciseStore((s) => s.addCustom);
   const sessions = useWorkoutStore((s) => s.sessions);
   const unit = useSettingsStore((s) => s.weightUnit);
-  const { list, byId, usage, favorites } = useWorkoutCatalog();
+  const { list: library, byId, usage, favorites } = useWorkoutCatalog();
+  const [gymId, setGymId] = useSessionState("abot.lib.gym", "");
+  const gym = useLocationStore(s => s.locations.find(g => g.id === gymId));
+  const list = useMemo(() => gym?.availableEquipment?.length
+    ? library.filter(e => gym.availableEquipment!.includes(e.equipment)) : library, [library, gym]);
   // Search and filters last the session: Back from an exercise returns to the same list, so the
   // scroll offset ScrollMemory puts back lands on the same rows.
   const [query, setQuery] = useSessionState("abot.lib.query", "");
@@ -114,7 +130,7 @@ function LibraryScreen() {
   const keep = useMemo(() => new Set([...favorites, ...Object.keys(usage.uses)]), [favorites, usage]);
   // Browsing hides exercises without a photo; "Show all" lists them too, until the filters change.
   const [showAllFor, setShowAllFor] = useState<string | null>(null);
-  const browseKey = `${muscle}|${equipment}|${favoritesOnly}`;
+  const browseKey = `${gymId}|${muscle}|${equipment}|${favoritesOnly}`;
   const showAll = showAllFor === browseKey;
   const filtered = useMemo(() => {
     const rows = filterExercises(list, { query: search, muscle, equipment, photos: showAll ? undefined : { keep } }, { favorites, uses: usage.uses });
@@ -126,13 +142,14 @@ function LibraryScreen() {
   );
   const browsable = useMemo(() => list.filter((e) => shownWithoutSearch(e, keep)).length, [list, keep]);
   const searching = search.trim().length > 0;
-  const filtering = searching || muscle !== "" || equipment !== "" || favoritesOnly;
+  const filtering = !!gym || searching || muscle !== "" || equipment !== "" || favoritesOnly;
   // What the floating button counts: the choices that live in the sheet.
-  const sheetChoices = (equipment !== "" ? 1 : 0) + (sort !== "muscle" ? 1 : 0);
+  const sheetChoices = Number(!!gym) + (equipment !== "" ? 1 : 0) + (sort !== "muscle" ? 1 : 0);
   const clear = () => {
     setQuery("");
     setMuscle("");
     setFavoritesOnly(false);
+    setGymId("");
     setEquipment("");
   };
 
@@ -249,6 +266,7 @@ function LibraryScreen() {
       <FilterSheet
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
+        gymId={gym?.id ?? ""} setGymId={setGymId}
         equipment={equipment}
         setEquipment={setEquipment}
         sort={sort}
@@ -257,6 +275,7 @@ function LibraryScreen() {
         setView={setView}
         count={filtered.length}
         onReset={() => {
+          setGymId("");
           setEquipment("");
           setSort("muscle");
         }}
@@ -403,6 +422,7 @@ function Pill({ pressed, onClick, children }: { pressed: boolean; onClick: () =>
  * footer shows how many exercises the choices leave.
  */
 function FilterSheet({
+  gymId, setGymId,
   open,
   onClose,
   equipment,
@@ -416,6 +436,7 @@ function FilterSheet({
 }: {
   open: boolean;
   onClose: () => void;
+  gymId: string; setGymId: (id: string) => void;
   equipment: Equipment | "";
   setEquipment: (e: Equipment | "") => void;
   sort: LibrarySort;
@@ -426,6 +447,10 @@ function FilterSheet({
   onReset: () => void;
 }) {
   const t = useT();
+  const locations = useLocationStore(s => s.locations);
+  const update = useLocationStore(s => s.update);
+  const gym = locations.find(g => g.id === gymId);
+  const available = gym?.availableEquipment ?? [];
   const chip = (on: boolean) =>
     `chip flex min-h-11 items-center gap-2 rounded-ctl border px-3 text-sm font-semibold transition-colors ${
       on ? "border-accent bg-accent-tint text-text" : "border-line-strong bg-surface-2 text-text-muted hover:text-text"
@@ -457,7 +482,25 @@ function FilterSheet({
             ))}
           </div>
         </section>
-        <section role="radiogroup" aria-label={t("Equipment")}>
+        {locations.length > 0 && <section>
+          <label htmlFor="library-gym" className="field-label mb-2 block">{t("Gym")}</label>
+          <Select id="library-gym" value={gymId} className="w-full"
+            options={[{ value: "", label: t("All gyms") }, ...locations.map(g => ({ value: g.id, label: g.name }))]}
+            onChange={id => { setGymId(id); setEquipment(""); }} />
+          {gym && <div role="group" aria-label={t("Available equipment")} className="mt-2">
+            <p className="mb-2 text-sm text-text-muted">{t("Choose the equipment here. Saved for this gym.")}</p>
+            <div className="grid grid-cols-2 gap-2">
+              {EQUIPMENT.map(eq => <button key={eq} type="button" className={chip(available.includes(eq))}
+                aria-pressed={available.includes(eq)} onClick={() => {
+                  const next = available.includes(eq) ? available.filter(v => v !== eq) : [...available, eq];
+                  update(gym.id, { availableEquipment: next });
+                  setEquipment("");
+                }}>{t(EQUIPMENT_LABELS[eq])}</button>)}
+            </div>
+            {!available.length && <p className="mt-2 text-xs text-text-muted">{t("All equipment")}</p>}
+          </div>}
+        </section>}
+        {!gym && <section role="radiogroup" aria-label={t("Equipment")}>
           <h3 className="field-label mb-2">{t("Equipment")}</h3>
           <div className="grid grid-cols-2 gap-2">
             {(["", ...EQUIPMENT] as (Equipment | "")[]).map((eq) => (
@@ -467,7 +510,7 @@ function FilterSheet({
               </button>
             ))}
           </div>
-        </section>
+        </section>}
         <section role="radiogroup" aria-label={t("View")}>
           <h3 className="field-label mb-2">{t("View")}</h3>
           <div className="grid grid-cols-2 gap-2">

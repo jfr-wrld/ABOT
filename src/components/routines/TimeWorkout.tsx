@@ -7,7 +7,10 @@ import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
 import { useT } from "@/i18n";
 import { timeWorkout, type WorkoutMinutes } from "@/lib/time-workout";
-import { useAllExercises } from "@/store/useExerciseStore";
+import { useWorkoutCatalog } from "@/components/exercise/useWorkoutCatalog";
+import { useLocationStore } from "@/store/useLocationStore";
+import { swapCandidates } from "@/lib/exercise-swapper";
+import { adaptSession } from "@/lib/time-workout";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import type { Routine } from "@/types/workout";
 
@@ -34,15 +37,35 @@ export function TimeWorkout({ name, routine, compact = false, onStarted }: {
 function Preview({ routine, close, onStarted }: { routine: Routine; close: () => void; onStarted?: () => void }) {
   const t = useT();
   const router = useRouter();
-  const { byId } = useAllExercises();
+  const { list, byId } = useWorkoutCatalog();
+  const gym = useLocationStore(s => s.locations.find(g => g.isDefault));
+  const equipment = gym?.availableEquipment;
+  const [reduction, setReduction] = useState<0 | 25 | 50>(0);
+  const [useSwaps, setUseSwaps] = useState(false);
+  const swaps = new Map<string, string>();
+  const occupied = new Set(routine.exercises.map(e => e.exerciseId));
+  const missing = equipment?.length ? routine.exercises.filter(e => {
+    const def = byId[e.exerciseId];
+    return def && !equipment.includes(def.equipment);
+  }) : [];
+  for (const block of missing) {
+    const from = byId[block.exerciseId]!;
+    const options = list.filter(e => equipment?.includes(e.equipment) && !occupied.has(e.id) && e.logType === from.logType);
+    const next = swapCandidates(from, options, "all").find(c => c.reason.kind === "pattern");
+    if (next) {
+      swaps.set(block.id, next.exercise.id);
+      occupied.add(next.exercise.id);
+    }
+  }
   const [minutes, setMinutes] = useState<WorkoutMinutes | null>(30);
   const [priority, setPriority] = useState<string>();
-  const plan = timeWorkout(routine, minutes, byId, priority);
+  const adapted = adaptSession(routine, reduction, useSwaps ? swaps : undefined);
+  const plan = timeWorkout(adapted, minutes, byId, priority);
   const counts = new Map(plan.routine.exercises.map(e => [e.id, e.sets.length]));
   function start() {
     const store = useWorkoutStore.getState();
     if (store.active || plan.over || !plan.sets) return;
-    store.startFromRoutine(plan.routine, minutes ?? undefined);
+    store.startFromRoutine(plan.routine, minutes ?? undefined, reduction > 0 || (useSwaps && swaps.size > 0));
     close();
     onStarted?.();
     router.push("/workout");
@@ -54,19 +77,40 @@ function Preview({ routine, close, onStarted }: { routine: Routine; close: () =>
       </Button>
     }>
       <p className="mb-3 text-sm font-semibold">{routine.name}</p>
-      <div className="grid grid-cols-4 gap-1 rounded-ctl bg-surface-2 p-1">
-        {([20, 30, 45, null] as const).map(n => (
+      <div className="grid grid-cols-5 gap-1 rounded-ctl bg-surface-2 p-1">
+        {([15, 20, 30, 45, null] as const).map(n => (
           <button key={n ?? "full"} type="button" aria-pressed={minutes === n} onClick={() => setMinutes(n)}
-            className="min-h-11 rounded-lg text-sm font-semibold aria-pressed:bg-accent-solid aria-pressed:text-black">
+            className="min-h-11 rounded-lg text-xs font-semibold aria-pressed:bg-accent-solid aria-pressed:text-black">
             {n ? t("{n} min", { n }) : t("Full")}
           </button>
         ))}
       </div>
+      <details className="mt-2 border-b border-line" open={missing.length > 0 || undefined}>
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">{t("Adjust this session")}</summary>
+        <p className="mb-2 text-xs text-text-muted">{t("Deload by reducing work sets. Keep warm-ups, weight and rest.")}</p>
+        <div className="grid grid-cols-3 gap-2 pb-3" role="group" aria-label={t("Deload")}>
+          {([0, 25, 50] as const).map(n => <Button key={n} aria-pressed={reduction === n}
+            variant={reduction === n ? "primary" : "secondary"} onClick={() => setReduction(n)}>
+            {n ? "−" + n + "%" : t("Off")}
+          </Button>)}
+        </div>
+        {gym && missing.length > 0 && <div className="pb-3 text-sm">
+          <p className="font-semibold">{t("Missing at {gym}", { gym: gym.name })}</p>
+          {missing.map(e => <p key={e.id} className="mt-1 text-xs text-text-muted">
+            {byId[e.exerciseId]?.name} → {byId[swaps.get(e.id) ?? ""]?.name ?? t("No match · kept")}
+          </p>)}
+          {swaps.size > 0 && <label className="flex min-h-11 items-center gap-2">
+            <input className="size-5 accent-accent" type="checkbox" checked={useSwaps} onChange={e => setUseSwaps(e.target.checked)} />
+            {t("Use alternatives for this session")}
+          </label>}
+        </div>}
+      </details>
       <p className="mt-4 text-lg font-bold num" aria-live="polite">
         ~{t("{n} min", { n: plan.minutes })} · {t.n(plan.sets, "{n} set", "{n} sets")}
       </p>
       {plan.over && <p role="alert" className="mt-2 text-sm text-caution">{t("Choose more time or another priority to keep the warm-up and rest.")}</p>}
-      <p className="mt-1 text-sm text-text-muted">{minutes ? t("Choose the main lift to keep. Your saved routine stays the same.") : t("All exercises and sets included.")}</p>
+      {(reduction > 0 || useSwaps) && <p className="text-xs text-text-muted">{t("Your saved routine stays the same.")}</p>}
+      <p className="mt-1 text-sm text-text-muted">{minutes ? t("Choose the main lift to keep. Your saved routine stays the same.") : reduction ? null : t("All exercises and sets included.")}</p>
       <ul className="mt-3 divide-y divide-line">
         {plan.blocks.map(block => (
           <li key={block[0]!.id}>

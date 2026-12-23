@@ -67,3 +67,14 @@ it("previews the optional movements without loading workout instructions or acti
   })).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   await expect(JSON.stringify(preview, null, 1) + "\n").toMatchFileSnapshot("./optional-preview.generated.json");
 });
+
+it("keeps default illustrations when only one optional equipment and muscle pack is installed", async () => {
+  const all = await full();
+  const main = visibleCatalog(all, false, {}, new Set());
+  const filtered = visibleCatalog(all, { equipment: "barbell", muscle: "quads" }, {}, new Set());
+  const base = new Set(main.map(e => e.id));
+  const added = filtered.filter(e => !base.has(e.id));
+  expect(added.some(e => e.name === "Zercher Squats")).toBe(true);
+  expect(added.every(e => e.equipment === "barbell" && e.primaryMuscles[0] === "quads")).toBe(true);
+  expect(filtered.length).toEqual(main.length + added.length);
+});

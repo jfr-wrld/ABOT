@@ -514,3 +514,22 @@ describe("saveSession", () => {
     expect(useWorkoutStore.getState().sessions.map((s) => s.id)).not.toContain("w3");
   });
 });
+
+it("adds 30 seconds only for hard work sets with adaptive rest enabled", () => {
+  const { exId, setIds } = setup();
+  const s = useWorkoutStore.getState();
+  const rest = () => useWorkoutStore.getState().restTimer?.totalSec;
+  s.updateSet(exId, setIds[0], { reps: 5, rpe: 9 });
+  s.completeSet(exId, setIds[0], true);
+  expect(rest()).toBe(90);
+  s.setAdaptiveRest(exId, true);
+  s.updateSet(exId, setIds[1], { reps: 5, rpe: 9 });
+  s.completeSet(exId, setIds[1], true);
+  expect(rest()).toBe(120);
+  s.updateSet(exId, setIds[2], { reps: 5, rpe: 8 });
+  s.completeSet(exId, setIds[2], true);
+  expect(rest()).toBe(90);
+  s.setExerciseRest(exId, 0);
+  s.completeSet(exId, setIds[1], true);
+  expect(rest()).toBeUndefined();
+});

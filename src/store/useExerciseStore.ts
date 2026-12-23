@@ -1,4 +1,4 @@
-import { catalogDisplay, visibleCatalog } from "@/data/catalog-identity";
+import { catalogDisplay, visibleCatalog, type PackFilter } from "@/data/catalog-identity";
 import { useEffect, useMemo } from "react";
 import { create } from "zustand";
 import type { Exercise, ExerciseDraft } from "@/types/workout";
@@ -18,7 +18,8 @@ interface ExerciseState {
   /** The extended library that ships with the app (data/extended-library); empty until it loads. */
   extended: Exercise[];
   packState: "checking" | "busy" | "ready" | "error";
-  changePack: (action: "download" | "remove") => Promise<void>;
+  packFilter: PackFilter | null;
+  changePack: (action: "download" | "remove", filter?: PackFilter) => Promise<void>;
   /** True once loading the extended library has finished, loaded or not. */
   extendedTried: boolean;
   loadExtended: () => Promise<void>;
@@ -47,13 +48,14 @@ export const useExerciseStore = create<ExerciseState>()(
       custom: [],
       extended: [],
       packState: "checking",
-      changePack: async (action) => {
+      packFilter: null,
+      changePack: async (action, selection) => {
         const { packState, extended } = useExerciseStore.getState();
         if (packState === "busy" || packState === "checking") return;
         set({ packState: "busy" });
         try {
-          const rows = await freeDbPack(action);
-          set({ extended: [...extended.filter(e => !e.id.startsWith("fedb-")), ...rows], packState: "ready" });
+          const { rows, filter } = await freeDbPack(action, selection);
+          set({ extended: [...extended.filter(e => !e.id.startsWith("fedb-")), ...rows], packFilter: filter, packState: "ready" });
         } catch {
           set({ packState: "error" });
         }
@@ -65,7 +67,8 @@ export const useExerciseStore = create<ExerciseState>()(
         extendedLoading ??= (async () => {
           const [atlas, pack] = await Promise.allSettled([loadAtlas(), freeDbPack("read")]);
           set({
-            extended: [...(atlas.status === "fulfilled" ? atlas.value : []), ...(pack.status === "fulfilled" ? pack.value : [])],
+            extended: [...(atlas.status === "fulfilled" ? atlas.value : []), ...(pack.status === "fulfilled" ? pack.value.rows : [])],
+            packFilter: pack.status === "fulfilled" ? pack.value.filter : null,
             packState: pack.status === "fulfilled" ? "ready" : "error",
             extendedTried: true,
           });
@@ -131,7 +134,7 @@ export function exerciseById(id: string): Exercise | undefined {
 // Keep adopted copies available to history and routines even when the pack is hidden.
 export function useBrowsableExercises(lastDone: Record<string, number>, favorites: ReadonlySet<string>) {
   const index = useAllExercises();
-  const installed = useExerciseStore(s => s.extended.some(e => e.id.startsWith("fedb-")));
+  const installed = useExerciseStore(s => s.packFilter ?? false);
   const list = useMemo(() => visibleCatalog(index.list, installed, lastDone, favorites), [index, installed, lastDone, favorites]);
   return { list, byId: index.byId };
 }

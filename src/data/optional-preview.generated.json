@@ -1776,12 +1776,6 @@
   "photo": "/illustrations/inchworm-thumb.webp"
  },
  {
-  "name": "Incline Bench Press (Smith Machine)",
-  "equipment": "smith_machine",
-  "muscle": "chest",
-  "photo": "/thumbs/fedb/Smith_Machine_Incline_Bench_Press.webp"
- },
- {
   "name": "Incline Bench Pull",
   "equipment": "barbell",
   "muscle": "back",
@@ -4818,18 +4812,6 @@
   "photo": null
  },
  {
-  "name": "Standing Band Shoulder External Rotation",
-  "equipment": "band",
-  "muscle": "shoulders",
-  "photo": null
- },
- {
-  "name": "Standing Band Shoulder Internal Rotation",
-  "equipment": "band",
-  "muscle": "shoulders",
-  "photo": null
- },
- {
   "name": "Standing Bent-Knee Calf Raise",
   "equipment": "bodyweight",
   "muscle": "calves",
@@ -4858,12 +4840,6 @@
   "equipment": "barbell",
   "muscle": "shoulders",
   "photo": "/thumbs/fedb/Standing_Bradford_Press.webp"
- },
- {
-  "name": "Standing Calf Raise",
-  "equipment": "bodyweight",
-  "muscle": "calves",
-  "photo": null
  },
  {
   "name": "Standing Calf Raise (Barbell)",
@@ -5374,12 +5350,6 @@
   "equipment": "machine",
   "muscle": "triceps",
   "photo": "/illustrations/machine-triceps-extension-thumb.webp"
- },
- {
-  "name": "Triceps Kickback (Cable)",
-  "equipment": "cable",
-  "muscle": "triceps",
-  "photo": null
  },
  {
   "name": "Triceps Overhead Extension with Rope (Cable)",

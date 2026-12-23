@@ -14,6 +14,7 @@ import type { MuscleGroup } from "@/types/workout";
 import { RangeTabs } from "@/components/progress/RangeTabs";
 import { usePlayEntrance } from "@/components/motion/Entrance";
 import { LiftComparison } from "@/components/progress/LiftComparison";
+import { TrainingInsights } from "@/components/progress/TrainingInsights";
 import { ProgressHero } from "@/components/progress/ProgressHero";
 import { useProgressData } from "@/components/progress/useProgressData";
 import { MuscleIcon } from "@/components/icons/MuscleIcon";
@@ -107,6 +108,7 @@ export function ProgressPanel() {
       )}
 
       <LiftComparison data={d} />
+      <TrainingInsights data={d} />
 
       <motion.nav custom={2} variants={section} initial={play ? "hidden" : false} animate="show" aria-label={t("Progress details")} className="flex flex-col gap-2">
         <SummaryTile
@@ -134,7 +136,7 @@ export function ProgressPanel() {
           href="/progress/muscles"
           title={t("Muscles")}
           icon={top ? <MuscleIcon muscle={top[0]} size={26} /> : <MuscleIcon size={26} />}
-          headline={top ? t("{muscle}: {n} sets", { muscle: muscleLabel(top[0], t), n: Math.round(top[1]) }) : t("No sets this week yet")}
+          headline={top ? t.n(Math.round(top[1]), "{muscle}: {n} set", "{muscle}: {n} sets", { muscle: muscleLabel(top[0], t) }) : t("No sets this week yet")}
           line={t.n(musclesHit, "{n} muscle trained this week", "{n} muscles trained this week")}
         />
         <SummaryTile

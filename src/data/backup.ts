@@ -1,6 +1,7 @@
+import { normalizeCheckIn } from "@/lib/check-in";
 import { normalizePhase } from "@/lib/phase-engine";
 import { normalizeHandle } from "@/lib/profile";
-import type { GymLocation } from "@/types/workout";
+import { EQUIPMENT_LABELS, type Equipment, type GymLocation } from "@/types/workout";
 import { APP_ICON_IDS, DEFAULT_SETTINGS, PROFILE_LIMITS, type AppIconId, type BodyweightEntry, FoodLogEntry, type MyFood } from "@/types/workout";
 import { isHex } from "@/lib/accent";
 import { normalizeRoutine, normalizeSession, normalizeStoredExercise } from "./normalize";
@@ -102,6 +103,7 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object
 
 function normalizeLocation(raw: unknown): GymLocation | null {
   if (!isObj(raw) || typeof raw.id !== "string" || typeof raw.name !== "string") return null;
+  const rawEquipment = Array.isArray(raw.availableEquipment) ? raw.availableEquipment : [];
   const plates = Array.isArray(raw.plateInventoryKg)
     ? raw.plateInventoryKg.filter((p): p is number => typeof p === "number" && p > 0)
     : [];
@@ -110,6 +112,15 @@ function normalizeLocation(raw: unknown): GymLocation | null {
     name: raw.name,
     barWeightKg: typeof raw.barWeightKg === "number" && raw.barWeightKg >= 0 ? raw.barWeightKg : 20,
     plateInventoryKg: plates,
+    ...(Array.isArray(raw.availableEquipment) ? {
+      availableEquipment: (Object.keys(EQUIPMENT_LABELS) as Equipment[]).filter(eq => rawEquipment.includes(eq)),
+    } : {}),
+    ...(isObj(raw.startingKg) ? {
+      startingKg: Object.fromEntries(Object.entries(raw.startingKg).filter((entry): entry is [string, number] => {
+        const [id, kg] = entry;
+        return !!id && typeof kg === "number" && kg >= 0 && kg <= 2000;
+      })),
+    } : {}),
     isDefault: raw.isDefault === true,
     ...(isCoord(raw.lat, 90) && isCoord(raw.lng, 180) ? { lat: raw.lat, lng: raw.lng } : {}),
     ...(raw.equipmentUnit === "kg" || raw.equipmentUnit === "lbs" ? { equipmentUnit: raw.equipmentUnit } : {}),
@@ -150,6 +161,12 @@ function normalizeSettings(raw: unknown): StoredSettings | null {
     componentStyle: raw.componentStyle === "flat" ? "flat" : "3d",
     appIcon: APP_ICON_IDS.includes(raw.appIcon as AppIconId) ? (raw.appIcon as AppIconId) : "classic",
     tapFeedback: raw.tapFeedback !== false,
+    checkIn: normalizeCheckIn(raw.checkIn),
+    weeklyGoal: typeof raw.weeklyGoal === "number" && Number.isInteger(raw.weeklyGoal) && raw.weeklyGoal >= 1 && raw.weeklyGoal <= 7 ? raw.weeklyGoal : 0,
+    showRecent: raw.showRecent !== false,
+    reduceMotion: raw.reduceMotion === true,
+    tapVibration: raw.tapVibration !== false,
+
     healthAutoSync: raw.healthAutoSync === true,
     lastSleep: normalizeSleep(raw.lastSleep),
     entitlement: normalizeEntitlement(raw.entitlement),

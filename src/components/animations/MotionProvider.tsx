@@ -1,5 +1,6 @@
 "use client";
 
+import { useSettingsStore } from "@/store/useSettingsStore";
 import { MotionConfig } from "framer-motion";
 import { useEffectsMode } from "@/components/layout/EffectsController";
 
@@ -9,5 +10,6 @@ import { useEffectsMode } from "@/components/layout/EffectsController";
  */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   const mode = useEffectsMode();
-  return <MotionConfig reducedMotion={mode === "lite" ? "always" : "user"}>{children}</MotionConfig>;
+  const reduce = useSettingsStore(s => s.reduceMotion);
+  return <MotionConfig reducedMotion={reduce || mode === "lite" ? "always" : "user"}>{children}</MotionConfig>;
 }

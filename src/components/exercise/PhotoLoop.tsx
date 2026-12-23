@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Pause, Play } from "@/components/icons";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotionConfig } from "framer-motion";
 import type { Exercise } from "@/types/workout";
 import { useExerciseFrames } from "./useExerciseFrames";
 import { isImageUrl, isOwnPhoto, bundledThumb, ownPhotos } from "@/lib/exercise-photo";
@@ -21,7 +21,7 @@ const FRAME_MS = 900;
  * reduce-motion setting starts it paused.
  */
 export function PhotoLoop({ exercise, className = "" }: { exercise: Exercise; className?: string }) {
-  const reduce = useReducedMotion() === true;
+  const reduce = useReducedMotionConfig() === true;
   const t = useT();
   const { urls, illustrated, failed, onError } = useExerciseFrames(exercise);
   const frames = illustrated ? urls : urls.filter(isImageUrl).slice(0, 2);
@@ -100,6 +100,14 @@ export function PhotoLoop({ exercise, className = "" }: { exercise: Exercise; cl
               {frame === 0 ? t("Start") : frame === frames.length - 1 ? t("End") : t("Middle")}
             </span>
           </span>
+          <div className="flex items-center gap-1">
+            {frames.map((src, i) => {
+              const label = i === 0 ? t("Start") : i === frames.length - 1 ? t("End") : t("Middle");
+              return <button key={src} type="button" aria-label={t("Show {position}", { position: label })}
+                aria-pressed={!playing && frame === i} className="glass-btn min-h-11 min-w-11 rounded-full text-sm font-semibold text-white"
+                onClick={() => { setPlaying(false); setStep(i); }}>{i + 1}</button>;
+            })}
+          </div>
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}

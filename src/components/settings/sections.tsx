@@ -52,6 +52,15 @@ export function GeneralSection() {
         onChange={(theme) => s.update({ theme })}
       />
       <AppearanceSettings />
+      <Toggle id="reduce-motion" label={t("Reduce motion")} info={t("Limit movement without changing your theme.")}
+        checked={s.reduceMotion} onChange={v => s.update({ reduceMotion: v })} />
+      <Toggle id="recent-workouts" label={t("Recent workouts")} info={t("Show recent workouts on Home.")}
+        checked={s.showRecent} onChange={v => s.update({ showRecent: v })} />
+      <div className="flex items-center justify-between gap-2">
+        <label htmlFor="weekly-goal" className="text-sm font-semibold">{t("Weekly challenge")}</label>
+        <Select id="weekly-goal" value={s.weeklyGoal} onChange={weeklyGoal => s.update({ weeklyGoal })}
+          options={[0,1,2,3,4,5,6,7].map(value => ({ value, label: value ? t.n(value, "{n} training day", "{n} training days") : t("Off") }))} />
+      </div>
       <Choice
         name="effects"
         label={t("Visual effects")}
@@ -141,10 +150,13 @@ export function WorkoutSection() {
           // Let the lifter hear what was switched on.
           if (v) {
             playSetComplete();
-            hapticLock();
+            if (s.tapVibration) hapticLock();
           }
         }}
       />
+      {s.tapFeedback && <Toggle id="tap-vibration" label={t("Workout vibration")}
+        info={t("Turn off vibration for taps and sets. Rest alerts stay separate.")}
+        checked={s.tapVibration} onChange={v => s.update({ tapVibration: v })} />}
     </div>
   );
 }

@@ -59,3 +59,12 @@ describe("Coach plate choices", () => {
     expect(load.loadedKg).toBeCloseTo(61.235, 3);
   });
 });
+
+it("uses a confirmed bar only for that lift at that gym", () => {
+  const local = { ...gym, startingKg: { bench: 15 } };
+  expect(gymSetup(local, "kg", "bench")?.bar).toBe(15);
+  expect(coachPlateLoad(local, 55, "bench")?.loadedKg).toBe(55);
+  expect(gymSetup(local, "kg", "squat")?.bar).toBe(20);
+  expect(gymSetup(gym, "kg", "bench")?.bar).toBe(20);
+  expect(gymSetup({ ...local, equipmentUnit: "lbs" }, "lbs", "bench")?.bar).toBe(33.07);
+});

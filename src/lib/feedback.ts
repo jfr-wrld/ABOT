@@ -17,6 +17,7 @@ import {
  * Sound plus vibration for each tactile moment, behind Settings > Workout > Sounds & vibration
  * (the rest countdown and rest-over alarm follow Rest alert instead). Call these from the tap itself.
  */
+const vibrate = () => useSettingsStore.getState().tapVibration;
 const on = () => useSettingsStore.getState().tapFeedback;
 
 export const feedback = {
@@ -24,48 +25,48 @@ export const feedback = {
   tick(): void {
     if (!on()) return;
     playMechanicalTick();
-    hapticTick();
+    if (vibrate()) hapticTick();
   },
   /** A set ticked off. */
   setComplete(): void {
     if (!on()) return;
     playSetComplete();
-    hapticLock();
+    if (vibrate()) hapticLock();
   },
   /** A set that broke a record. */
   pr(): void {
     if (!on()) return;
     playPRUnlocked();
-    hapticPR();
+    if (vibrate()) hapticPR();
   },
   /** A purchase landed: the celebration sting, with a pulse on the plate's impact (0.42 s). */
   subscribed(): void {
     if (!on()) return;
     playProUnlocked();
-    setTimeout(() => buzz([60, 50, 30, 50, 30, 90, 120]), 420);
+    if (vibrate()) setTimeout(() => buzz([60, 50, 30, 50, 30, 90, 120]), 420);
   },
   /** The week streak grew: the fire sting, with a pulse on ignition (0.35 s). */
   streak(): void {
     if (!on()) return;
     playStreakFire();
-    setTimeout(() => buzz([40, 40, 25, 40, 25, 60]), 350);
+    if (vibrate()) setTimeout(() => buzz([40, 40, 25, 40, 25, 60]), 350);
   },
   /** An entry was refused (out of range, wrong code): a short double buzz, no sound. */
   error(): void {
     if (!on()) return;
-    buzz([20, 40, 20]);
+    if (vibrate()) buzz([20, 40, 20]);
   },
   /** A workout started. */
   start(): void {
     if (!on()) return;
     playWorkoutStart();
-    buzz([15, 40, 15]);
+    if (vibrate()) buzz([15, 40, 15]);
   },
   /** The finish summary opened; `record` when a record fell in the workout. */
   finish(record: boolean): void {
     if (!on()) return;
     playWorkoutComplete(record);
-    buzz(record ? [30, 60, 30, 60, 60] : [30]);
+    if (vibrate()) buzz(record ? [30, 60, 30, 60, 60] : [30]);
   },
   /** 3, 2, 1 seconds of rest left; the caller checks Rest alert. Sound only. */
   restCountdown(): void {

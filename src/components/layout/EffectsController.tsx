@@ -19,8 +19,10 @@ export function useEffectsMode(): "full" | "lite" {
 /** Puts the mode on <html data-effects>, where the CSS swaps the glass for solid surfaces. */
 export function EffectsController() {
   const mode = useEffectsMode();
+  const reduce = useSettingsStore(s => s.reduceMotion);
   useEffect(() => {
     document.documentElement.dataset.effects = mode;
-  }, [mode]);
+    document.documentElement.dataset.reduceMotion = String(reduce);
+  }, [mode, reduce]);
   return null;
 }

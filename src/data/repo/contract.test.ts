@@ -80,6 +80,8 @@ describe.each([
       exercises: [custom],
       locations: [location("z")],
       settings: {
+        checkIn: { at: 1700000000000, sleep: 1, energy: 2, soreness: 3 },
+        weeklyGoal: 4, showRecent: false, reduceMotion: true, tapVibration: false,
         weightUnit: "lbs",
         defaultRestSeconds: 120,
         restTimerAlert: false,

@@ -19,7 +19,7 @@ test("optional catalog: free-exercise-db photos offline, Atlas machines with the
   await expect(page.getByRole("link", { name: /^Zercher Squats/ })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("button", { name: "Remove", exact: true })).toBeVisible();
-  await expect(page.getByText("952 exercises", { exact: true })).toBeVisible();
+  await expect(page.getByText("956 exercises", { exact: true })).toBeVisible();
 
   // The bundled photo loads once while the test server is reachable (offline in the browser cuts
   // it off too, so a first load offline races the image error), then still shows offline.
@@ -70,7 +70,7 @@ test("a logged library exercise stays in history under its name", async ({ page 
 
 test("preview includes old photos and no-photo rows without installing either", async ({ page }) => {
   await page.goto("/exercises");
-  await expect(page.getByText("203 exercises", { exact: true })).toBeVisible();
+  await expect(page.getByText("208 exercises", { exact: true })).toBeVisible();
   const search = page.getByLabel("Search exercises");
   for (const name of ["Iso Row", "Adductor Ball Squeeze"]) {
     await search.fill(name);
@@ -81,7 +81,7 @@ test("preview includes old photos and no-photo rows without installing either", 
   await expect(sheet.getByLabel("Search catalog")).toHaveValue("Adductor Ball Squeeze");
   await expect(sheet.getByText("Adductor Ball Squeeze", { exact: true })).toBeVisible();
   await sheet.getByLabel("Search catalog").clear();
-  await expect(sheet.getByText("958 exercises")).toBeVisible();
+  await expect(sheet.getByText("Pack size · 953 exercises", { exact: true })).toBeVisible();
   await sheet.getByLabel("Search catalog").fill("Iso Row");
   await expect(sheet.getByText("Iso Row (Machine)", { exact: true })).toBeVisible();
   await sheet.getByLabel("Search catalog").fill("Adductor Ball Squeeze");
@@ -89,5 +89,5 @@ test("preview includes old photos and no-photo rows without installing either", 
   await expectNoHorizontalOverflow(page);
   await sheet.getByRole("button", { name: "Close", exact: true }).click();
   await page.reload();
-  await expect(page.getByText("203 exercises", { exact: true })).toBeVisible();
+  await expect(page.getByText("208 exercises", { exact: true })).toBeVisible();
 });

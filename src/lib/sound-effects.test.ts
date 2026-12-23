@@ -135,7 +135,11 @@ describe("feedback gate and vibration patterns", () => {
     expect(vibrate.mock.calls.slice(3).map((c) => c[0])).toEqual([[15, 40, 15], [30, 60, 30, 60, 60]]);
     expect(oscs.length).toBe(played + 2 + 5);
 
-    useSettingsStore.setState({ tapFeedback: false });
+    useSettingsStore.setState({ tapVibration: false });
+    feedback.setComplete();
+    expect(oscs.length).toBe(played + 2 + 5 + 2);
+    expect(vibrate).toHaveBeenCalledTimes(5);
+    useSettingsStore.setState({ tapFeedback: false, tapVibration: true });
     const before = oscs.length;
     feedback.tick();
     feedback.pr();

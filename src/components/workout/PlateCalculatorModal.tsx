@@ -29,6 +29,7 @@ export function PlateCalculatorModal({
   onClose,
   unit,
   initialTarget,
+  exerciseId,
   locationId,
   onUse,
   setNumber,
@@ -38,6 +39,7 @@ export function PlateCalculatorModal({
   unit: PlateUnit;
   /** Starting target in `unit`. */
   initialTarget: number | null;
+  exerciseId?: string;
   locationId?: string;
   /** Puts the loaded weight (in `unit`) into the set; left out when no set is waiting. */
   onUse?: (weight: number) => void;
@@ -47,7 +49,7 @@ export function PlateCalculatorModal({
   const t = useT();
   return (
     <Sheet open={open} onClose={onClose} title={t("Plate calculator")}>
-      {open && <Calculator unit={unit} initialTarget={initialTarget} locationId={locationId} onUse={onUse} setNumber={setNumber} onClose={onClose} />}
+      {open && <Calculator exerciseId={exerciseId} unit={unit} initialTarget={initialTarget} locationId={locationId} onUse={onUse} setNumber={setNumber} onClose={onClose} />}
     </Sheet>
   );
 }
@@ -73,6 +75,7 @@ function readDevice(unit: PlateUnit): Setup {
 function Calculator({
   unit,
   initialTarget,
+  exerciseId,
   locationId,
   onUse,
   setNumber,
@@ -80,6 +83,7 @@ function Calculator({
 }: {
   unit: PlateUnit;
   initialTarget: number | null;
+  exerciseId?: string;
   locationId?: string;
   onUse?: (weight: number) => void;
   setNumber?: number | null;
@@ -90,7 +94,7 @@ function Calculator({
   // A gym drives the calculator when its equipment is marked in this unit (a 20 kg plate is no
   // whole number of pounds); otherwise this device's own setup is used.
   const gymRow = useLocationStore((s) => (locationId ? s.locations.find((l) => l.id === locationId) : undefined));
-  const gymSet = useMemo(() => (gymRow ? gymSetup(gymRow, unit) : null), [gymRow, unit]);
+  const gymSet = useMemo(() => (gymRow ? gymSetup(gymRow, unit, exerciseId) : null), [gymRow, unit, exerciseId]);
   const gym = gymSet ? gymRow : undefined;
   const updateGym = useLocationStore((s) => s.update);
   const [device, setDevice] = useState<Setup>(() => readDevice(unit));
@@ -99,7 +103,11 @@ function Calculator({
   const save = (next: Setup) => {
     if (gym) {
       const pairs = next.plates.map((p) => gymSet?.pairs[gymSet.plates.indexOf(p)]);
-      updateGym(gym.id, setupPatch({ bar: next.bar, plates: next.plates, pairs }, unit));
+      const patch = setupPatch({ bar: next.bar, plates: next.plates, pairs }, unit);
+      if (exerciseId && typeof gym.startingKg?.[exerciseId] === "number") {
+        updateGym(gym.id, { ...patch, barWeightKg: gym.barWeightKg,
+          startingKg: { ...gym.startingKg, [exerciseId]: patch.barWeightKg } });
+      } else updateGym(gym.id, patch);
       return;
     }
     setDevice(next);

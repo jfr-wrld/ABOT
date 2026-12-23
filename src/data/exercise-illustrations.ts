@@ -234,4 +234,9 @@ export const illustrations = new Map<string, [string, number]>([
   ["upright-row-barbell", ["upright-row", 2]],
   ["wrist-curl-barbell", ["wrist-curl", 2]],
   ["zottman-curl", ["zottman-curl", 2]],
+  ["atlas-smith-machine-incline-bench-press", ["smith-machine-incline-press", 2]],
+  ["atlas-calf-raise", ["calf-raises", 2]],
+  ["atlas-cable-triceps-kickback", ["cable-triceps-kickback", 2]],
+  ["atlas-standing-band-shoulder-external-rotation", ["band-external-rotation", 2]],
+  ["atlas-standing-band-shoulder-internal-rotation", ["band-internal-rotation", 2]],
 ]);

@@ -52,7 +52,7 @@ test("range, chart tabs and the hero follow the data", async ({ page }) => {
   await expect(hero.getByText("Nothing logged in the 8 weeks before, so no comparison yet.")).toBeVisible();
   const tiles = page.getByRole("navigation", { name: "Progress details" });
   await expect(tiles.getByText("1-week streak")).toBeVisible();
-  await expect(tiles.getByText("Chest: 1 sets")).toBeVisible();
+  await expect(tiles.getByText("Chest: 1 set")).toBeVisible();
   await expect(tiles.getByText("1 day trained this month")).toBeVisible();
 
   await page.getByRole("button", { name: "12 wk" }).click();

@@ -68,6 +68,8 @@ test("Delete my data: this phone only clears everything and starts over", async 
 
   await page.goto("/settings?section=data");
   await page.getByRole("button", { name: "Delete my data" }).click();
+  // Prevent onboarding from repopulating the public config cache before we inspect the wipe.
+  await page.route("**/rest/v1/app_remote_config?*", route => route.abort());
   await page.getByRole("dialog", { name: "Delete my data" }).getByRole("button", { name: "Delete from phone" }).click();
   // A fresh device: the intro again, and no workouts.
   await page.waitForURL("**/onboarding");
