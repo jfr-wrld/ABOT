@@ -22,6 +22,12 @@ test.describe("Android browser", () => {
     await freshStart(page);
     const banner = page.getByRole("region", { name: "ABOT app" });
     await expect(banner).toContainText("rings your rest timer");
+    const calendar = page.getByRole("link", { name: "Set up week" }).first();
+    const start = page.getByRole("button", { name: "Start an empty workout" });
+    await expect(banner).toBeInViewport();
+    const y = (await banner.boundingBox())!.y;
+    expect(y).toBeGreaterThan((await calendar.boundingBox())!.y);
+    expect(y).toBeLessThan((await start.boundingBox())!.y);
     await banner.getByRole("button", { name: "Get the app" }).click();
     const sheet = page.getByRole("dialog", { name: "ABOT for Android (beta)" });
     await expect(sheet.getByRole("link", { name: "Download for Android" })).toHaveAttribute("href", APK);

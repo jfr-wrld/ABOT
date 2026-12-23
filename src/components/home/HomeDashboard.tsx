@@ -118,6 +118,7 @@ export function HomeDashboard() {
           selected={day.start}
           onSelect={(start) => setPicked(days.find((d) => d.start === start)?.isToday ? null : start)}
         />
+        <GetAppBanner />
       </header>
 
       {!active && <WelcomeBack now={now} />}
@@ -140,7 +141,6 @@ export function HomeDashboard() {
         <RecentWorkouts unit={weightUnit} byId={byId} now={now} />
       </Rise>
       <AnnouncementBanner />
-      <GetAppBanner />
     </main>
   );
 }
