@@ -7,7 +7,7 @@ import { Check, DumbbellLarge, Timer } from "@/components/icons";
 import dynamic from "next/dynamic";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useRoutineStore } from "@/store/useRoutineStore";
-import { useReminderStore } from "@/store/useReminderStore";
+import { useTrainingSchedule } from "@/lib/useTrainingSchedule";
 import { setProgress } from "@/lib/live-set";
 import { Ring } from "@/components/phase/visuals";
 import { nextProtocol } from "@/lib/home";
@@ -29,7 +29,7 @@ const startOfDay = (t: number) => new Date(new Date(t).setHours(0, 0, 0, 0)).get
 function useToday() {
   const sessions = useWorkoutStore((s) => s.sessions);
   const routines = useRoutineStore((s) => s.routines);
-  const schedule = useReminderStore((s) => s.schedule);
+  const schedule = useTrainingSchedule();
   const now = useNow(60_000);
   return useMemo(() => {
     const day = startOfDay(now);

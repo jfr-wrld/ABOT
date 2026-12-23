@@ -32,8 +32,14 @@ SOFTWARE.
 
 ## Exercise data and images
 
-Exercise instructions in `src/data/seed-exercises.generated.ts`, the on-demand catalog, the
-exercise images loaded from GitHub, and the list thumbnails in `public/thumbs/` (first frame,
-cropped and scaled by `scripts/make-exercise-thumbs.py`) come from
-[free-exercise-db](https://github.com/yuhonas/free-exercise-db), released into the public
-domain under the Unlicense.
+The WebP files in `public/illustrations/` come from
+[Open Exercise Illustrations v1.0.0](https://github.com/hitmanrepo/open-exercise-illustrations)
+under [CC0 1.0](public/illustrations/LICENSE). The filenames combine the source exercise ID
+and pose. The mapping in `src/data/exercise-illustrations.ts` uses stable ABOT IDs.
+The source describes the illustrations as AI-generated and advises checking form before use.
+
+[free-exercise-db](https://github.com/yuhonas/free-exercise-db) provides exercise data under
+the Unlicense. ABOT still uses legacy photos from that project for unmatched exercises and
+fallbacks, including thumbnails in `public/thumbs/`. The project's
+[image rights discussion](https://github.com/yuhonas/free-exercise-db/issues/13)
+remains relevant. The data license does not establish rights to the photos.

@@ -1,10 +1,11 @@
+import { catalogDisplay, visibleCatalog } from "@/data/catalog-identity";
 import { useEffect, useMemo } from "react";
 import { create } from "zustand";
 import type { Exercise, ExerciseDraft } from "@/types/workout";
 import { normalizeExercise } from "@/data/normalize";
 import { buildExerciseIndex } from "@/lib/sets";
 import { newId } from "@/lib/id";
-import { loadExtendedLibrary } from "@/data/extended-library";
+import { freeDbPack, loadAtlas } from "@/data/extended-library";
 
 let extendedLoading: Promise<void> | null = null;
 
@@ -16,6 +17,8 @@ interface ExerciseState {
   custom: Exercise[];
   /** The extended library that ships with the app (data/extended-library); empty until it loads. */
   extended: Exercise[];
+  packState: "checking" | "busy" | "ready" | "error";
+  changePack: (action: "download" | "remove") => Promise<void>;
   /** True once loading the extended library has finished, loaded or not. */
   extendedTried: boolean;
   loadExtended: () => Promise<void>;
@@ -43,20 +46,30 @@ export const useExerciseStore = create<ExerciseState>()(
       },
       custom: [],
       extended: [],
+      packState: "checking",
+      changePack: async (action) => {
+        const { packState, extended } = useExerciseStore.getState();
+        if (packState === "busy" || packState === "checking") return;
+        set({ packState: "busy" });
+        try {
+          const rows = await freeDbPack(action);
+          set({ extended: [...extended.filter(e => !e.id.startsWith("fedb-")), ...rows], packState: "ready" });
+        } catch {
+          set({ packState: "error" });
+        }
+      },
       extendedTried: false,
       loadExtended: async () => {
-        if (useExerciseStore.getState().extended.length > 0) return;
+        if (useExerciseStore.getState().extendedTried) return;
         // The idle load and a screen that needs the list may ask at once: one load serves both.
         extendedLoading ??= (async () => {
-          try {
-            set({ extended: await loadExtendedLibrary() });
-          } catch {
-            // A chunk that fails to load (an old cached page after an update) leaves the seed
-            // library and any downloaded catalog; the next start tries again.
-          } finally {
-            set({ extendedTried: true });
-            extendedLoading = null;
-          }
+          const [atlas, pack] = await Promise.allSettled([loadAtlas(), freeDbPack("read")]);
+          set({
+            extended: [...(atlas.status === "fulfilled" ? atlas.value : []), ...(pack.status === "fulfilled" ? pack.value : [])],
+            packState: pack.status === "fulfilled" ? "ready" : "error",
+            extendedTried: true,
+          });
+          extendedLoading = null;
         })();
         return extendedLoading;
       },
@@ -90,7 +103,7 @@ export const useExerciseStore = create<ExerciseState>()(
 let cached: { seed: unknown; custom: unknown; extended: unknown; index: ReturnType<typeof buildExerciseIndex> } | null = null;
 function sharedIndex(seed: Exercise[], custom: Exercise[], extended: Exercise[]) {
   if (!cached || cached.seed !== seed || cached.custom !== custom || cached.extended !== extended) {
-    cached = { seed, custom, extended, index: buildExerciseIndex(seed, custom, extended) };
+    cached = { seed, custom, extended, index: buildExerciseIndex(seed.map(catalogDisplay), custom.map(catalogDisplay), extended.map(catalogDisplay)) };
   }
   return cached.index;
 }
@@ -113,4 +126,12 @@ export function useExtendedLibrary(when = true): void {
 export function exerciseById(id: string): Exercise | undefined {
   const { seed, custom, extended } = useExerciseStore.getState();
   return sharedIndex(seed, custom, extended).byId[id];
+}
+
+// Keep adopted copies available to history and routines even when the pack is hidden.
+export function useBrowsableExercises(lastDone: Record<string, number>, favorites: ReadonlySet<string>) {
+  const index = useAllExercises();
+  const installed = useExerciseStore(s => s.extended.some(e => e.id.startsWith("fedb-")));
+  const list = useMemo(() => visibleCatalog(index.list, installed, lastDone, favorites), [index, installed, lastDone, favorites]);
+  return { list, byId: index.byId };
 }

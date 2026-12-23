@@ -11,12 +11,16 @@ export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface WorkoutSchedule {
   enabled: boolean;
+  /** Start of the current completion-based cycle. Absent for fixed weeks. */
+  flexibleFrom?: number;
   /** "HH:MM", 24-hour, local time. */
   time: string;
   /** Minutes before the session for the "pack your bag" call; 0 = none. */
   leadMinutes: 0 | 15 | 30;
   days: Record<Weekday, { on: boolean; routineId: string | null }>;
 }
+
+export const FLEX_START = "abot-next-planned";
 
 const OFF = { on: false, routineId: null };
 export const DEFAULT_SCHEDULE: WorkoutSchedule = {
@@ -69,11 +73,12 @@ export function dueReminders(s: WorkoutSchedule, from: number, to: number): DueR
     const weekday = session.getDay() as Weekday;
     const day = s.days[weekday];
     if (!day?.on) continue;
+    const routineId = s.flexibleFrom && day.routineId ? FLEX_START : day.routineId;
     const events: DueReminder[] = [];
     if (s.leadMinutes > 0) {
-      events.push({ kind: "prep", at: session.getTime() - s.leadMinutes * MIN, weekday, routineId: day.routineId, key: `${dayKey(session)}:prep` });
+      events.push({ kind: "prep", at: session.getTime() - s.leadMinutes * MIN, weekday, routineId, key: `${dayKey(session)}:prep` });
     }
-    events.push({ kind: "session", at: session.getTime(), weekday, routineId: day.routineId, key: `${dayKey(session)}:session` });
+    events.push({ kind: "session", at: session.getTime(), weekday, routineId, key: `${dayKey(session)}:session` });
     for (const e of events) if (e.at > from && e.at <= to && to - e.at <= STALE_MS) out.push(e);
   }
   return out.sort((a, b) => a.at - b.at);
@@ -154,7 +159,7 @@ export function buildIcs(s: WorkoutSchedule, routineNames: Record<string, string
     const end = new Date(start.getTime() + 60 * MIN);
     const local = (d: Date) =>
       `${dayKey(d).replace(/-/g, "")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
-    const name = (day.routineId && routineNames[day.routineId]) || t("Free session");
+    const name = s.flexibleFrom && day.routineId ? t("Next planned workout") : (day.routineId && routineNames[day.routineId]) || t("Free session");
     lines.push(
       "BEGIN:VEVENT",
       `UID:abot-schedule-${BYDAY[wd]}@abot.local`,

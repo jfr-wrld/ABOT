@@ -10,6 +10,7 @@ import { resolveTikTokShortLink } from "@/lib/tiktok-resolve";
 import { useExerciseStore } from "@/store/useExerciseStore";
 import { useT } from "@/i18n";
 import { useAppActive } from "@/lib/native/app-active";
+import { useExerciseFrames } from "./useExerciseFrames";
 import { bundledThumb } from "@/lib/exercise-photo";
 
 const TABS = ["Motion", "Video", "Anatomy"] as const;
@@ -96,7 +97,7 @@ const FRAME_FILTER = "brightness(0.88) contrast(1.06) saturate(0.9)";
 
 /** The exercise's own two photos, start and end, playing as a loop. */
 function MotionPanel({ exercise }: { exercise: Exercise }) {
-  return <PhotoMotion exercise={exercise} />;
+  return <PhotoMotion key={exercise.id} exercise={exercise} />;
 }
 
 function PlayPause({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {
@@ -114,23 +115,24 @@ function PlayPause({ playing, onToggle }: { playing: boolean; onToggle: () => vo
 }
 
 function PhotoMotion({ exercise }: { exercise: Exercise }) {
-  const urls = exercise.media.motionUrls ?? [];
-  const first = urls[0] ? parseVideoUrl(urls[0]) : null;
-  const [frame, setFrame] = useState(0);
+  const { urls, illustrated, failed, onError } = useExerciseFrames(exercise);
+  const first = !illustrated && urls[0] ? parseVideoUrl(urls[0]) : null;
+  const [step, setStep] = useState(0);
+  const count = illustrated ? urls.length : Math.min(2, urls.length);
+  const frame = step % Math.max(1, count);
   // The loop teaches the movement, so it plays with Lite effects too; only the phone's own
   // reduce-motion setting starts it paused.
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
-  const [failed, setFailed] = useState(false);
-  const isFramePair = urls.length >= 2 && !first;
+  const sequence = urls.length >= 2 && !first;
   const t = useT();
 
   // Frames only swap while ABOT is in the foreground.
   const appActive = useAppActive();
   useEffect(() => {
-    if (!isFramePair || !playing || failed || !appActive) return;
-    const timer = setInterval(() => setFrame((f) => (f === 0 ? 1 : 0)), 900);
+    if (!sequence || !playing || failed || !appActive) return;
+    const timer = setInterval(() => setStep((f) => (f + 1) % count), 900);
     return () => clearInterval(timer);
-  }, [isFramePair, playing, failed, appActive]);
+  }, [sequence, playing, failed, appActive, count]);
 
   if (urls.length === 0) {
     return <p className="px-2 py-8 text-center text-sm text-text-muted">{t("No motion images for this exercise.")}</p>;
@@ -162,7 +164,7 @@ function PhotoMotion({ exercise }: { exercise: Exercise }) {
       </p>
     );
   }
-  const shown = isFramePair ? urls.slice(0, 2) : [urls[0]!];
+  const shown = sequence ? urls.slice(0, count) : [urls[0]!];
   return (
     <div>
       <div className="force-dark relative aspect-[4/3] w-full overflow-hidden rounded-ctl bg-black">
@@ -171,22 +173,22 @@ function PhotoMotion({ exercise }: { exercise: Exercise }) {
           <img
             key={src}
             src={src}
-            alt={i === 0 ? t("{name}, start position", { name: exercise.name }) : t("{name}, end position", { name: exercise.name })}
+            alt={count === 1 ? exercise.name : i === 1 && count === 3 ? t("{name}, middle position", { name: exercise.name }) : i === 0 ? t("{name}, start position", { name: exercise.name }) : t("{name}, end position", { name: exercise.name })}
             width={400}
             height={300}
             loading="lazy"
-            onError={() => setFailed(true)}
-            style={{ filter: FRAME_FILTER }}
+            onError={onError}
+            style={illustrated ? undefined : { filter: FRAME_FILTER }}
             className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-300 motion-reduce:transition-none ${
-              frame === i || !isFramePair ? "opacity-100" : "opacity-0"
+              frame === i || !sequence ? "opacity-100" : "opacity-0"
             }`}
           />
         ))}
       </div>
-      {isFramePair && (
+      {sequence && (
         <div className="mt-2 flex items-center justify-between gap-2 px-1">
           <span data-testid="motion-phase" aria-live="off" className="text-xs font-semibold text-text-muted">
-            {frame === 0 ? t("Start position") : t("End position")}
+            {frame === 0 ? t("Start position") : frame === count - 1 ? t("End position") : t("Middle")}
           </span>
           <PlayPause playing={playing} onToggle={() => setPlaying((p) => !p)} />
         </div>

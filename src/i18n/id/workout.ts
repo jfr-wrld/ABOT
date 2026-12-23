@@ -1,5 +1,15 @@
 /** The workout logger, Home, the workout summary and history, the live bar and notifications. */
 export const workout: Record<string, string> = {
+  "For plates, check the starting resistance on the machine or ask staff. For a weight stack, log the selected number directly.": "Cek angka starting resistance pada mesin atau tanya staf gym. Kalau pakai pin, langsung catat angka yang dipilih.",
+  "Log the selected stack weight. Do not add the handle or count the stack twice.": "Catat angka yang dipilih dengan pin. Jangan tambahkan berat pegangan atau menghitung beban dua kali.",
+  "Check the marking on the bar end or ask staff. Bars vary.": "Berat tiap bar berbeda. Cek angka di ujung bar atau tanya staf gym.",
+  "Count only the load moved by one side.": "Hitung hanya beban yang digerakkan satu sisi.",
+  "Starting resistance": "Beban awal",
+  "All plates combined": "Total semua plate",
+  "No plates? Enter 0 for plates. If the starting weight is unknown, log plates only and note it.": "Tanpa plate, isi total plate dengan 0. Jika beban awal tidak diketahui, catat berat plate saja di kolom set dan beri catatan.",
+  "Use {total} {unit} for set {n}": "Pakai {total} {unit} untuk set {n}",
+  "Enter the starting weight": "Isi beban awal",
+  "Enter a total between 0.01 and 2000": "Masukkan total antara 0,01 dan 2000",
   "Why this target?": "Kenapa target ini?",
   "Last top sets": "Set terberat sesi terakhir",
   "Check plates": "Cek pelat",

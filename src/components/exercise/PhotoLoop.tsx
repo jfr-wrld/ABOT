@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { Pause, Play } from "@/components/icons";
 import { useReducedMotion } from "framer-motion";
 import type { Exercise } from "@/types/workout";
-import { isImageUrl, isOwnPhoto, localPhoto } from "@/lib/exercise-photo";
+import { useExerciseFrames } from "./useExerciseFrames";
+import { isImageUrl, isOwnPhoto, bundledThumb, ownPhotos } from "@/lib/exercise-photo";
 import { MuscleMap } from "@/components/anatomy/MuscleMap";
 import { useT } from "@/i18n";
 import { useAppActive } from "@/lib/native/app-active";
@@ -13,7 +14,7 @@ import { EquipmentIcon } from "@/components/icons/EquipmentIcon";
 const FRAME_MS = 900;
 
 /**
- * The exercise's two real photos, start and end position, crossfading like a GIF so the movement
+ * Local illustration poses or legacy photos crossfade like a GIF so the movement
  * reads at a glance. Tap the pause button to hold a frame. Falls back to the photo bundled with
  * the app (offline, one frame), then to the equipment icon, so the box is never empty.
  * The loop teaches the movement, so it plays with Lite effects too; only the phone's own
@@ -22,14 +23,15 @@ const FRAME_MS = 900;
 export function PhotoLoop({ exercise, className = "" }: { exercise: Exercise; className?: string }) {
   const reduce = useReducedMotion() === true;
   const t = useT();
-  const frames = (exercise.media.motionUrls ?? []).filter(isImageUrl).slice(0, 2);
+  const { urls, illustrated, failed, onError } = useExerciseFrames(exercise);
+  const frames = illustrated ? urls : urls.filter(isImageUrl).slice(0, 2);
   const [online, setOnline] = useState(true);
-  const [failed, setFailed] = useState(false);
-  const [frame, setFrame] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(!reduce);
   // The lifter's own photos are stored with the exercise, so they play without a connection.
-  const pair = frames.length === 2 && (online || frames.every(isOwnPhoto)) && !failed;
-  const moving = pair && playing && !reduce;
+  const sequence = frames.length > 1 && (illustrated || online || frames.every(isOwnPhoto)) && !failed;
+  const frame = step % Math.max(1, frames.length);
+  const moving = sequence && playing;
 
   useEffect(() => {
     const update = () => setOnline(navigator.onLine !== false);
@@ -46,26 +48,26 @@ export function PhotoLoop({ exercise, className = "" }: { exercise: Exercise; cl
   const appActive = useAppActive();
   useEffect(() => {
     if (!moving || !appActive) return;
-    const timer = setInterval(() => setFrame((f) => (f === 0 ? 1 : 0)), FRAME_MS);
+    const timer = setInterval(() => setStep((f) => (f + 1) % frames.length), FRAME_MS);
     return () => clearInterval(timer);
-  }, [moving, appActive]);
+  }, [moving, appActive, frames.length]);
 
   // One frame: the bundled photo, or the lifter's only (start) photo.
-  const bundled = localPhoto(exercise) ?? null;
+  const bundled = ownPhotos(exercise)[0] ?? bundledThumb(exercise);
 
   return (
     <div className={`force-dark relative overflow-hidden bg-black ${className}`}>
-      {pair ? (
+      {sequence || illustrated ? (
         frames.map((src, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- dataset photos, static app without the image optimizer
           <img
             key={src}
             src={src}
-            alt={i === 0 ? t("{name}, start position", { name: exercise.name }) : t("{name}, end position", { name: exercise.name })}
+            alt={frames.length === 1 ? exercise.name : i === 1 && frames.length === 3 ? t("{name}, middle position", { name: exercise.name }) : i === 0 ? t("{name}, start position", { name: exercise.name }) : t("{name}, end position", { name: exercise.name })}
             width={640}
             height={480}
-            onError={() => setFailed(true)}
-            className={`absolute inset-0 size-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${
+            onError={onError}
+            className={`absolute inset-0 size-full ${illustrated ? "object-contain pb-8" : "object-cover"} transition-opacity duration-300 motion-reduce:transition-none ${
               frame === i ? "opacity-100" : "opacity-0"
             }`}
           />
@@ -86,16 +88,16 @@ export function PhotoLoop({ exercise, className = "" }: { exercise: Exercise; cl
         </div>
       )}
 
-      {pair && (
+      {sequence && (
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-8">
           <span className="flex items-center gap-2" aria-live="off">
             <span aria-hidden="true" className="flex gap-1">
-              {[0, 1].map((i) => (
+              {frames.map((_, i) => (
                 <span key={i} className={`h-1.5 rounded-full transition-[width,background-color] ${frame === i ? "w-4 bg-accent" : "w-1.5 bg-ink/40"}`} />
               ))}
             </span>
             <span data-testid="hero-phase" className="field-label !text-text">
-              {frame === 0 ? t("Start") : t("End")}
+              {frame === 0 ? t("Start") : frame === frames.length - 1 ? t("End") : t("Middle")}
             </span>
           </span>
           <button

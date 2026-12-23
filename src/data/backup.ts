@@ -246,7 +246,9 @@ function normalizeSchedule(raw: unknown): WorkoutSchedule | undefined {
     if (!isObj(d) || typeof d.on !== "boolean") return undefined;
     days[wd] = { on: d.on, routineId: typeof d.routineId === "string" && d.routineId.length <= 100 ? d.routineId : null };
   }
-  return { enabled: raw.enabled, time: raw.time, leadMinutes: raw.leadMinutes, days };
+  return { enabled: raw.enabled, time: raw.time, leadMinutes: raw.leadMinutes, days,
+    ...(typeof raw.flexibleFrom === "number" && Number.isSafeInteger(raw.flexibleFrom) && raw.flexibleFrom > 0 && raw.flexibleFrom <= 8640000000000000 ? { flexibleFrom: raw.flexibleFrom } : {}),
+  };
 }
 
 /** Each notification choice on its own: an unreadable one is left out, the rest still apply. */

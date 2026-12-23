@@ -1,0 +1,4 @@
+interface:
+  display_name: "ABOT Mobile UX"
+  short_description: "Review one-handed workout flows and accessibility"
+  default_prompt: "Use $abot-mobile-ux to review one-handed workout flows and accessibility."

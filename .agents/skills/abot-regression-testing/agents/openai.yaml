@@ -1,0 +1,4 @@
+interface:
+  display_name: "ABOT Regression Testing"
+  short_description: "Run targeted ABOT unit and browser regression tests"
+  default_prompt: "Use $abot-regression-testing to run targeted ABOT unit and browser regression tests."

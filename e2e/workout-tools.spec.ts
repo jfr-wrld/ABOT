@@ -63,7 +63,7 @@ test("the library is grouped by muscle, each exercise with a bundled photo", asy
 
   // The photo ships with the app: same origin, and it really decodes.
   const img = chest.getByRole("link", { name: /^Bench Press \(Barbell\)/ }).locator("[data-thumb] img");
-  await expect(img).toHaveAttribute("src", "/thumbs/bench-press-barbell.webp");
+  await expect(img).toHaveAttribute("src", "/illustrations/bench-press-thumb.webp");
   await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBe(128);
   // The corner badge names the equipment with the same icon as the equipment filter.
   await expect(chest.getByRole("link", { name: /^Bench Press \(Barbell\)/ }).locator("[data-equipment]")).toHaveAttribute(
@@ -95,7 +95,7 @@ test("each exercise in the logger shows its photo and equipment icon", async ({ 
   await startEmptyWorkout(page);
   await addExercise(page, "Bench Press (Barbell)");
   const card = page.locator("section").filter({ has: page.getByRole("heading", { name: "Bench Press (Barbell)", exact: true }) });
-  await expect(card.locator("[data-thumb] img")).toHaveAttribute("src", "/thumbs/bench-press-barbell.webp");
+  await expect(card.locator("[data-thumb] img")).toHaveAttribute("src", "/illustrations/bench-press-thumb.webp");
   await expect(card.locator("[data-equipment]")).toHaveAttribute("data-equipment", "barbell");
   await expect(card.getByText("Chest · Barbell")).toBeVisible();
 });

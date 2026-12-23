@@ -1,5 +1,13 @@
 /** Exercises library and detail, routines and templates, Story Studio, progress charts. */
 export const exercises: Record<string, string> = {
+  "Download": "Unduh",
+  "Search catalog": "Cari di katalog",
+  "Free Exercise DB, older photos and exercises without photos.": "Free Exercise DB, foto lama, dan latihan tanpa foto.",
+  "Preview": "Pratinjau",
+  "Downloading…": "Mengunduh…",
+  "Optional catalog": "Katalog tambahan",
+  "Saved on this device": "Tersimpan di perangkat ini",
+  "Catalog unavailable. Try again.": "Katalog tidak tersedia. Coba lagi.",
   // Template splits (SPLITS)
   PPL: "PPL",
   "Upper/Lower": "Atas/Bawah",
@@ -112,6 +120,7 @@ export const exercises: Record<string, string> = {
 
   // Media
   "{name}, start position": "{name}, posisi awal",
+  "{name}, middle position": "{name}, posisi tengah",
   "{name}, end position": "{name}, posisi akhir",
   End: "Akhir",
   "Pause photos": "Jeda foto",

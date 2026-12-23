@@ -2,6 +2,19 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { SUPABASE_ENV, isCloudSyncConfigured } from "./supabase";
 
 let client: Promise<SupabaseClient> | null = null;
+let pendingAuthReturn = false;
+
+function hasAuthReturn(): boolean {
+  if (typeof window === "undefined") return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.has("code") || params.has("error_description");
+}
+
+export function takeAuthReturn(): boolean {
+  const returning = pendingAuthReturn || hasAuthReturn();
+  pendingAuthReturn = false;
+  return returning;
+}
 
 /**
  * The supabase-js client, loaded on first use only. A guest who never signs in never downloads
@@ -9,6 +22,9 @@ let client: Promise<SupabaseClient> | null = null;
  */
 export function getSupabase(): Promise<SupabaseClient> {
   if (!isCloudSyncConfigured()) return Promise.reject(new Error("Cloud sync is not set up for this build"));
+  // Other startup consumers can create the client before sync starts. The SDK removes
+  // the OAuth code, so retain the return until sync can show its result and navigate.
+  if (!client) pendingAuthReturn = hasAuthReturn();
   client ??= import("@supabase/supabase-js").then(({ createClient }) =>
     createClient(SUPABASE_ENV.url!, SUPABASE_ENV.anonKey!, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" },

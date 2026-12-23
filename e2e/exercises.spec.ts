@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 test("filters by muscle and equipment", async ({ page }) => {
   await page.goto("/exercises");
-  await expect(page.getByText("873 exercises", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Preview", exact: true })).toBeEnabled();
   await showPill(page, "Chest");
   await sortAndFilter(page, "Cable");
   await expect(page.getByRole("button", { name: "Sort and filter, 1 set" })).toBeVisible();
@@ -22,6 +22,9 @@ test("filters by muscle and equipment", async ({ page }) => {
 
 test("creates a custom exercise and opens its detail", async ({ page }) => {
   await page.goto("/exercises");
+  await expect(page.getByRole("button", { name: "Preview", exact: true })).toBeEnabled();
+  const count = page.getByText(/^\d+ exercises$/);
+  const before = parseInt(await count.innerText(), 10);
   await page.getByRole("button", { name: "New", exact: true }).click();
   await page.getByRole("button", { name: "Add to library" }).click();
   await expect(page.getByText("Enter a name of at least two characters")).toBeVisible();
@@ -29,8 +32,7 @@ test("creates a custom exercise and opens its detail", async ({ page }) => {
   await choose(page, page.getByLabel("Primary muscle"), "Back");
   await choose(page, page.getByLabel("Equipment", { exact: true }).last(), "Barbell");
   await page.getByRole("button", { name: "Add to library" }).click();
-  // 873 with photos, plus the lifter's own.
-  await expect(page.getByText("874 exercises", { exact: true })).toBeVisible();
+  await expect(count).toHaveText(`${before + 1} exercises`);
   await scrollUntil(page, page.getByRole("link", { name: /Kroc Row Variation/ }));
   await page.getByRole("link", { name: /Kroc Row Variation/ }).click();
   await expect(page.getByRole("heading", { name: "Kroc Row Variation" })).toBeVisible();
@@ -171,4 +173,20 @@ test("a custom exercise takes its own start and end photos; without them it show
   await page.getByRole("dialog", { name: "New exercise" }).getByRole("button", { name: "Add to library" }).click();
   await page.getByLabel("Search exercises").fill("plain mine");
   await expect(page.getByRole("link", { name: /^Plain Mine/ }).locator('[data-thumb="icon"] svg')).toBeVisible();
+});
+
+test("Back uses the bundled exercise art and decodes every visible thumbnail", async ({ page }) => {
+  await page.goto("/exercises");
+  await expect(page.getByRole("button", { name: "Preview", exact: true })).toBeEnabled();
+  await showPill(page, "Back");
+  const images = page.locator('main a [data-thumb] img');
+  await expect(page.getByRole("link", { name: /^Bent Over Row \(Smith Machine\)/ }).locator("img").first()).toHaveAttribute("src", "/illustrations/smith-machine-bent-over-row-thumb.webp");
+  const count = await images.count();
+  expect(count).toBeGreaterThan(10);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  await expect(page.locator('main a [data-thumb="icon"]')).toHaveCount(0);
+  await expect(page.locator('main a [data-thumb] img:not([src^="/illustrations/"])')).toHaveCount(0);
 });

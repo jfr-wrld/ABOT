@@ -1,7 +1,7 @@
 import { registerPlugin } from "@capacitor/core";
 import type { LocalNotificationSchema } from "@capacitor/local-notifications";
 import type { NativeLive } from "@/lib/notifications/live-workout";
-import { DEFAULT_SCHEDULE, reminderContent, type ReminderContent, type Weekday, type WorkoutSchedule } from "@/lib/notifications/schedule";
+import { DEFAULT_SCHEDULE, FLEX_START, reminderContent, type ReminderContent, type Weekday, type WorkoutSchedule } from "@/lib/notifications/schedule";
 import { currentT } from "@/i18n";
 
 /**
@@ -238,7 +238,7 @@ export async function syncNativeReminders(
   for (const wd of [0, 1, 2, 3, 4, 5, 6] as Weekday[]) {
     const day = schedule.days[wd];
     if (!day.on) continue;
-    const info = routine(day.routineId);
+    const info = routine(schedule.flexibleFrom && day.routineId ? FLEX_START : day.routineId);
     const base = { at: 0, weekday: wd, routineId: day.routineId };
     // The plugin counts weekdays from 1 = Sunday; Date#getDay from 0.
     notifications.push(

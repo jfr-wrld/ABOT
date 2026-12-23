@@ -153,8 +153,8 @@ export const ROUTINE_TEMPLATES: RoutineTemplate[] = [
   {
     id: "tpl-upper",
     split: "upper_lower",
-    code: "UPPER // DAY [BALANCED]",
-    name: "Upper day",
+    code: "UPPER // A [BALANCED]",
+    name: "Upper A",
     focus: "One horizontal and one vertical push and pull, then arms.",
     exercises: [
       x("bench-press-barbell", 4, 6, MAIN),
@@ -168,8 +168,8 @@ export const ROUTINE_TEMPLATES: RoutineTemplate[] = [
   {
     id: "tpl-lower",
     split: "upper_lower",
-    code: "LOWER // DAY [BALANCED]",
-    name: "Lower day",
+    code: "LOWER // A [BALANCED]",
+    name: "Lower A",
     focus: "Squat and hinge, isolation for each side of the thigh, calves and core.",
     exercises: [
       x("squat-barbell", 4, 6, HEAVY),
@@ -178,6 +178,36 @@ export const ROUTINE_TEMPLATES: RoutineTemplate[] = [
       x("leg-curl-machine", 3, 12, ISO),
       x("standing-calf-raise-machine", 4, 12, ISO),
       x("hanging-leg-raise", 3, 12, ISO),
+    ],
+  },
+
+  {
+    id: "tpl-upper-b",
+    split: "upper_lower",
+    code: "UPPER // B [VERTICAL]",
+    name: "Upper B",
+    focus: "Vertical pulls and presses, then incline chest and supported rows.",
+    exercises: [
+      x("lat-pulldown-cable", 3, 8, MAIN),
+      x("shoulder-press-dumbbell", 3, 8, MAIN),
+      x("incline-bench-press-dumbbell", 3, 10, ACC),
+      x("chest-supported-row-dumbbell", 3, 10, ACC),
+      x("lateral-raise-dumbbell", 2, 12, ISO),
+      x("triceps-pushdown-cable", 2, 12, ISO),
+    ],
+  },
+  {
+    id: "tpl-lower-b",
+    split: "upper_lower",
+    code: "LOWER // B [HINGE]",
+    name: "Lower B",
+    focus: "Hip hinge, glutes and single-leg strength.",
+    exercises: [
+      x("romanian-deadlift-barbell", 3, 8, MAIN),
+      x("hip-thrust-barbell", 3, 10, MAIN),
+      x("bulgarian-split-squat", 2, 10, ACC),
+      x("leg-curl-machine", 2, 12, ISO),
+      x("seated-calf-raise-machine", 3, 12, ISO),
     ],
   },
 
@@ -255,6 +285,21 @@ export const ROUTINE_TEMPLATES: RoutineTemplate[] = [
       x("hanging-leg-raise", 3, 10, ISO),
       hold("plank", 3, 45, ISO),
       x("mountain-climber", 3, 20, ISO),
+    ],
+  },
+
+  {
+    id: "tpl-cali-full",
+    split: "calisthenics",
+    code: "CALISTHENICS // FULL BODY",
+    name: "Bodyweight full body",
+    focus: "Squats, push-ups and trunk control using floor space only.",
+    exercises: [
+      x("bodyweight-squat", 3, 12, ISO),
+      x("push-up", 3, 8, ACC),
+      x("single-leg-calf-raise", 2, 12, ISO),
+      x("dead-bug", 2, 8, ISO),
+      hold("plank", 2, 30, ISO),
     ],
   },
 

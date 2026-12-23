@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectNoHorizontalOverflow, freshStart } from "./helpers";
+import { expectNoHorizontalOverflow, freshStart, finishWorkout, logSet } from "./helpers";
 
 /** Runs the plan steps from Home with the given days and place, saving without reminders. */
 async function setUpWeek(page: Page, days: string, place: RegExp) {
@@ -40,7 +40,7 @@ test("Home sets up a week, then adjusting it replaces the old plan's workouts", 
   await page.getByRole("button", { name: "Go to Home" }).click();
   await expect(page.getByRole("link", { name: "Adjust your plan" }).first()).toContainText("4 days · 17:30");
   await rail.getByRole("button", { name: /Thursday/ }).click();
-  await expect(page.getByRole("heading", { name: "Upper day" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Upper B" })).toBeVisible();
 
   await page.goto("/routines");
   await expect(page.getByRole("heading", { name: "My plan · 4 days" })).toBeVisible();
@@ -70,9 +70,59 @@ test("training with no equipment builds bodyweight days", async ({ page }) => {
   await page.getByRole("button", { name: /^No equipment/ }).click();
   await page.getByRole("button", { name: "Next" }).click();
   const week = page.getByRole("list", { name: "Your week" });
-  await expect(week.getByText("Bodyweight upper")).toHaveCount(2);
+  await expect(week.getByText("Bodyweight upper")).toHaveCount(1);
+  await expect(week.getByText("Bodyweight full body")).toBeVisible();
   await expect(week.getByText("Bodyweight lower and core")).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await week.getByRole("button", { name: /Bodyweight lower and core/ }).click();
   await expect(week.getByText(/Barbell|Machine|Cable|Dumbbell/)).toHaveCount(0);
+});
+
+test("flexible week carries Wednesday to Friday and resolves the reminder after reload", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.clock.setFixedTime(new Date(2026, 10, 16, 9));
+  await freshStart(page);
+  await page.goto("/plan");
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: /^Upper \/ Lower \/ Full Body/ }).click();
+  await expectNoHorizontalOverflow(page);
+  await page.getByRole("button", { name: "Looks good" }).click();
+  await expect(page.getByRole("button", { name: "Fixed schedule" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Flexible schedule" }).click();
+  await page.getByRole("button", { name: "Save without reminders" }).click();
+  await page.getByRole("button", { name: "Go to Home" }).click();
+  await page.getByRole("button", { name: "Start Upper A", exact: true }).click();
+  await page.waitForURL("**/workout");
+  await logSet(page, 1, "50", "6");
+  await finishWorkout(page);
+  await page.clock.setFixedTime(new Date(2026, 10, 20, 9));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Lower A" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Follow today's schedule: Full Body Day 1" })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await page.goto("/workout?start=abot-next-planned");
+  await expect(page.getByLabel("Workout name")).toHaveValue("Lower A");
+});
+
+test("switching mode restores the original weekday without replacing routines", async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 10, 16, 8));
+  await freshStart(page);
+  await page.goto("/plan");
+  await setUpWeek(page, "3", /^Gym/);
+  await page.getByRole("button", { name: "Go to Home" }).click();
+  const toggle = page.getByRole("switch", { name: "Flexible schedule" });
+  await page.goto("/settings?section=notifications");
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+  await page.clock.setFixedTime(new Date(2026, 10, 18, 9));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Full Body Day 1" })).toBeVisible();
+  await page.goto("/settings?section=notifications");
+  await expect(toggle).toBeChecked();
+  await toggle.click();
+  await expect(toggle).not.toBeChecked();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Full Body Day 2" })).toBeVisible();
+  await page.goto("/routines");
+  await expect(page.getByRole("heading", { name: "My plan · 3 days" })).toHaveCount(1);
 });

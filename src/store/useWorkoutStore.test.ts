@@ -353,6 +353,29 @@ describe("supersets", () => {
 });
 
 describe("starting from a routine", () => {
+  it("prefills routine reps by work set across blocks and keeps unmatched targets", () => {
+    const { exId, setIds } = setup();
+    const store = useWorkoutStore.getState();
+    [12, 9, 7].forEach((reps, i) => {
+      store.updateSet(exId, setIds[i]!, { reps, weightKg: 60 });
+      store.completeSet(exId, setIds[i]!, true);
+    });
+    store.finishActive();
+    const target = { id: "s", type: "normal" as const, targetWeightKg: null, targetReps: 10 };
+    const block = { id: "a", exerciseId: "bench-press-barbell", restSeconds: 60 };
+    store.startFromRoutine({
+      id: "r", name: "Upper", createdAt: 1, updatedAt: 1,
+      exercises: [
+        { ...block, sets: [{ ...target, type: "warmup", targetReps: 5 }, target, target] },
+        { ...block, id: "b", sets: [target, target] },
+        { ...block, id: "c", exerciseId: "squat-barbell", sets: [target] },
+      ],
+    });
+    const blocks = useWorkoutStore.getState().active!.exercises;
+    expect(blocks.map(ex => ex.sets.map(st => st.reps))).toEqual([[5, 12, 9], [7, 10], [10]]);
+    expect(target.targetReps).toBe(10);
+  });
+
   it("keeps the routine's supersets", () => {
     useWorkoutStore.setState({ ...initial, sessions: [], active: null, restTimer: null }, true);
     const set = { id: "s", type: "normal" as const, targetWeightKg: null, targetReps: 10 };

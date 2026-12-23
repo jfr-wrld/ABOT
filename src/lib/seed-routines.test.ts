@@ -10,9 +10,9 @@ describe("routine templates", () => {
   it("covers every split the owner listed, with the named variations", () => {
     const by = (split: string) => ROUTINE_TEMPLATES.filter((t) => t.split === split).map((t) => t.id);
     expect(by("ppl")).toEqual(["tpl-push-a", "tpl-push-b", "tpl-pull-a", "tpl-pull-b", "tpl-legs-a", "tpl-legs-b"]);
-    expect(by("upper_lower")).toEqual(["tpl-upper", "tpl-lower"]);
+    expect(by("upper_lower")).toEqual(["tpl-upper", "tpl-lower", "tpl-upper-b", "tpl-lower-b"]);
     expect(by("full_body")).toEqual(["tpl-fb-1", "tpl-fb-2", "tpl-fb-3"]);
-    expect(by("calisthenics")).toEqual(["tpl-cali-upper", "tpl-cali-lower"]);
+    expect(by("calisthenics")).toEqual(["tpl-cali-upper", "tpl-cali-lower", "tpl-cali-full"]);
     expect(by("core")).toEqual(["tpl-core"]);
     expect(by("specialized")).toEqual(["tpl-chest-tri", "tpl-back-bi", "tpl-shoulders-arms"]);
     expect(SPLITS.map((s) => s.label)).toEqual(["PPL", "Upper/Lower", "Full Body", "Calisthenics", "Core", "Specialized"]);

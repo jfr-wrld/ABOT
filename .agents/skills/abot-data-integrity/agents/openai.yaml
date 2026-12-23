@@ -1,0 +1,4 @@
+interface:
+  display_name: "ABOT Data Integrity"
+  short_description: "Protect offline records, backups and account isolation"
+  default_prompt: "Use $abot-data-integrity to protect offline records, backups and account isolation."

@@ -14,6 +14,9 @@ test("the main pages load under the Content-Security-Policy without violations",
   for (const path of ["/", "/workout", "/exercises", "/progress", "/profile", "/settings"]) {
     const res = await page.goto(path);
     expect(res?.headers()["content-security-policy"]).toContain("object-src 'none'");
+    expect(res?.headers()["content-security-policy"]).toContain("base-uri 'none'");
+    expect(res?.headers()["content-security-policy"]).toContain("script-src-attr 'none'");
+    expect(res?.headers()["x-powered-by"]).toBeUndefined();
     await page.waitForLoadState("networkidle");
   }
   expect(violations).toEqual([]);

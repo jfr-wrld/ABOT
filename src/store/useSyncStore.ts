@@ -4,19 +4,15 @@ import { create } from "zustand";
 import type { User } from "@supabase/supabase-js";
 import { syncOnce, SIGNED_OUT } from "@/data/sync/engine";
 import { createSupabaseRemote, isCloudSyncConfigured, type SupabaseLike } from "@/data/sync/supabase";
-import { cleanAuthParams, getSupabase, maySignedIn } from "@/data/sync/client";
+import { cleanAuthParams, getSupabase, maySignedIn, takeAuthReturn } from "@/data/sync/client";
 import { getActivePersistence, getActiveRepository, hydrateStores } from "./persistence";
 import { useHydration } from "./hydration";
 import { useSettingsStore } from "./useSettingsStore";
 import type { ErrorStage } from "@/lib/syncStatus";
 import { isNativeApp } from "@/lib/native/files";
 
-/**
- * In the Android app Google refuses to sign in inside the WebView, so sign-in opens in the
- * system browser (a Custom Tab) and Google returns to the app through this deep link
- * (AndroidManifest.xml). It must be listed under Redirect URLs in Supabase.
- */
-export const NATIVE_REDIRECT = "app.abot.gym://auth/callback";
+import { NATIVE_REDIRECT, parseNativeCallback } from "@/lib/native-auth";
+export { NATIVE_REDIRECT };
 
 export type SyncPhase = "unconfigured" | "signed_out" | "signing_in" | "idle" | "syncing" | "offline" | "error";
 
@@ -106,7 +102,7 @@ export const useSyncStore = create<SyncStoreState>()((set, get) => ({
       if (isNativeApp()) {
         const { data, error } = await supabase.auth.signInWithOAuth({
           provider: "google",
-          options: { redirectTo: NATIVE_REDIRECT, skipBrowserRedirect: true },
+          options: { redirectTo: NATIVE_REDIRECT, skipBrowserRedirect: true, queryParams: { prompt: "select_account" } },
         });
         if (error) throw error;
         const { Browser } = await import("@capacitor/browser");
@@ -121,7 +117,7 @@ export const useSyncStore = create<SyncStoreState>()((set, get) => ({
       // Leaves the app for Google; the return lands on Settings, where initSync finishes it.
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: `${window.location.origin}/settings` },
+        options: { redirectTo: `${window.location.origin}/settings`, queryParams: { prompt: "select_account" } },
       });
       if (error) throw error;
     } catch (e) {
@@ -217,9 +213,10 @@ export async function initSync(): Promise<void> {
     useSyncStore.setState({ phase: "signed_out" });
     return;
   }
-  const returning = returningFromGoogle();
+  let returning = false;
   try {
     const supabase = await getSupabase();
+    returning = takeAuthReturn();
     // With detectSessionInUrl this also finishes a return from Google (?code=...).
     const { data, error } = await supabase.auth.getSession();
     const oauthError = cleanAuthParams();
@@ -238,15 +235,6 @@ export async function initSync(): Promise<void> {
       errorStage: "sign_in",
       ...(returning ? { notice: { kind: "failed" } } : {}),
     });
-  }
-}
-
-function returningFromGoogle(): boolean {
-  try {
-    const p = new URLSearchParams(window.location.search);
-    return p.has("code") || p.has("error_description");
-  } catch {
-    return false;
   }
 }
 
@@ -290,14 +278,13 @@ async function onSignedIn(user: User, returning = false, confirmed = false): Pro
  * code, which becomes the session here. Returns where to go next (the page sign-in started from).
  */
 export async function finishNativeSignIn(url: string): Promise<string | null> {
-  if (!url.startsWith(NATIVE_REDIRECT)) return null;
+  const callback = parseNativeCallback(url);
+  if (!callback) return null;
   const { Browser } = await import("@capacitor/browser");
   void Browser.close().catch(() => {});
-  const params = new URL(url).searchParams;
-  const code = params.get("code");
+  const { code } = callback;
   try {
-    const failure = params.get("error_description");
-    if (failure || !code) throw new Error(failure ?? "Google did not send a sign-in code");
+    if (!code) throw new Error("Google sign-in was cancelled or failed.");
     const { data, error } = await (await getSupabase()).auth.exchangeCodeForSession(code);
     if (error) throw error;
     await onSignedIn(data.user, true);

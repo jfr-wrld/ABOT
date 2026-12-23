@@ -14,6 +14,13 @@ deliberate migration moves it here and updates all references.
 - Never replace the existing Android signing key when restoring a development environment.
 - Distinguish documented intent, local test results and production verification.
 
+## ABOT skills
+
+Follow [ABOT skill selection](CLAUDE.md#abot-skill-selection) for each task.
+Codex reads `.agents/skills/<name>/SKILL.md`. Use the same selection rules as
+Claude, including the domain guide and any relevant specialist guide. Keep the
+task mapping in CLAUDE.md so both agents follow the same instructions.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-07T03:12:31.564Z",
+  "project": "brsfnrveurbxyvvymckd",
+  "scope": "abot_records and upsert_if_newer",
+  "fixtureIds": [
+    "052bd16a-f9cd-4bd2-beac-691e333c1cd1",
+    "7b6563ee-547a-4f25-a5a1-9ded78fe33c0",
+    "f24c40f4-2d6d-41fa-b196-4668d4fe2d47"
+  ],
+  "checks": [
+    {
+      "name": "Distinct verified users",
+      "pass": true
+    },
+    {
+      "name": "A: own RPC insert accepted",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "A: own SELECT positive control",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "B: own RPC insert accepted",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "B: own SELECT positive control",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "A->B: SELECT by id hidden",
+      "pass": true,
+      "status": 200,
+      "rowCount": 0
+    },
+    {
+      "name": "A->B: explicit owner SELECT hidden",
+      "pass": true,
+      "status": 200,
+      "rowCount": 0
+    },
+    {
+      "name": "A->B: PATCH denied",
+      "pass": true,
+      "status": 403,
+      "errorCode": "42501"
+    },
+    {
+      "name": "A->B: DELETE no foreign rows",
+      "pass": true,
+      "status": 200,
+      "rowCount": 0
+    },
+    {
+      "name": "A->B: forged direct INSERT denied",
+      "pass": true,
+      "status": 403,
+      "errorCode": "42501"
+    },
+    {
+      "name": "A: spoofed RPC owner bound to caller",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "A: RPC created caller-owned copy",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "B: original unchanged after cross-account writes",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "A: spoofed RPC tombstone accepted for caller only",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "B: original survives foreign RPC tombstone",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "B->A: SELECT by id hidden",
+      "pass": true,
+      "status": 200,
+      "rowCount": 0
+    },
+    {
+      "name": "B->A: explicit owner SELECT hidden",
+      "pass": true,
+      "status": 200,
+      "rowCount": 0
+    },
+    {
+      "name": "B->A: PATCH denied",
+      "pass": true,
+      "status": 403,
+      "errorCode": "42501"
+    },
+    {
+      "name": "B->A: DELETE no foreign rows",
+      "pass": true,
+      "status": 200,
+      "rowCount": 0
+    },
+    {
+      "name": "B->A: forged direct INSERT denied",
+      "pass": true,
+      "status": 403,
+      "errorCode": "42501"
+    },
+    {
+      "name": "B: spoofed RPC owner bound to caller",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "B: RPC created caller-owned copy",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "A: original unchanged after cross-account writes",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "B: spoofed RPC tombstone accepted for caller only",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "A: original survives foreign RPC tombstone",
+      "pass": true,
+      "status": 200,
+      "rowCount": 1
+    },
+    {
+      "name": "Anonymous SELECT cannot read fixture",
+      "pass": true,
+      "status": 401,
+      "errorCode": "42501"
+    },
+    {
+      "name": "Anonymous RPC write denied",
+      "pass": true,
+      "status": 401,
+      "errorCode": "42501"
+    }
+  ],
+  "cleanup": [
+    {
+      "account": "A",
+      "id": "052bd16a-f9cd-4bd2-beac-691e333c1cd1",
+      "status": 200,
+      "verifiedAbsent": true
+    },
+    {
+      "account": "A",
+      "id": "7b6563ee-547a-4f25-a5a1-9ded78fe33c0",
+      "status": 200,
+      "verifiedAbsent": true
+    },
+    {
+      "account": "A",
+      "id": "f24c40f4-2d6d-41fa-b196-4668d4fe2d47",
+      "status": 200,
+      "verifiedAbsent": true
+    },
+    {
+      "account": "B",
+      "id": "052bd16a-f9cd-4bd2-beac-691e333c1cd1",
+      "status": 200,
+      "verifiedAbsent": true
+    },
+    {
+      "account": "B",
+      "id": "7b6563ee-547a-4f25-a5a1-9ded78fe33c0",
+      "status": 200,
+      "verifiedAbsent": true
+    },
+    {
+      "account": "B",
+      "id": "f24c40f4-2d6d-41fa-b196-4668d4fe2d47",
+      "status": 200,
+      "verifiedAbsent": true
+    }
+  ],
+  "complete": true
+}

@@ -15,7 +15,7 @@ export function normalizePlan(raw: unknown): TrainingPlan | null {
   const goals: Goal[] = ["muscle", "strength", "fat_loss", "fitness"];
   const levels: Level[] = ["new", "some", "experienced"];
   const places: Place[] = ["gym", "home", "bodyweight"];
-  const splits: PlanSplit[] = ["full_body", "upper_lower", "ppl_ul", "ppl", "bodyweight"];
+  const splits: PlanSplit[] = ["full_body", "upper_lower", "upper_lower_full", "ppl_ul", "ppl", "bodyweight"];
   if (!goals.includes(p.goal as Goal) || !levels.includes(p.level as Level) || !places.includes(p.place as Place) || !splits.includes(p.split as PlanSplit)) return null;
   if (![2, 3, 4, 5, 6].includes(p.days as PlanDays)) return null;
   const weekdays = Array.isArray(p.weekdays) ? [...new Set(p.weekdays.filter((d): d is Weekday => Number.isInteger(d) && d >= 0 && d <= 6))] : [];
@@ -33,6 +33,7 @@ export function normalizePlan(raw: unknown): TrainingPlan | null {
     place: p.place as Place,
     split: p.split as PlanSplit,
     time,
+    ...(p.flexible === true ? { flexible: true } : {}),
     routineIds: strMap(p.routineIds),
     routineStamps: numMap(p.routineStamps),
     createdAt: typeof p.createdAt === "number" ? p.createdAt : 0,

@@ -11,6 +11,9 @@ additional_redirect_urls = [
   "https://abot-*-app-jfr-wrlds-projects.vercel.app/**",
   "https://www.abotapp.web.id/**",
   "http://localhost:3000/settings",
+  "http://127.0.0.1:3000/settings",
+  "http://localhost:3001/settings",
+  "http://127.0.0.1:3001/settings",
 ]
 
 # The gateway checks the caller's token, and the function checks the user again (getUser).

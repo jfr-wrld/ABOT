@@ -1,6 +1,7 @@
 "use client";
 
 import { useDeferredValue, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { LayoutGrid, List, Plus, Search, SlidersHorizontal, Star, X } from "@/components/icons";
 import { Sheet } from "@/components/ui/Sheet";
@@ -16,14 +17,14 @@ import { MuscleIcon } from "@/components/icons/MuscleIcon";
 import { EquipmentIcon } from "@/components/icons/EquipmentIcon";
 import type { Equipment, Exercise, MuscleGroup } from "@/types/workout";
 import { EQUIPMENT_LABELS, MUSCLE_GROUP_LABELS } from "@/types/workout";
-import { useAllExercises, useExerciseStore, useExtendedLibrary } from "@/store/useExerciseStore";
+import { useWorkoutCatalog } from "@/components/exercise/useWorkoutCatalog";
+import { useExerciseStore, useExtendedLibrary } from "@/store/useExerciseStore";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { filterExercises, shownWithoutSearch } from "@/lib/exercise-search";
 import { hasPhoto } from "@/lib/exercise-photo";
-import { exerciseUsage } from "@/lib/exercise-usage";
 import { formatWeight } from "@/lib/units";
-import { FavoriteButton, useFavorites } from "@/components/exercise/FavoriteButton";
+import { FavoriteButton } from "@/components/exercise/FavoriteButton";
 import { SORT_LABEL, type LibrarySort } from "@/components/exercises/labels";
 import { HydrationGate } from "@/components/ui/Loading";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -54,12 +55,44 @@ export default function ExercisesPage() {
   );
 }
 
+const CatalogPreview = dynamic(() => import("@/components/exercise/CatalogPreview"));
+
+function OptionalCatalog() {
+  const [preview, setPreview] = useState(false);
+  const t = useT();
+  const state = useExerciseStore(s => s.packState);
+  const installed = useExerciseStore(s => s.extended.some(e => e.id.startsWith("fedb-")));
+  const change = useExerciseStore(s => s.changePack);
+  const busy = state === "busy" || state === "checking";
+  return (
+    <div className="mx-4 mt-3 flex items-center justify-between gap-3">
+      <div>
+        <p className="text-sm font-semibold">{t("Optional catalog")}</p>
+        <p aria-live="polite" className="text-xs text-text-muted">
+          {state === "error" ? t("Catalog unavailable. Try again.") : installed ? t("Saved on this device") : "Free Exercise DB · Atlas"}
+        </p>
+      </div>
+      <button type="button" disabled={busy} onClick={() => installed ? void change("remove") : setPreview(true)}
+        className="min-h-11 px-2 text-sm font-semibold underline underline-offset-4 disabled:opacity-50">
+        {busy ? "…" : installed ? t("Remove") : t("Preview")}
+      </button>
+      <Sheet open={preview} onClose={() => setPreview(false)} title={t("Optional catalog")}
+        footer={<Button className="w-full" variant="primary" disabled={busy} onClick={async () => {
+          await change("download");
+          if (useExerciseStore.getState().packState === "ready") setPreview(false);
+        }}>{busy ? t("Downloading…") : t("Download")}</Button>}>
+        {state === "error" && <p role="alert" className="px-4">{t("Catalog unavailable. Try again.")}</p>}
+        {preview && <CatalogPreview />}
+      </Sheet>
+    </div>
+  );
+}
+
 function LibraryScreen() {
-  const { list, byId } = useAllExercises();
   const addCustom = useExerciseStore((s) => s.addCustom);
   const sessions = useWorkoutStore((s) => s.sessions);
   const unit = useSettingsStore((s) => s.weightUnit);
-  const { favorites } = useFavorites();
+  const { list, byId, usage, favorites } = useWorkoutCatalog();
   // Search and filters last the session: Back from an exercise returns to the same list, so the
   // scroll offset ScrollMemory puts back lands on the same rows.
   const [query, setQuery] = useSessionState("abot.lib.query", "");
@@ -77,7 +110,6 @@ function LibraryScreen() {
   useActionBarSpace(60);
 
   const prTable = useMemo(() => buildPRTable(sessions, byId, { allGyms: true }), [sessions, byId]);
-  const usage = useMemo(() => exerciseUsage(sessions), [sessions]);
   // Browsing lists exercises with a real photo; favourites and anything already done stay listed.
   const keep = useMemo(() => new Set([...favorites, ...Object.keys(usage.uses)]), [favorites, usage]);
   // Browsing hides exercises without a photo; "Show all" lists them too, until the filters change.
@@ -162,6 +194,7 @@ function LibraryScreen() {
         }
       />
 
+      <OptionalCatalog />
       <div className="px-4 pt-4">
         <label htmlFor="lib-search" className="sr-only">
           {t("Search exercises")}

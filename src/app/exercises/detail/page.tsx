@@ -332,7 +332,7 @@ function Hero({ exercise, actions }: { exercise: Exercise; actions?: React.React
       {/* Only the photo stays dark in light mode; the name below it follows the page's theme. */}
       <div className="force-dark relative">
         {/* At most 40% of the screen, so the stats and tabs start on the first screen. */}
-        <PhotoLoop exercise={exercise} className="aspect-[4/3] max-h-[40vh] w-full" />
+        <PhotoLoop key={exercise.id} exercise={exercise} className="aspect-[4/3] max-h-[40vh] w-full" />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/60 to-transparent px-4 pb-6 pt-3">
         <BackLink
           href="/exercises"

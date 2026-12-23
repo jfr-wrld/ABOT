@@ -206,6 +206,19 @@ export function PlanSetup({
 
         {step === 4 && (
           <>
+            <fieldset>
+              <legend className="mb-2 text-sm font-semibold">{t("Schedule mode")}</legend>
+              <div className="grid grid-cols-2 gap-2">
+                {[false, true].map(flexible => (
+                  <button key={String(flexible)} type="button" aria-pressed={!!a.flexible === flexible}
+                    onClick={() => set({ flexible })}
+                    className={`chip min-h-11 rounded-xl border px-2 text-sm font-semibold ${!!a.flexible === flexible ? "border-accent bg-accent-tint" : "border-line"}`}>
+                    {flexible ? t("Flexible schedule") : t("Fixed schedule")}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-text-muted">{a.flexible ? t("Miss a workout? Continue it on your next training day.") : t("Workouts stay on their assigned weekdays.")}</p>
+            </fieldset>
             <div role="group" aria-labelledby="plan-time">
               <span id="plan-time" className="mb-1.5 block text-sm font-semibold">
                 {t("Session time")}

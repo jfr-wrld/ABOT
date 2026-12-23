@@ -26,6 +26,31 @@ the same occasions it reads `user_entitlements`; release builds with `NEXT_PUBLI
 Also approved: turning a TikTok share link (vt.tiktok.com) into its full video link, one request to TikTok
 only when the user saves that link as an exercise video (`src/lib/tiktok-resolve.ts`).
 
+## ABOT skill selection
+
+Match the requested outcome to the table before starting work. Read the relevant
+local SKILL.md files and apply only the parts that fit the task. Combine rows
+when a change crosses domains. Explicit user choices and project constraints
+still apply. A skill does not authorize deployments, live writes or new integrations.
+
+Claude reads `.claude/skills/<name>/SKILL.md`, linked to the same files Codex
+uses in `.agents/skills/<name>/SKILL.md`. Resolve supporting files relative to
+each skill folder and ABOT source paths relative to the repository root.
+
+| Task | ABOT guide | Additional guide when applicable |
+| --- | --- | --- |
+| Log sets, swap exercises, compute volume or PRs | `abot-workout-engine` | `abot-regression-testing` for workout flows |
+| Coach, recovery, plate targets or timed routines | `abot-coach-engine` | `abot-workout-engine` for set changes |
+| Mobile layout, interaction or accessibility | `abot-mobile-ux` | `web-design-guidelines` for UI audits, plus the antislop rules below |
+| Offline storage, restore, sync or account separation | `abot-data-integrity` | `supabase-postgres-best-practices` for SQL, schema or RLS |
+| Native Android, APK packaging, signing or releases | `abot-android-release` | `capacitor-best-practices` for native integration and `github-actions-hardening` for CI workflows |
+| Reproduce bugs, verify changes or prepare QA | `abot-regression-testing` | `playwright-best-practices` for browser tests |
+| Discovery, competitor research or feature prioritization | `abot-product-research` | `abot-mobile-ux` for usability studies |
+
+If a guide is missing, report the gap and continue with the available project
+instructions where feasible. Keep locally authored ABOT guides under version
+control alongside their Claude links. The external sources are in `skills-lock.json`.
+
 <!-- antislop:start -->
 ## antislop
 For UI, copy, people, mobile layout, or code comments work, read these installed skill files directly (use these paths even if a same-named global skill exists):

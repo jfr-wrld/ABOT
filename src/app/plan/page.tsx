@@ -17,6 +17,7 @@ export default function PlanPage() {
   const router = useRouter();
   const t = useT();
   const plan = useSettingsStore((s) => s.trainingPlan);
+  const flexible = useReminderStore(s => !!s.schedule.flexibleFrom);
   const [saved, setSaved] = useState<AppliedPlan | null>(null);
   // Back to wherever the plan was opened from. history.length also counts pages from before ABOT
   // (a search result, another site), where history.back() would leave the app.
@@ -41,7 +42,7 @@ export default function PlanPage() {
       ) : (
         <PlanSetup
           key={plan ? plan.createdAt : "new"}
-          initial={plan ? answersOf(plan) : defaultAnswers()}
+          initial={{ ...(plan ? answersOf(plan) : defaultAnswers()), flexible }}
           adjusting={!!plan}
           onSave={(a) => setSaved(applyPlan(a))}
           onExit={back}

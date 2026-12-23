@@ -7,7 +7,7 @@ import { Check, Plus, Dumbbell } from "@/components/icons";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { getActivePersistence } from "@/store/persistence";
 import { useSettingsStore } from "@/store/useSettingsStore";
-import { useAllExercises } from "@/store/useExerciseStore";
+import { useWorkoutCatalog } from "@/components/exercise/useWorkoutCatalog";
 import { HydrationGate } from "@/components/ui/Loading";
 import { Button } from "@/components/ui/Button";
 import { ActiveWorkoutHeader } from "@/components/workout/ActiveWorkoutHeader";
@@ -26,7 +26,9 @@ import type { PRKind } from "@/types/workout";
 import { summaryPath } from "@/lib/routes";
 import { autoSyncFinished } from "@/store/useHealthSyncStore";
 import { useT } from "@/i18n";
+import { FLEX_START, type Weekday, type WorkoutSchedule } from "@/lib/notifications/schedule";
 import { useReminderStore } from "@/store/useReminderStore";
+import { useTrainingSchedule } from "@/lib/useTrainingSchedule";
 import { suggestNext, todaysTargets } from "@/lib/exercise-suggest";
 import { muscleText } from "@/lib/home";
 import { isTimeOfDayName, muscleWorkoutName } from "@/lib/workout-name";
@@ -47,23 +49,31 @@ export default function WorkoutPage() {
  * /workout?start=<routine id | "empty">, the target of a reminder's Start button: starts that
  * routine (or an empty workout) unless one is already running, then cleans the address.
  */
-function useStartFromLink() {
+function useStartFromLink(schedule: WorkoutSchedule) {
+  const ready = useReminderStore(s => s.ready);
   const router = useRouter();
   const start = useSearchParams().get("start");
   useEffect(() => {
-    if (!start) return;
+    if (!start || (start === FLEX_START && !ready)) return;
     const w = useWorkoutStore.getState();
     if (!w.active) {
-      const routine = useRoutineStore.getState().routines.find((r) => r.id === start);
+      const today = new Date();
+      const slot = schedule.days[today.getDay() as Weekday];
+      const id = start === FLEX_START ? slot.routineId : start;
+      const routine = useRoutineStore.getState().routines.find((r) => r.id === id);
+      if (start === FLEX_START && (!schedule.flexibleFrom || !schedule.enabled || !slot.on || !routine?.exercises.length ||
+        w.sessions.some(s => s.status === "completed" && s.routineId === id && new Date(s.startedAt).toDateString() === today.toDateString()))) {
+        router.replace("/");
+        return;
+      }
       if (routine && routine.exercises.length > 0) w.startFromRoutine(routine);
       else w.startEmpty(useSettingsStore.getState().defaultRestSeconds);
     }
     router.replace("/workout");
-  }, [start, router]);
+  }, [start, router, ready, schedule]);
 }
 
 function WorkoutScreen() {
-  useStartFromLink();
   const router = useRouter();
   const t = useT();
   const active = useWorkoutStore((s) => s.active);
@@ -73,10 +83,11 @@ function WorkoutScreen() {
   const weightUnit = useSettingsStore((s) => s.weightUnit);
   const showRpe = useSettingsStore((s) => s.showRpe);
   const defaultRestSeconds = useSettingsStore((s) => s.defaultRestSeconds);
-  const { byId, list: library } = useAllExercises();
+  const { byId, list: library } = useWorkoutCatalog();
   const [pickerOpen, setPickerOpen] = useState(false);
   const routines = useRoutineStore((st) => st.routines);
-  const schedule = useReminderStore((st) => st.schedule);
+  const schedule = useTrainingSchedule();
+  useStartFromLink(schedule);
   // Exercises for today's target muscles not in the workout yet, worked out when the picker opens.
   const nextUp = useMemo(() => {
     if (!pickerOpen || !active) return null;

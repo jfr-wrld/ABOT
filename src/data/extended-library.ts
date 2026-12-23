@@ -1,26 +1,50 @@
 import type { Exercise } from "@/types/workout";
 import { normalizeExercise } from "./normalize";
 import { mapCatalogEntry } from "./catalog";
+import { FEDB_COMMIT } from "./fedb-commit";
 
-/**
- * The library beyond the seed exercises, shipped with the app and loaded in its own chunks after
- * start, so it works offline without slowing the first screen:
- * - free-exercise-db (scripts/build-fedb-library.mjs): the main part, each with start and end
- *   photos, the same look as the seed list;
- * - Open Exercise Atlas (scripts/build-atlas-catalog.mjs): only what free-exercise-db lacks, such
- *   as newer machines and cable variations, without pictures (the tool icon and muscle map stand in).
- * Rows count as catalog exercises: logging one copies it into the lifter's own list
- * (useExerciseStore.adopt), so history never depends on these files.
- */
+export async function loadAtlas(): Promise<Exercise[]> {
+  const { ATLAS_INPUTS } = await import("./atlas-catalog.generated");
+  return ATLAS_INPUTS.map((row) => ({ ...normalizeExercise(row), isCatalog: true }));
+}
 
+async function mapRows(rows: unknown[]) {
+  const { SEED_EXERCISES } = await import("./exercises");
+  const sources = new Set(SEED_EXERCISES.map((e) => e.sourceId).filter((x): x is string => !!x));
+  return rows.map((r) => mapCatalogEntry(r, sources)).filter((x): x is Exercise => x !== null);
+}
+
+// Only public catalog data lives here. Account changes and backup restores must not opt users in.
+async function catalogCache() {
+  const { default: Dexie } = await import("dexie");
+  const db = new Dexie("abot-public-catalog");
+  db.version(1).stores({ packs: "id" });
+  return db.table<{ id: string; revision: string; rows: unknown[] }, string>("packs");
+}
+
+export async function freeDbPack(action: "read" | "download" | "remove") {
+  const cache = await catalogCache();
+  try {
+    if (action === "remove") {
+      await cache.delete("fedb");
+      return [];
+    }
+    if (action === "read") {
+      const cached = await cache.get("fedb");
+      if (!cached) return [];
+      if (cached.revision === FEDB_COMMIT) return await mapRows(cached.rows);
+    }
+    const { FEDB_ROWS } = await import("./fedb-library.generated");
+    const exercises = await mapRows(FEDB_ROWS);
+    await cache.put({ id: "fedb", revision: FEDB_COMMIT, rows: FEDB_ROWS });
+    return exercises;
+  } finally {
+    cache.db.close();
+  }
+}
+
+/** Complete dataset for catalog validation tests. */
 export async function loadExtendedLibrary(): Promise<Exercise[]> {
-  const [{ FEDB_ROWS }, { ATLAS_INPUTS }, { SEED_EXERCISES }] = await Promise.all([
-    import("./fedb-library.generated"),
-    import("./atlas-catalog.generated"),
-    import("./exercises"),
-  ]);
-  const seedSources = new Set(SEED_EXERCISES.map((e) => e.sourceId).filter((x): x is string => !!x));
-  const fedb = FEDB_ROWS.map((r) => mapCatalogEntry(r, seedSources)).filter((x): x is Exercise => x !== null);
-  const atlas = ATLAS_INPUTS.map((row) => ({ ...normalizeExercise(row), isCatalog: true }));
-  return [...fedb, ...atlas];
+  const { FEDB_ROWS } = await import("./fedb-library.generated");
+  return [...await mapRows(FEDB_ROWS), ...await loadAtlas()];
 }

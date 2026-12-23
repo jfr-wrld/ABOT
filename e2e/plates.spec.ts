@@ -47,3 +47,20 @@ test("only barbell exercises offer the calculator", async ({ page }) => {
   await expect(menu.getByRole("button", { name: "How to do Bench Press (Dumbbell)" })).toBeVisible();
   await expect(menu.getByRole("button", { name: /Plate calculator/ })).toHaveCount(0);
 });
+
+test("Smith starting resistance is explicit and applied once, including empty equipment", async ({ page }) => {
+  await startEmptyWorkout(page);
+  await addExercise(page, "Squat (Smith Machine)");
+  const toggle = page.getByRole("button", { name: "Weight", exact: true });
+  await toggle.click();
+  await expect(page.getByLabel("Starting resistance (kg)")).toHaveValue("");
+  await page.getByLabel("Starting resistance (kg)").fill("7,5");
+  await page.getByRole("button", { name: "Use 7.5 kg for set 1" }).click();
+  const weight = page.getByLabel("Set 1 weight in kg");
+  await expect(weight).toHaveValue("7.5");
+  await toggle.click();
+  await page.getByLabel("All plates combined (kg)").fill("20");
+  await page.getByRole("button", { name: "Use 27.5 kg for set 1" }).click();
+  await expect(weight).toHaveValue("27.5");
+  await expectNoHorizontalOverflow(page);
+});

@@ -4,7 +4,8 @@ import { useDeferredValue, useEffect, useId, useMemo, useState } from "react";
 import type { Equipment, Exercise, MuscleGroup } from "@/types/workout";
 import { EQUIPMENT_LABELS, MUSCLE_GROUP_LABELS } from "@/types/workout";
 import { Sheet } from "@/components/ui/Sheet";
-import { useAllExercises, useExerciseStore, useExtendedLibrary } from "@/store/useExerciseStore";
+import { useWorkoutCatalog } from "@/components/exercise/useWorkoutCatalog";
+import { useExerciseStore, useExtendedLibrary } from "@/store/useExerciseStore";
 import { ExerciseThumb } from "@/components/exercise/ExerciseThumb";
 import { MuscleTags } from "@/components/exercise/MuscleTags";
 import { useT } from "@/i18n";
@@ -15,10 +16,9 @@ import { Check, Plus } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { EquipmentIcon } from "@/components/icons/EquipmentIcon";
 import { ExerciseForm } from "@/components/exercises/ExerciseForm";
-import { useFavorites } from "@/components/exercise/FavoriteButton";
 import { filterExercises } from "@/lib/exercise-search";
 import { hasPhoto } from "@/lib/exercise-photo";
-import { exerciseUsage, recentExercises } from "@/lib/exercise-usage";
+import { recentExercises } from "@/lib/exercise-usage";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useIncremental } from "@/lib/useIncremental";
 
@@ -57,9 +57,8 @@ export function ExercisePicker({
 }) {
   const t = useT();
   useExtendedLibrary(open);
-  const { list, byId } = useAllExercises();
   const sessions = useWorkoutStore((s) => s.sessions);
-  const { favorites } = useFavorites();
+  const { list, byId, usage, favorites } = useWorkoutCatalog();
   const addCustom = useExerciseStore((s) => s.addCustom);
   const searchId = `exercise-search-${useId()}`;
   const [query, setQuery] = useState("");
@@ -99,7 +98,6 @@ export function ExercisePicker({
     return () => clearTimeout(id);
   }, [open]);
 
-  const usage = useMemo(() => exerciseUsage(sessions), [sessions]);
   // As in the library: browsing lists exercises with a real photo, plus favourites and ones done.
   const keep = useMemo(() => new Set([...favorites, ...Object.keys(usage.uses)]), [favorites, usage]);
   // Browsing hides exercises without a photo; "Show all" lists them too, until the filters change.
@@ -117,7 +115,10 @@ export function ExercisePicker({
   const filtering = query.trim() !== "" || muscle !== null || equipment !== null;
   const [limit, more, setSentinel] = useIncremental(filtered.length, `${open}|${search}|${muscle}|${equipment}|${view}`);
   const favs = useMemo(() => list.filter((e) => favorites.has(e.id)), [list, favorites]);
-  const recent = useMemo(() => recentExercises(sessions, RECENT).map((id) => byId[id]).filter((e): e is Exercise => !!e), [sessions, byId]);
+  const recent = useMemo(() => {
+    const visible = new Set(list.map(e => e.id));
+    return recentExercises(sessions, RECENT).filter(id => visible.has(id)).map(id => byId[id]);
+  }, [sessions, byId, list]);
   const rowProps = (e: Exercise) => ({
     exercise: e,
     onPick: tap,

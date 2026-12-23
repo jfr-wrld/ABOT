@@ -1,3 +1,4 @@
+import { smithName } from "./catalog-identity";
 import type { Equipment, Exercise, ExerciseCategory, MuscleGroup } from "@/types/workout";
 import { normalizeExercise } from "./normalize";
 import { cleanSteps } from "./cleanSteps.mjs";
@@ -57,7 +58,8 @@ export function mapCatalogEntry(raw: unknown, seedSourceIds: Set<string>): Exerc
   if (!sourceId || !name || seedSourceIds.has(sourceId)) return null;
   const primaryMuscles = toMuscles(raw.primaryMuscles);
   if (primaryMuscles.length === 0) return null;
-  const equipment: Equipment =
+  const smith = smithName(`fedb-${sourceId}`);
+  const equipment: Equipment = smith ? "smith_machine" :
     raw.equipment === null || raw.equipment === undefined ? "bodyweight" : (EQUIPMENT[String(raw.equipment)] ?? "other");
   const category: ExerciseCategory =
     raw.category === "cardio"
@@ -72,7 +74,7 @@ export function mapCatalogEntry(raw: unknown, seedSourceIds: Set<string>): Exerc
     ...normalizeExercise({
       id: `fedb-${sourceId}`,
       // The dataset says "Barbell Bench Press - Medium Grip"; the library reads "Bench Press, Medium Grip (Barbell)".
-      name: tidyName(name, equipment, category),
+      name: smith ?? tidyName(name, equipment, category),
       equipment,
       primaryMuscles,
       secondaryMuscles: toMuscles(raw.secondaryMuscles).filter((m) => !primaryMuscles.includes(m)),

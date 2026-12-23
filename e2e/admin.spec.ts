@@ -1,17 +1,8 @@
-import fs from "node:fs";
-import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { addExercise, freshStart, logSet, startEmptyWorkout, reachSummary, waitForSavedRow } from "./helpers";
+import { testSupabaseConfigured } from "./environment";
 
-/** The build under test has Supabase when .env carries it; then the console is in server mode. */
-function supabaseConfigured(): boolean {
-  try {
-    return /^NEXT_PUBLIC_SUPABASE_URL=.+$/m.test(fs.readFileSync(path.join(__dirname, "..", ".env"), "utf8")) && process.env.E2E_REUSE_SERVER !== "1";
-  } catch {
-    return false;
-  }
-}
-const configured = supabaseConfigured();
+const configured = testSupabaseConfigured && process.env.E2E_REUSE_SERVER !== "1";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

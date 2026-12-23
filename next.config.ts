@@ -20,6 +20,7 @@ function contentSecurityPolicy(): string {
   const dev = process.env.NODE_ENV !== "production";
   return [
     "default-src 'self'",
+    "script-src-attr 'none'",
     `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
@@ -30,13 +31,14 @@ function contentSecurityPolicy(): string {
     "frame-src https://www.youtube-nocookie.com https://www.tiktok.com",
     "worker-src 'self' blob:",
     "object-src 'none'",
-    "base-uri 'self'",
+    "base-uri 'none'",
     "form-action 'self'",
     "frame-ancestors 'none'",
   ].join("; ");
 }
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Vercel Web Analytics runs on the web build only: the APK has no /_vercel/insights to call.
   // ABOT_NATIVE_APP: Mission Control (/admin) is left out of the APK (owner, 2026-11-16).
   env: { ABOT_WEB_ANALYTICS: nativeApp ? "0" : "1", ABOT_NATIVE_APP: nativeApp ? "1" : "0" },

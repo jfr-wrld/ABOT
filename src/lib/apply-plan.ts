@@ -38,9 +38,10 @@ export function applyPlan(a: PlanAnswers): AppliedPlan {
   // The schedule is on whatever the notification answer: it also drives Next up and the ring.
   const schedule = planSchedule(a, built.assignment, routineIds, true);
   const { leadMinutes } = useReminderStore.getState().schedule;
-  useReminderStore.getState().update({ ...schedule, leadMinutes });
+  const createdAt = Date.now();
+  useReminderStore.getState().update({ ...schedule, leadMinutes, flexibleFrom: a.flexible ? createdAt : undefined });
 
-  const plan: TrainingPlan = { ...a, days: a.weekdays.length as TrainingPlan["days"], routineIds, routineStamps, createdAt: Date.now() };
+  const plan: TrainingPlan = { ...a, days: a.weekdays.length as TrainingPlan["days"], routineIds, routineStamps, createdAt };
   useSettingsStore.getState().update({ trainingPlan: plan });
   markOnboardingSeen();
   return { plan, replaced: replace.length, kept: kept.length };

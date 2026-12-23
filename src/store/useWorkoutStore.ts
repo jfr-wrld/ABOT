@@ -200,28 +200,47 @@ export const useWorkoutStore = create<WorkoutState>()(
 
       startFromRoutine: (routine, timeBudgetMin) => {
         if (get().active) return;
+        const locationId = defaultLocationId();
+        const exercises: SessionExercise[] = routine.exercises.map((re) => ({
+          id: newId(),
+          exerciseId: re.exerciseId,
+          assisted: exerciseById(re.exerciseId)?.defaultAssisted || undefined,
+          restSeconds: re.restSeconds,
+          notes: re.notes,
+          ...(re.supersetId ? { supersetId: re.supersetId } : {}),
+          ...(re.variation ? { variation: re.variation } : {}),
+          ...repRangeOf(re),
+          sets: re.sets.map((rs) =>
+            newSet({ type: rs.type, weightKg: exerciseById(re.exerciseId)?.defaultAssisted && rs.targetWeightKg != null ? -Math.abs(rs.targetWeightKg) : rs.targetWeightKg, reps: rs.targetReps }),
+          ),
+        }));
+        // Only seed new routine targets. Untargeted sets keep the live history placeholder.
+        const history = new Map<string, WorkoutSet[] | null>();
+        for (const block of exercises) {
+          const id = block.exerciseId;
+          if (!history.has(id)) {
+            const definition = exerciseById(id);
+            history.set(id, previousSets(id, get().sessions, undefined, {
+              byId: definition ? { [id]: definition } : {}, locationId,
+            }));
+          }
+          const previous = historyForBlock(exercises, block, history.get(id) ?? null);
+          block.sets.forEach((st, index) => {
+            if (st.reps == null) return;
+            const reps = previousFor(block.sets, index, previous)?.reps;
+            if (reps != null && reps > 0) st.reps = reps;
+          });
+        }
         set({
           active: {
             id: newId(),
             name: routine.name,
             routineId: routine.id,
             ...(timeBudgetMin ? { timeBudgetMin } : {}),
-            locationId: defaultLocationId(),
+            locationId,
             startedAt: Date.now(),
             status: "active",
-            exercises: routine.exercises.map((re) => ({
-              id: newId(),
-              exerciseId: re.exerciseId,
-              assisted: exerciseById(re.exerciseId)?.defaultAssisted || undefined,
-              restSeconds: re.restSeconds,
-              notes: re.notes,
-              ...(re.supersetId ? { supersetId: re.supersetId } : {}),
-              ...(re.variation ? { variation: re.variation } : {}),
-              ...repRangeOf(re),
-              sets: re.sets.map((rs) =>
-                newSet({ type: rs.type, weightKg: exerciseById(re.exerciseId)?.defaultAssisted && rs.targetWeightKg != null ? -Math.abs(rs.targetWeightKg) : rs.targetWeightKg, reps: rs.targetReps }),
-              ),
-            })),
+            exercises,
           },
           restTimer: null, handoff: null,
         });

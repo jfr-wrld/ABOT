@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { DEFAULT_SCHEDULE, type Weekday, type WorkoutSchedule } from "@/lib/notifications/schedule";
+import { currentT } from "@/i18n";
+import { DEFAULT_SCHEDULE, FLEX_START, type Weekday, type WorkoutSchedule } from "@/lib/notifications/schedule";
 import {
   askPermission,
   refreshPermission,
@@ -16,6 +17,7 @@ import { useExerciseStore } from "./useExerciseStore";
 
 interface ReminderState {
   schedule: WorkoutSchedule;
+  ready: boolean;
   permission: PermissionState;
   update: (patch: Partial<WorkoutSchedule>) => void;
   setDay: (wd: Weekday, patch: Partial<WorkoutSchedule["days"][Weekday]>) => void;
@@ -29,17 +31,18 @@ function persist(s: WorkoutSchedule) {
 }
 
 export const useReminderStore = create<ReminderState>()((set, get) => ({
+  ready: false,
   schedule: DEFAULT_SCHEDULE,
   permission: "default",
   update: (patch) => {
     const schedule = { ...get().schedule, ...patch };
-    set({ schedule });
+    set({ schedule, ready: true });
     persist(schedule);
   },
   setDay: (wd, patch) => {
     const s = get().schedule;
     const schedule = { ...s, days: { ...s.days, [wd]: { ...s.days[wd], ...patch } } };
-    set({ schedule });
+    set({ schedule, ready: true });
     persist(schedule);
   },
   requestPermission: async () => {
@@ -53,6 +56,7 @@ export const useReminderStore = create<ReminderState>()((set, get) => ({
 /** The routine a reminder names, with up to three primary muscles across its exercises. */
 export function routineInfo(id: string | null): RoutineInfo | null {
   if (!id) return null;
+  if (id === FLEX_START) return { id, name: currentT()("Next planned workout"), muscles: [] };
   const r = useRoutineStore.getState().routines.find((x) => x.id === id);
   if (!r) return null;
   const { seed, custom, extended } = useExerciseStore.getState();
@@ -68,7 +72,7 @@ export async function initReminders(): Promise<void> {
   const repo = getActiveRepository();
   if (!repo) return;
   const schedule = (await repo.kv.get("reminders")) ?? DEFAULT_SCHEDULE;
-  useReminderStore.setState({ schedule, permission: await refreshPermission() });
+  useReminderStore.setState({ schedule, ready: true, permission: await refreshPermission() });
   startReminderLoop(repo, routineInfo);
 }
 

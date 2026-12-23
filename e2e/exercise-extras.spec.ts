@@ -82,6 +82,7 @@ test("exercise detail is split into Summary, History and How to", async ({ page 
 test("a photo thumbnail falls back to the equipment icon when the photo cannot load", async ({ page }) => {
   // Both the photo bundled with the app and the online one fail, so the equipment icon shows.
   await page.route("https://raw.githubusercontent.com/**", (route) => route.abort());
+  await page.route("**/illustrations/**", (route) => route.abort());
   await page.route("**/thumbs/**", (route) => route.abort());
   await page.goto("/exercises");
   const squat = page.getByRole("link", { name: /^Squat \(Barbell\)/ });

@@ -1,3 +1,4 @@
+import { illustrations } from "@/data/exercise-illustrations";
 import type { Exercise } from "@/types/workout";
 import { BUNDLED_THUMBS } from "@/data/exercise-thumbs.generated";
 
@@ -39,7 +40,10 @@ export function hasPhoto(exercise: PhotoExercise): boolean {
 
 /** A photo that shows without a connection: the bundled one, or the lifter's own start photo. */
 export function localPhoto(exercise: PhotoExercise): string | undefined {
-  return bundledThumb(exercise) ?? ownPhotos(exercise)[0];
+  const own = ownPhotos(exercise)[0];
+  if (own) return own;
+  const entry = illustrations.get(exercise.id);
+  return entry ? `/illustrations/${entry[0]}-thumb.webp` : bundledThumb(exercise);
 }
 
 /** The best photo of an exercise for a larger picture: bundled first (works offline), else online. */
@@ -48,4 +52,13 @@ export function exercisePhoto(exercise: PhotoExercise): string | undefined {
   if (bundled) return bundled;
   const online = typeof navigator === "undefined" || navigator.onLine !== false;
   return online ? remotePhotoOf(exercise) : undefined;
+}
+
+/** The catalog mapping stays outside stored sessions and synced media. */
+export function illustrationFrames(exercise: PhotoExercise): string[] | undefined {
+  const entry = illustrations.get(exercise.id);
+  if (!entry || ownPhotos(exercise).length) return;
+  const [slug, count] = entry;
+  const phases = count === 1 ? ["hold"] : count === 3 ? ["start", "mid", "end"] : ["start", "end"];
+  return phases.map(phase => `/illustrations/${slug}-${phase}.webp`);
 }

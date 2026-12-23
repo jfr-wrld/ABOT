@@ -85,7 +85,7 @@ describe("program", () => {
     const ids = new Set(ROUTINE_TEMPLATES.map((t) => t.id));
     for (const n of [2, 3, 4, 5, 6]) {
       const list = programTemplates(n);
-      expect(list.length).toBeGreaterThan(0);
+      expect(list).toHaveLength(n);
       expect(list.every((id) => ids.has(id))).toBe(true);
     }
   });

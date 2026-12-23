@@ -13,6 +13,8 @@ import { useSettingsStore } from "@/store/useSettingsStore";
 import { useLocationStore } from "@/store/useLocationStore";
 import { useAllExercises } from "@/store/useExerciseStore";
 import { useReminderStore } from "@/store/useReminderStore";
+import { projectWeek } from "@/lib/flexible-schedule";
+import { useTrainingSchedule } from "@/lib/useTrainingSchedule";
 import { Button, PRESS_SPRING } from "@/components/ui/Button";
 import { AbotWordmark } from "@/components/brand/AbotMark";
 import { ExerciseThumb } from "@/components/exercise/ExerciseThumb";
@@ -77,7 +79,7 @@ export function HomeDashboard() {
   const sessions = useWorkoutStore((s) => s.sessions);
   const active = useWorkoutStore((s) => s.active);
   const routines = useRoutineStore((s) => s.routines);
-  const schedule = useReminderStore((s) => s.schedule);
+  const schedule = useTrainingSchedule();
   const weightUnit = useSettingsStore((s) => s.weightUnit);
   const firstDayOfWeek = useSettingsStore((s) => s.firstDayOfWeek);
   const { byId: allById } = useAllExercises();
@@ -521,7 +523,7 @@ function WeekRail({
   const controls = useEntrance();
   const reduce = useReducedMotionConfig();
   const firstDay = useSettingsStore((st) => st.firstDayOfWeek);
-  const schedule = useReminderStore((s) => s.schedule);
+  const schedule = useTrainingSchedule();
   const routines = useRoutineStore((s) => s.routines);
   const [replay, setReplay] = useState<StreakMomentData | null>(null);
   const planDays = schedule.enabled ? ([0, 1, 2, 3, 4, 5, 6] as Weekday[]).filter((wd) => schedule.days[wd].on).length : 0;
@@ -705,14 +707,21 @@ function DayHero({ day, next, byId, now }: { day: ReturnType<typeof weekStrip>[n
   const reduce = useReducedMotionConfig();
   const sessions = useWorkoutStore((s) => s.sessions);
   const routines = useRoutineStore((s) => s.routines);
-  const schedule = useReminderStore((s) => s.schedule);
+  const schedule = useTrainingSchedule();
   const unit = useSettingsStore((s) => s.weightUnit);
   const defaultRest = useSettingsStore((s) => s.defaultRestSeconds);
   const { startEmpty, startFromRoutine } = useWorkoutStore.getState();
 
   const wd = new Date(day.start).getDay() as Weekday;
-  const planned = schedule.enabled && schedule.days[wd].on;
-  const plannedRoutine = planned ? (routines.find((r) => r.id === schedule.days[wd].routineId && r.exercises.length > 0) ?? null) : null;
+  const fixed = useReminderStore(s => s.schedule);
+  const original = fixed.enabled && fixed.flexibleFrom && day.isToday && fixed.days[wd].on
+    ? routines.find(r => r.id === fixed.days[wd].routineId && r.exercises.length && r.id !== schedule.days[wd].routineId)
+    : undefined;
+  const slot = !day.isToday && !day.isFuture && fixed.flexibleFrom
+    ? projectWeek(fixed, sessions, day.start, new Set(routines.filter(r => r.exercises.length).map(r => r.id))).days[wd]
+    : schedule.days[wd];
+  const planned = schedule.enabled && slot.on;
+  const plannedRoutine = planned ? (routines.find((r) => r.id === slot.routineId && r.exercises.length > 0) ?? null) : null;
   const hasPlan = schedule.enabled && ([0, 1, 2, 3, 4, 5, 6] as Weekday[]).some((d) => schedule.days[d].on);
   const done = day.trained
     ? sessions.filter((s) => s.status === "completed" && s.startedAt >= day.start && s.startedAt < day.start + 86_400_000).sort((a, b) => b.startedAt - a.startedAt)
@@ -806,7 +815,7 @@ function DayHero({ day, next, byId, now }: { day: ReturnType<typeof weekStrip>[n
           {/* The day and the routine on the left, the muscles it works as a small map on the right. */}
           <div className="relative flex items-center gap-3">
             <div className="min-w-0 flex-1">
-              <p className="field-label">{label}</p>
+              <p className="field-label">{original ? t("Continue your program") : label}</p>
               <h2 id="hero-heading" className="mt-1 truncate text-2xl font-bold tracking-tight">
                 {routine.name}
               </h2>
@@ -842,6 +851,11 @@ function DayHero({ day, next, byId, now }: { day: ReturnType<typeof weekStrip>[n
               <Plus aria-hidden="true" size={20} />
             </Button>
           </div>
+          {original && (
+            <Button variant="ghost" className="relative min-h-11 w-full" onClick={() => start(original)}>
+              {t("Follow today's schedule: {name}", { name: original.name })}
+            </Button>
+          )}
         </>
       );
     } else if (rest) {

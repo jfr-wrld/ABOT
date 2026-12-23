@@ -1,0 +1,5750 @@
+[
+ {
+  "name": "3/4 Sit-Up",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/3_4_Sit-Up.webp"
+ },
+ {
+  "name": "90/90 Hamstring",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/90_90_Hamstring.webp"
+ },
+ {
+  "name": "Ab Crunch (Machine)",
+  "equipment": "machine",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Ab_Crunch_Machine.webp"
+ },
+ {
+  "name": "Ab Rollout (Barbell)",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Barbell_Ab_Rollout.webp"
+ },
+ {
+  "name": "Ab Rollout, On Knees (Barbell)",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Barbell_Ab_Rollout_-_On_Knees.webp"
+ },
+ {
+  "name": "Adductor",
+  "equipment": "other",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Adductor.webp"
+ },
+ {
+  "name": "Adductor Ball Squeeze",
+  "equipment": "other",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Adductor Squeeze Bridge",
+  "equipment": "other",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Adductor/Groin",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Adductor_Groin.webp"
+ },
+ {
+  "name": "Advanced Windmill (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Advanced_Kettlebell_Windmill.webp"
+ },
+ {
+  "name": "All Fours Quad Stretch",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/All_Fours_Quad_Stretch.webp"
+ },
+ {
+  "name": "Alternate Bicep Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Dumbbell_Alternate_Bicep_Curl.webp"
+ },
+ {
+  "name": "Alternate Hammer Curl",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Alternate_Hammer_Curl.webp"
+ },
+ {
+  "name": "Alternate Heel Touchers",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Alternate_Heel_Touchers.webp"
+ },
+ {
+  "name": "Alternate Incline Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Alternate_Incline_Dumbbell_Curl.webp"
+ },
+ {
+  "name": "Alternate Leg Diagonal Bound",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Alternate_Leg_Diagonal_Bound.webp"
+ },
+ {
+  "name": "Alternating Deltoid Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Alternating_Deltoid_Raise.webp"
+ },
+ {
+  "name": "Alternating Floor Press",
+  "equipment": "kettlebell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Alternating_Floor_Press.webp"
+ },
+ {
+  "name": "Alternating Hang Clean",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Alternating_Hang_Clean.webp"
+ },
+ {
+  "name": "Alternating Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Alternating_Kettlebell_Press.webp"
+ },
+ {
+  "name": "Alternating Renegade Row",
+  "equipment": "kettlebell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Alternating_Renegade_Row.webp"
+ },
+ {
+  "name": "Alternating Row (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Alternating_Kettlebell_Row.webp"
+ },
+ {
+  "name": "Alternating Shoulder Press (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Alternating_Cable_Shoulder_Press.webp"
+ },
+ {
+  "name": "Ankle Circles",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": "/illustrations/ankle-circles-thumb.webp"
+ },
+ {
+  "name": "Ankle On The Knee",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Ankle_On_The_Knee.webp"
+ },
+ {
+  "name": "Anterior Tibialis-SMR",
+  "equipment": "other",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Anterior_Tibialis-SMR.webp"
+ },
+ {
+  "name": "Anti-Gravity Press",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Anti-Gravity_Press.webp"
+ },
+ {
+  "name": "Arm Circles",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/illustrations/arm-circles-thumb.webp"
+ },
+ {
+  "name": "Arnold Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Kettlebell_Arnold_Press.webp"
+ },
+ {
+  "name": "Around The Worlds",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Around_The_Worlds.webp"
+ },
+ {
+  "name": "Assisted Chin-Up (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Atlas Stone Trainer",
+  "equipment": "other",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Atlas_Stone_Trainer.webp"
+ },
+ {
+  "name": "Atlas Stones",
+  "equipment": "other",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Atlas_Stones.webp"
+ },
+ {
+  "name": "Axle Deadlift",
+  "equipment": "other",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Axle_Deadlift.webp"
+ },
+ {
+  "name": "Back Flyes, With Bands",
+  "equipment": "band",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Back_Flyes_-_With_Bands.webp"
+ },
+ {
+  "name": "Backward Drag",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Backward_Drag.webp"
+ },
+ {
+  "name": "Backward Medicine Ball Throw",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Backward_Medicine_Ball_Throw.webp"
+ },
+ {
+  "name": "Balance Board",
+  "equipment": "other",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Balance_Board.webp"
+ },
+ {
+  "name": "Ball Leg Curl",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Ball_Leg_Curl.webp"
+ },
+ {
+  "name": "Band Assisted Pull-Up",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Band_Assisted_Pull-Up.webp"
+ },
+ {
+  "name": "Band Good Morning",
+  "equipment": "band",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Band_Good_Morning.webp"
+ },
+ {
+  "name": "Band Good Morning (Pull Through)",
+  "equipment": "band",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Band_Good_Morning_Pull_Through.webp"
+ },
+ {
+  "name": "Band Hip Adductions",
+  "equipment": "band",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Band_Hip_Adductions.webp"
+ },
+ {
+  "name": "Band Pull Apart",
+  "equipment": "band",
+  "muscle": "shoulders",
+  "photo": "/illustrations/band-pull-apart-thumb.webp"
+ },
+ {
+  "name": "Band Skull Crusher",
+  "equipment": "band",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Band_Skull_Crusher.webp"
+ },
+ {
+  "name": "Band-Resisted Lateral Neck Flexion",
+  "equipment": "band",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Band-Resisted Neck Extension",
+  "equipment": "band",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Band-Resisted Neck Flexion",
+  "equipment": "band",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Banded Clamshell",
+  "equipment": "band",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Barbell Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Barbell_Squat.webp"
+ },
+ {
+  "name": "Battle Rope Alternating Waves",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Battle Rope Double-Arm Slam",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Battling Ropes",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Battling_Ropes.webp"
+ },
+ {
+  "name": "Bayesian Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": null
+ },
+ {
+  "name": "Bear Crawl Sled Drags",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Bear_Crawl_Sled_Drags.webp"
+ },
+ {
+  "name": "Bear-Plank Shoulder Tap",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Behind Head Chest Stretch",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Behind_Head_Chest_Stretch.webp"
+ },
+ {
+  "name": "Behind the Back Shrug (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Smith_Machine_Behind_the_Back_Shrug.webp"
+ },
+ {
+  "name": "Bench Jump",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Bench_Jump.webp"
+ },
+ {
+  "name": "Bench Lat Stretch",
+  "equipment": "bodyweight",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Bench Press (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Machine_Bench_Press.webp"
+ },
+ {
+  "name": "Bench Press with Chains",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Bench_Press_with_Chains.webp"
+ },
+ {
+  "name": "Bench Press with Neutral Grip (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Dumbbell_Bench_Press_with_Neutral_Grip.webp"
+ },
+ {
+  "name": "Bench Press, Powerlifting",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Bench_Press_-_Powerlifting.webp"
+ },
+ {
+  "name": "Bench Press, With Bands",
+  "equipment": "band",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Bench_Press_-_With_Bands.webp"
+ },
+ {
+  "name": "Bench Sprint",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Bench_Sprint.webp"
+ },
+ {
+  "name": "Bent Over Low-Pulley Side Lateral (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Bent_Over_Low-Pulley_Side_Lateral.webp"
+ },
+ {
+  "name": "Bent Over One-Arm Long Bar Row",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Bent_Over_One-Arm_Long_Bar_Row.webp"
+ },
+ {
+  "name": "Bent Over Rear Delt Raise With Head On Bench (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench.webp"
+ },
+ {
+  "name": "Bent Over Two-Arm Long Bar Row",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Bent_Over_Two-Arm_Long_Bar_Row.webp"
+ },
+ {
+  "name": "Bent Over Two-Dumbbell Row",
+  "equipment": "dumbbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Bent_Over_Two-Dumbbell_Row.webp"
+ },
+ {
+  "name": "Bent Over Two-Dumbbell Row With Palms In",
+  "equipment": "dumbbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Bent_Over_Two-Dumbbell_Row_With_Palms_In.webp"
+ },
+ {
+  "name": "Bent Press",
+  "equipment": "kettlebell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Bent_Press.webp"
+ },
+ {
+  "name": "Bent-Arm Pullover (Barbell)",
+  "equipment": "barbell",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Bent-Arm_Barbell_Pullover.webp"
+ },
+ {
+  "name": "Bent-Knee Hip Raise",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Bent-Knee_Hip_Raise.webp"
+ },
+ {
+  "name": "Bent-Over One-Arm Landmine Row",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Bicep Curl (Machine)",
+  "equipment": "machine",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Machine_Bicep_Curl.webp"
+ },
+ {
+  "name": "Bicycling",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Bicycling.webp"
+ },
+ {
+  "name": "Bicycling, Stationary",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Bicycling_Stationary.webp"
+ },
+ {
+  "name": "Bird-Dog Row (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Board Press",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Board_Press.webp"
+ },
+ {
+  "name": "Body Tricep Press",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Body_Tricep_Press.webp"
+ },
+ {
+  "name": "Body-Up",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Body-Up.webp"
+ },
+ {
+  "name": "Bodyweight Crab Reach",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Bodyweight Flyes",
+  "equipment": "barbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Bodyweight_Flyes.webp"
+ },
+ {
+  "name": "Bodyweight Mid Row",
+  "equipment": "other",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Bodyweight_Mid_Row.webp"
+ },
+ {
+  "name": "Bodyweight Plank to Downward Dog",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Bodyweight Skater Squat",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Bodyweight Walking Lunge",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Bodyweight_Walking_Lunge.webp"
+ },
+ {
+  "name": "Bosu Ball Crunch With Side Bends (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Bosu_Ball_Cable_Crunch_With_Side_Bends.webp"
+ },
+ {
+  "name": "Bottoms Up",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Bottoms_Up.webp"
+ },
+ {
+  "name": "Bottoms-Up Clean From The Hang Position",
+  "equipment": "kettlebell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Bottoms-Up_Clean_From_The_Hang_Position.webp"
+ },
+ {
+  "name": "Box Skip",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Box_Skip.webp"
+ },
+ {
+  "name": "Box Squat (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/box-squat.webp"
+ },
+ {
+  "name": "Box Squat with Bands",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Box_Squat_with_Bands.webp"
+ },
+ {
+  "name": "Box Squat with Chains",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Box_Squat_with_Chains.webp"
+ },
+ {
+  "name": "Brachialis-SMR",
+  "equipment": "other",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Brachialis-SMR.webp"
+ },
+ {
+  "name": "Bradford/Rocky Presses",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Bradford_Rocky_Presses.webp"
+ },
+ {
+  "name": "Bulgarian Split Squat (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Butt Lift (Bridge)",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Butt_Lift_Bridge.webp"
+ },
+ {
+  "name": "Butt-Ups",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Butt-Ups.webp"
+ },
+ {
+  "name": "Cable Deadlifts",
+  "equipment": "cable",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Cable_Deadlifts.webp"
+ },
+ {
+  "name": "Cable Shrugs",
+  "equipment": "cable",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Cable_Shrugs.webp"
+ },
+ {
+  "name": "Calf Press (Machine)",
+  "equipment": "machine",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Calf_Press.webp"
+ },
+ {
+  "name": "Calf Raise (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "calves",
+  "photo": "/illustrations/smith-machine-calf-raise-thumb.webp"
+ },
+ {
+  "name": "Calf Raises, With Bands",
+  "equipment": "band",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Calf_Raises_-_With_Bands.webp"
+ },
+ {
+  "name": "Calf Stretch Elbows Against Wall",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Calf_Stretch_Elbows_Against_Wall.webp"
+ },
+ {
+  "name": "Calf Stretch Hands Against Wall",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Calf_Stretch_Hands_Against_Wall.webp"
+ },
+ {
+  "name": "Calf-Machine Shoulder Shrug (Machine)",
+  "equipment": "machine",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Calf-Machine_Shoulder_Shrug.webp"
+ },
+ {
+  "name": "Calves-SMR",
+  "equipment": "other",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Calves-SMR.webp"
+ },
+ {
+  "name": "Car Deadlift",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Car_Deadlift.webp"
+ },
+ {
+  "name": "Car Drivers",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Car_Drivers.webp"
+ },
+ {
+  "name": "Carioca Quick Step",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Carioca_Quick_Step.webp"
+ },
+ {
+  "name": "Cat Stretch",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Cat_Stretch.webp"
+ },
+ {
+  "name": "Catch and Overhead Throw",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Catch_and_Overhead_Throw.webp"
+ },
+ {
+  "name": "Chain Handle Extension",
+  "equipment": "other",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Chain_Handle_Extension.webp"
+ },
+ {
+  "name": "Chain Press",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Chain_Press.webp"
+ },
+ {
+  "name": "Chair Leg Extended Stretch",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Chair_Leg_Extended_Stretch.webp"
+ },
+ {
+  "name": "Chair Lower Back Stretch",
+  "equipment": "bodyweight",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Chair_Lower_Back_Stretch.webp"
+ },
+ {
+  "name": "Chair Squat (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Chair_Squat.webp"
+ },
+ {
+  "name": "Chair Upper Body Stretch",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Chair_Upper_Body_Stretch.webp"
+ },
+ {
+  "name": "Chest And Front Of Shoulder Stretch",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Chest_And_Front_Of_Shoulder_Stretch.webp"
+ },
+ {
+  "name": "Chest Press (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Cable_Chest_Press.webp"
+ },
+ {
+  "name": "Chest Push (multiple response)",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Chest_Push_multiple_response.webp"
+ },
+ {
+  "name": "Chest Push (single response)",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Chest_Push_single_response.webp"
+ },
+ {
+  "name": "Chest Push from 3 point stance",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Chest_Push_from_3_point_stance.webp"
+ },
+ {
+  "name": "Chest Push with Run Release",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Chest_Push_with_Run_Release.webp"
+ },
+ {
+  "name": "Chest Stretch on Stability Ball",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Chest_Stretch_on_Stability_Ball.webp"
+ },
+ {
+  "name": "Chest-Supported Shrug (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "traps",
+  "photo": null
+ },
+ {
+  "name": "Child's Pose",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/illustrations/childs-pose-thumb.webp"
+ },
+ {
+  "name": "Chin To Chest Stretch",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": "/thumbs/fedb/Chin_To_Chest_Stretch.webp"
+ },
+ {
+  "name": "Chin Tuck",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Circus Bell",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Circus_Bell.webp"
+ },
+ {
+  "name": "Clean",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Clean.webp"
+ },
+ {
+  "name": "Clean Deadlift",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Clean_Deadlift.webp"
+ },
+ {
+  "name": "Clean Pull",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Clean_Pull.webp"
+ },
+ {
+  "name": "Clean Shrug",
+  "equipment": "barbell",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Clean_Shrug.webp"
+ },
+ {
+  "name": "Clean and Jerk",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Clean_and_Jerk.webp"
+ },
+ {
+  "name": "Clean and Press",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Clean_and_Press.webp"
+ },
+ {
+  "name": "Clean from Blocks",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Clean_from_Blocks.webp"
+ },
+ {
+  "name": "Clock Push-Up",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Clock_Push-Up.webp"
+ },
+ {
+  "name": "Close-Grip Bench Press (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Smith_Machine_Close-Grip_Bench_Press.webp"
+ },
+ {
+  "name": "Close-Grip Chest Press (Machine)",
+  "equipment": "machine",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Close-Grip Curl with Band (EZ Bar)",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Close-Grip_EZ-Bar_Curl_with_Band.webp"
+ },
+ {
+  "name": "Close-Grip EZ Bar Curl",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Close-Grip_EZ_Bar_Curl.webp"
+ },
+ {
+  "name": "Close-Grip Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Close-Grip_Dumbbell_Press.webp"
+ },
+ {
+  "name": "Close-Grip Press (EZ Bar)",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Close-Grip_EZ-Bar_Press.webp"
+ },
+ {
+  "name": "Close-Grip Push-Up off of a Dumbbell",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Close-Grip_Push-Up_off_of_a_Dumbbell.webp"
+ },
+ {
+  "name": "Close-Grip Standing Curl (Barbell)",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Close-Grip_Standing_Barbell_Curl.webp"
+ },
+ {
+  "name": "Cocoons",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Cocoons.webp"
+ },
+ {
+  "name": "Conan's Wheel",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Conans_Wheel.webp"
+ },
+ {
+  "name": "Cross Body Hammer Curl",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/illustrations/cross-body-hammer-curl-thumb.webp"
+ },
+ {
+  "name": "Cross Over, With Bands",
+  "equipment": "band",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Cross_Over_-_With_Bands.webp"
+ },
+ {
+  "name": "Cross-Body Crunch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Cross-Body_Crunch.webp"
+ },
+ {
+  "name": "Cross-Body Triceps Extension (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Crossover Reverse Lunge",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Crossover_Reverse_Lunge.webp"
+ },
+ {
+  "name": "Crucifix",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Crucifix.webp"
+ },
+ {
+  "name": "Crunch, Hands Overhead",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Crunch_-_Hands_Overhead.webp"
+ },
+ {
+  "name": "Crunch, Legs On Exercise Ball",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Crunch_-_Legs_On_Exercise_Ball.webp"
+ },
+ {
+  "name": "Cuban Press",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Cuban_Press.webp"
+ },
+ {
+  "name": "Curls Lying Against An Incline (Barbell)",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Barbell_Curls_Lying_Against_An_Incline.webp"
+ },
+ {
+  "name": "Cyclist Squat",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Dancer's Stretch",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Dancers_Stretch.webp"
+ },
+ {
+  "name": "Dead Clean (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Kettlebell_Dead_Clean.webp"
+ },
+ {
+  "name": "Deadlift with Bands",
+  "equipment": "barbell",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Deadlift_with_Bands.webp"
+ },
+ {
+  "name": "Deadlift with Chains",
+  "equipment": "barbell",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Deadlift_with_Chains.webp"
+ },
+ {
+  "name": "Decline Bench Press (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Smith_Machine_Decline_Press.webp"
+ },
+ {
+  "name": "Decline Close-Grip Bench To Skull Crusher",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Decline_Close-Grip_Bench_To_Skull_Crusher.webp"
+ },
+ {
+  "name": "Decline EZ Bar Triceps Extension",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Decline_EZ_Bar_Triceps_Extension.webp"
+ },
+ {
+  "name": "Decline Fly (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Decline Flyes (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Decline_Dumbbell_Flyes.webp"
+ },
+ {
+  "name": "Decline Oblique Crunch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Decline_Oblique_Crunch.webp"
+ },
+ {
+  "name": "Decline Push-Up",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/illustrations/decline-push-up-thumb.webp"
+ },
+ {
+  "name": "Decline Reverse Crunch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Decline_Reverse_Crunch.webp"
+ },
+ {
+  "name": "Decline Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Decline_Dumbbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "Deficit Deadlift",
+  "equipment": "barbell",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Deficit_Deadlift.webp"
+ },
+ {
+  "name": "Depth Jump Leap",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Depth_Jump_Leap.webp"
+ },
+ {
+  "name": "Dip Machine",
+  "equipment": "machine",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Dip_Machine.webp"
+ },
+ {
+  "name": "Donkey Calf Raises",
+  "equipment": "other",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Donkey_Calf_Raises.webp"
+ },
+ {
+  "name": "Double Kettlebell Alternating Hang Clean",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Double_Kettlebell_Alternating_Hang_Clean.webp"
+ },
+ {
+  "name": "Double Kettlebell Front Squat",
+  "equipment": "kettlebell",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Double Kettlebell Jerk",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Double_Kettlebell_Jerk.webp"
+ },
+ {
+  "name": "Double Kettlebell Push Press",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Double_Kettlebell_Push_Press.webp"
+ },
+ {
+  "name": "Double Kettlebell Snatch",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Double_Kettlebell_Snatch.webp"
+ },
+ {
+  "name": "Double Kettlebell Windmill",
+  "equipment": "kettlebell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Double_Kettlebell_Windmill.webp"
+ },
+ {
+  "name": "Double Leg Butt Kick",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Double_Leg_Butt_Kick.webp"
+ },
+ {
+  "name": "Downward Facing Balance",
+  "equipment": "other",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Downward_Facing_Balance.webp"
+ },
+ {
+  "name": "Drag Curl (Barbell)",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/drag-curl.webp"
+ },
+ {
+  "name": "Drop Push",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Drop_Push.webp"
+ },
+ {
+  "name": "Dumbbell Clean",
+  "equipment": "dumbbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Dumbbell_Clean.webp"
+ },
+ {
+  "name": "Dumbbell Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Dumbbell_Raise.webp"
+ },
+ {
+  "name": "Dumbbell Scaption",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/illustrations/dumbbell-scaption-thumb.webp"
+ },
+ {
+  "name": "Dumbbell Snatch",
+  "equipment": "dumbbell",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Dumbbell Squat",
+  "equipment": "dumbbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Dumbbell_Squat.webp"
+ },
+ {
+  "name": "Dynamic Back Stretch",
+  "equipment": "bodyweight",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Dynamic_Back_Stretch.webp"
+ },
+ {
+  "name": "Dynamic Chest Stretch",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Dynamic_Chest_Stretch.webp"
+ },
+ {
+  "name": "Elbow Circles",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Elbow_Circles.webp"
+ },
+ {
+  "name": "Elbow to Knee",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Elbow_to_Knee.webp"
+ },
+ {
+  "name": "Elbows Back",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Elbows_Back.webp"
+ },
+ {
+  "name": "Elevated Back Lunge",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Elevated_Back_Lunge.webp"
+ },
+ {
+  "name": "Elevated Rows (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Elevated_Cable_Rows.webp"
+ },
+ {
+  "name": "Elliptical Trainer",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Elliptical_Trainer.webp"
+ },
+ {
+  "name": "Exercise Ball Crunch",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Exercise_Ball_Crunch.webp"
+ },
+ {
+  "name": "Exercise Ball Pull-In",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Exercise_Ball_Pull-In.webp"
+ },
+ {
+  "name": "Extended Range One-Arm Floor Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Extended_Range_One-Arm_Kettlebell_Floor_Press.webp"
+ },
+ {
+  "name": "External Rotation",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/External_Rotation.webp"
+ },
+ {
+  "name": "External Rotation (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/External_Rotation_with_Cable.webp"
+ },
+ {
+  "name": "External Rotation with Band",
+  "equipment": "band",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/External_Rotation_with_Band.webp"
+ },
+ {
+  "name": "Farmer Carry",
+  "equipment": "dumbbell",
+  "muscle": "traps",
+  "photo": null
+ },
+ {
+  "name": "Fast Skipping",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Fast_Skipping.webp"
+ },
+ {
+  "name": "Figure 8 (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Kettlebell_Figure_8.webp"
+ },
+ {
+  "name": "Finger Curls",
+  "equipment": "barbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Finger_Curls.webp"
+ },
+ {
+  "name": "Flat Bench Fly (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Flat Bench Flyes (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Flat_Bench_Cable_Flyes.webp"
+ },
+ {
+  "name": "Flat Bench Leg Pull-In",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Flat_Bench_Leg_Pull-In.webp"
+ },
+ {
+  "name": "Flexor Incline Curls (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Flexor_Incline_Dumbbell_Curls.webp"
+ },
+ {
+  "name": "Floor Glute-Ham Raise",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Floor_Glute-Ham_Raise.webp"
+ },
+ {
+  "name": "Floor Press",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Floor_Press.webp"
+ },
+ {
+  "name": "Floor Press with Chains",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Floor_Press_with_Chains.webp"
+ },
+ {
+  "name": "Flutter Kicks",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Flutter_Kicks.webp"
+ },
+ {
+  "name": "Foot-SMR",
+  "equipment": "other",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Foot-SMR.webp"
+ },
+ {
+  "name": "Forearm Pronation-Supination (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": null
+ },
+ {
+  "name": "Forward Drag with Press",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Forward_Drag_with_Press.webp"
+ },
+ {
+  "name": "Forward Lunge",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Frankenstein Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Frankenstein_Squat.webp"
+ },
+ {
+  "name": "Freehand Jump Squat",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Freehand_Jump_Squat.webp"
+ },
+ {
+  "name": "Frog Hops",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Frog_Hops.webp"
+ },
+ {
+  "name": "Frog Sit-Ups",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Frog_Sit-Ups.webp"
+ },
+ {
+  "name": "Front Box Jump",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Front_Box_Jump.webp"
+ },
+ {
+  "name": "Front Cone Hops (or hurdle hops)",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Front_Cone_Hops_or_hurdle_hops.webp"
+ },
+ {
+  "name": "Front Incline Raise (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Front_Incline_Dumbbell_Raise.webp"
+ },
+ {
+  "name": "Front Leg Raises",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Front_Leg_Raises.webp"
+ },
+ {
+  "name": "Front Plate Raise",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/illustrations/plate-front-raise-thumb.webp"
+ },
+ {
+  "name": "Front Raise (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/illustrations/cable-front-raise-thumb.webp"
+ },
+ {
+  "name": "Front Raise And Pullover",
+  "equipment": "barbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Front_Raise_And_Pullover.webp"
+ },
+ {
+  "name": "Front Squat (Clean Grip)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Front_Squat_Clean_Grip.webp"
+ },
+ {
+  "name": "Front Squat (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Front Squat (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Front Squat To A Bench (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Front_Barbell_Squat_To_A_Bench.webp"
+ },
+ {
+  "name": "Front Squats With Two (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Front_Squats_With_Two_Kettlebells.webp"
+ },
+ {
+  "name": "Front Two-Dumbbell Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Front_Two-Dumbbell_Raise.webp"
+ },
+ {
+  "name": "Front-Foot-Elevated Reverse Lunge (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Front-Foot-Elevated Split Squat",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Full Range-Of-Motion Lat Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Full_Range-Of-Motion_Lat_Pulldown.webp"
+ },
+ {
+  "name": "Gironda Sternum Chins",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Gironda_Sternum_Chins.webp"
+ },
+ {
+  "name": "Glute Ham Raise (Machine)",
+  "equipment": "machine",
+  "muscle": "hamstrings",
+  "photo": "/illustrations/glute-ham-raise-thumb.webp"
+ },
+ {
+  "name": "Glute Kickback",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Glute_Kickback.webp"
+ },
+ {
+  "name": "Good Morning off Pins",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Good_Morning_off_Pins.webp"
+ },
+ {
+  "name": "Gorilla Chin/Crunch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Gorilla_Chin_Crunch.webp"
+ },
+ {
+  "name": "Groin and Back Stretch",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Groin_and_Back_Stretch.webp"
+ },
+ {
+  "name": "Groiners",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Groiners.webp"
+ },
+ {
+  "name": "Guillotine Bench Press (Barbell)",
+  "equipment": "barbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Barbell_Guillotine_Bench_Press.webp"
+ },
+ {
+  "name": "Hack Squat (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Barbell_Hack_Squat.webp"
+ },
+ {
+  "name": "Half-Kneeling Band Chest Press",
+  "equipment": "band",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Half-Kneeling Band Lat Pulldown",
+  "equipment": "band",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Half-Kneeling Landmine Press",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Half-Kneeling Single-Arm Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Halo with Overhead Extension (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Hammer Grip Incline DB Bench Press",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Hammer_Grip_Incline_DB_Bench_Press.webp"
+ },
+ {
+  "name": "Hamstring Stretch",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Hamstring_Stretch.webp"
+ },
+ {
+  "name": "Hamstring-SMR",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Hamstring-SMR.webp"
+ },
+ {
+  "name": "Hand Gripper Squeeze",
+  "equipment": "other",
+  "muscle": "forearms",
+  "photo": null
+ },
+ {
+  "name": "Hand-Resisted Neck Isometric",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Handstand Push-Ups",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Handstand_Push-Ups.webp"
+ },
+ {
+  "name": "Hang Clean",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/illustrations/hang-clean-thumb.webp"
+ },
+ {
+  "name": "Hang Clean (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Kettlebell_Hang_Clean.webp"
+ },
+ {
+  "name": "Hang Clean, Below the Knees",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Hang_Clean_-_Below_the_Knees.webp"
+ },
+ {
+  "name": "Hang Power Clean (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Smith_Machine_Hang_Power_Clean.webp"
+ },
+ {
+  "name": "Hang Snatch",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Hang_Snatch.webp"
+ },
+ {
+  "name": "Hang Snatch, Below Knees",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Hang_Snatch_-_Below_Knees.webp"
+ },
+ {
+  "name": "Hanging Bar Good Morning",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Hanging_Bar_Good_Morning.webp"
+ },
+ {
+  "name": "Hanging Oblique Knee Raise",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Hanging Pike",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Hanging_Pike.webp"
+ },
+ {
+  "name": "Hanging Straight-Leg Raise",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Hanging Windshield Wiper",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Heaving Snatch Balance",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Heaving_Snatch_Balance.webp"
+ },
+ {
+  "name": "Heavy Bag Thrust",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Heavy_Bag_Thrust.webp"
+ },
+ {
+  "name": "Heel-Drop Calf Raise",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "High Curls (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/High_Cable_Curls.webp"
+ },
+ {
+  "name": "High-Double-Biceps Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": null
+ },
+ {
+  "name": "Hip Abduction (Cable)",
+  "equipment": "cable",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Hip Adduction (Cable)",
+  "equipment": "cable",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Cable_Hip_Adduction.webp"
+ },
+ {
+  "name": "Hip Airplane",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Hip Circles (prone)",
+  "equipment": "bodyweight",
+  "muscle": "abductors",
+  "photo": "/thumbs/fedb/Hip_Circles_prone.webp"
+ },
+ {
+  "name": "Hip Extension with Bands",
+  "equipment": "band",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Hip_Extension_with_Bands.webp"
+ },
+ {
+  "name": "Hip Flexion with Band",
+  "equipment": "band",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Hip_Flexion_with_Band.webp"
+ },
+ {
+  "name": "Hip Hike",
+  "equipment": "other",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Hip Lift with Band",
+  "equipment": "band",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Hip_Lift_with_Band.webp"
+ },
+ {
+  "name": "Hip Raise (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Smith_Machine_Hip_Raise.webp"
+ },
+ {
+  "name": "Hug A Ball",
+  "equipment": "other",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Hug_A_Ball.webp"
+ },
+ {
+  "name": "Hug Knees To Chest",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Hug_Knees_To_Chest.webp"
+ },
+ {
+  "name": "Hurdle Hops",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Hurdle_Hops.webp"
+ },
+ {
+  "name": "Hyperextensions With No Hyperextension Bench",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Hyperextensions_With_No_Hyperextension_Bench.webp"
+ },
+ {
+  "name": "IT Band and Glute Stretch",
+  "equipment": "other",
+  "muscle": "abductors",
+  "photo": "/thumbs/fedb/IT_Band_and_Glute_Stretch.webp"
+ },
+ {
+  "name": "Iliotibial Tract-SMR",
+  "equipment": "other",
+  "muscle": "abductors",
+  "photo": "/thumbs/fedb/Iliotibial_Tract-SMR.webp"
+ },
+ {
+  "name": "Inchworm",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/illustrations/inchworm-thumb.webp"
+ },
+ {
+  "name": "Incline Bench Press (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Smith_Machine_Incline_Bench_Press.webp"
+ },
+ {
+  "name": "Incline Bench Pull",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Incline_Bench_Pull.webp"
+ },
+ {
+  "name": "Incline Bench Reverse Fly (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Incline Bench With Palms Facing In (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Incline_Dumbbell_Bench_With_Palms_Facing_In.webp"
+ },
+ {
+  "name": "Incline Chest Press (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Incline_Cable_Chest_Press.webp"
+ },
+ {
+  "name": "Incline Fly (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Incline Flye (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Incline_Cable_Flye.webp"
+ },
+ {
+  "name": "Incline Flyes, With A Twist (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Incline_Dumbbell_Flyes_-_With_A_Twist.webp"
+ },
+ {
+  "name": "Incline Hammer Curls",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Incline_Hammer_Curls.webp"
+ },
+ {
+  "name": "Incline Inner Biceps Curl",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Incline_Inner_Biceps_Curl.webp"
+ },
+ {
+  "name": "Incline Lat Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Incline Push-Up Close-Grip",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Incline_Push-Up_Close-Grip.webp"
+ },
+ {
+  "name": "Incline Push-Up Depth Jump",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Incline_Push-Up_Depth_Jump.webp"
+ },
+ {
+  "name": "Incline Push-Up Medium",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Incline_Push-Up_Medium.webp"
+ },
+ {
+  "name": "Incline Push-Up Reverse Grip",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Incline_Push-Up_Reverse_Grip.webp"
+ },
+ {
+  "name": "Incline Push-Up Wide",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Incline_Push-Up_Wide.webp"
+ },
+ {
+  "name": "Incline Pushdown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Cable_Incline_Pushdown.webp"
+ },
+ {
+  "name": "Incline Shoulder Raise (Barbell)",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Barbell_Incline_Shoulder_Raise.webp"
+ },
+ {
+  "name": "Incline Shoulder Raise (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Dumbbell_Incline_Shoulder_Raise.webp"
+ },
+ {
+  "name": "Incline Shoulder Raise (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Smith_Incline_Shoulder_Raise.webp"
+ },
+ {
+  "name": "Incline Triceps Extension (Barbell)",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Incline_Barbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "Incline Triceps Extension (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Cable_Incline_Triceps_Extension.webp"
+ },
+ {
+  "name": "Intermediate Groin Stretch",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Intermediate_Groin_Stretch.webp"
+ },
+ {
+  "name": "Intermediate Hip Flexor and Quad Stretch",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Intermediate_Hip_Flexor_and_Quad_Stretch.webp"
+ },
+ {
+  "name": "Internal Rotation (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/illustrations/cable-internal-rotation-thumb.webp"
+ },
+ {
+  "name": "Internal Rotation with Band",
+  "equipment": "band",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Internal_Rotation_with_Band.webp"
+ },
+ {
+  "name": "Inverted Row with Straps",
+  "equipment": "other",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Inverted_Row_with_Straps.webp"
+ },
+ {
+  "name": "Iron Cross",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Iron_Cross.webp"
+ },
+ {
+  "name": "Iron Cross (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Cable_Iron_Cross.webp"
+ },
+ {
+  "name": "Iron Crosses (stretch)",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Iron_Crosses_stretch.webp"
+ },
+ {
+  "name": "Iso Row (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": "/thumbs/iso-row-machine.webp"
+ },
+ {
+  "name": "Isometric Chest Squeezes",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Isometric_Chest_Squeezes.webp"
+ },
+ {
+  "name": "Isometric Neck Exercise, Front And Back",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": "/thumbs/fedb/Isometric_Neck_Exercise_-_Front_And_Back.webp"
+ },
+ {
+  "name": "Isometric Neck Exercise, Sides",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": "/thumbs/fedb/Isometric_Neck_Exercise_-_Sides.webp"
+ },
+ {
+  "name": "Isometric Wipers",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Isometric_Wipers.webp"
+ },
+ {
+  "name": "JM Press (Barbell)",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/jm-press.webp"
+ },
+ {
+  "name": "Jackknife Sit-Up",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Jackknife_Sit-Up.webp"
+ },
+ {
+  "name": "Janda Sit-Up",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Janda_Sit-Up.webp"
+ },
+ {
+  "name": "Jefferson Squats",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Jefferson_Squats.webp"
+ },
+ {
+  "name": "Jerk Balance",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Jerk_Balance.webp"
+ },
+ {
+  "name": "Jerk Dip Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Jerk_Dip_Squat.webp"
+ },
+ {
+  "name": "Jogging, Treadmill",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Jogging_Treadmill.webp"
+ },
+ {
+  "name": "Judo Flip (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Cable_Judo_Flip.webp"
+ },
+ {
+  "name": "Keg Load",
+  "equipment": "other",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Keg_Load.webp"
+ },
+ {
+  "name": "Kelso Shrug",
+  "equipment": "dumbbell",
+  "muscle": "traps",
+  "photo": null
+ },
+ {
+  "name": "Kettlebell Halo",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Kettlebell Thruster",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Kettlebell_Thruster.webp"
+ },
+ {
+  "name": "Kettlebell Turkish Get-Up (Lunge style)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Kettlebell_Turkish_Get-Up_Lunge_style.webp"
+ },
+ {
+  "name": "Kettlebell Turkish Get-Up (Squat style)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Kettlebell_Turkish_Get-Up_Squat_style.webp"
+ },
+ {
+  "name": "Kettlebell Windmill",
+  "equipment": "kettlebell",
+  "muscle": "abs",
+  "photo": "/illustrations/kettlebell-windmill-thumb.webp"
+ },
+ {
+  "name": "Kickstand Romanian Deadlift (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Kipping Muscle Up",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Kipping_Muscle_Up.webp"
+ },
+ {
+  "name": "Knee Across The Body",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Knee_Across_The_Body.webp"
+ },
+ {
+  "name": "Knee Circles",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Knee_Circles.webp"
+ },
+ {
+  "name": "Knee Tuck Jump",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Knee_Tuck_Jump.webp"
+ },
+ {
+  "name": "Knee-Supported Copenhagen Plank",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Knee-to-Wall Ankle Rock",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Kneeling Ab Rollout (Barbell)",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Kneeling Arm Drill",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Kneeling_Arm_Drill.webp"
+ },
+ {
+  "name": "Kneeling Crunch With Alternating Oblique Twists (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists.webp"
+ },
+ {
+  "name": "Kneeling Forearm Stretch",
+  "equipment": "bodyweight",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Kneeling_Forearm_Stretch.webp"
+ },
+ {
+  "name": "Kneeling Glute Press (Machine)",
+  "equipment": "machine",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Kneeling High Pulley Row (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Kneeling_High_Pulley_Row.webp"
+ },
+ {
+  "name": "Kneeling Hip Flexor",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Kneeling_Hip_Flexor.webp"
+ },
+ {
+  "name": "Kneeling Jump Squat",
+  "equipment": "barbell",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Kneeling_Jump_Squat.webp"
+ },
+ {
+  "name": "Kneeling Lat Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Kneeling Leg Curl (Machine)",
+  "equipment": "machine",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Kneeling Single-Arm High Pulley Row (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Kneeling_Single-Arm_High_Pulley_Row.webp"
+ },
+ {
+  "name": "Kneeling Squat",
+  "equipment": "barbell",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Kneeling_Squat.webp"
+ },
+ {
+  "name": "Kneeling Triceps Extension (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Kneeling_Cable_Triceps_Extension.webp"
+ },
+ {
+  "name": "L-Sit Hold",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Landmine 180's",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Landmine_180s.webp"
+ },
+ {
+  "name": "Landmine Linear Jammer",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Landmine_Linear_Jammer.webp"
+ },
+ {
+  "name": "Landmine Row",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Lateral Bound",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Lateral_Bound.webp"
+ },
+ {
+  "name": "Lateral Box Jump",
+  "equipment": "other",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Lateral_Box_Jump.webp"
+ },
+ {
+  "name": "Lateral Cone Hops",
+  "equipment": "other",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Lateral_Cone_Hops.webp"
+ },
+ {
+  "name": "Lateral Hand-Resisted Neck Isometric",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Lateral Lunge (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Lateral Lunge (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Lateral Raise, With Bands",
+  "equipment": "band",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Lateral_Raise_-_With_Bands.webp"
+ },
+ {
+  "name": "Lateral Step-Down",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Lateral Step-Up",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Latissimus Dorsi-SMR",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Latissimus_Dorsi-SMR.webp"
+ },
+ {
+  "name": "Leg Lift",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Leg_Lift.webp"
+ },
+ {
+  "name": "Leg Press (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Smith_Machine_Leg_Press.webp"
+ },
+ {
+  "name": "Leg Pull-In",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Leg_Pull-In.webp"
+ },
+ {
+  "name": "Leg-Over Floor Press",
+  "equipment": "kettlebell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Leg-Over_Floor_Press.webp"
+ },
+ {
+  "name": "Leg-Up Hamstring Stretch",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Leg-Up_Hamstring_Stretch.webp"
+ },
+ {
+  "name": "Lever Deadlift (Machine)",
+  "equipment": "machine",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Leverage Deadlift (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Leverage_Deadlift.webp"
+ },
+ {
+  "name": "Leverage Decline Chest Press (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Leverage_Decline_Chest_Press.webp"
+ },
+ {
+  "name": "Leverage Shoulder Press (Machine)",
+  "equipment": "machine",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Leverage_Shoulder_Press.webp"
+ },
+ {
+  "name": "Linear 3-Part Start Technique",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Linear_3-Part_Start_Technique.webp"
+ },
+ {
+  "name": "Linear Acceleration Wall Drill",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Linear_Acceleration_Wall_Drill.webp"
+ },
+ {
+  "name": "Linear Depth Jump",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Linear_Depth_Jump.webp"
+ },
+ {
+  "name": "Log Lift",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Log_Lift.webp"
+ },
+ {
+  "name": "London Bridges",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/London_Bridges.webp"
+ },
+ {
+  "name": "Looking At Ceiling",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Looking_At_Ceiling.webp"
+ },
+ {
+  "name": "Low Pulley Row To Neck (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Low_Pulley_Row_To_Neck.webp"
+ },
+ {
+  "name": "Low Row (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Low Triceps Extension (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Low_Cable_Triceps_Extension.webp"
+ },
+ {
+  "name": "Lower Back Curl",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Lower_Back_Curl.webp"
+ },
+ {
+  "name": "Lower Back-SMR",
+  "equipment": "other",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Lower_Back-SMR.webp"
+ },
+ {
+  "name": "Lunge Pass Through",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Lunge_Pass_Through.webp"
+ },
+ {
+  "name": "Lunge Sprint (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Lunge_Sprint.webp"
+ },
+ {
+  "name": "Lying Bent Leg Groin",
+  "equipment": "other",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Lying_Bent_Leg_Groin.webp"
+ },
+ {
+  "name": "Lying Cambered Row (Barbell)",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Lying_Cambered_Barbell_Row.webp"
+ },
+ {
+  "name": "Lying Close-Grip Bar Curl On High Pulley (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Lying_Close-Grip_Bar_Curl_On_High_Pulley.webp"
+ },
+ {
+  "name": "Lying Close-Grip Triceps Extension Behind The Head (Barbell)",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head.webp"
+ },
+ {
+  "name": "Lying Close-Grip Triceps Press To Chin (Barbell)",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Lying_Close-Grip_Barbell_Triceps_Press_To_Chin.webp"
+ },
+ {
+  "name": "Lying Crossover",
+  "equipment": "bodyweight",
+  "muscle": "abductors",
+  "photo": "/thumbs/fedb/Lying_Crossover.webp"
+ },
+ {
+  "name": "Lying Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Lying_Cable_Curl.webp"
+ },
+ {
+  "name": "Lying Face Down Plate Neck Resistance",
+  "equipment": "other",
+  "muscle": "neck",
+  "photo": "/thumbs/fedb/Lying_Face_Down_Plate_Neck_Resistance.webp"
+ },
+ {
+  "name": "Lying Face Up Plate Neck Resistance",
+  "equipment": "other",
+  "muscle": "neck",
+  "photo": "/thumbs/fedb/Lying_Face_Up_Plate_Neck_Resistance.webp"
+ },
+ {
+  "name": "Lying Glute",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Lying_Glute.webp"
+ },
+ {
+  "name": "Lying Hamstring",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Lying_Hamstring.webp"
+ },
+ {
+  "name": "Lying High Bench Curl (Barbell)",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Lying_High_Bench_Barbell_Curl.webp"
+ },
+ {
+  "name": "Lying Leg Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Lying Leg Curls (Machine)",
+  "equipment": "machine",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Lying One-Arm Lateral Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Lying_One-Arm_Lateral_Raise.webp"
+ },
+ {
+  "name": "Lying One-Arm Rear Lateral Raise (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Dumbbell_Lying_One-Arm_Rear_Lateral_Raise.webp"
+ },
+ {
+  "name": "Lying Overhead Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Lying Pronation (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Dumbbell_Lying_Pronation.webp"
+ },
+ {
+  "name": "Lying Prone Quadriceps",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Lying_Prone_Quadriceps.webp"
+ },
+ {
+  "name": "Lying Rear Delt Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Lying_Rear_Delt_Raise.webp"
+ },
+ {
+  "name": "Lying Rear Lateral Raise (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Dumbbell_Lying_Rear_Lateral_Raise.webp"
+ },
+ {
+  "name": "Lying Squat (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Lying_Machine_Squat.webp"
+ },
+ {
+  "name": "Lying Supination (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Dumbbell_Lying_Supination.webp"
+ },
+ {
+  "name": "Lying Supine Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Lying_Supine_Dumbbell_Curl.webp"
+ },
+ {
+  "name": "Lying Tricep Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Lying_Dumbbell_Tricep_Extension.webp"
+ },
+ {
+  "name": "Lying Triceps Extension (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Cable_Lying_Triceps_Extension.webp"
+ },
+ {
+  "name": "Lying Triceps Press",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Lying_Triceps_Press.webp"
+ },
+ {
+  "name": "Medicine Ball Chest Pass",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/illustrations/medicine-ball-chest-pass-thumb.webp"
+ },
+ {
+  "name": "Medicine Ball Full Twist",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Medicine_Ball_Full_Twist.webp"
+ },
+ {
+  "name": "Medicine Ball Overhead Slam",
+  "equipment": "other",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Medicine Ball Scoop Throw",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Medicine_Ball_Scoop_Throw.webp"
+ },
+ {
+  "name": "Middle Back Shrug",
+  "equipment": "dumbbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Middle_Back_Shrug.webp"
+ },
+ {
+  "name": "Middle Back Stretch",
+  "equipment": "bodyweight",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Middle_Back_Stretch.webp"
+ },
+ {
+  "name": "Mixed Grip Chin",
+  "equipment": "other",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Mixed_Grip_Chin.webp"
+ },
+ {
+  "name": "Monster Walk",
+  "equipment": "band",
+  "muscle": "abductors",
+  "photo": "/thumbs/fedb/Monster_Walk.webp"
+ },
+ {
+  "name": "Moving Claw Series",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Moving_Claw_Series.webp"
+ },
+ {
+  "name": "Muscle Snatch",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Muscle_Snatch.webp"
+ },
+ {
+  "name": "Muscle Up",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/illustrations/muscle-up-thumb.webp"
+ },
+ {
+  "name": "Narrow Stance Hack Squats (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Narrow_Stance_Hack_Squats.webp"
+ },
+ {
+  "name": "Narrow Stance Leg Press (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Narrow_Stance_Leg_Press.webp"
+ },
+ {
+  "name": "Narrow Stance Squats",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Narrow_Stance_Squats.webp"
+ },
+ {
+  "name": "Natural Glute Ham Raise",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Natural_Glute_Ham_Raise.webp"
+ },
+ {
+  "name": "Neck Extension Isometric",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Neck Flexion Isometric",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Neck Press",
+  "equipment": "barbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Neck_Press.webp"
+ },
+ {
+  "name": "Neck Rotation Isometric",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Neck-SMR",
+  "equipment": "other",
+  "muscle": "neck",
+  "photo": "/thumbs/fedb/Neck-SMR.webp"
+ },
+ {
+  "name": "Neutral-Grip Lat Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Oblique Crunches",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Oblique_Crunches.webp"
+ },
+ {
+  "name": "Oblique Crunches, On The Floor",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Oblique_Crunches_-_On_The_Floor.webp"
+ },
+ {
+  "name": "Olympic Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Olympic_Squat.webp"
+ },
+ {
+  "name": "On Your Side Quad Stretch",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/On_Your_Side_Quad_Stretch.webp"
+ },
+ {
+  "name": "On-Your-Back Quad Stretch",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/On-Your-Back_Quad_Stretch.webp"
+ },
+ {
+  "name": "One Arm Against Wall",
+  "equipment": "bodyweight",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/One_Arm_Against_Wall.webp"
+ },
+ {
+  "name": "One Arm Bench Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/One_Arm_Dumbbell_Bench_Press.webp"
+ },
+ {
+  "name": "One Arm Chin-Up",
+  "equipment": "other",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/One_Arm_Chin-Up.webp"
+ },
+ {
+  "name": "One Arm Floor Press",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/One_Arm_Floor_Press.webp"
+ },
+ {
+  "name": "One Arm Pronated Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/One_Arm_Pronated_Dumbbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "One Arm Supinated Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/One_Arm_Supinated_Dumbbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "One Arm Tricep Extension (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Cable_One_Arm_Tricep_Extension.webp"
+ },
+ {
+  "name": "One Half Locust",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/One_Half_Locust.webp"
+ },
+ {
+  "name": "One Handed Hang",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/One_Handed_Hang.webp"
+ },
+ {
+  "name": "One Knee To Chest",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/One_Knee_To_Chest.webp"
+ },
+ {
+  "name": "One Leg Squat (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/One_Leg_Barbell_Squat.webp"
+ },
+ {
+  "name": "One-Arm Clean (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Clean.webp"
+ },
+ {
+  "name": "One-Arm Clean and Jerk (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Clean_and_Jerk.webp"
+ },
+ {
+  "name": "One-Arm Flat Bench Flye (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/One-Arm_Flat_Bench_Dumbbell_Flye.webp"
+ },
+ {
+  "name": "One-Arm Floor Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Floor_Press.webp"
+ },
+ {
+  "name": "One-Arm High-Pulley Side Bends (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/One-Arm_High-Pulley_Cable_Side_Bends.webp"
+ },
+ {
+  "name": "One-Arm Incline Lateral Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Incline_Lateral_Raise.webp"
+ },
+ {
+  "name": "One-Arm Jerk (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Jerk.webp"
+ },
+ {
+  "name": "One-Arm Long Bar Row",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/One-Arm_Long_Bar_Row.webp"
+ },
+ {
+  "name": "One-Arm Medicine Ball Slam",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/One-Arm_Medicine_Ball_Slam.webp"
+ },
+ {
+  "name": "One-Arm Military Press To The Side (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Military_Press_To_The_Side.webp"
+ },
+ {
+  "name": "One-Arm Open Palm Clean (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/One-Arm_Open_Palm_Kettlebell_Clean.webp"
+ },
+ {
+  "name": "One-Arm Overhead Squats (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/One-Arm_Overhead_Kettlebell_Squats.webp"
+ },
+ {
+  "name": "One-Arm Para Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Para_Press.webp"
+ },
+ {
+  "name": "One-Arm Push Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Push_Press.webp"
+ },
+ {
+  "name": "One-Arm Row (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Row.webp"
+ },
+ {
+  "name": "One-Arm Shoulder Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Dumbbell_One-Arm_Shoulder_Press.webp"
+ },
+ {
+  "name": "One-Arm Side Deadlift",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/One-Arm_Side_Deadlift.webp"
+ },
+ {
+  "name": "One-Arm Side Laterals",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Side_Laterals.webp"
+ },
+ {
+  "name": "One-Arm Snatch (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Snatch.webp"
+ },
+ {
+  "name": "One-Arm Split Jerk (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Split_Jerk.webp"
+ },
+ {
+  "name": "One-Arm Split Snatch (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/One-Arm_Kettlebell_Split_Snatch.webp"
+ },
+ {
+  "name": "One-Arm Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Dumbbell_One-Arm_Triceps_Extension.webp"
+ },
+ {
+  "name": "One-Arm Upright Row (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Dumbbell_One-Arm_Upright_Row.webp"
+ },
+ {
+  "name": "One-Arm Upright Row (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Smith_Machine_One-Arm_Upright_Row.webp"
+ },
+ {
+  "name": "One-Legged Deadlift (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Kettlebell_One-Legged_Deadlift.webp"
+ },
+ {
+  "name": "Open Palm Clean (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Open_Palm_Kettlebell_Clean.webp"
+ },
+ {
+  "name": "Otis-Up",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Otis-Up.webp"
+ },
+ {
+  "name": "Overhead Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": "/thumbs/overhead-curl-cable.webp"
+ },
+ {
+  "name": "Overhead Lat",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Overhead_Lat.webp"
+ },
+ {
+  "name": "Overhead Shoulder Press (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Smith_Machine_Overhead_Shoulder_Press.webp"
+ },
+ {
+  "name": "Overhead Shrug (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "traps",
+  "photo": null
+ },
+ {
+  "name": "Overhead Slam",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Overhead_Slam.webp"
+ },
+ {
+  "name": "Overhead Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Overhead_Squat.webp"
+ },
+ {
+  "name": "Overhead Stretch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Overhead_Stretch.webp"
+ },
+ {
+  "name": "Overhead Triceps",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Overhead_Triceps.webp"
+ },
+ {
+  "name": "Overhead Triceps Extension (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Overhead Triceps Extension (Machine)",
+  "equipment": "machine",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Pallof Press With Rotation (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Pallof_Press_With_Rotation.webp"
+ },
+ {
+  "name": "Palms-Down Wrist Curl Over A Bench",
+  "equipment": "barbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Palms-Down_Wrist_Curl_Over_A_Bench.webp"
+ },
+ {
+  "name": "Palms-Down Wrist Curl Over A Bench (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench.webp"
+ },
+ {
+  "name": "Palms-Up Wrist Curl Over A Bench (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench.webp"
+ },
+ {
+  "name": "Parallel Bar Dip",
+  "equipment": "other",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Parallel_Bar_Dip.webp"
+ },
+ {
+  "name": "Pass Between The Legs (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Kettlebell_Pass_Between_The_Legs.webp"
+ },
+ {
+  "name": "Pec Deck Fly (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Pelvic Tilt Into Bridge",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Pelvic_Tilt_Into_Bridge.webp"
+ },
+ {
+  "name": "Peroneals Stretch",
+  "equipment": "other",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Peroneals_Stretch.webp"
+ },
+ {
+  "name": "Peroneals-SMR",
+  "equipment": "other",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Peroneals-SMR.webp"
+ },
+ {
+  "name": "Physioball Hip Bridge",
+  "equipment": "other",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Physioball_Hip_Bridge.webp"
+ },
+ {
+  "name": "Pin Press (Barbell)",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Pin Presses",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Pin_Presses.webp"
+ },
+ {
+  "name": "Pirate Ships (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Kettlebell_Pirate_Ships.webp"
+ },
+ {
+  "name": "Piriformis-SMR",
+  "equipment": "other",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Piriformis-SMR.webp"
+ },
+ {
+  "name": "Pistol Squat (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Kettlebell_Pistol_Squat.webp"
+ },
+ {
+  "name": "Pistol Squat (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Smith_Machine_Pistol_Squat.webp"
+ },
+ {
+  "name": "Plate Pinch",
+  "equipment": "other",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Plate_Pinch.webp"
+ },
+ {
+  "name": "Plate Pinch Carry",
+  "equipment": "other",
+  "muscle": "forearms",
+  "photo": null
+ },
+ {
+  "name": "Plate Twist",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Plate_Twist.webp"
+ },
+ {
+  "name": "Plate-Loaded Assisted Nordic Hamstring Curl (Machine)",
+  "equipment": "machine",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Gripper (Machine)",
+  "equipment": "machine",
+  "muscle": "forearms",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Ground Base High Pull (Machine)",
+  "equipment": "machine",
+  "muscle": "traps",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Ground Base Jammer Press (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral D.Y. Row (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Decline Chest Press (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Front Lat Pulldown (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral High Row (Machine)",
+  "equipment": "machine",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Horizontal Bench Press (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Incline Press (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Leg Curl (Machine)",
+  "equipment": "machine",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Leg Extension (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Low Row (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Row (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Super Incline Press (Machine)",
+  "equipment": "machine",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Wide Chest Press (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Iso-Lateral Wide Pulldown (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Reverse Lunge (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Seated Dip (Machine)",
+  "equipment": "machine",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Shrug (Machine)",
+  "equipment": "machine",
+  "muscle": "traps",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Super Fly (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Super Squat Press (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Plate-Loaded Tibia Dorsi-Flexion (Machine)",
+  "equipment": "machine",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Platform Hamstring Slides",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Platform_Hamstring_Slides.webp"
+ },
+ {
+  "name": "Plyo Push-up",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Plyo_Push-up.webp"
+ },
+ {
+  "name": "Plyo Pushups (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Plyo_Kettlebell_Pushups.webp"
+ },
+ {
+  "name": "Pogo Hops",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Posterior Tibialis Stretch",
+  "equipment": "other",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Posterior_Tibialis_Stretch.webp"
+ },
+ {
+  "name": "Power Clean (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Power Clean from Blocks",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Power_Clean_from_Blocks.webp"
+ },
+ {
+  "name": "Power Jerk",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Power_Jerk.webp"
+ },
+ {
+  "name": "Power Partials",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Power_Partials.webp"
+ },
+ {
+  "name": "Power Snatch",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Power_Snatch.webp"
+ },
+ {
+  "name": "Power Snatch from Blocks",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Power_Snatch_from_Blocks.webp"
+ },
+ {
+  "name": "Power Stairs",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Power_Stairs.webp"
+ },
+ {
+  "name": "Preacher Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Cable_Preacher_Curl.webp"
+ },
+ {
+  "name": "Preacher Hammer Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Preacher_Hammer_Dumbbell_Curl.webp"
+ },
+ {
+  "name": "Press Sit-Up",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Press_Sit-Up.webp"
+ },
+ {
+  "name": "Prone Cobra Hold",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": null
+ },
+ {
+  "name": "Prone Incline Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Dumbbell_Prone_Incline_Curl.webp"
+ },
+ {
+  "name": "Prone Incline Y Raise",
+  "equipment": "dumbbell",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Prone Manual Hamstring",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Prone_Manual_Hamstring.webp"
+ },
+ {
+  "name": "Prone Reverse Hyperextension",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": null
+ },
+ {
+  "name": "Prone Snow Angel",
+  "equipment": "bodyweight",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Prone Trap-3 Raise",
+  "equipment": "dumbbell",
+  "muscle": "traps",
+  "photo": null
+ },
+ {
+  "name": "Prowler Sprint",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Prowler_Sprint.webp"
+ },
+ {
+  "name": "Push Press, Behind the Neck",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Push_Press_-_Behind_the_Neck.webp"
+ },
+ {
+  "name": "Push Up to Side Plank",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Push_Up_to_Side_Plank.webp"
+ },
+ {
+  "name": "Push-Up Wide",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/illustrations/wide-push-up-thumb.webp"
+ },
+ {
+  "name": "Push-Ups With Feet Elevated",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Push-Ups_With_Feet_Elevated.webp"
+ },
+ {
+  "name": "Push-Ups With Feet On An Exercise Ball",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Push-Ups_With_Feet_On_An_Exercise_Ball.webp"
+ },
+ {
+  "name": "Pushups (Close and Wide Hand Positions)",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Pushups_Close_and_Wide_Hand_Positions.webp"
+ },
+ {
+  "name": "Pyramid",
+  "equipment": "other",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Pyramid.webp"
+ },
+ {
+  "name": "Quad Stretch",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Quad_Stretch.webp"
+ },
+ {
+  "name": "Quadriceps-SMR",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Quadriceps-SMR.webp"
+ },
+ {
+  "name": "Quadruped Adductor Rockback",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Quadruped Fire Hydrant",
+  "equipment": "bodyweight",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Quick Leap",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Quick_Leap.webp"
+ },
+ {
+  "name": "Rack Delivery",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Rack_Delivery.webp"
+ },
+ {
+  "name": "Rack Pull with Bands",
+  "equipment": "barbell",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Rack_Pull_with_Bands.webp"
+ },
+ {
+  "name": "Radial Deviation (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": null
+ },
+ {
+  "name": "Rear Delt Fly (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/rear-delt-fly-cable.webp"
+ },
+ {
+  "name": "Rear Delt Row (Barbell)",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Barbell_Rear_Delt_Row.webp"
+ },
+ {
+  "name": "Rear Leg Raises",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Rear_Leg_Raises.webp"
+ },
+ {
+  "name": "Recumbent Bike",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Recumbent_Bike.webp"
+ },
+ {
+  "name": "Return Push from Stance",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Return_Push_from_Stance.webp"
+ },
+ {
+  "name": "Reverse Band Bench Press",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Reverse_Band_Bench_Press.webp"
+ },
+ {
+  "name": "Reverse Band Box Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Reverse_Band_Box_Squat.webp"
+ },
+ {
+  "name": "Reverse Band Deadlift",
+  "equipment": "barbell",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Reverse_Band_Deadlift.webp"
+ },
+ {
+  "name": "Reverse Band Power Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Reverse_Band_Power_Squat.webp"
+ },
+ {
+  "name": "Reverse Band Sumo Deadlift",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Reverse_Band_Sumo_Deadlift.webp"
+ },
+ {
+  "name": "Reverse Calf Raises (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Smith_Machine_Reverse_Calf_Raises.webp"
+ },
+ {
+  "name": "Reverse Crunch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/illustrations/reverse-crunch-thumb.webp"
+ },
+ {
+  "name": "Reverse Crunch (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Cable_Reverse_Crunch.webp"
+ },
+ {
+  "name": "Reverse Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Reverse_Cable_Curl.webp"
+ },
+ {
+  "name": "Reverse Flyes With External Rotation",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Reverse_Flyes_With_External_Rotation.webp"
+ },
+ {
+  "name": "Reverse Grip Bent-Over Rows",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Reverse_Grip_Bent-Over_Rows.webp"
+ },
+ {
+  "name": "Reverse Grip Pushdown (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/reverse-grip-pushdown-cable.webp"
+ },
+ {
+  "name": "Reverse Grip Triceps Pushdown (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Reverse Hyperextension (Machine)",
+  "equipment": "machine",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Reverse_Hyperextension.webp"
+ },
+ {
+  "name": "Reverse Lunge (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Reverse Lunge to Knee Drive",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Reverse Nordic Curl",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Reverse Plate Curls",
+  "equipment": "other",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Reverse_Plate_Curls.webp"
+ },
+ {
+  "name": "Reverse Preacher Curls (Barbell)",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Reverse_Barbell_Preacher_Curls.webp"
+ },
+ {
+  "name": "Reverse Sled Drag",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Reverse Triceps Bench Press",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Reverse_Triceps_Bench_Press.webp"
+ },
+ {
+  "name": "Reverse-Plank Leg Lift",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Rhomboids-SMR",
+  "equipment": "other",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Rhomboids-SMR.webp"
+ },
+ {
+  "name": "Rickshaw Carry",
+  "equipment": "other",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Rickshaw_Carry.webp"
+ },
+ {
+  "name": "Rickshaw Deadlift",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Rickshaw_Deadlift.webp"
+ },
+ {
+  "name": "Ring Dips",
+  "equipment": "other",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Ring_Dips.webp"
+ },
+ {
+  "name": "Rocket Jump",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Rocket_Jump.webp"
+ },
+ {
+  "name": "Rocking Standing Calf Raise",
+  "equipment": "barbell",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Rocking_Standing_Calf_Raise.webp"
+ },
+ {
+  "name": "Rocky Pull-Ups/Pulldowns",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Rocky_Pull-Ups_Pulldowns.webp"
+ },
+ {
+  "name": "Rollout from Bench (Barbell)",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Barbell_Rollout_from_Bench.webp"
+ },
+ {
+  "name": "Romanian Deadlift (Cable)",
+  "equipment": "cable",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Romanian Deadlift from Deficit",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Romanian_Deadlift_from_Deficit.webp"
+ },
+ {
+  "name": "Rope Climb",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Rope_Climb.webp"
+ },
+ {
+  "name": "Rope Crunch (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Rope_Crunch.webp"
+ },
+ {
+  "name": "Rope Jumping",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Rope_Jumping.webp"
+ },
+ {
+  "name": "Rope Rear-Delt Rows (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Cable_Rope_Rear-Delt_Rows.webp"
+ },
+ {
+  "name": "Rope Straight-Arm Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Rope_Straight-Arm_Pulldown.webp"
+ },
+ {
+  "name": "Round The World Shoulder Stretch",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Round_The_World_Shoulder_Stretch.webp"
+ },
+ {
+  "name": "Rowing, Stationary",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Rowing_Stationary.webp"
+ },
+ {
+  "name": "Runner's Stretch",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Runners_Stretch.webp"
+ },
+ {
+  "name": "Running, Treadmill",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Running_Treadmill.webp"
+ },
+ {
+  "name": "Russian Twists (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Cable_Russian_Twists.webp"
+ },
+ {
+  "name": "Sandbag Load",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Sandbag_Load.webp"
+ },
+ {
+  "name": "Scapular Pull-Up",
+  "equipment": "bodyweight",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Scapular_Pull-Up.webp"
+ },
+ {
+  "name": "Scissor Kick",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Scissor_Kick.webp"
+ },
+ {
+  "name": "Scissors Jump",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Scissors_Jump.webp"
+ },
+ {
+  "name": "Seated Active Neck Rotation",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Seated Back Extension (Machine)",
+  "equipment": "machine",
+  "muscle": "lower_back",
+  "photo": null
+ },
+ {
+  "name": "Seated Band Hamstring Curl",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Seated_Band_Hamstring_Curl.webp"
+ },
+ {
+  "name": "Seated Band Hip Abduction",
+  "equipment": "band",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Seated Bent-Over One-Arm Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "Seated Bent-Over Rear Delt Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Seated_Bent-Over_Rear_Delt_Raise.webp"
+ },
+ {
+  "name": "Seated Bent-Over Two-Arm Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "Seated Biceps",
+  "equipment": "bodyweight",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Seated_Biceps.webp"
+ },
+ {
+  "name": "Seated Biceps Curl (Machine)",
+  "equipment": "machine",
+  "muscle": "biceps",
+  "photo": null
+ },
+ {
+  "name": "Seated Box Jump (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Dumbbell_Seated_Box_Jump.webp"
+ },
+ {
+  "name": "Seated Calf Raise (Barbell)",
+  "equipment": "barbell",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Barbell_Seated_Calf_Raise.webp"
+ },
+ {
+  "name": "Seated Calf Stretch",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Seated_Calf_Stretch.webp"
+ },
+ {
+  "name": "Seated Chest Press (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Seated Close-Grip Concentration Curl (Barbell)",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Seated_Close-Grip_Concentration_Barbell_Curl.webp"
+ },
+ {
+  "name": "Seated Close-Grip Row (Cable)",
+  "equipment": "cable",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Seated Crunch (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Cable_Seated_Crunch.webp"
+ },
+ {
+  "name": "Seated Crunch (Machine)",
+  "equipment": "machine",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Seated Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/illustrations/seated-dumbbell-curl-thumb.webp"
+ },
+ {
+  "name": "Seated Decline Press (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Seated Finger Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": null
+ },
+ {
+  "name": "Seated Flat Bench Leg Pull-In",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Seated_Flat_Bench_Leg_Pull-In.webp"
+ },
+ {
+  "name": "Seated Floor Hamstring Stretch",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Seated_Floor_Hamstring_Stretch.webp"
+ },
+ {
+  "name": "Seated Front Deltoid",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Seated_Front_Deltoid.webp"
+ },
+ {
+  "name": "Seated Glute",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Seated_Glute.webp"
+ },
+ {
+  "name": "Seated Good Mornings",
+  "equipment": "barbell",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Seated_Good_Mornings.webp"
+ },
+ {
+  "name": "Seated Hamstring",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Seated_Hamstring.webp"
+ },
+ {
+  "name": "Seated Hamstring and Calf Stretch",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Seated_Hamstring_and_Calf_Stretch.webp"
+ },
+ {
+  "name": "Seated Head Harness Neck Resistance",
+  "equipment": "other",
+  "muscle": "neck",
+  "photo": "/thumbs/fedb/Seated_Head_Harness_Neck_Resistance.webp"
+ },
+ {
+  "name": "Seated High Back Row (Cable)",
+  "equipment": "cable",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Seated Hip Adduction (Machine)",
+  "equipment": "machine",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Seated Incline Press (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Seated Inner Biceps Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Seated_Dumbbell_Inner_Biceps_Curl.webp"
+ },
+ {
+  "name": "Seated Leg Press (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Seated Leg Tucks",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Seated_Leg_Tucks.webp"
+ },
+ {
+  "name": "Seated Neck CARs",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": null
+ },
+ {
+  "name": "Seated One-Arm Palms-Down Wrist Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl.webp"
+ },
+ {
+  "name": "Seated One-Arm Palms-Up Wrist Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl.webp"
+ },
+ {
+  "name": "Seated One-Leg Calf Raise (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Dumbbell_Seated_One-Leg_Calf_Raise.webp"
+ },
+ {
+  "name": "Seated Overhead Press (Barbell)",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/seated-overhead-press-barbell.webp"
+ },
+ {
+  "name": "Seated Overhead Stretch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Seated_Overhead_Stretch.webp"
+ },
+ {
+  "name": "Seated Palm-Up Wrist Curl (Barbell)",
+  "equipment": "barbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Seated_Palm-Up_Barbell_Wrist_Curl.webp"
+ },
+ {
+  "name": "Seated Palms-Down Wrist Curl (Barbell)",
+  "equipment": "barbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Seated_Palms-Down_Barbell_Wrist_Curl.webp"
+ },
+ {
+  "name": "Seated Palms-Down Wrist Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Seated_Dumbbell_Palms-Down_Wrist_Curl.webp"
+ },
+ {
+  "name": "Seated Palms-Up Wrist Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Seated_Dumbbell_Palms-Up_Wrist_Curl.webp"
+ },
+ {
+  "name": "Seated Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Seated_Dumbbell_Press.webp"
+ },
+ {
+  "name": "Seated Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Kettlebell_Seated_Press.webp"
+ },
+ {
+  "name": "Seated Shoulder Press (Barbell)",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Seated Shoulder Press (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Seated_Cable_Shoulder_Press.webp"
+ },
+ {
+  "name": "Seated Shoulder Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Seated Side Lateral Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Seated_Side_Lateral_Raise.webp"
+ },
+ {
+  "name": "Seated Triceps Extension (Machine)",
+  "equipment": "machine",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Seated Triceps Press",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Seated_Triceps_Press.webp"
+ },
+ {
+  "name": "Seated Twist (Barbell)",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Seated_Barbell_Twist.webp"
+ },
+ {
+  "name": "Seated Two-Arm Palms-Up Low-Pulley Wrist Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl.webp"
+ },
+ {
+  "name": "See-Saw Press (Alternating Side Press)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/See-Saw_Press_Alternating_Side_Press.webp"
+ },
+ {
+  "name": "Seesaw Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Kettlebell_Seesaw_Press.webp"
+ },
+ {
+  "name": "Selectorized Arc Leg Press (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Selectorized Dual-Axis Chest Press (Machine)",
+  "equipment": "machine",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Selectorized Dual-Axis Lat Pulldown (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Selectorized Triceps Press (Machine)",
+  "equipment": "machine",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Shotgun Row (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Shotgun_Row.webp"
+ },
+ {
+  "name": "Shoulder Circles",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Shoulder_Circles.webp"
+ },
+ {
+  "name": "Shoulder Press (Barbell)",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Barbell_Shoulder_Press.webp"
+ },
+ {
+  "name": "Shoulder Press (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Cable_Shoulder_Press.webp"
+ },
+ {
+  "name": "Shoulder Press, With Bands",
+  "equipment": "band",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Shoulder_Press_-_With_Bands.webp"
+ },
+ {
+  "name": "Shoulder Raise",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Shoulder_Raise.webp"
+ },
+ {
+  "name": "Shoulder Stretch",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Shoulder_Stretch.webp"
+ },
+ {
+  "name": "Shrug (Machine)",
+  "equipment": "machine",
+  "muscle": "traps",
+  "photo": "/thumbs/shrug-machine.webp"
+ },
+ {
+  "name": "Shrug Behind The Back (Barbell)",
+  "equipment": "barbell",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Barbell_Shrug_Behind_The_Back.webp"
+ },
+ {
+  "name": "Side Bend (Barbell)",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Barbell_Side_Bend.webp"
+ },
+ {
+  "name": "Side Bend (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Dumbbell_Side_Bend.webp"
+ },
+ {
+  "name": "Side Crunch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Side Hop-Sprint",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Side_Hop-Sprint.webp"
+ },
+ {
+  "name": "Side Jackknife",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Side_Jackknife.webp"
+ },
+ {
+  "name": "Side Laterals to Front Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Side_Laterals_to_Front_Raise.webp"
+ },
+ {
+  "name": "Side Leg Raises",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Side_Leg_Raises.webp"
+ },
+ {
+  "name": "Side Lying Groin Stretch",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": "/thumbs/fedb/Side_Lying_Groin_Stretch.webp"
+ },
+ {
+  "name": "Side Neck Stretch",
+  "equipment": "bodyweight",
+  "muscle": "neck",
+  "photo": "/illustrations/neck-side-stretch-thumb.webp"
+ },
+ {
+  "name": "Side Plank Hip Abduction",
+  "equipment": "bodyweight",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Side Plank Reach-Through",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Side Split Squat (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Barbell_Side_Split_Squat.webp"
+ },
+ {
+  "name": "Side Standing Long Jump",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Side_Standing_Long_Jump.webp"
+ },
+ {
+  "name": "Side To Side Chins",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Side_To_Side_Chins.webp"
+ },
+ {
+  "name": "Side V-Up",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Side Wrist Pull",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Side_Wrist_Pull.webp"
+ },
+ {
+  "name": "Side to Side Box Shuffle",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Side_to_Side_Box_Shuffle.webp"
+ },
+ {
+  "name": "Side-Lying Floor Stretch",
+  "equipment": "bodyweight",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Side-Lying_Floor_Stretch.webp"
+ },
+ {
+  "name": "Side-Lying Hip Abduction",
+  "equipment": "bodyweight",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Side-Lying Hip Adduction",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Side-Lying Shoulder External Rotation (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Side-Lying Thoracic Windmill",
+  "equipment": "bodyweight",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Side-Plank Star",
+  "equipment": "bodyweight",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Single Arm Lat Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/single-arm-lat-pulldown.webp"
+ },
+ {
+  "name": "Single Arm Seated Row (Cable)",
+  "equipment": "cable",
+  "muscle": "back",
+  "photo": "/thumbs/single-arm-seated-row-cable.webp"
+ },
+ {
+  "name": "Single Dumbbell Raise",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Single_Dumbbell_Raise.webp"
+ },
+ {
+  "name": "Single Leg Butt Kick",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Single_Leg_Butt_Kick.webp"
+ },
+ {
+  "name": "Single Leg Glute Bridge",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/illustrations/single-leg-glute-bridge-thumb.webp"
+ },
+ {
+  "name": "Single Leg Push-off",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Single_Leg_Push-off.webp"
+ },
+ {
+  "name": "Single-Arm Chest Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Single-Arm Clean (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Single-Arm Crossover (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Single-Arm_Cable_Crossover.webp"
+ },
+ {
+  "name": "Single-Arm Iso-Lateral Row (Machine)",
+  "equipment": "machine",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Single-Arm Kneeling Lat Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Single-Arm Lateral Raise (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Single-Arm Linear Jammer",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Single-Arm_Linear_Jammer.webp"
+ },
+ {
+  "name": "Single-Arm Overhead Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Single-Arm Push-Up",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Single-Arm_Push-Up.webp"
+ },
+ {
+  "name": "Single-Arm Pushdown (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Single-Cone Sprint Drill",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Single-Cone_Sprint_Drill.webp"
+ },
+ {
+  "name": "Single-Leg Box Squat",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Single-Leg Calf Raise (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Single-Leg High Box Squat",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Single-Leg_High_Box_Squat.webp"
+ },
+ {
+  "name": "Single-Leg Hip Thrust",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Single-Leg Hop Progression",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Single-Leg_Hop_Progression.webp"
+ },
+ {
+  "name": "Single-Leg Lateral Hop",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Single-Leg_Lateral_Hop.webp"
+ },
+ {
+  "name": "Single-Leg Leg Extension (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Single-Leg_Leg_Extension.webp"
+ },
+ {
+  "name": "Single-Leg Romanian Deadlift",
+  "equipment": "dumbbell",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Single-Leg Seated Leg Curl (Machine)",
+  "equipment": "machine",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Single-Leg Split Squat (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Smith_Single-Leg_Split_Squat.webp"
+ },
+ {
+  "name": "Single-Leg Stride Jump",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Single-Leg_Stride_Jump.webp"
+ },
+ {
+  "name": "Single-Suitcase March (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Sit Squats",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Sit_Squats.webp"
+ },
+ {
+  "name": "Sit-Up",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/illustrations/sit-up-thumb.webp"
+ },
+ {
+  "name": "Skating",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Skating.webp"
+ },
+ {
+  "name": "Sled Drag, Harness",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Sled_Drag_-_Harness.webp"
+ },
+ {
+  "name": "Sled Overhead Backward Walk",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Sled_Overhead_Backward_Walk.webp"
+ },
+ {
+  "name": "Sled Overhead Triceps Extension",
+  "equipment": "other",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Sled_Overhead_Triceps_Extension.webp"
+ },
+ {
+  "name": "Sled Push",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Sled_Push.webp"
+ },
+ {
+  "name": "Sled Reverse Flye",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Sled_Reverse_Flye.webp"
+ },
+ {
+  "name": "Sled Row",
+  "equipment": "other",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Sled_Row.webp"
+ },
+ {
+  "name": "Sledgehammer Swings",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Sledgehammer_Swings.webp"
+ },
+ {
+  "name": "Slider Leg Curl",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Sliding Lateral Lunge",
+  "equipment": "other",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Smith Machine Deadlift",
+  "equipment": "smith_machine",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Snatch",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/illustrations/snatch-thumb.webp"
+ },
+ {
+  "name": "Snatch Balance",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Snatch_Balance.webp"
+ },
+ {
+  "name": "Snatch Deadlift",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Snatch_Deadlift.webp"
+ },
+ {
+  "name": "Snatch Pull",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Snatch_Pull.webp"
+ },
+ {
+  "name": "Snatch Shrug",
+  "equipment": "barbell",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Snatch_Shrug.webp"
+ },
+ {
+  "name": "Snatch from Blocks",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Snatch_from_Blocks.webp"
+ },
+ {
+  "name": "Sorensen Hold (Machine)",
+  "equipment": "machine",
+  "muscle": "lower_back",
+  "photo": null
+ },
+ {
+  "name": "Spanish Squat",
+  "equipment": "band",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Speed Band Overhead Triceps",
+  "equipment": "band",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Speed_Band_Overhead_Triceps.webp"
+ },
+ {
+  "name": "Speed Box Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Speed_Box_Squat.webp"
+ },
+ {
+  "name": "Speed Squats",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Speed_Squats.webp"
+ },
+ {
+  "name": "Spell Caster",
+  "equipment": "dumbbell",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Spell_Caster.webp"
+ },
+ {
+  "name": "Spider Crawl",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Spider_Crawl.webp"
+ },
+ {
+  "name": "Spinal Stretch",
+  "equipment": "bodyweight",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Spinal_Stretch.webp"
+ },
+ {
+  "name": "Split Clean",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Split_Clean.webp"
+ },
+ {
+  "name": "Split Jerk",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Split_Jerk.webp"
+ },
+ {
+  "name": "Split Jump",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Split_Jump.webp"
+ },
+ {
+  "name": "Split Snatch",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Split_Snatch.webp"
+ },
+ {
+  "name": "Split Squat (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Split Squats",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Split_Squats.webp"
+ },
+ {
+  "name": "Squat Jerk",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Squat_Jerk.webp"
+ },
+ {
+  "name": "Squat To A Bench (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Barbell_Squat_To_A_Bench.webp"
+ },
+ {
+  "name": "Squat To A Bench (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Dumbbell_Squat_To_A_Bench.webp"
+ },
+ {
+  "name": "Squat with Bands",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Squat_with_Bands.webp"
+ },
+ {
+  "name": "Squat with Chains",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Squat_with_Chains.webp"
+ },
+ {
+  "name": "Squat with Plate Movers",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Squat_with_Plate_Movers.webp"
+ },
+ {
+  "name": "Squats, With Bands",
+  "equipment": "band",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Squats_-_With_Bands.webp"
+ },
+ {
+  "name": "Stability Ball Leg Curl",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Stairmaster",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Stairmaster.webp"
+ },
+ {
+  "name": "Standing Ab Rollout (Barbell)",
+  "equipment": "barbell",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Standing Alternating Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Alternating_Dumbbell_Press.webp"
+ },
+ {
+  "name": "Standing Band Hip Abduction",
+  "equipment": "band",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Standing Band Leg Curl",
+  "equipment": "band",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Standing Band Pallof Press",
+  "equipment": "band",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Standing Band Shoulder External Rotation",
+  "equipment": "band",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Standing Band Shoulder Internal Rotation",
+  "equipment": "band",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Standing Bent-Knee Calf Raise",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Standing Bent-Over One-Arm Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "Standing Bent-Over Two-Arm Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "Standing Biceps Stretch",
+  "equipment": "other",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Standing_Biceps_Stretch.webp"
+ },
+ {
+  "name": "Standing Bradford Press",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Bradford_Press.webp"
+ },
+ {
+  "name": "Standing Calf Raise",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Standing Calf Raise (Barbell)",
+  "equipment": "barbell",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Standing_Barbell_Calf_Raise.webp"
+ },
+ {
+  "name": "Standing Calf Raise (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Standing_Dumbbell_Calf_Raise.webp"
+ },
+ {
+  "name": "Standing Chest Press (Cable)",
+  "equipment": "cable",
+  "muscle": "chest",
+  "photo": "/illustrations/standing-cable-chest-press-thumb.webp"
+ },
+ {
+  "name": "Standing Concentration Curl",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Standing_Concentration_Curl.webp"
+ },
+ {
+  "name": "Standing Elevated Quad Stretch",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Standing_Elevated_Quad_Stretch.webp"
+ },
+ {
+  "name": "Standing Front Raise Over Head (Barbell)",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Front_Barbell_Raise_Over_Head.webp"
+ },
+ {
+  "name": "Standing Gastrocnemius Calf Stretch",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Standing_Gastrocnemius_Calf_Stretch.webp"
+ },
+ {
+  "name": "Standing Hamstring and Calf Stretch",
+  "equipment": "other",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Standing_Hamstring_and_Calf_Stretch.webp"
+ },
+ {
+  "name": "Standing Hip Abduction (Machine)",
+  "equipment": "machine",
+  "muscle": "abductors",
+  "photo": null
+ },
+ {
+  "name": "Standing Hip Circles",
+  "equipment": "bodyweight",
+  "muscle": "abductors",
+  "photo": "/thumbs/fedb/Standing_Hip_Circles.webp"
+ },
+ {
+  "name": "Standing Hip Flexors",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Standing_Hip_Flexors.webp"
+ },
+ {
+  "name": "Standing Hip Thrust (Machine)",
+  "equipment": "machine",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Standing Inner-Biceps Curl",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Standing_Inner-Biceps_Curl.webp"
+ },
+ {
+  "name": "Standing Lateral Stretch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Standing_Lateral_Stretch.webp"
+ },
+ {
+  "name": "Standing Leg Curl (Machine)",
+  "equipment": "machine",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Standing_Leg_Curl.webp"
+ },
+ {
+  "name": "Standing Lift (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Standing_Cable_Lift.webp"
+ },
+ {
+  "name": "Standing Long Jump",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Standing_Long_Jump.webp"
+ },
+ {
+  "name": "Standing Low-Pulley Deltoid Raise (Cable)",
+  "equipment": "cable",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Low-Pulley_Deltoid_Raise.webp"
+ },
+ {
+  "name": "Standing Low-Pulley One-Arm Triceps Extension (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Standing_Low-Pulley_One-Arm_Triceps_Extension.webp"
+ },
+ {
+  "name": "Standing Olympic Plate Hand Squeeze",
+  "equipment": "other",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Standing_Olympic_Plate_Hand_Squeeze.webp"
+ },
+ {
+  "name": "Standing One-Arm Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Standing_One-Arm_Cable_Curl.webp"
+ },
+ {
+  "name": "Standing One-Arm Curl Over Incline Bench (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench.webp"
+ },
+ {
+  "name": "Standing One-Arm Triceps Extension (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Standing_One-Arm_Dumbbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "Standing Overhead Triceps Extension (Barbell)",
+  "equipment": "barbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Standing_Overhead_Barbell_Triceps_Extension.webp"
+ },
+ {
+  "name": "Standing Palm-In One-Arm Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Palm-In_One-Arm_Dumbbell_Press.webp"
+ },
+ {
+  "name": "Standing Palms-In Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Palms-In_Dumbbell_Press.webp"
+ },
+ {
+  "name": "Standing Palms-Up Behind The Back Wrist Curl (Barbell)",
+  "equipment": "barbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl.webp"
+ },
+ {
+  "name": "Standing Pelvic Tilt",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Standing_Pelvic_Tilt.webp"
+ },
+ {
+  "name": "Standing Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Dumbbell_Press.webp"
+ },
+ {
+  "name": "Standing Press Behind Neck (Barbell)",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Barbell_Press_Behind_Neck.webp"
+ },
+ {
+  "name": "Standing Reverse Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Standing_Dumbbell_Reverse_Curl.webp"
+ },
+ {
+  "name": "Standing Rope Crunch (Cable)",
+  "equipment": "cable",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Standing_Rope_Crunch.webp"
+ },
+ {
+  "name": "Standing Row (Cable)",
+  "equipment": "cable",
+  "muscle": "back",
+  "photo": null
+ },
+ {
+  "name": "Standing Soleus And Achilles Stretch",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": "/thumbs/fedb/Standing_Soleus_And_Achilles_Stretch.webp"
+ },
+ {
+  "name": "Standing Straight-Arm Front Delt Raise Above Head (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head.webp"
+ },
+ {
+  "name": "Standing Toe Touches",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Standing_Toe_Touches.webp"
+ },
+ {
+  "name": "Standing Towel Triceps Extension",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Standing_Towel_Triceps_Extension.webp"
+ },
+ {
+  "name": "Standing Two-Arm Landmine Press",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Standing Two-Arm Overhead Throw",
+  "equipment": "other",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Standing_Two-Arm_Overhead_Throw.webp"
+ },
+ {
+  "name": "Standing Upright Row (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Standing_Dumbbell_Upright_Row.webp"
+ },
+ {
+  "name": "Standing Wall Calf Stretch",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Star Jump",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Star_Jump.webp"
+ },
+ {
+  "name": "Stationary Bike (Upright)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Step Mill",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Step_Mill.webp"
+ },
+ {
+  "name": "Step Ups (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Barbell_Step_Ups.webp"
+ },
+ {
+  "name": "Step-up with Knee Raise",
+  "equipment": "bodyweight",
+  "muscle": "glutes",
+  "photo": "/thumbs/fedb/Step-up_with_Knee_Raise.webp"
+ },
+ {
+  "name": "Stiff Leg Good Morning (Barbell)",
+  "equipment": "barbell",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Stiff_Leg_Barbell_Good_Morning.webp"
+ },
+ {
+  "name": "Stiff-Leg Deadlift",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": null
+ },
+ {
+  "name": "Stiff-Legged Deadlift (Barbell)",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Stiff-Legged_Barbell_Deadlift.webp"
+ },
+ {
+  "name": "Stiff-Legged Deadlift (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Smith_Machine_Stiff-Legged_Deadlift.webp"
+ },
+ {
+  "name": "Stir the Pot",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Stomach Vacuum",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Stomach_Vacuum.webp"
+ },
+ {
+  "name": "Straight Bar Bench Mid Rows",
+  "equipment": "barbell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Straight_Bar_Bench_Mid_Rows.webp"
+ },
+ {
+  "name": "Straight Raises on Incline Bench",
+  "equipment": "barbell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Straight_Raises_on_Incline_Bench.webp"
+ },
+ {
+  "name": "Straight-Arm Pullover (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Straight-Arm_Dumbbell_Pullover.webp"
+ },
+ {
+  "name": "Stride Jump Crossover",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Stride_Jump_Crossover.webp"
+ },
+ {
+  "name": "Suitcase Deadlift (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Sumo Deadlift with Bands",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Sumo_Deadlift_with_Bands.webp"
+ },
+ {
+  "name": "Sumo Deadlift with Chains",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Sumo_Deadlift_with_Chains.webp"
+ },
+ {
+  "name": "Sumo High Pull (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Kettlebell_Sumo_High_Pull.webp"
+ },
+ {
+  "name": "Sumo Squat",
+  "equipment": "bodyweight",
+  "muscle": "adductors",
+  "photo": null
+ },
+ {
+  "name": "Superman",
+  "equipment": "bodyweight",
+  "muscle": "lower_back",
+  "photo": "/illustrations/superman-thumb.webp"
+ },
+ {
+  "name": "Supine Chest Throw",
+  "equipment": "other",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Supine_Chest_Throw.webp"
+ },
+ {
+  "name": "Supine Medicine Ball Chest Pass",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Supine One-Arm Overhead Throw",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Supine_One-Arm_Overhead_Throw.webp"
+ },
+ {
+  "name": "Supine Two-Arm Overhead Throw",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Supine_Two-Arm_Overhead_Throw.webp"
+ },
+ {
+  "name": "Suspended Fallout",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Suspended_Fallout.webp"
+ },
+ {
+  "name": "Suspended Push-Up",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Suspended_Push-Up.webp"
+ },
+ {
+  "name": "Suspended Reverse Crunch",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Suspended_Reverse_Crunch.webp"
+ },
+ {
+  "name": "Suspended Row",
+  "equipment": "other",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Suspended_Row.webp"
+ },
+ {
+  "name": "Suspended Split Squat",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Suspended_Split_Squat.webp"
+ },
+ {
+  "name": "Svend Press",
+  "equipment": "other",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Svend_Press.webp"
+ },
+ {
+  "name": "Tate Press",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Tate_Press.webp"
+ },
+ {
+  "name": "The Straddle",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/The_Straddle.webp"
+ },
+ {
+  "name": "Tibialis Raise",
+  "equipment": "bodyweight",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Tiptoe Farmer Carry",
+  "equipment": "dumbbell",
+  "muscle": "calves",
+  "photo": null
+ },
+ {
+  "name": "Tire Flip",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Tire_Flip.webp"
+ },
+ {
+  "name": "Toe Touchers",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Toe_Touchers.webp"
+ },
+ {
+  "name": "Torso Rotation",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Torso_Rotation.webp"
+ },
+ {
+  "name": "Torso Rotation (Machine)",
+  "equipment": "machine",
+  "muscle": "abs",
+  "photo": null
+ },
+ {
+  "name": "Trail Running/Walking",
+  "equipment": "bodyweight",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Trail_Running_Walking.webp"
+ },
+ {
+  "name": "Tricep Extension -Pronated Grip (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Dumbbell_Tricep_Extension_-Pronated_Grip.webp"
+ },
+ {
+  "name": "Tricep Side Stretch",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Tricep_Side_Stretch.webp"
+ },
+ {
+  "name": "Triceps Dip",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/triceps-dip.webp"
+ },
+ {
+  "name": "Triceps Extension (Machine)",
+  "equipment": "machine",
+  "muscle": "triceps",
+  "photo": "/illustrations/machine-triceps-extension-thumb.webp"
+ },
+ {
+  "name": "Triceps Kickback (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": null
+ },
+ {
+  "name": "Triceps Overhead Extension with Rope (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Triceps_Overhead_Extension_with_Rope.webp"
+ },
+ {
+  "name": "Triceps Pushdown, V-Bar Attachment (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Triceps_Pushdown_-_V-Bar_Attachment.webp"
+ },
+ {
+  "name": "Triceps Rope Pushdown (Cable)",
+  "equipment": "cable",
+  "muscle": "triceps",
+  "photo": "/thumbs/triceps-rope-pushdown-cable.webp"
+ },
+ {
+  "name": "Triceps Stretch",
+  "equipment": "bodyweight",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Triceps_Stretch.webp"
+ },
+ {
+  "name": "Tuck Crunch",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Tuck_Crunch.webp"
+ },
+ {
+  "name": "Two-Arm Clean (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Two-Arm_Kettlebell_Clean.webp"
+ },
+ {
+  "name": "Two-Arm Jerk (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Two-Arm_Kettlebell_Jerk.webp"
+ },
+ {
+  "name": "Two-Arm Military Press (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Two-Arm_Kettlebell_Military_Press.webp"
+ },
+ {
+  "name": "Two-Arm Preacher Curl (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Two-Arm_Dumbbell_Preacher_Curl.webp"
+ },
+ {
+  "name": "Two-Arm Row (Kettlebell)",
+  "equipment": "kettlebell",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Two-Arm_Kettlebell_Row.webp"
+ },
+ {
+  "name": "Two-Hang Clean (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "glutes",
+  "photo": null
+ },
+ {
+  "name": "Upper Back Stretch",
+  "equipment": "bodyweight",
+  "muscle": "back",
+  "photo": "/thumbs/fedb/Upper_Back_Stretch.webp"
+ },
+ {
+  "name": "Upper Back-Leg Grab",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Upper_Back-Leg_Grab.webp"
+ },
+ {
+  "name": "Upright Row (Cable)",
+  "equipment": "cable",
+  "muscle": "traps",
+  "photo": "/illustrations/cable-upright-row-thumb.webp"
+ },
+ {
+  "name": "Upright Row (Smith Machine)",
+  "equipment": "smith_machine",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Smith_Machine_Upright_Row.webp"
+ },
+ {
+  "name": "Upright Row, With Bands",
+  "equipment": "band",
+  "muscle": "traps",
+  "photo": "/thumbs/fedb/Upright_Row_-_With_Bands.webp"
+ },
+ {
+  "name": "Upward Stretch",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": "/thumbs/fedb/Upward_Stretch.webp"
+ },
+ {
+  "name": "V-Bar Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/V-Bar_Pulldown.webp"
+ },
+ {
+  "name": "V-Bar Pullup",
+  "equipment": "bodyweight",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/V-Bar_Pullup.webp"
+ },
+ {
+  "name": "Vertical Leg Press (Machine)",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Vertical Swing",
+  "equipment": "dumbbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Vertical_Swing.webp"
+ },
+ {
+  "name": "Waiter Curl",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": null
+ },
+ {
+  "name": "Walking Lunge (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Barbell_Walking_Lunge.webp"
+ },
+ {
+  "name": "Walking Lunge (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "glutes",
+  "photo": "/thumbs/walking-lunge-dumbbell.webp"
+ },
+ {
+  "name": "Walking, Treadmill",
+  "equipment": "machine",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Walking_Treadmill.webp"
+ },
+ {
+  "name": "Wall Slide",
+  "equipment": "bodyweight",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Wall-Ball Shot",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": null
+ },
+ {
+  "name": "Weighted Ball Hyperextension",
+  "equipment": "other",
+  "muscle": "lower_back",
+  "photo": "/thumbs/fedb/Weighted_Ball_Hyperextension.webp"
+ },
+ {
+  "name": "Weighted Ball Side Bend",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Weighted_Ball_Side_Bend.webp"
+ },
+ {
+  "name": "Weighted Bench Dip",
+  "equipment": "other",
+  "muscle": "triceps",
+  "photo": "/thumbs/fedb/Weighted_Bench_Dip.webp"
+ },
+ {
+  "name": "Weighted Crunches",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Weighted_Crunches.webp"
+ },
+ {
+  "name": "Weighted Dip",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Weighted Jump Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Weighted_Jump_Squat.webp"
+ },
+ {
+  "name": "Weighted Pull Ups",
+  "equipment": "other",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Weighted_Pull_Ups.webp"
+ },
+ {
+  "name": "Weighted Pull-Up",
+  "equipment": "bodyweight",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Weighted Push-Up",
+  "equipment": "bodyweight",
+  "muscle": "chest",
+  "photo": null
+ },
+ {
+  "name": "Weighted Sissy Squat",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Weighted_Sissy_Squat.webp"
+ },
+ {
+  "name": "Weighted Sit-Ups, With Bands",
+  "equipment": "other",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Weighted_Sit-Ups_-_With_Bands.webp"
+ },
+ {
+  "name": "Weighted Squat",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Weighted_Squat.webp"
+ },
+ {
+  "name": "Wide Stance Squat (Barbell)",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Wide_Stance_Barbell_Squat.webp"
+ },
+ {
+  "name": "Wide Stance Stiff Legs",
+  "equipment": "barbell",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Wide_Stance_Stiff_Legs.webp"
+ },
+ {
+  "name": "Wide-Grip Bench Press (Barbell)",
+  "equipment": "barbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Wide-Grip_Barbell_Bench_Press.webp"
+ },
+ {
+  "name": "Wide-Grip Decline Bench Press (Barbell)",
+  "equipment": "barbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Wide-Grip_Decline_Barbell_Bench_Press.webp"
+ },
+ {
+  "name": "Wide-Grip Decline Pullover (Barbell)",
+  "equipment": "barbell",
+  "muscle": "chest",
+  "photo": "/thumbs/fedb/Wide-Grip_Decline_Barbell_Pullover.webp"
+ },
+ {
+  "name": "Wide-Grip Lat Pulldown (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Wide-Grip Pulldown Behind The Neck (Cable)",
+  "equipment": "cable",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Wide-Grip_Pulldown_Behind_The_Neck.webp"
+ },
+ {
+  "name": "Wide-Grip Rear Pull-Up",
+  "equipment": "bodyweight",
+  "muscle": "lats",
+  "photo": "/thumbs/fedb/Wide-Grip_Rear_Pull-Up.webp"
+ },
+ {
+  "name": "Wide-Grip Standing Curl (Barbell)",
+  "equipment": "barbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Wide-Grip_Standing_Barbell_Curl.webp"
+ },
+ {
+  "name": "Wind Sprints",
+  "equipment": "bodyweight",
+  "muscle": "abs",
+  "photo": "/thumbs/fedb/Wind_Sprints.webp"
+ },
+ {
+  "name": "Windmills",
+  "equipment": "bodyweight",
+  "muscle": "abductors",
+  "photo": "/thumbs/fedb/Windmills.webp"
+ },
+ {
+  "name": "World's Greatest Stretch",
+  "equipment": "bodyweight",
+  "muscle": "hamstrings",
+  "photo": "/thumbs/fedb/Worlds_Greatest_Stretch.webp"
+ },
+ {
+  "name": "Wrist Circles",
+  "equipment": "bodyweight",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Wrist_Circles.webp"
+ },
+ {
+  "name": "Wrist Curl (Cable)",
+  "equipment": "cable",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Cable_Wrist_Curl.webp"
+ },
+ {
+  "name": "Wrist Extension (Cable)",
+  "equipment": "cable",
+  "muscle": "forearms",
+  "photo": null
+ },
+ {
+  "name": "Wrist Roller",
+  "equipment": "other",
+  "muscle": "forearms",
+  "photo": "/illustrations/wrist-roller-thumb.webp"
+ },
+ {
+  "name": "Wrist Rotations with Straight Bar",
+  "equipment": "barbell",
+  "muscle": "forearms",
+  "photo": "/thumbs/fedb/Wrist_Rotations_with_Straight_Bar.webp"
+ },
+ {
+  "name": "Yates Row",
+  "equipment": "barbell",
+  "muscle": "lats",
+  "photo": null
+ },
+ {
+  "name": "Yoke Walk",
+  "equipment": "other",
+  "muscle": "quads",
+  "photo": "/thumbs/fedb/Yoke_Walk.webp"
+ },
+ {
+  "name": "Z Press (Dumbbell)",
+  "equipment": "dumbbell",
+  "muscle": "shoulders",
+  "photo": null
+ },
+ {
+  "name": "Zercher Squats",
+  "equipment": "barbell",
+  "muscle": "quads",
+  "photo": "/illustrations/zercher-squat-thumb.webp"
+ },
+ {
+  "name": "Zottman Preacher Curl",
+  "equipment": "dumbbell",
+  "muscle": "biceps",
+  "photo": "/thumbs/fedb/Zottman_Preacher_Curl.webp"
+ }
+]

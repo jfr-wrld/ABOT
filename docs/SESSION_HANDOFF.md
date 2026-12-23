@@ -63,4 +63,10 @@ The subsequent full-suite audit, rename fix and integration blockers are recorde
 in docs/FULL_VALIDATION.md. Use that report for the latest verification status.
 Supabase access and local Google login/sync were subsequently verified live:
 see docs/LIVE_SYNC_VALIDATION.md for the callback change and bidirectional test.
+Subsequent resilience checks and two-account test preparation are recorded in
+docs/SYNC_ISOLATION_VALIDATION.md. On 2026-12-07, both Google test accounts were
+verified live and bidirectional QA marker isolation passed through the application.
+Direct live REST/RPC isolation checks subsequently passed 27/27 assertions on
+`abot_records` and `upsert_if_newer`, with fixture cleanup verified. Other API
+surfaces and live offline/conflict recovery remain unverified; see the same report.
 Local test results do not establish cloud sync, payment or production health.

@@ -12,7 +12,7 @@ export function currentDevicePrefs(): DevicePrefs {
 /** Puts a backup's notification choices on this phone; the reminder week is handed to the system again. */
 export function applyDevicePrefs(p: DevicePrefs | undefined): void {
   if (!p) return;
-  if (p.reminders) useReminderStore.getState().update(p.reminders);
+  if (p.reminders) useReminderStore.getState().update({ ...p.reminders, flexibleFrom: p.reminders.flexibleFrom });
   if (p.liveStatus !== undefined) setLiveStatusEnabled(p.liveStatus);
   if (p.capsule) useCapsulePrefs.getState().set(p.capsule);
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ABOT Product Research"
+  short_description: "Prioritize ABOT features using evidence and user needs"
+  default_prompt: "Use $abot-product-research to prioritize ABOT features using evidence and user needs."

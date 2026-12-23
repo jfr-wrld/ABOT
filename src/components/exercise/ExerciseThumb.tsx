@@ -3,7 +3,7 @@
 import { memo, useState } from "react";
 import type { Exercise } from "@/types/workout";
 import { EquipmentIcon } from "@/components/icons/EquipmentIcon";
-import { localPhoto, remotePhotoOf } from "@/lib/exercise-photo";
+import { bundledThumb, localPhoto, remotePhotoOf } from "@/lib/exercise-photo";
 import { MuscleIcon } from "@/components/icons/MuscleIcon";
 
 export { bundledThumb, exercisePhoto } from "@/lib/exercise-photo";
@@ -24,12 +24,14 @@ type ThumbExercise = Pick<Exercise, "id" | "name" | "category" | "equipment" | "
  * badge in proportion to 128 px would cover a third of the photo.
  */
 export const ExerciseThumb = memo(function ExerciseThumb({ exercise, size = 48, badge }: { exercise: ThumbExercise; size?: number; badge?: number }) {
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string>();
   const online = typeof navigator === "undefined" || navigator.onLine !== false;
   const bundled = localPhoto(exercise);
   const badgeBox = badge ?? Math.round(size * 0.42);
   const remote = online ? remotePhotoOf(exercise) : undefined;
-  const src = failed ? undefined : (bundled ?? remote);
+  const preferred = bundled ?? remote;
+  const fallback = bundledThumb(exercise);
+  const src = failed === exercise.id ? undefined : failed === preferred ? fallback : preferred;
 
   return (
     <span
@@ -47,7 +49,7 @@ export const ExerciseThumb = memo(function ExerciseThumb({ exercise, size = 48, 
           height={size}
           loading="lazy"
           decoding="async"
-          onError={() => setFailed(true)}
+          onError={() => setFailed(src === preferred && fallback && fallback !== src ? src : exercise.id)}
           className="size-full object-cover"
         />
       ) : (

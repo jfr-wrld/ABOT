@@ -1,5 +1,4 @@
 {
-  "version": 2,
   "skills": {
     "antislop": {
       "source": "miqdadbadjuber/anti-slop",
@@ -49,6 +48,13 @@
       "skillPath": "skills/build-models/SKILL.md",
       "computedHash": ""
     },
+    "capacitor-best-practices": {
+      "commit": "425277d1cb93c3d1af7d8430bab84ebe958e0305",
+      "computedHash": "431598279400b602833a36b75b6060a29e497963eaeb18a063064aff6ba7db9b",
+      "skillPath": "skills/capacitor-best-practices/SKILL.md",
+      "source": "Cap-go/capgo-skills",
+      "sourceType": "github"
+    },
     "compare-models": {
       "source": "replicate/skills",
       "sourceType": "github",
@@ -90,6 +96,20 @@
       "sourceType": "github",
       "skillPath": "skills/finishing-a-development-branch/SKILL.md",
       "computedHash": ""
+    },
+    "github-actions-hardening": {
+      "commit": "1204743038781e9e9c17b807124be0326223be97",
+      "computedHash": "ce7df8e90622480a41ffae4a81c78dbf4de3a6965cc21a91693efdf15fb3284c",
+      "skillPath": "skills/github-actions-hardening/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "playwright-best-practices": {
+      "commit": "0b75b5835a87de1fdd202ba965f3bc5a27738fdf",
+      "computedHash": "111e9d3e9d63dea34814120fb6583c0b28ee45371662801d8e8d8bdf4b05dcb0",
+      "skillPath": "playwright-best-practices/SKILL.md",
+      "source": "currents-dev/playwright-best-practices-skill",
+      "sourceType": "github"
     },
     "prompt-images": {
       "source": "replicate/skills",
@@ -217,6 +237,13 @@
       "skillPath": "skills/subagent-driven-development/SKILL.md",
       "computedHash": ""
     },
+    "supabase-postgres-best-practices": {
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "computedHash": "3eb972c2d7c818e544e35cc33ea8d7147d4d78ae08142ef40037b0fbac7a2505",
+      "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+      "source": "supabase/agent-skills",
+      "sourceType": "github"
+    },
     "systematic-debugging": {
       "source": "obra/superpowers",
       "sourceType": "github",
@@ -253,6 +280,13 @@
       "skillPath": "skills/verification-before-completion/SKILL.md",
       "computedHash": ""
     },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
     "writing-plans": {
       "source": "obra/superpowers",
       "sourceType": "github",
@@ -265,5 +299,6 @@
       "skillPath": "skills/writing-skills/SKILL.md",
       "computedHash": ""
     }
-  }
+  },
+  "version": 2
 }

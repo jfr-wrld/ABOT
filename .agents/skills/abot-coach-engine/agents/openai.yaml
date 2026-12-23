@@ -1,0 +1,4 @@
+interface:
+  display_name: "ABOT Coach Engine"
+  short_description: "Verify progression, fatigue and available gym loads"
+  default_prompt: "Use $abot-coach-engine to verify progression, fatigue and available gym loads."

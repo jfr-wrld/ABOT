@@ -1,0 +1,4 @@
+interface:
+  display_name: "ABOT Android Release"
+  short_description: "Check Android builds, signing, releases and updates"
+  default_prompt: "Use $abot-android-release to check Android builds, signing, releases and updates."

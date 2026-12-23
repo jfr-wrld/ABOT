@@ -151,3 +151,20 @@ test("the exercise demo keeps looping with Lite effects, as it teaches the movem
   await expect(phase).toHaveText("Start position");
   await expect(phase).toHaveText("End position", { timeout: 3000 });
 });
+
+test("local illustration sequences include the middle pose and static holds stay still", async ({ page }) => {
+  await page.goto("/exercises/detail?id=power-clean");
+  await expect(page.locator('img[src="/illustrations/power-clean-mid.webp"]')).toBeAttached();
+  await expect(page.getByTestId("hero-phase")).toHaveText("Middle");
+  await page.goto("/exercises/detail?id=plank");
+  await expect(page.locator('img[src="/illustrations/plank-hold.webp"]').first()).toBeVisible();
+  await expect(page.getByTestId("hero-phase")).toHaveCount(0);
+});
+
+test("a broken illustration reverts to the original pair and thumbnail", async ({ page }) => {
+  await serveFrames(page);
+  await page.route("**/illustrations/bench-press-*.webp", route => route.abort());
+  const media = await openSheet(page);
+  await expect(media.locator('img[src*="free-exercise-db"]')).toHaveCount(2);
+  await expect(page.locator('[data-thumb] img[src="/thumbs/bench-press-barbell.webp"]').first()).toBeAttached();
+});

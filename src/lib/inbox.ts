@@ -1,3 +1,4 @@
+import { projectWeek } from "./flexible-schedule";
 /**
  * The notifications page, built on the phone from what ABOT already knows: no server, nothing
  * sent. Only what no other screen says (owner, 2026-11-16): a planned workout that was missed,
@@ -48,9 +49,12 @@ export function buildInbox(x: InboxInput): InboxItem[] {
 
   // Yesterday's planned session, if it did not happen: trained without the app, it can be logged.
   const yesterday = today - DAY;
-  const yDay = x.schedule.days[new Date(yesterday).getDay() as Weekday];
-  if (x.schedule.enabled && yDay?.on && !trainedOn(yesterday)) {
-    out.push({ id: `missed:${yesterday}`, kind: "schedule", at: yesterday, title: "Missed yesterday: {name}", params: { name: name(yDay.routineId) }, href: historyEditPath(undefined, yesterday + 18 * 3_600_000) });
+  const week = x.schedule.flexibleFrom
+    ? projectWeek(x.schedule, done, yesterday, new Set(x.routines.filter(r => r.exercises.length).map(r => r.id)))
+    : x.schedule;
+  const yDay = week.days[new Date(yesterday).getDay() as Weekday];
+  if (x.schedule.enabled && (x.schedule.flexibleFrom ?? 0) < today && yDay?.on && !trainedOn(yesterday)) {
+    out.push({ id: `missed:${yesterday}`, kind: "schedule", at: yesterday, title: "Missed yesterday: {name}", params: { name: name(yDay.routineId) }, href: x.schedule.flexibleFrom ? "/" : historyEditPath(undefined, yesterday + 18 * 3_600_000) });
   }
 
   if (x.announcement) out.push({ id: `ann:${hash(x.announcement)}`, kind: "update", at: x.now, title: x.announcement, plain: true });

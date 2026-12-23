@@ -1,0 +1,4 @@
+interface:
+  display_name: "ABOT Workout Engine"
+  short_description: "Check workout logging, set history and load calculations"
+  default_prompt: "Use $abot-workout-engine to check workout logging, set history and load calculations."

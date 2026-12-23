@@ -1,3 +1,4 @@
+import { catalogGroups } from "@/data/catalog-identity";
 import type { Equipment, Exercise, MuscleGroup, WeightUnit, RoutineExercise, WorkoutSession } from "@/types/workout";
 import { isWorkingSet, kgToLbs, lbsToKg, matchesVariant, type VariantOptions } from "./calc";
 
@@ -83,13 +84,14 @@ const overlap = (a: readonly string[], b: readonly string[]) => {
 };
 
 export function swapCandidates(from: Exercise, library: Exercise[], filter: EquipmentFilter, limit = 5): SwapCandidate[] {
+  const aliases = catalogGroups.find(group => group.includes(from.id));
   const allowed = FILTER_EQUIPMENT[filter];
   const pattern = movementPattern(from);
   const main = from.primaryMuscles[0];
   const timed = from.logType === "duration" || from.logType === "distance_duration";
   const out: SwapCandidate[] = [];
   for (const e of library) {
-    if (e.id === from.id || (allowed && !allowed.includes(e.equipment))) continue;
+    if (e.id === from.id || aliases?.includes(e.id) || (allowed && !allowed.includes(e.equipment))) continue;
     // A plank is not a swap for a set of reps, nor the other way round.
     if (timed !== (e.logType === "duration" || e.logType === "distance_duration")) continue;
     const samePattern = movementPattern(e) === pattern;

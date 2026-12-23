@@ -1,19 +1,9 @@
-import fs from "node:fs";
-import path from "node:path";
 import { expect, test, type Page, type Route } from "@playwright/test";
 import { addExercise, finishWorkout, freshStart, logSet, startEmptyWorkout } from "./helpers";
+import { testSupabaseUrl, testSupabaseConfigured } from "./environment";
 
-/** The build under test has Supabase settings when .env carries them (the audit moves it aside). */
-function supabaseUrl(): string | null {
-  try {
-    const env = fs.readFileSync(path.join(__dirname, "..", ".env"), "utf8");
-    return /^NEXT_PUBLIC_SUPABASE_URL=(.+)$/m.exec(env)?.[1]?.trim() ?? null;
-  } catch {
-    return null;
-  }
-}
-const SUPABASE = supabaseUrl();
-const configured = SUPABASE !== null && process.env.E2E_REUSE_SERVER !== "1";
+const SUPABASE = testSupabaseUrl;
+const configured = testSupabaseConfigured && process.env.E2E_REUSE_SERVER !== "1";
 
 test("Settings explains Backup & Sync and keeps Export available", async ({ page }) => {
   await freshStart(page);
@@ -30,6 +20,20 @@ test("Settings explains Backup & Sync and keeps Export available", async ({ page
 
 test.describe("signed in (Supabase answered by the test)", () => {
   test.skip(!configured, "needs a build with NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY");
+
+  test("Google login requests an account chooser", async ({ page }) => {
+    await page.route("**/auth/v1/authorize**", (route) => route.fulfill({
+      contentType: "text/html", body: "<p>OAuth request captured</p>",
+    }));
+    await freshStart(page);
+    await page.goto("/settings?section=data");
+    const request = page.waitForRequest("**/auth/v1/authorize**");
+    await page.getByRole("button", { name: "Sign in with Google to Backup & Sync" }).click();
+    const url = new URL((await request).url());
+    expect(url.searchParams.get("provider")).toBe("google");
+    expect(url.searchParams.get("prompt")).toBe("select_account");
+    expect(url.searchParams.get("redirect_to")).toBe("http://localhost:3100/settings");
+  });
 
   async function signInAs(page: Page, who = { id: "00000000-0000-0000-0000-0000000000aa", email: "lifter@example.com" }) {
     const ref = new URL(SUPABASE!).hostname.split(".")[0];

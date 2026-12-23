@@ -17,7 +17,7 @@ import dynamic from "next/dynamic";
 import { RoutineCard } from "@/components/routines/RoutineCard";
 import { routineEditPath } from "@/lib/routes";
 import { useT, type T } from "@/i18n";
-import { useReminderStore } from "@/store/useReminderStore";
+import { useTrainingSchedule } from "@/lib/useTrainingSchedule";
 import { useNow } from "@/lib/useNow";
 import { nextProtocol, type NextProtocol } from "@/lib/home";
 import { lastDoneByRoutine, lastDoneText } from "@/lib/routine-history";
@@ -44,7 +44,7 @@ export function RoutineLibrary() {
   const defaultRest = useSettingsStore((s) => s.defaultRestSeconds);
   const { byId } = useAllExercises();
   const sessions = useWorkoutStore((s) => s.sessions);
-  const schedule = useReminderStore((s) => s.schedule);
+  const schedule = useTrainingSchedule();
   const now = useNow(60_000);
   const t = useT();
   const lastDone = useMemo(() => lastDoneByRoutine(sessions), [sessions]);

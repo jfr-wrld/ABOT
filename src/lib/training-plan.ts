@@ -1,3 +1,4 @@
+import { cycles } from "./training-cycles";
 import type { Equipment, Exercise, Routine } from "@/types/workout";
 import { SEED_EXERCISES } from "@/data/exercises";
 import { ROUTINE_TEMPLATES, templateToRoutine, type RoutineTemplate } from "@/lib/seed-routines";
@@ -12,7 +13,7 @@ import type { Goal, Level } from "@/lib/first-plan";
  */
 
 export type PlanDays = 2 | 3 | 4 | 5 | 6;
-export type PlanSplit = "full_body" | "upper_lower" | "ppl_ul" | "ppl" | "bodyweight";
+export type PlanSplit = "full_body" | "upper_lower" | "upper_lower_full" | "ppl_ul" | "ppl" | "bodyweight";
 export type Place = "gym" | "home" | "bodyweight";
 
 export interface PlanAnswers {
@@ -23,6 +24,7 @@ export interface PlanAnswers {
   weekdays: Weekday[];
   place: Place;
   split: PlanSplit;
+  flexible?: boolean;
   /** "HH:MM", local. */
   time: string;
 }
@@ -40,6 +42,7 @@ export const PLAN_DAYS: PlanDays[] = [2, 3, 4, 5, 6];
 export const SPLIT_LABEL: Record<PlanSplit, string> = {
   full_body: "Full Body",
   upper_lower: "Upper / Lower",
+  upper_lower_full: "Upper / Lower / Full Body",
   ppl_ul: "Push / Pull / Legs + Upper / Lower",
   ppl: "Push / Pull / Legs",
   bodyweight: "No equipment",
@@ -47,6 +50,7 @@ export const SPLIT_LABEL: Record<PlanSplit, string> = {
 
 export const SPLIT_BLURB: Record<PlanSplit, string> = {
   full_body: "Every muscle each session. Best for 2 or 3 days a week.",
+  upper_lower_full: "Upper and lower days, then a full-body session.",
   upper_lower: "Upper body one day, legs the next. Each muscle twice a week.",
   ppl_ul: "Push, pull and legs, then upper and lower. Five days, each muscle twice.",
   ppl: "Push, pull and legs, twice through. Six days for experienced lifters.",
@@ -75,33 +79,25 @@ export const PLACE_EQUIPMENT: Record<Place, readonly Equipment[] | null> = {
 /** The splits that fit a number of days, the recommended one first. */
 export function splitsFor(days: PlanDays, level: Level, place: Place): PlanSplit[] {
   if (place === "bodyweight") return ["bodyweight"];
-  const all: PlanSplit[] = days <= 3 ? ["full_body", "upper_lower"] : days === 4 ? ["upper_lower", "full_body"] : ["ppl_ul", "ppl", "upper_lower", "full_body"];
-  const rec = recommendSplit(days, level, place);
-  return [rec, ...all.filter((s) => s !== rec)];
+  const recommended = recommendSplit(days, level, place);
+  if (days === 3) return [recommended, recommended === "full_body" ? "upper_lower_full" : "full_body"];
+  return [recommended];
 }
 
-/**
- * Full body for 2 or 3 days (every muscle each time), upper/lower for 4, push/pull/legs plus
- * upper/lower for 5 and push/pull/legs twice for 6. A new lifter stays on upper/lower past 4
- * days: fewer exercises to learn, the same muscle twice a week.
- */
 export function recommendSplit(days: PlanDays, level: Level, place: Place = "gym"): PlanSplit {
   if (place === "bodyweight") return "bodyweight";
+  if (days === 3 && level === "experienced") return "upper_lower_full";
   if (days <= 3) return "full_body";
-  if (days === 4 || level === "new") return "upper_lower";
+  if (days === 4) return "upper_lower";
   return days === 5 ? "ppl_ul" : "ppl";
 }
 
 /** The template for each training day of the week, in order. */
 export function splitDays(split: PlanSplit, days: PlanDays): string[] {
-  const cycle: Record<PlanSplit, string[]> = {
-    full_body: ["tpl-fb-1", "tpl-fb-2", "tpl-fb-3"],
-    upper_lower: ["tpl-upper", "tpl-lower"],
-    ppl_ul: ["tpl-push-a", "tpl-pull-a", "tpl-legs-a", "tpl-upper", "tpl-lower"],
-    ppl: ["tpl-push-a", "tpl-pull-a", "tpl-legs-a", "tpl-push-b", "tpl-pull-b", "tpl-legs-b"],
-    bodyweight: ["tpl-cali-upper", "tpl-cali-lower"],
-  };
-  const c = cycle[split];
+  if (split === "bodyweight" && days % 2 === 1) {
+    return [...Array.from({ length: days - 1 }, (_, i) => cycles.bodyweight[i % 2]!), "tpl-cali-full"];
+  }
+  const c = cycles[split];
   return Array.from({ length: days }, (_, i) => c[i % c.length]!);
 }
 
@@ -111,7 +107,7 @@ export function defaultWeekdays(days: PlanDays): Weekday[] {
     2: [1, 4],
     3: [1, 3, 5],
     4: [1, 2, 4, 5],
-    5: [1, 2, 3, 4, 5],
+    5: [1, 2, 3, 5, 6],
     6: [1, 2, 3, 4, 5, 6],
   };
   return map[days];
@@ -232,7 +228,9 @@ export function defaultAnswers(): PlanAnswers {
 /** Answers from a saved plan, for adjusting it. */
 export function answersOf(p: TrainingPlan): PlanAnswers {
   const { goal, level, days, weekdays, place, split, time } = p;
-  return { goal, level, days, weekdays, place, split, time };
+  const allowed = splitsFor(days, level, place);
+  return { goal, level, days, weekdays, place, time, flexible: p.flexible,
+    split: allowed.includes(split) ? split : allowed[0]! };
 }
 
 export { normalizePlan } from "./plan-normalize";

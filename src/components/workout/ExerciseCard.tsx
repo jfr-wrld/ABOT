@@ -29,7 +29,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { ExerciseHowToSheet } from "./ExerciseHowToSheet";
 import { ExercisePicker } from "./ExercisePicker";
 import { swapCandidates } from "@/lib/exercise-swapper";
-import { useAllExercises } from "@/store/useExerciseStore";
+import { useWorkoutCatalog } from "@/components/exercise/useWorkoutCatalog";
 import { ReorderSheet } from "./ReorderSheet";
 import { SupersetSheet } from "./SupersetSheet";
 import { SUPERSET_COLORS, type SupersetLabel } from "@/lib/superset";
@@ -106,7 +106,7 @@ function ExerciseCardView({
   const t = useT();
   // Actions only, read at call time: a whole-store subscription re-rendered every card on each keystroke.
   const store = useWorkoutStore.getState();
-  const { list: library } = useAllExercises();
+  const { list: library } = useWorkoutCatalog();
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [howToOpen, setHowToOpen] = useState(false);
@@ -156,7 +156,9 @@ function ExerciseCardView({
       : [];
   const logType = exercise?.logType ?? "weight_reps";
   // Plate calculator: barbells only, starting from the next set waiting to be done.
-  const loadsPlates = exercise?.equipment === "barbell" || exercise?.equipment === "smith_machine";
+  const canCalculate = !!exercise && logType === "weight_reps" && !exercise.isBodyweight &&
+    exercise.loadMode !== "per_hand" && ["barbell", "smith_machine", "machine"].includes(exercise.equipment);
+  const loadsPlates = canCalculate && exercise.equipment === "barbell";
   const nextIndex = item.sets.findIndex((x) => !x.completed);
   const nextSet = nextIndex >= 0 ? item.sets[nextIndex] : undefined;
   const plateTarget =
@@ -165,7 +167,11 @@ function ExerciseCardView({
     [...item.sets].reverse().find((x) => x.weightKg !== null)?.weightKg ??
     null;
 
-  const loadHint = exercise?.isBodyweight && exercise.equipment === "band"
+  const loadHint = canCalculate && exercise.equipment !== "barbell"
+    ? t("For plates, check the starting resistance on the machine or ask staff. For a weight stack, log the selected number directly.")
+    : exercise?.equipment === "cable" && !exercise.isBodyweight && logType === "weight_reps"
+    ? t("Log the selected stack weight. Do not add the handle or count the stack twice.")
+    : exercise?.isBodyweight && exercise.equipment === "band"
     ? t("Band assistance varies. Log reps; no fixed kg load is assumed.")
     : exercise?.loadMode === "unilateral"
       ? t("Enter the total load held while training one side. Reps are per side; complete both sides. With two dumbbells, add their weights.")
@@ -390,6 +396,15 @@ function ExerciseCardView({
         )}
       </div>
       {showLoad && loadHint && <p className="mb-2 px-1 text-xs text-text-muted">{loadHint}</p>}
+      {canCalculate && nextSet && (
+        <LoadSum key={[exercise.id, locationId, unit].join(":")} open={showLoad} unit={unit}
+          bar={exercise.equipment === "barbell"} unilateral={exercise.loadMode === "unilateral"}
+          setNumber={numbers[nextIndex] ?? nextIndex + 1}
+          apply={total => {
+            store.updateSet(item.id, nextSet.id, { weightKg: fromDisplay(total, unit) });
+            setShowLoad(false);
+          }} />
+      )}
       {exercise && swapOpen && <ExerciseSwapModal open={swapOpen} onClose={() => setSwapOpen(false)} item={item} exercise={exercise} unit={unit} />}
       {loadsPlates && (
         <PlateCalculatorModal
@@ -721,3 +736,37 @@ function sameCard(a: CardProps, b: CardProps): boolean {
 }
 
 export const ExerciseCard = memo(ExerciseCardView, sameCard);
+
+// Keep the calculator local to this equipment. Set weights already include the base.
+function LoadSum({ open, unit, bar, unilateral, setNumber, apply }: {
+  open: boolean; unit: WeightUnit; bar: boolean; unilateral: boolean;
+  setNumber: number; apply: (total: number) => void;
+}) {
+  const t = useT();
+  const [base, setBase] = useState("");
+  const [plates, setPlates] = useState("0");
+  if (!open) return null;
+  const parse = (v: string) => /^\d+([.,]\d{1,2})?$/.test(v) ? Number(v.replace(",", ".")) : NaN;
+  const total = Math.round((parse(base) + parse(plates)) * 100) / 100;
+  const valid = total > 0 && total <= 2000;
+  const field = "mt-1 min-h-11 w-full rounded-ctl bg-surface-2 px-3 text-base text-text";
+  return (
+    <div className="mb-3 px-1 text-xs text-text-muted">
+      {bar && <p className="mb-2">{t("Check the marking on the bar end or ask staff. Bars vary.")}</p>}
+      {unilateral && <p className="mb-2">{t("Count only the load moved by one side.")}</p>}
+      <div className="grid grid-cols-2 gap-3">
+        <label>{bar ? t("Empty bar") : t("Starting resistance")} ({unit})
+          <input className={field} inputMode="decimal" value={base} onChange={e => setBase(e.target.value)} />
+        </label>
+        <label>{t("All plates combined")} ({unit})
+          <input className={field} inputMode="decimal" value={plates} onChange={e => setPlates(e.target.value)} />
+        </label>
+      </div>
+      <p className="mt-2">{t("No plates? Enter 0 for plates. If the starting weight is unknown, log plates only and note it.")}</p>
+      <button type="button" disabled={!valid} onClick={() => apply(total)}
+        className="min-h-11 w-full font-semibold text-text disabled:opacity-60">
+        {valid ? t("Use {total} {unit} for set {n}", { total, unit, n: setNumber }) : !base ? t("Enter the starting weight") : t("Enter a total between 0.01 and 2000")}
+      </button>
+    </div>
+  );
+}

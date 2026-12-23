@@ -1,3 +1,4 @@
+import { cycles } from "./training-cycles";
 import type { BodyweightEntry, Exercise, WorkoutSession } from "@/types/workout";
 import { estimate1RM, isWorkingSet } from "./calc";
 import { tunables } from "./tunables";
@@ -459,9 +460,9 @@ export const DEFAULT_SESSIONS: Record<BodyPhaseType, number> = { CUTTING: 3, BUL
  * 4, push/pull/legs for 5 or 6. Ids from lib/seed-routines.
  */
 export function programTemplates(sessionsPerWeek: number): string[] {
-  if (sessionsPerWeek <= 3) return ["tpl-fb-1", "tpl-fb-2", "tpl-fb-3"];
-  if (sessionsPerWeek === 4) return ["tpl-upper", "tpl-lower"];
-  return ["tpl-push-a", "tpl-pull-a", "tpl-legs-a", "tpl-push-b", "tpl-pull-b", "tpl-legs-b"];
+  if (sessionsPerWeek <= 3) return cycles.full_body.slice(0, Math.max(1, sessionsPerWeek));
+  if (sessionsPerWeek === 4) return [...cycles.upper_lower];
+  return [...(sessionsPerWeek === 5 ? cycles.ppl_ul : cycles.ppl)];
 }
 
 /** Completed workouts in the week `now` is in (starting on `firstDay`, 0 Sunday or 1 Monday). */

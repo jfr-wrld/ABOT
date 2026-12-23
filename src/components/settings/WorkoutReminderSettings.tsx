@@ -5,6 +5,7 @@ import { useState } from "react";
 import { BellRing, CalendarDays, CalendarPlus } from "@/components/icons";
 import { useReminderStore, routineInfo } from "@/store/useReminderStore";
 import { useRoutineStore } from "@/store/useRoutineStore";
+import { useTrainingSchedule } from "@/lib/useTrainingSchedule";
 import { useNow } from "@/lib/useNow";
 import { buildIcs, nextSession, reminderContent, type Weekday } from "@/lib/notifications/schedule";
 import { showReminder } from "@/lib/notifications/reminder-service";
@@ -40,7 +41,8 @@ export function WorkoutReminderSettings() {
   const now = useNow(60_000);
   const [tested, setTested] = useState<string | null>(null);
   const [calendarNote, setCalendarNote] = useState<string | null>(null);
-  const next = nextSession(schedule, now);
+  const projected = useTrainingSchedule();
+  const next = nextSession(projected, now);
   const routineName = (id: string | null) => routines.find((r) => r.id === id)?.name ?? t("Free session");
   const anyDay = week.some((d) => schedule.days[d.wd].on);
   const [hour = "17", rawMinute = "30"] = schedule.time.split(":");
@@ -103,6 +105,13 @@ export function WorkoutReminderSettings() {
 
       {!schedule.enabled ? null : (
         <div className="mt-3 flex flex-col gap-4">
+          <div>
+            <div className="flex min-h-11 items-center justify-between gap-2">
+              <span className="text-sm font-semibold">{t("Flexible schedule")}</span>
+              <Switch checked={!!schedule.flexibleFrom} onChange={on => update({ flexibleFrom: on ? Date.now() : undefined })} aria-label={t("Flexible schedule")} />
+            </div>
+            <p className="text-xs text-text-muted">{schedule.flexibleFrom ? t("Miss a workout? Continue it on your next training day.") : t("Workouts stay on their assigned weekdays.")}</p>
+          </div>
           <div role="group" aria-label={t("Training days")} className="grid grid-cols-7 gap-1">
             {week.map((d) => {
               const on = schedule.days[d.wd].on;

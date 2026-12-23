@@ -25,11 +25,11 @@ const answers = (p: Partial<PlanAnswers> = {}): PlanAnswers => ({ ...defaultAnsw
 describe("training plan", () => {
   it("recommends a split by days and experience", () => {
     expect(recommendSplit(2, "some")).toBe("full_body");
-    expect(recommendSplit(3, "experienced")).toBe("full_body");
+    expect(recommendSplit(3, "experienced")).toBe("upper_lower_full");
     expect(recommendSplit(4, "some")).toBe("upper_lower");
     expect(recommendSplit(5, "some")).toBe("ppl_ul");
     expect(recommendSplit(6, "experienced")).toBe("ppl");
-    expect(recommendSplit(5, "new")).toBe("upper_lower");
+    expect(recommendSplit(5, "new")).toBe("ppl_ul");
     expect(recommendSplit(5, "some", "bodyweight")).toBe("bodyweight");
     expect(splitsFor(5, "some", "gym")[0]).toBe("ppl_ul");
     expect(splitsFor(3, "some", "bodyweight")).toEqual(["bodyweight"]);
@@ -37,14 +37,14 @@ describe("training plan", () => {
 
   it("lays out the week: five days are push, pull, legs, upper, lower", () => {
     expect(splitDays("ppl_ul", 5)).toEqual(["tpl-push-a", "tpl-pull-a", "tpl-legs-a", "tpl-upper", "tpl-lower"]);
-    expect(splitDays("upper_lower", 4)).toEqual(["tpl-upper", "tpl-lower", "tpl-upper", "tpl-lower"]);
+    expect(splitDays("upper_lower", 4)).toEqual(["tpl-upper", "tpl-lower", "tpl-upper-b", "tpl-lower-b"]);
     expect(splitDays("full_body", 2)).toEqual(["tpl-fb-1", "tpl-fb-2"]);
     expect(splitDays("ppl", 6)).toHaveLength(6);
   });
 
   it("spreads the training days and orders them by the week's first day", () => {
     expect(defaultWeekdays(3)).toEqual([1, 3, 5]);
-    expect(defaultWeekdays(5)).toEqual([1, 2, 3, 4, 5]);
+    expect(defaultWeekdays(5)).toEqual([1, 2, 3, 5, 6]);
     expect(orderWeekdays([0, 5, 1], 1)).toEqual([1, 5, 0]);
     expect(orderWeekdays([0, 5, 1], 0)).toEqual([0, 1, 5]);
   });
@@ -79,14 +79,14 @@ describe("training plan", () => {
   it("builds one routine per distinct day and a schedule that names them", () => {
     const a = answers({ days: 4, weekdays: [1, 2, 4, 5], split: "upper_lower", time: "06:30" });
     const built = buildPlan(a);
-    expect(built.routines.map((r) => r.templateId)).toEqual(["tpl-upper", "tpl-lower"]);
-    expect(built.assignment).toEqual({ 1: "tpl-upper", 2: "tpl-lower", 4: "tpl-upper", 5: "tpl-lower" });
-    const ids = { "tpl-upper": "U", "tpl-lower": "L" };
+    expect(built.routines.map((r) => r.templateId)).toEqual(["tpl-upper", "tpl-lower", "tpl-upper-b", "tpl-lower-b"]);
+    expect(built.assignment).toEqual({ 1: "tpl-upper", 2: "tpl-lower", 4: "tpl-upper-b", 5: "tpl-lower-b" });
+    const ids = { "tpl-upper": "U", "tpl-lower": "L", "tpl-lower-b": "LB", "tpl-upper-b": "UB" };
     const s = planSchedule(a, built.assignment, ids, true);
     expect(s.enabled).toBe(true);
     expect(s.time).toBe("06:30");
     expect(s.days[1]).toEqual({ on: true, routineId: "U" });
-    expect(s.days[5]).toEqual({ on: true, routineId: "L" });
+    expect(s.days[5]).toEqual({ on: true, routineId: "LB" });
     expect(s.days[3]).toEqual({ on: false, routineId: null });
     expect(s.days[0]).toEqual({ on: false, routineId: null });
   });
@@ -114,4 +114,11 @@ describe("normalizePlan stays in step with the plan builder", () => {
       for (const days of PLAN_DAYS)
         expect(normalizePlan({ goal: "muscle", level: "new", days, weekdays: [1], place: "gym", split })).not.toBeNull();
   });
+});
+
+it("only offers splits with a complete week and places both upper/lower variants", () => {
+  expect(splitsFor(3, "some", "gym")).toEqual(["full_body", "upper_lower_full"]);
+  expect(splitDays("upper_lower_full", 3)).toEqual(["tpl-upper", "tpl-lower", "tpl-fb-1"]);
+  expect(splitsFor(5, "experienced", "gym")).toEqual(["ppl_ul"]);
+  expect(splitsFor(6, "experienced", "gym")).toEqual(["ppl"]);
 });

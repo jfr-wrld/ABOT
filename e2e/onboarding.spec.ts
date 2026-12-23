@@ -58,8 +58,8 @@ test("the intro ends at a training week: routines, schedule and Home follow it",
 
   await expect(page.getByRole("heading", { name: "How many days a week?" })).toBeVisible();
   await page.getByRole("button", { name: "5", exact: true }).click();
-  for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]) await expect(page.getByRole("button", { name: day })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: "Saturday" })).toHaveAttribute("aria-pressed", "false");
+  for (const day of ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday"]) await expect(page.getByRole("button", { name: day })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Thursday" })).toHaveAttribute("aria-pressed", "false");
   await page.getByRole("button", { name: "Next" }).click();
 
   await expect(page.getByRole("heading", { name: "Where do you train?" })).toBeVisible();
@@ -69,7 +69,7 @@ test("the intro ends at a training week: routines, schedule and Home follow it",
   // Five days: push, pull, legs, then upper and lower.
   await expect(page.getByRole("heading", { name: "Your week" })).toBeVisible();
   const week = page.getByRole("list", { name: "Your week" });
-  for (const name of ["Push A: Strength", "Pull A: Width", "Legs A: Quads", "Upper day", "Lower day"]) await expect(week.getByText(name)).toBeVisible();
+  for (const name of ["Push A: Strength", "Pull A: Width", "Legs A: Quads", "Upper A", "Lower A"]) await expect(week.getByText(name)).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await week.getByRole("button", { name: /Push A: Strength/ }).click();
   await expect(week.getByText("Bench Press (Barbell)")).toBeVisible();

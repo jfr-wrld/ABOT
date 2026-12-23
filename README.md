@@ -113,6 +113,11 @@ in again after installing.
 ### Routines and templates
 - Your own routines, plus a Template Vault of ready programs (PPL, Upper/Lower, Full Body,
   Calisthenics) to start or copy.
+- Choose Full Body or Upper / Lower / Full Body for three days, Upper / Lower A and B
+  for four, PPL plus Upper / Lower for five, or two PPL rotations for six.
+- Fixed schedules keep each weekday assigned. Flexible schedules carry a missed session to
+  the next training day. Home also lets you start the original workout for today. Only a
+  completed routine in the plan advances the sequence. Change mode under Settings → Notifications.
 - Weekly workout schedule with reminders and a pack-your-bag call; on Android they arrive
   while ABOT is closed, with Start and Snooze buttons. The schedule also exports to your calendar.
 
@@ -313,8 +318,9 @@ Contact us in the app (it fills in your app version). Social accounts are coming
 
 ## Credits and license
 
-- Exercise data and images: [free-exercise-db](https://github.com/yuhonas/free-exercise-db)
-  (public domain, Unlicense).
+- Local poses from [Open Exercise Illustrations](https://github.com/hitmanrepo/open-exercise-illustrations) (CC0 1.0).
+- [free-exercise-db](https://github.com/yuhonas/free-exercise-db) provides exercise data under the Unlicense.
+  Its legacy photos have separate, unconfirmed rights. See [third-party notices](THIRD_PARTY_NOTICES.md).
 - Body and muscle shapes: react-muscle-highlighter (MIT License).
 - Food values: typical figures from [USDA FoodData Central](https://fdc.nal.usda.gov/) (public
   domain).

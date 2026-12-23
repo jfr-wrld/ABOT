@@ -5,7 +5,7 @@ import type { Exercise, SessionExercise, WeightUnit } from "@/types/workout";
 import { Sheet } from "@/components/ui/Sheet";
 import { ExerciseThumb } from "@/components/exercise/ExerciseThumb";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
-import { useAllExercises } from "@/store/useExerciseStore";
+import { useWorkoutCatalog } from "@/components/exercise/useWorkoutCatalog";
 import { FILTER_LABEL, convertLoad, lastTopWeight, swapCandidates, swapInRoutine, type EquipmentFilter } from "@/lib/exercise-swapper";
 import { useRoutineStore } from "@/store/useRoutineStore";
 import { Button } from "@/components/ui/Button";
@@ -40,7 +40,7 @@ export function ExerciseSwapModal({
 }) {
   const t = useT();
   const [filter, setFilter] = useState<EquipmentFilter>("all");
-  const { list } = useAllExercises();
+  const { list } = useWorkoutCatalog();
   const sessions = useWorkoutStore((s) => s.sessions);
   const activeId = useWorkoutStore((s) => s.active?.id);
   const locationId = useWorkoutStore((s) => s.active?.locationId);
