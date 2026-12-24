@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { Trophy } from "@/components/icons";
-import type { Exercise, PersonalRecord, PRKind } from "@/types/workout";
+import type { Exercise, PersonalRecord, PRKind, WorkoutSession } from "@/types/workout";
 import { buildPRTable, variantKey } from "@/lib/calc";
 import { formatWeight } from "@/lib/units";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
@@ -15,8 +15,8 @@ import { useT } from "@/i18n";
  * Heaviest weight, best estimated 1RM and best set volume for one exercise. With `locationId`
  * and a machine-dependent exercise it shows that gym's records, with the all-gyms best noted.
  */
-export function RecordsSummary({ exercise, locationId }: { exercise: Exercise; locationId?: string }) {
-  const sessions = useWorkoutStore((s) => s.sessions);
+export function RecordsSummary({ exercise, locationId, scopedSessions }: { exercise: Exercise; locationId?: string; scopedSessions?: WorkoutSession[] }) {
+  const sessions = useWorkoutStore((s) => scopedSessions ?? s.sessions);
   const { byId } = useAllExercises();
   const { weightUnit } = useSettingsStore();
   const gymName = useLocationStore((s) => s.locations.find((l) => l.id === locationId)?.name);

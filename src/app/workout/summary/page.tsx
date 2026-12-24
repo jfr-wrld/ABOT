@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkoutGoals } from "@/components/workout/WorkoutGoals";
 import Link from "next/link";
 import { GetAppNudge } from "@/components/get-app/GetAppNudge";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -160,6 +161,8 @@ function Summary() {
             <Compare now={volume} before={prevVolume} unit={weightUnit} name={session.name} />
           </Rise>
         )}
+
+        <WorkoutGoals session={session} byId={byId} unit={weightUnit} />
 
         {recordLifts > 0 && (
           <Rise order={9}>

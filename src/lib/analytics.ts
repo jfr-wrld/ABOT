@@ -43,7 +43,7 @@ export function weeklyBuckets(
   }
   const byStart = new Map(buckets.map((b) => [b.weekStart, b]));
   for (const s of sessions) {
-    if (s.status !== "completed") continue;
+    if (s.status !== "completed" || s.startedAt > now) continue;
     const b = byStart.get(startOfWeek(s.startedAt, firstDay));
     if (!b) continue;
     b.workouts++;
@@ -73,7 +73,7 @@ export function streakWeeks(
   now = Date.now(),
   firstDay: 0 | 1 = 1,
 ): { streak: number; restWeeks: Set<number>; restReady: boolean } {
-  const trained = new Set(sessions.filter((s) => s.status === "completed").map((s) => startOfWeek(s.startedAt, firstDay)));
+  const trained = new Set(sessions.filter((s) => s.status === "completed" && s.startedAt <= now).map((s) => startOfWeek(s.startedAt, firstDay)));
   const restWeeks = new Set<number>();
   if (trained.size === 0) return { streak: 0, restWeeks, restReady: false };
   const current = startOfWeek(now, firstDay);

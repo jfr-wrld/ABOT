@@ -48,3 +48,13 @@ describe("history search", () => {
     expect(groups.map((g) => g.sessions.length)).toEqual([2, 1]);
   });
 });
+
+it("combines local inclusive dates, notes and gym filters", () => {
+  const row = workout("z","Session","bench-press-barbell",0,"a");
+  row.exercises[0].notes = "Narrow grip";
+  const filters = {from:"2026-10-30",until:"2026-10-30",query:"GRIP",focus:"",gym:"a"} as const;
+  const logs = [0,1].map(i => ({...row,startedAt:new Date(2026,9,30+i,0).getTime()}));
+  expect(filterHistory(logs, byId, filters)).toEqual([logs[0]]);
+  expect(filterHistory(logs, byId, {...filters,gym:"b"})).toHaveLength(0);
+  expect(filterHistory(logs, byId, {...filters,from:"2026-11-01"})).toHaveLength(0);
+});

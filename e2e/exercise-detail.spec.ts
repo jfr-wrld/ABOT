@@ -38,10 +38,16 @@ test("the exercise page counts every workout and keeps the open tab through Back
 
   await page.getByRole("tab", { name: "History" }).click();
   await expect(page).toHaveURL(/tab=history/);
-  await expect(page.getByText("The last 10 of 12 workouts. The rest are in History.")).toBeVisible();
-  await page.getByRole("tabpanel").getByRole("link").first().click();
+  const links = page.getByRole("tabpanel").getByRole("link");
+  await expect(links).toHaveCount(10);
+  const more = page.getByRole("button", { name: /Show more/ });
+  await more.click({timeout:4000});
+  await expect(links).toHaveCount(12);
+  await expect(more).toHaveCount(0);
+  await links.last().click();
   await page.waitForURL(/\/history/);
   await page.goBack();
+  await expect(links).toHaveCount(12);
   await expect(page.getByRole("tab", { name: "History" })).toHaveAttribute("aria-selected", "true");
 });
 

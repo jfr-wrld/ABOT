@@ -1,4 +1,9 @@
-import type { Exercise, SetType } from "@/types/workout";
+import type { Exercise, SetType, WorkoutSet } from "@/types/workout";
+
+/** Keep the Finish preview and the bulk action in agreement for timed and rep sets. */
+export function readyToComplete(set: WorkoutSet) {
+  return !set.completed && ((set.reps ?? 0) > 0 || (set.durationSec ?? 0) > 0 || (set.distanceM ?? 0) > 0);
+}
 
 /** Display numbers for a list of sets: warm-ups get none, every other set counts 1, 2, 3. */
 export function setNumbers(sets: { type: SetType }[]): (number | null)[] {

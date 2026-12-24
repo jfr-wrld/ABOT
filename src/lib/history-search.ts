@@ -1,3 +1,4 @@
+import { dayKey } from "./bodyweight";
 import type { Exercise, WorkoutSession } from "@/types/workout";
 import { trainingFocus, type FocusLabel } from "./training-focus";
 
@@ -7,6 +8,9 @@ export interface HistoryFilter {
   focus: FocusLabel | "";
   /** Gym id; "" for any. */
   gym: string;
+  /** Inclusive local calendar dates. Empty ends are unbounded. */
+  from?: string;
+  until?: string;
 }
 
 /**
@@ -17,13 +21,19 @@ export function filterHistory(sessions: WorkoutSession[], byId: Record<string, E
   const q = f.query.trim().toLowerCase();
   return sessions
     .filter((s) => s.status === "completed")
+    .filter(s => {
+      if (!f.from && !f.until) return true;
+      const day = dayKey(s.startedAt);
+      return (!f.from || day >= f.from) && (!f.until || day <= f.until);
+    })
     .filter((s) => !f.gym || s.locationId === f.gym)
     .filter((s) => !f.focus || trainingFocus([s], byId)?.label === f.focus)
     .filter(
       (s) =>
         !q ||
         s.name.toLowerCase().includes(q) ||
-        s.exercises.some((e) => (byId[e.exerciseId]?.name ?? "").toLowerCase().includes(q)),
+        s.notes?.toLowerCase().includes(q) ||
+        s.exercises.some((e) => e.notes?.toLowerCase().includes(q) || (byId[e.exerciseId]?.name ?? "").toLowerCase().includes(q)),
     )
     .sort((a, b) => b.startedAt - a.startedAt);
 }

@@ -42,3 +42,39 @@ export function percentChange(current: number, previous: number): number | null 
   if (previous <= 0) return null;
   return Math.round(((current - previous) / previous) * 100);
 }
+
+/** Same weekday and local clock in the earlier window, including across DST changes. */
+export function previousCutoff(now: number, weeks: number) {
+  const date = new Date(now);
+  date.setDate(date.getDate() - weeks * 7);
+  return date.getTime() + 1;
+}
+
+/** Multiple workouts on one local day count once. Match the weekly challenge's eligibility. */
+export function consistency(sessions: WorkoutSession[], from: number, to: number, firstDay: 0 | 1) {
+  const days = new Set<number>();
+  const weeks = new Map<number, number>();
+  for (const s of sessions) {
+    if (s.status !== "completed" || s.startedAt < from || s.startedAt >= to ||
+        !s.exercises.some(e => e.sets.some(st => st.completed && st.type !== "warmup"))) continue;
+    const day = new Date(s.startedAt).setHours(0, 0, 0, 0);
+    if (days.has(day)) continue;
+    days.add(day);
+    const week = startOfWeek(day, firstDay);
+    weeks.set(week, (weeks.get(week) ?? 0) + 1);
+  }
+  return { days: days.size, weeks, dates: days };
+}
+
+/** Today's session can only add a day if no qualifying set has been logged today. */
+export function weeklyReview(sessions: WorkoutSession[], now: number, firstDay: 0 | 1, goal: number, weeks: number) {
+  const from = rangeStart(weeks, now, firstDay);
+  const current = consistency(sessions, from, now + 1, firstDay);
+  const thisWeek = startOfWeek(now, firstDay);
+  const trained = current.weeks.get(thisWeek) ?? 0;
+  const today = new Date(now);
+  const remaining = 7 - ((today.getDay() - firstDay + 7) % 7) -
+    Number(current.dates.has(today.setHours(0,0,0,0)));
+  const met = [...current.weeks].filter(([week, count]) => week < thisWeek && count >= goal).length;
+  return { ...current, trained, remaining, reachable: trained + remaining >= goal, met: goal ? met : 0 };
+}

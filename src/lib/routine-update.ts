@@ -12,14 +12,18 @@ export interface RoutineChanges {
 }
 
 /**
- * The routine as the workout left it: its exercises, order, rest and sets, with what was lifted
+ * The routine as the workout left it: its exercises, rest and sets, with what was lifted
  * as the new targets. A rep range the routine planned stays (the Coach progresses inside it);
  * only the weight moves. Exercise ids are kept where the same lift is still there.
  */
 export function updatedRoutineExercises(routine: Routine, session: WorkoutSession, ids: () => string = newId): RoutineExercise[] {
+  // Legacy sessions only have movement IDs. Never let an added row claim a linked block.
+  const linked = new Set(session.exercises.map(e => e.routineBlockId).filter(Boolean));
   const unused = [...routine.exercises];
-  return routineExercisesFrom(session, ids).map((ex) => {
-    const i = unused.findIndex((r) => r.exerciseId === ex.exerciseId);
+  const next = routineExercisesFrom(session, ids).map((ex, index) => {
+    const source = session.exercises[index]!.routineBlockId;
+    const i = unused.findIndex(r => r.exerciseId === ex.exerciseId &&
+      (source === undefined ? !linked.has(r.id) : r.id === source));
     const before = i >= 0 ? unused.splice(i, 1)[0] : undefined;
     if (!before) return ex;
     return {
@@ -33,6 +37,11 @@ export function updatedRoutineExercises(routine: Routine, session: WorkoutSessio
       }),
     };
   });
+  // Keep existing rows in routine order, leaving new lifts in their workout slots.
+  const order = new Map(routine.exercises.map((row,i) => [row.id,i]));
+  const kept = next.filter(row => order.has(row.id)).sort((a,b) => order.get(a.id)! - order.get(b.id)!);
+  let index = 0;
+  return next.map(row => order.has(row.id) ? kept[index++]! : row);
 }
 
 /** What updating the routine would change; all empty when the workout matched it. */
@@ -42,7 +51,7 @@ export function routineChanges(routine: Routine, session: WorkoutSession): Routi
   const added: string[] = [];
   const retargeted: string[] = [];
   for (const ex of next) {
-    const i = left.findIndex((r) => r.exerciseId === ex.exerciseId);
+    const i = left.findIndex(r => r.id === ex.id && r.exerciseId === ex.exerciseId);
     if (i < 0) {
       added.push(ex.exerciseId);
       continue;

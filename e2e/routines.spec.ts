@@ -93,6 +93,7 @@ test("the routine editor builds a superset that carries into the workout", async
   }
   await page.getByRole("button", { name: "Superset Bicep Curl (Barbell) with" }).click();
   await page.getByRole("dialog", { name: "Superset Bicep Curl (Barbell) with" }).getByRole("button", { name: /Triceps Pushdown/ }).click();
+  await expect(page.getByRole("dialog", { name: "Superset Bicep Curl (Barbell) with" })).toBeHidden();
   await expect(page.getByText(/^Superset \/\/ A[12]$/)).toHaveCount(2);
 
   await page.reload();

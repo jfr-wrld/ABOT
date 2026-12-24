@@ -37,13 +37,15 @@ import { ReorderSheet } from "./ReorderSheet";
 import { SupersetSheet } from "./SupersetSheet";
 import { SUPERSET_COLORS, type SupersetLabel } from "@/lib/superset";
 import { Button } from "@/components/ui/Button";
-import { formatClock, previousFor, setVolume } from "@/lib/calc";
+import { matchingLoad, formatClock, previousFor, setVolume } from "@/lib/calc";
 import { useT, type T } from "@/i18n";
 import { muscleText } from "@/lib/home";
 import { PlateCalculatorModal } from "./PlateCalculatorModal";
+import { LiveGoal } from "./WorkoutGoals";
 import { OverloadBanner } from "./OverloadBanner";
 import { BodyweightLoad } from "./BodyweightLoad";
-import { ExerciseExtras } from "./ExerciseExtras";
+import { ExerciseExtras, PreviousNote } from "./ExerciseExtras";
+import { SwapNoteSheet } from "./SwapNoteSheet";
 import { ExerciseSwapModal } from "./ExerciseSwapModal";
 import { fromDisplay, toInput, toDisplay } from "@/lib/units";
 import { feedback } from "@/lib/feedback";
@@ -70,6 +72,7 @@ function ExerciseCardView({
   item,
   exercise,
   previous,
+  previousNote,
   unit,
   showRpe,
   prBySet,
@@ -82,7 +85,9 @@ function ExerciseCardView({
   joinedBelow,
   preview,
   onFocus,
+  onRemove,
 }: {
+  onRemove: (id: string, name: string) => void;
   /** Focus mode: an exercise not on the bar now shows as one line ("next" marks the one after);
    *  a tap brings it into focus. */
   preview?: "next" | "later";
@@ -99,6 +104,7 @@ function ExerciseCardView({
   item: SessionExercise;
   exercise: Exercise | undefined;
   previous: WorkoutSet[] | null;
+  previousNote?: string;
   unit: WeightUnit;
   showRpe: boolean;
   prBySet: Record<string, PRKind[]>;
@@ -114,6 +120,12 @@ function ExerciseCardView({
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [howToOpen, setHowToOpen] = useState(false);
   const [picker, setPicker] = useState<"replace" | "correct" | null>(null);
+  const [pendingNote, setPendingNote] = useState<{to: Exercise; correct: boolean} | null>(null);
+  function changeExercise(to: Exercise, correct: boolean) {
+    if (item.exerciseId === to.id) return;
+    if (item.notes?.trim()) setPendingNote({to, correct});
+    else store.replaceExercise(item.id, to.id, correct);
+  }
   const [correction, setCorrection] = useState<Exercise | null>(null);
   const [keypadId, setKeypadId] = useState<string | null>(null);
   const [showLoad, setShowLoad] = useState(false);
@@ -296,6 +308,7 @@ function ExerciseCardView({
             <ChevronDown aria-hidden="true" size={18} className="shrink-0 text-text-muted" />
           </button>
         </div>
+        {exercise && <LiveGoal exercise={exercise} unit={unit} />}
         {undoBar}
       </section>
     );
@@ -370,8 +383,9 @@ function ExerciseCardView({
         </div>
       )}
       <div className="session-extras">
-        <ExerciseExtras item={item} exercise={exercise} name={name} />
+        <ExerciseExtras previousNote={previousNote} item={item} exercise={exercise} name={name} />
       </div>
+      {exercise && <LiveGoal exercise={exercise} unit={unit} />}
       <OverloadBanner item={item} exercise={exercise} unit={unit} />
       <BodyweightLoad item={item} exercise={exercise} unit={unit} />
       <div className="flex flex-wrap items-center gap-1 px-1 text-xs text-text-muted">
@@ -406,13 +420,14 @@ function ExerciseCardView({
       {nextSet && keypadId === nextSet.id && <SetKeypad
         key={[nextSet.id, exercise?.id, unit, assisted, locationId].join(":")}
         title={name + " · " + t("Set {n}", { n: numbers[nextIndex] ?? nextIndex + 1 })}
-        set={nextSet} unit={unit} assisted={assisted}
+        set={nextSet} unit={unit} assisted={assisted} bodyweight={!!exercise?.isBodyweight}
         weightLabel={repsOnly ? undefined : weightColumnLabel(exercise, unit, t, assisted)}
-        previous={previousFor(item.sets, nextIndex, previous)}
+        previous={matchingLoad(previousFor(item.sets, nextIndex, previous), exercise, assisted)}
         close={() => setKeypadId(null)}
-        submit={patch => {
+        submit={(patch, completeNow) => {
           setKeypadId(null);
           store.updateSet(item.id, nextSet.id, patch);
+          if (!completeNow) return;
           feedback.setComplete();
           complete(nextSet.id, true);
         }}
@@ -533,13 +548,21 @@ function ExerciseCardView({
         <ExerciseHowToSheet exercise={exercise} locationId={locationId} open={howToOpen} onClose={() => setHowToOpen(false)} />
       )}
 
+      {pendingNote && (
+        <SwapNoteSheet name={pendingNote.to.name} note={item.notes}
+          onClose={() => setPendingNote(null)}
+          onChoose={carry => {
+            store.replaceExercise(item.id, pendingNote.to.id, pendingNote.correct, carry);
+            setPendingNote(null);
+          }} />
+      )}
       {correction && (
         <Sheet open onClose={() => setCorrection(null)} title={t("Correct exercise")}>
           <p className="text-sm">{t("Move {n} completed sets from {from} to {to}? Check the load and reps after correcting.", { n: doneCount, from: name, to: correction.name })}</p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Button onClick={() => setCorrection(null)}>{t("Cancel")}</Button>
             <Button variant="primary" onClick={() => {
-              store.replaceExercise(item.id, correction.id, true);
+              changeExercise(correction, true);
               setCorrection(null);
             }}>{t("Correct exercise")}</Button>
           </div>
@@ -566,7 +589,7 @@ function ExerciseCardView({
           onClose={() => setPicker(null)}
           onPick={(ex) => {
             if (picker === "correct" && ex.id !== item.exerciseId) setCorrection(ex);
-            else store.replaceExercise(item.id, ex.id);
+            else changeExercise(ex, false);
             setPicker(null);
           }}
         />
@@ -595,6 +618,7 @@ function ExerciseCardView({
           </div>
 
           <div>
+            <PreviousNote item={item} previousNote={previousNote} />
             <label htmlFor={`notes-${item.id}`} className="mb-1 block text-sm font-semibold">
               {t("Notes for this exercise")}
             </label>
@@ -708,7 +732,7 @@ function ExerciseCardView({
                 <Button
                   variant="danger"
                   onClick={() => {
-                    store.removeExercise(item.id);
+                    onRemove(item.id, name);
                     setMenuOpen(false);
                   }}
                 >

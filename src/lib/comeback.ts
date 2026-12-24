@@ -17,7 +17,7 @@ export function asRoutine(s: WorkoutSession): Routine {
     createdAt: s.startedAt,
     updatedAt: s.startedAt,
     exercises: s.exercises.map((ex) => ({
-      id: ex.id,
+      id: ex.routineBlockId ?? ex.id,
       exerciseId: ex.exerciseId,
       restSeconds: ex.restSeconds,
       notes: ex.notes,

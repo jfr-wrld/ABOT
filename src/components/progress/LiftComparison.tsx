@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { useT } from "@/i18n";
 import { buildPRTable } from "@/lib/calc";
-import { rangeStart } from "@/lib/progress";
 import { formatWeight } from "@/lib/units";
 import { historyPath } from "@/lib/routes";
 import { useLocationStore } from "@/store/useLocationStore";
@@ -12,15 +11,14 @@ import type { useProgressData } from "./useProgressData";
 
 /** Compare the heaviest recorded sets in consecutive ranges without combining gym variants. */
 export function LiftComparison({ data }: { data: ReturnType<typeof useProgressData> }) {
-  const { completed, byId, from, to, weeks, now, firstDay, unit } = data;
+  const { completed, byId, from, to, weeks, prevFrom, prevTo, unit } = data;
   const t = useT();
   const gyms = useLocationStore(s => s.locations);
-  const prior = rangeStart(weeks * 2, now, firstDay);
   const rows = useMemo(() => {
     const period = (start: number, end: number) => buildPRTable(
       completed.filter(s => s.startedAt >= start && s.startedAt < end), byId,
     );
-    const before = period(prior, from);
+    const before = period(prevFrom, prevTo);
     const current = period(from, to);
     return Object.entries(current).flatMap(([key, records]) => {
       const last = before[key]?.heaviest_weight;
@@ -31,13 +29,13 @@ export function LiftComparison({ data }: { data: ReturnType<typeof useProgressDa
       const gym = exercise.isMachineDependent ? completed.find(s => s.id === best.sessionId)?.locationId : undefined;
       return [{ key, exercise, last, best, gym }];
     }).sort((a, b) => b.best.achievedAt - a.best.achievedAt).slice(0, 3);
-  }, [byId, completed, from, prior, to]);
+  }, [byId, completed, from, prevFrom, prevTo, to]);
   if (!rows.length) return null;
 
   return (
     <section aria-label={t("Heaviest sets")} className="px-1">
       <h2 className="font-bold">{t("Heaviest sets")}</h2>
-      <p className="text-xs text-text-muted">{t("Previous {n} weeks → last {n} weeks", { n: weeks })}</p>
+      <p className="text-xs text-text-muted">{t("vs the same point {n} weeks ago", { n: weeks })}</p>
       {rows.map(({ key, exercise, last, best, gym }) => (
         <Link key={key} href={historyPath(best.sessionId)} className="block border-b border-line py-3">
           <span className="block text-sm font-semibold">{exercise.name}</span>

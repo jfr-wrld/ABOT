@@ -18,7 +18,7 @@ import { ExercisePicker } from "@/components/workout/ExercisePicker";
 import { FinishDialog } from "@/components/workout/FinishDialog";
 import { Sheet } from "@/components/ui/Sheet";
 import { RoutineLibrary } from "@/components/routines/RoutineLibrary";
-import { detectSessionPRs, historyForBlock, previousSets, priorPRTable } from "@/lib/calc";
+import { detectSessionPRs, blockHistory, previousExerciseHistory, priorPRTable } from "@/lib/calc";
 import { supersetLabels } from "@/lib/superset";
 import { liveSet } from "@/lib/live-set";
 import { scrollToExercise } from "@/lib/scroll-to-exercise";
@@ -114,6 +114,17 @@ function WorkoutScreen() {
   }, [addParam, activeCount, router]);
   const [finishOpen, setFinishOpen] = useState(false);
   const finishing = useRef(false);
+  const [removed, setRemoved] = useState<{ session: string; name: string; restore: () => void } | null>(null);
+  const onRemove = useCallback((id: string, name: string) => {
+    const store = useWorkoutStore.getState();
+    const restore = store.removeExercise(id);
+    if (store.active && restore) setRemoved({ session: store.active.id, name, restore });
+  }, []);
+  useEffect(() => {
+    if (!removed) return;
+    const timer = setTimeout(() => setRemoved(null), 15000);
+    return () => clearTimeout(timer);
+  }, [removed]);
   const [discardOpen, setDiscardOpen] = useState(false);
 
   // The summary route is fetched while the workout runs, so Finish still lands there with no signal.
@@ -139,11 +150,16 @@ function WorkoutScreen() {
     [activeId, startedAt, sessions, byId],
   );
   const exerciseKey = active?.exercises.map((e) => e.exerciseId).join(",") ?? "";
-  const previousByExercise = useMemo(() => {
-    const m: Record<string, ReturnType<typeof previousSets>> = {};
-    for (const id of new Set(exerciseKey ? exerciseKey.split(",") : [])) m[id] = previousSets(id, sessions, activeId, { byId, locationId });
-    return m;
-  }, [exerciseKey, sessions, activeId, byId, locationId]);
+  const routineId = active?.routineId;
+  const histories = useMemo(() => {
+    const result = new Map<string, ReturnType<typeof previousExerciseHistory>>();
+    for (const id of new Set(exerciseKey ? exerciseKey.split(",") : [])) {
+      result.set(id, previousExerciseHistory(id, sessions, activeId, { byId, locationId, startedAt, routineId }));
+    }
+    return result;
+  }, [exerciseKey, sessions, activeId, startedAt, byId, locationId, routineId]);
+  const previous = active?.exercises.map(item =>
+    blockHistory(active.exercises, item, routineId, histories.get(item.exerciseId) ?? null));
   const prs = useMemo(() => (active ? detectSessionPRs(active, sessions, byId, baseline) : []), [active, sessions, byId, baseline]);
   // One record map per card; ExerciseCard compares it by value, so a card re-renders only when
   // its own sets or records change.
@@ -192,6 +208,12 @@ function WorkoutScreen() {
     <main className="session-scroll scroll-py-3 overscroll-contain max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-var(--dock-h,96px)-var(--live-bar,0px))] overflow-y-auto pb-4">
       <ActiveWorkoutHeader session={active} unit={weightUnit} onFinish={() => setFinishOpen(true)} onDiscard={() => setDiscardOpen(true)} />
 
+      {removed && removed.session === active.id && (
+        <div className="sticky top-0 z-20 mx-3 flex items-center gap-2 rounded-ctl border border-line bg-surface px-3 shadow-md">
+          <span role="status" className="min-w-0 flex-1 truncate text-sm">{t("Removed {name}", { name: removed.name })}</span>
+          <Button variant="ghost" onClick={() => { removed.restore(); setRemoved(null); }}>{t("Undo")}</Button>
+        </div>
+      )}
       <h1 className="sr-only">{t("Active workout: {name}", { name: active.name })}</h1>
 
       <div className="flex flex-col gap-3 px-3 pt-2">
@@ -207,9 +229,11 @@ function WorkoutScreen() {
           <motion.div key={item.id} layout="position" {...LIST_ITEM} transition={{ ...LIST_ITEM.transition, layout: { type: "spring", stiffness: 500, damping: 40 } }}>
           <ExerciseCard
             key={item.id}
+            onRemove={onRemove}
             item={item}
             exercise={byId[item.exerciseId]}
-            previous={historyForBlock(active.exercises, item, previousByExercise[item.exerciseId] ?? null)}
+            previousNote={previous?.[i]?.note}
+            previous={previous?.[i]?.sets ?? null}
             unit={weightUnit}
             showRpe={showRpe}
             prBySet={prByCard[item.id] ?? NO_PRS}
@@ -282,7 +306,7 @@ function WorkoutScreen() {
           exercisesById={byId}
           unit={weightUnit}
           onClose={() => setFinishOpen(false)}
-          onMarkRemaining={() => completeAllRemaining(previousByExercise)}
+          onMarkRemaining={() => completeAllRemaining()}
           onConfirm={async () => {
             // A second tap while the save is awaited would find no workout and go Home instead.
             if (finishing.current) return;

@@ -203,3 +203,11 @@ describe("Log set fills only blank fields", () => {
     expect(w.updateSet).toHaveBeenCalledWith("a", typed.id, { weightKg: 90 });
   });
 });
+
+it("the capsule keeps the matching routine block after reorder", () => {
+  const block = (id:string, st:WorkoutSet) => ({...session.exercises[0]!,id,routineBlockId:id,sets:[st]});
+  const active = {...session,routineId:"r", exercises:[block("light",set(false,null,null)),block("heavy",set(false,null,null))]};
+  const past = {...active,id:"old",startedAt:start-1,status:"completed" as const,
+    exercises:[block("heavy",set(true,80,5)),block("light",set(true,55,12))]};
+  expect(nextTarget(active,[past],byId)).toMatchObject({weightKg:55,reps:12});
+});

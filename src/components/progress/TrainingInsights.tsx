@@ -1,10 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Performance, PeriodReview } from "./Performance";
+import { ExerciseGoal, goalLoad } from "./ExerciseGoal";
+import { goalIdentity } from "@/lib/exercise-goals";
+import { useSettingsStore } from "@/store/useSettingsStore";
 import Link from "next/link";
 import { useT } from "@/i18n";
 import { historyPath } from "@/lib/routes";
-import { monthlyRecap, steadyStrength, trainingInsights } from "@/lib/training-insights";
+import { monthlyRecap, trainingInsights } from "@/lib/training-insights";
 import { formatWeight, toInput } from "@/lib/units";
 import { useLocationStore } from "@/store/useLocationStore";
 import { Button } from "@/components/ui/Button";
@@ -14,13 +18,15 @@ import { muscleLabel } from "@/components/exercise/MuscleTags";
 import type { useProgressData } from "./useProgressData";
 
 type Props = { data: ReturnType<typeof useProgressData> };
-const tabs = ["Strength", "PR timeline", "Muscle volume", "Monthly recap"] as const;
+const tabs = ["Exercise trends", "Goals", "Compare periods", "Consistency", "PR timeline", "Muscle volume", "Monthly recap"] as const;
+const shortTabs = ["Trends","Goals","Compare periods","Consistency","PR","Muscle volume","Monthly recap"] as const;
 const kinds = { heaviest_weight: "Heaviest", best_set_volume: "Best set volume", best_1rm: "Best e1RM" };
 
 export function TrainingInsights({ data }: Props) {
   const t = useT();
   const [open, setOpen] = useState(false);
-  if (!data.completed.length) return null;
+  const hasGoals = useSettingsStore(s => Object.keys(s.exerciseGoals).length > 0);
+  if (!data.completed.length && !hasGoals && !open) return null;
   return <>
     <Button aria-haspopup="dialog" onClick={() => setOpen(true)}>{t("Training insights")}</Button>
     <Sheet open={open} onClose={() => setOpen(false)} title={t("Training insights")}>
@@ -33,10 +39,12 @@ function Insights({ data }: Props) {
   const { completed, byId, from, now, firstDay, unit, buckets, weeks } = data;
   const gyms = useLocationStore(s => s.locations);
   const t = useT();
-  const [tab, setTab] = useState<typeof tabs[number]>("Strength");
+  const goals = useSettingsStore(s => s.exerciseGoals);
+  const keys = Object.keys(goals);
+  const [tab, setTab] = useState<typeof tabs[number]>(!completed.length && keys.length ? "Goals" : "Exercise trends");
   const [month, setMonth] = useState<number>();
   const [limit, setLimit] = useState(20);
-  const { trends, records, muscles } = useMemo(() => trainingInsights(completed, byId, from, now, firstDay),
+  const { lifts, trends, singles, records, muscles } = useMemo(() => trainingInsights(completed, byId, from, now, firstDay),
     [completed, byId, from, now, firstDay]);
   const months = useMemo(() => [...new Set([now, ...completed.map(s => s.startedAt)].filter(at => at <= now).map(at => {
     const date = new Date(at);
@@ -49,40 +57,21 @@ function Insights({ data }: Props) {
   const gym = (id?: string) => id ? " · " + (gyms.find(g => g.id === id)?.name ?? t("Gym")) : "";
   const peak = Math.max(1, ...muscles.flatMap(([,row]) => [...row.values()]));
   return <div className="space-y-3 pb-4 text-sm">
-    <div className="grid grid-cols-2 gap-2">
-      {tabs.map(name => <Button key={name} variant={name === tab ? "primary" : "secondary"}
-        aria-pressed={tab === name} onClick={() => setTab(name)}>{t(name)}</Button>)}
+    <div className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+      {tabs.map((name,i) => <button type="button" key={name} aria-label={t(name)} className={"min-h-11 shrink-0 rounded-xl px-3 text-sm font-semibold " + (name === tab ? "bg-well shadow-[var(--sink)] text-text" : "text-text-muted")}
+        aria-pressed={tab === name} onClick={e => {
+          setTab(name);
+          e.currentTarget.scrollIntoView({block:"nearest",inline:"center"});
+        }}>{t(shortTabs[i]!)}</button>)}
     </div>
-    {tab !== "Monthly recap" && <p className="text-xs text-text-muted">{t("Last {n} weeks", { n: weeks })} · {date(from)} – {date(now)}</p>}
-    {tab === "Strength" && <>
-      <p className="text-xs text-text-muted">{t("Best estimated 1RM per day, 1–12 reps. Excludes bodyweight and adjusted sessions.")}</p>
-      {!trends.length && <p>{t("Log the same weighted lift on two days to see a trend.")}</p>}
-      {trends.map(([key, series]) => {
-        const first = series.points[0]!;
-        const last = series.points.at(-1)!;
-        const delta = Math.round(100 * (last.score / first.score - 1));
-        return <div className="border-t border-line pt-3" key={key}>
-          <Link className="block min-h-11" href={historyPath(last.sessionId)}>
-            <strong>{series.exercise.name}{gym(series.gym)}</strong>
-            <div className="num flex justify-between"><span>{formatWeight(first.score, unit)} → {formatWeight(last.score, unit)}</span>
-              <strong>{delta > 0 ? "+" : ""}{delta}%</strong></div>
-          </Link>
-          <details>
-            <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
-              {t.n(series.points.length, "{n} training day", "{n} training days")}
-            </summary>
-            {series.points.slice().reverse().map(point => (
-              <Link key={point.day} href={historyPath(point.sessionId)}
-                className="num flex min-h-11 items-center justify-between border-t border-line">
-                <span>{date(point.day)}</span>
-                <span>{formatWeight(point.score, unit)}</span>
-              </Link>
-            ))}
-          </details>
-          {steadyStrength(series.points, now) && <p className="mt-1 text-xs text-text-muted">{t("Possible plateau · within 2% across four training days.")}</p>}
-        </div>;
-      })}
-    </>}
+    {tab !== "Monthly recap" && tab !== "Exercise trends" && tab !== "Consistency" && <p className="text-xs text-text-muted">{t("Last {n} weeks", { n: weeks })} · {date(from)} – {date(now)}</p>}
+    {tab === "Goals" && (keys.length ? keys.map(id => {
+      const { exercise, gymId, metric, load } = goalIdentity(id,byId);
+      const title = (exercise?.name ?? t("Removed exercise")) + gym(gymId) + goalLoad(load,unit,t);
+      return <ExerciseGoal key={id + unit} id={id} series={lifts.get(id)} metric={metric} title={title} unit={unit} />;
+    }) : <p>{t("Set a goal from Exercise trends.")}</p>)}
+    {tab === "Exercise trends" && <Performance data={data} trends={[...trends,...singles]} gym={gym} />}
+    {(tab === "Compare periods" || tab === "Consistency") && <PeriodReview data={data} compare={tab === "Compare periods"} />}
     {tab === "PR timeline" && <>
       {!records.length && <p>{t("No records beaten in this period. The first session sets the baseline.")}</p>}
       {records.slice(0,limit).map(r => <Link className="block border-t border-line pt-2" key={r.sessionId + r.setId + r.kind} href={historyPath(r.sessionId)}>

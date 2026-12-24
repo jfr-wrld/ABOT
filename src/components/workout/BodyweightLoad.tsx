@@ -45,7 +45,7 @@ export function BodyweightLoad({ item, exercise, unit }: { item: SessionExercise
               feedback.tick();
               setAssisted(item.id, a);
             }}
-            className={`min-h-9 rounded-[calc(var(--radius-ctl)-2px)] px-3 font-semibold ${
+            className={`min-h-11 rounded-[calc(var(--radius-ctl)-2px)] px-3 font-semibold ${
               assisted === a ? "bg-surface text-text shadow-sm" : "text-text-muted hover:text-text"
             }`}
           >

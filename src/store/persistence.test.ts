@@ -102,7 +102,19 @@ describe("attachPersistence", () => {
     expect((await repo.kv.get("restTimer"))?.totalSec).toBe(90);
   });
 
-  it("a swap is saved at once, not held back like typing", async () => {
+  it("queues the latest draft immediately, even without a blur or lifecycle event", async () => {
+    const repo = createMemoryRepository();
+    const p = await attach(repo);
+    const { exId, setId } = startWithExercise();
+    await p.flush();
+    const write = vi.spyOn(repo.kv, "set");
+    for (const weightKg of [6, 62, 62.5]) useWorkoutStore.getState().updateSet(exId, setId, { weightKg });
+    await new Promise(resolve => setTimeout(resolve, 20));
+    expect(write).toHaveBeenCalledTimes(1);
+    expect((await repo.kv.get("activeWorkout"))?.exercises[0].sets[0].weightKg).toBe(62.5);
+  });
+
+  it("a swap is saved at once", async () => {
     const repo = createMemoryRepository();
     const p = await attach(repo);
     const { exId } = startWithExercise();
@@ -244,10 +256,12 @@ describe("write failures (final review #1)", () => {
     useWorkoutStore.getState().completeSet(exId, setId, true);
     await p.flush();
     failNext(repo, "commitFinishedWorkout");
+    useWorkoutStore.getState().updateSet(exId, setId, { reps: 11 });
     const done = useWorkoutStore.getState().finishActive()!;
     await p.flush();
     // Storage never ends up with the workout in neither place.
     const stored = await repo.snapshot();
+    expect(stored.activeWorkout?.exercises[0].sets[0].reps).toBe(11);
     expect(stored.sessions.length + (stored.activeWorkout ? 1 : 0)).toBeGreaterThan(0);
     expect(useHydration.getState().writeError?.kind).toBe("failed");
     expect(useHydration.getState().writeError?.detail).toMatch(/Connection to Indexed Database server lost/);

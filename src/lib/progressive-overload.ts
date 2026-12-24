@@ -46,16 +46,16 @@ export const KIND_LABEL: Record<OverloadKind, string> = {
 /** Pill titles while a body phase is active, in place of KIND_LABEL for load and reps. */
 export const PHASE_PILL_LABEL = { surplus: "Surplus overload", peak: "Strength peak" } as const;
 export const WHY = {
-  clean: "Every set reached its reps",
-  top: "Top of the rep range: add weight, start again at 8",
+  clean: "Top sets matched in reps with no failure sets.",
+  top: "Top of the rep range. Increase the load and return to {n} reps.",
   falling: "Volume fell three sessions in a row",
-  grinding: "Two sessions at RPE 9.5 or more with missed reps",
+  grinding: "Two sessions with high average RPE and missed reps.",
   stuck: "Three sessions at this weight without a clean one",
   hold: "Cutting: holding this weight is the win while body weight comes down",
   trim: "Cutting: keep the weight on the bar and do one working set less",
   surplus: "Lean bulk: clean session, add weight",
   peak: "Strength peak: compounds in sets of 3 to 5",
-  comeback: "First time back after a break: start about 10% lighter and build up again",
+  comeback: "After a break, start lighter and build back up.",
 } as const;
 
 export interface OverloadSuggestion {
@@ -69,6 +69,7 @@ export interface OverloadSuggestion {
   /** Sessions the call was based on. */
   basedOn: number;
   last: SessionSummary;
+  history: SessionSummary[];
   /** One line on why, for the pill's accessible label. */
   why: string;
   /** The pill's title when a body phase changed the call; KIND_LABEL otherwise. */
@@ -84,6 +85,8 @@ export interface SessionSummary {
   /** Reps of each working set at the top weight, in order. */
   topReps: number[];
   avgRpe: number | null;
+  fullRpe: boolean;
+  adjusted: boolean;
   volume: number;
   failed: boolean;
 }
@@ -102,6 +105,8 @@ export function summarize(session: WorkoutSession, exerciseId: string, ex?: Exer
     startedAt: session.startedAt,
     topKg,
     topReps: top.map((s) => s.reps ?? 0),
+    fullRpe: rpes.length === sets.length,
+    adjusted: !!session.adaptedRoutine || !!session.timeBudgetMin,
     avgRpe: rpes.length ? rpes.reduce((a, b) => a + b, 0) / rpes.length : null,
     volume: sets.reduce((v, s) => v + setVolume(s, ex), 0),
     failed: sets.some((s) => s.type === "failure"),
@@ -132,10 +137,21 @@ function roundLoad(kg: number, ex: Exercise, unit: WeightUnit, dir: "near" | "do
   return Math.round(f(kg / inc + (dir === "down" ? 1e-9 : 0)) * inc * 1000) / 1000;
 }
 
+interface CoachOptions {
+  unit: WeightUnit;
+  excludeSessionId?: string;
+  variant?: VariantOptions;
+  fresh?: boolean;
+  now?: number;
+  routineId?: string;
+  routineBlockId?: string | null;
+  repeated?: boolean;
+}
+
 export function suggestOverload(
   ex: Exercise | undefined,
   sessions: WorkoutSession[],
-  opts: { unit: WeightUnit; excludeSessionId?: string; variant?: VariantOptions; fresh?: boolean; now?: number },
+  opts: CoachOptions,
 ): OverloadSuggestion | null {
   const s = baseSuggestion(ex, sessions, opts);
   const phase = activePhase()?.phaseType;
@@ -146,21 +162,39 @@ export function suggestOverload(
 function baseSuggestion(
   ex: Exercise | undefined,
   sessions: WorkoutSession[],
-  opts: { unit: WeightUnit; excludeSessionId?: string; variant?: VariantOptions; now?: number },
+  opts: CoachOptions,
 ): OverloadSuggestion | null {
   if (!ex || ex.logType === "duration" || ex.logType === "distance_duration") return null;
-  const history = sessions
-    .filter((s) => s.status === "completed" && s.id !== opts.excludeSessionId && matchesVariant(ex.id, s, opts.variant))
-    .sort((a, b) => b.startedAt - a.startedAt)
-    .map((s) => summarize(s, ex.id, ex))
-    .filter((s): s is SessionSummary => s !== null)
-    .slice(0, 3);
+  const eligible = sessions
+    .filter(s => s.status === "completed" && s.id !== opts.excludeSessionId &&
+      (opts.now === undefined || s.startedAt <= opts.now) && matchesVariant(ex.id, s, opts.variant))
+    .sort((a, b) => b.startedAt - a.startedAt);
+  const history: SessionSummary[] = [];
+  const fallback: SessionSummary[] = [];
+  for (const visit of eligible) {
+    const blocks = visit.exercises.filter(b => b.exerciseId === ex.id);
+    if (!blocks.length) continue;
+    const sameRoutine = opts.routineId && visit.routineId === opts.routineId;
+    const linked = sameRoutine && blocks.some(b => b.routineBlockId);
+    if (linked) {
+      const matches = blocks.filter(b => opts.routineBlockId && b.routineBlockId === opts.routineBlockId);
+      if (matches.length !== 1) continue;
+      const summary = summarize({ ...visit, exercises: matches }, ex.id, ex);
+      if (summary) history.push(summary);
+    } else if (!opts.repeated && fallback.length < 3 && (!opts.routineId || blocks.length === 1)) {
+      const summary = summarize(visit, ex.id, ex);
+      if (summary) fallback.push(summary);
+    }
+    if (history.length === 3 || (!opts.routineId && fallback.length === 3)) break;
+  }
+  // Never inflate block confidence with unrelated visits.
+  if (!history.length) history.push(...fallback);
   const last = history[0];
   if (!last) return null;
   const reps = Math.max(...last.topReps);
   const loaded = last.topKg > 0;
   const coach = tunables().coach;
-  const evidence = { basedOn: history.length, last };
+  const evidence = { basedOn: history.length, last, history };
   const phase = activePhase()?.phaseType ?? null;
   const compound = ex.category === "compound";
 
@@ -172,7 +206,7 @@ function baseSuggestion(
   }
 
   // Fatigue first: a lifter grinding down should not be told to add weight.
-  const falling = history.length >= 3 && history[0]!.volume < history[1]!.volume && history[1]!.volume < history[2]!.volume;
+  const falling = history.length >= 3 && !history.some(s => s.adjusted) && history[0]!.volume < history[1]!.volume && history[1]!.volume < history[2]!.volume;
   const grinding =
     history.length >= 2 && history.slice(0, 2).every((s) => s.avgRpe !== null && s.avgRpe >= coach.grindRpe && !clean({ ...s, avgRpe: null }));
   const stuck = history.length >= 3 && history.every((s) => s.topKg === last.topKg) && !history.some(clean);
@@ -210,7 +244,7 @@ function baseSuggestion(
   }
 
   if (!clean(last)) return null;
-  const easy = last.avgRpe !== null && last.avgRpe <= 7;
+  const easy = last.fullRpe && last.avgRpe !== null && last.avgRpe <= 7;
 
   // Lean bulk: a clean compound adds weight at the same reps.
   if (phase === "BULKING" && loaded && compound && ex.logType !== "reps_only") {
@@ -246,4 +280,21 @@ function baseSuggestion(
     ...evidence,
     why: WHY.top,
   };
+}
+
+/** Confidence in the supporting log, not a predicted probability of completing a lift. */
+export function coachConfidence(s: OverloadSuggestion) {
+  const days = new Set(s.history.map(h => new Date(h.startedAt).toDateString()));
+  if (s.kind === "comeback") return { level: "Limited confidence", reason: "Your last session was before the break." };
+  if (days.size < 2) return { level: "Limited confidence", reason: "Only one training day to compare." };
+  if (s.history.some(h => h.adjusted)) return { level: "Limited confidence", reason: "Some sessions were shortened or adjusted." };
+  if (s.history.some(h => Math.sign(h.topKg) !== Math.sign(s.last.topKg))) {
+    return { level: "Limited confidence", reason: "The loading method changed between sessions." };
+  }
+  if (days.size < 3) return { level: "Moderate confidence", reason: "Two training days to compare." };
+  if (!s.history.every(h => h.fullRpe)) return { level: "Moderate confidence", reason: "Some work sets have no RPE." };
+  if ((s.kind === "load" || s.kind === "reps") && s.history.every(clean)) {
+    return { level: "High confidence", reason: "Three consistent training days with RPE on every work set." };
+  }
+  return { level: "Moderate confidence", reason: "Three training days with mixed results." };
 }

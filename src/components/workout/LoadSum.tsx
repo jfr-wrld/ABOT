@@ -25,7 +25,7 @@ export function LoadSum({ close, hint, gym, exerciseId, open, unit, bar, unilate
   const [customBar, setCustomBar] = useState(false);
   const [eachSide, setEachSide] = useState(bar && !unilateral);
   const [plates, setPlates] = useState("0");
-  const [stack, setStack] = useState<number[]>([]);
+  const [stack, setStack] = useState<{ size: number; count: number }[]>([]);
   const [manual, setManual] = useState(false);
   if (!open) return null;
   const parse = (v: string) => /^\d+([.,]\d{1,3})?$/.test(v) ? Number(v.replace(",", ".")) : NaN;
@@ -49,17 +49,17 @@ export function LoadSum({ close, hint, gym, exerciseId, open, unit, bar, unilate
   const field = "num min-h-11 min-w-0 rounded-ctl bg-well px-2 text-center text-base";
   const baseLabel = bar ? t("Empty bar") : t("Starting resistance");
   const plateLabel = perSide ? t("Plates per side") : t("All plates combined");
-  function load(next: number[]) {
+  function load(next: typeof stack) {
     feedback.tick();
     setStack(next);
-    setPlates(String(Math.round(next.reduce((sum, n) => sum + n, 0) * 100) / 100));
+    const combined = next.reduce((sum, tap) => sum + tap.size * tap.count, 0);
+    setPlates(String(Math.round(combined * (perSide ? 500 : 1000)) / 1000));
   }
   function switchMode(side: boolean) {
     if (side === perSide) return;
     const converted = Math.round(parse(plates) * (side ? 500 : 2000)) / 1000;
     setEachSide(side);
-    setStack([]);
-    setManual(converted !== 0);
+
     setPlates(Number.isFinite(converted) ? String(converted) : "");
   }
   return (
@@ -105,13 +105,13 @@ export function LoadSum({ close, hint, gym, exerciseId, open, unit, bar, unilate
           inputMode="decimal" onChange={e => setPlates(e.target.value)} /> : <>
           <div className="grid grid-cols-4 gap-2">
             {sizes.map(n => <Button key={n} aria-label={t("Add {n} {unit}", { n, unit })} className="num !px-1"
-              onClick={() => load([...stack, n])}>
+              onClick={() => load([...stack, { size: n, count: perSide ? 2 : 1 }])}>
               <span aria-hidden="true" className="h-6 w-1.5 rounded-full border border-line" style={{ background: plateColor(n, unit).fill }} />{n}
             </Button>)}
             <Button className="!px-1" disabled={!stack.length} onClick={() => load(stack.slice(0,-1))}>{t("Undo")}</Button>
           </div>
           <div className="mt-2 flex min-h-11 items-center justify-between gap-2 text-sm text-text-muted">
-            <span className="num">{stack.length ? sizes.filter(n => stack.includes(n)).map(n => stack.filter(v => v === n).length + " × " + n).join(" + ") + " " + unit : t("No plates")}</span>
+            <span className="num">{stack.length ? (unilateral ? "" : t("Both sides") + " · ") + sizes.filter(n => stack.some(tap => tap.size === n)).map(n => stack.reduce((sum, tap) => sum + (tap.size === n ? tap.count : 0), 0) + " × " + n).join(" + ") + " " + unit : t("No plates")}</span>
             {stack.length > 0 && <Button variant="ghost" onClick={() => load([])}>{t("Clear")}</Button>}
           </div>
         </>}

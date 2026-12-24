@@ -60,3 +60,32 @@ describe("setProgress", () => {
     expect(setProgress(s)).toEqual({ done: 2, total: 4 });
   });
 });
+
+it("uses original routine order with legacy history and keeps warmups separate", () => {
+  const heavy = {...exercise("press",[set(false)]),id:"a",routineBlockId:"a",routineOrder:0};
+  const light = {...heavy,id:"b",routineBlockId:"b",routineOrder:1};
+  const active = {...session([light,heavy]),routineId:"r"};
+  const past = {...session([exercise("press",[
+    {...set(true,"warmup"),weightKg:30}, {...set(true),weightKg:80}, {...set(true),weightKg:55},
+  ])]),id:"old",status:"completed" as const};
+  expect(liveSet(active,[past])?.last?.weightKg).toBe(55);
+});
+
+it("does not borrow a sibling block when a linked visit skipped this block", () => {
+  const heavy = {...exercise("press",[set(true)]),id:"a",routineBlockId:"a"};
+  const light = {...heavy,id:"b",routineBlockId:"b",sets:[set(false)]};
+  const active = {...session([light,heavy]),routineId:"r"};
+  const past = {...session([heavy]),routineId:"r",id:"old",status:"completed" as const};
+  expect(liveSet(active,[past])?.last).toBeNull();
+});
+
+it("uses the same routine and machine location even with a newer unrelated visit", () => {
+  const block = {...exercise("press",[set(false)]),routineBlockId:"a"};
+  const active = {...session([block]),startedAt:10,routineId:"r",locationId:"A"};
+  const visit = (startedAt:number,routineId:string,locationId:string) => ({
+    ...active,id:String(startedAt),status:"completed" as const,startedAt,routineId,locationId,
+    exercises:[{...block,sets:[{...set(true),weightKg:startedAt*10}]}],
+  });
+  const visits = [visit(1,"r","A"),visit(2,"other","A"),visit(3,"r","B"),visit(11,"r","A")];
+  expect(liveSet(active,visits,{byId:{press:{id:"press",isMachineDependent:true} as import("@/types/workout").Exercise}})?.last?.weightKg).toBe(10);
+});

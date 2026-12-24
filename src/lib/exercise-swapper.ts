@@ -167,17 +167,17 @@ export function convertLoad(
 }
 
 /**
- * The routine with `fromId` swapped for `toId` (its first place in the routine), for "Update
+ * The routine with one specific block swapped to `toId`, for "Update
  * routine" after a swap. Working sets take the converted weight; warm-ups lose theirs, since
  * the old exercise's ramp does not fit the new one. Null when the routine does not have it.
  */
-export function swapInRoutine(exercises: RoutineExercise[], fromId: string, toId: string, weightKg: number | null): RoutineExercise[] | null {
-  const i = exercises.findIndex((e) => e.exerciseId === fromId);
-  if (i < 0) return null;
+export function swapInRoutine(exercises: RoutineExercise[], blockId: string, toId: string, weightKg: number | null, carryNote = false): RoutineExercise[] | null {
+  const i = exercises.findIndex((e) => e.id === blockId);
+  if (i < 0 || exercises.some((e,j) => j !== i && e.id === blockId)) return null;
   return exercises.map((e, j) => {
     if (j !== i) return e;
     const { variation: _variation, ...rest } = e;
     void _variation;
-    return { ...rest, exerciseId: toId, sets: e.sets.map((x) => ({ ...x, targetWeightKg: x.type === "warmup" ? null : weightKg })) };
+    return { ...rest, notes: carryNote ? e.notes : undefined, exerciseId: toId, sets: e.sets.map((x) => ({ ...x, targetWeightKg: x.type === "warmup" ? null : weightKg })) };
   });
 }

@@ -74,6 +74,7 @@ export async function migrateFromLocalStorage(
       appIcon: DEFAULT_SETTINGS.appIcon,
       tapFeedback: DEFAULT_SETTINGS.tapFeedback,
       checkIn: DEFAULT_SETTINGS.checkIn,
+      exerciseGoals: {},
       weeklyGoal: DEFAULT_SETTINGS.weeklyGoal,
       showRecent: DEFAULT_SETTINGS.showRecent,
       reduceMotion: DEFAULT_SETTINGS.reduceMotion,

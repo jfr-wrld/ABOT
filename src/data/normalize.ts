@@ -1,3 +1,4 @@
+import { normalizeGoals } from "@/lib/exercise-goals";
 import { EXERCISE_LOAD_RULES } from "./exercise-load-rules";
 import {
   EQUIPMENT_LABELS,
@@ -123,6 +124,9 @@ function normalizeSessionExercise(raw: unknown): SessionExercise | null {
     id,
     exerciseId,
     sets,
+    routineOrder: typeof raw.routineOrder === "number" && Number.isSafeInteger(raw.routineOrder) && raw.routineOrder >= 0 ? raw.routineOrder : undefined,
+    routineBlockId: raw.routineBlockId === null ? null : str(raw.routineBlockId),
+    ...(raw.coachSetAdjusted === true ? { coachSetAdjusted: true } : {}),
     ...(raw.adaptiveRest === true ? { adaptiveRest: true } : {}),
     restSeconds: num(raw.restSeconds) ?? 90,
     notes: str(raw.notes),
@@ -152,6 +156,8 @@ export function normalizeSession(raw: unknown): WorkoutSession | null {
     id,
     name: str(raw.name) ?? "Workout",
     routineId: str(raw.routineId),
+    ...(raw.status === "completed" && isObj(raw.goalsAtFinish)
+      ? { goalsAtFinish: normalizeGoals(raw.goalsAtFinish) } : {}),
     ...(raw.adaptedRoutine === true ? { adaptedRoutine: true } : {}),
     timeBudgetMin: raw.timeBudgetMin === 15 || raw.timeBudgetMin === 20 || raw.timeBudgetMin === 30 || raw.timeBudgetMin === 45 ? raw.timeBudgetMin : undefined,
     locationId: str(raw.locationId),

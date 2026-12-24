@@ -49,7 +49,7 @@ test("range, chart tabs and the hero follow the data", async ({ page }) => {
 
   const hero = page.getByRole("region", { name: /Volume, last 8 weeks/ });
   await expect(hero.getByText("480", { exact: true }).first()).toBeVisible();
-  await expect(hero.getByText("Nothing logged in the 8 weeks before, so no comparison yet.")).toBeVisible();
+  await expect(hero.getByText("No volume to compare at the same point 8 weeks ago.")).toBeVisible();
   const tiles = page.getByRole("navigation", { name: "Progress details" });
   await expect(tiles.getByText("1-week streak")).toBeVisible();
   await expect(tiles.getByText("Chest: 1 set")).toBeVisible();

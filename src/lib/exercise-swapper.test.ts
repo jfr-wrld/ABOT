@@ -99,11 +99,17 @@ describe("swapInRoutine", () => {
     { id: "b", exerciseId: "row", restSeconds: 90, sets: [] },
   ];
   it("swaps the exercise, fills the new weight and clears the warm-up and variation", () => {
-    const next = swapInRoutine(routine, "bench", "db-bench", 30)!;
+    const next = swapInRoutine(routine, "a", "db-bench", 30)!;
     expect(next[0]).toMatchObject({ id: "a", exerciseId: "db-bench" });
     expect(next[0]!.variation).toBeUndefined();
     expect(next[0]!.sets.map((s) => s.targetWeightKg)).toEqual([null, 30]);
     expect(next[1]).toBe(routine[1]);
+  });
+  it("only carries the routine’s own note on request", () => {
+    const rows = [{...routine[0]!, notes:"Seat 3"}];
+    expect(swapInRoutine(rows,"a","db-bench",30)![0].notes).toBeUndefined();
+    expect(swapInRoutine(rows,"a","db-bench",30,true)![0].notes).toBe("Seat 3");
+    expect(rows[0].notes).toBe("Seat 3");
   });
   it("is null when the routine does not have it", () => {
     expect(swapInRoutine(routine, "squat", "leg-press", 100)).toBeNull();

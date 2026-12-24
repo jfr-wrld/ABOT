@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Exercise, SessionExercise, WeightUnit } from "@/types/workout";
+import { SwapNoteSheet } from "./SwapNoteSheet";
 import { Sheet } from "@/components/ui/Sheet";
 import { ExerciseThumb } from "@/components/exercise/ExerciseThumb";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
@@ -51,20 +52,31 @@ export function ExerciseSwapModal({
   const swap = useWorkoutStore((s) => s.swapExercise);
   const routineId = useWorkoutStore((s) => s.active?.routineId);
   const routine = useRoutineStore((s) => (routineId ? s.routines.find((r) => r.id === routineId) : undefined));
-  const inRoutine = !!routine?.exercises.some((e) => e.exerciseId === exercise.id);
+  const matches = routine?.exercises.filter(e => item.routineBlockId === undefined
+    ? e.exerciseId === exercise.id : e.id === item.routineBlockId);
+  const source = matches?.length === 1 && matches[0]?.exerciseId === exercise.id ? matches[0] : undefined;
+  const inRoutine = !!source;
   // From a routine, a pick asks whether the routine changes too; otherwise it swaps at once.
   const [chosen, setChosen] = useState<{ exercise: Exercise; weightKg: number | null } | null>(null);
+  const [pending, setPending] = useState<{to: Exercise; weightKg: number | null; alsoRoutine: boolean} | null>(null);
+  const routineNote = source?.notes;
   const close = () => {
+    setPending(null);
     setChosen(null);
     onClose();
   };
-  const commit = (to: Exercise, weightKg: number | null, alsoRoutine: boolean) => {
-    feedback.tick();
-    swap(item.id, to.id, weightKg);
-    if (alsoRoutine && routine) {
-      const next = swapInRoutine(routine.exercises, exercise.id, to.id, weightKg);
-      if (next) useRoutineStore.getState().setExercises(routine.id, next);
+  const commit = (to: Exercise, weightKg: number | null, alsoRoutine: boolean, carryNote?: boolean) => {
+    if (carryNote === undefined && (item.notes?.trim() || (alsoRoutine && routineNote?.trim()))) {
+      setPending({to, weightKg, alsoRoutine});
+      return;
     }
+    const next = alsoRoutine && routine && source
+      ? swapInRoutine(routine.exercises, source.id, to.id, weightKg, carryNote)
+      : null;
+    if (alsoRoutine && !next) return close();
+    feedback.tick();
+    swap(item.id, to.id, weightKg, carryNote, !!next);
+    if (next && routine) useRoutineStore.getState().setExercises(routine.id, next);
     close();
   };
 
@@ -86,6 +98,13 @@ export function ExerciseSwapModal({
   );
 
   const muscle = (m?: string) => (m ? muscleText(MUSCLE_GROUP_LABELS[m as keyof typeof MUSCLE_GROUP_LABELS], t) : "");
+
+  if (pending) return (
+    <SwapNoteSheet name={pending.to.name} note={item.notes}
+      routineNote={pending.alsoRoutine ? routineNote : undefined}
+      onClose={close}
+      onChoose={carry => commit(pending.to, pending.weightKg, pending.alsoRoutine, carry)} />
+  );
 
   return (
     <Sheet

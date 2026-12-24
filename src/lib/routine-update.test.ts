@@ -48,3 +48,28 @@ describe("updating a routine from a workout", () => {
     expect(next[0]!.sets[0]).toMatchObject({ targetWeightKg: 62.5, targetReps: 8, targetRepsMax: 12 });
   });
 });
+
+it("keeps saved order and rep ranges when two bench blocks trade places", () => {
+  const heavy = routine.exercises[0]!;
+  const backoff = {...heavy, id:"backoff", sets:[{...heavy.sets[0]!,targetWeightKg:40,targetReps:12,targetRepsMax:15}]};
+  const plan = {...routine, exercises:[heavy,backoff]};
+  const workout = session(
+    {...done("bench",40,14), id:"second",routineBlockId:"backoff"},
+    {...done("bench",60,10), routineBlockId:heavy.id},
+  );
+  expect(hasChanges(routineChanges(plan,workout))).toBe(false);
+  workout.exercises[0]!.sets[0]!.weightKg = 45;
+  expect(routineChanges(plan,workout)).toEqual({added:[],removed:[],retargeted:["bench"]});
+  const updated = updatedRoutineExercises(plan,workout);
+  expect(updated.map(row => row.id)).toEqual([heavy.id,backoff.id]);
+  expect(updated[0]!.sets[0]).toMatchObject({targetReps:8,targetRepsMax:12,targetWeightKg:60});
+  expect(updated[1]!.sets[0]).toMatchObject({targetReps:12,targetRepsMax:15,targetWeightKg:45});
+});
+
+it("does not assign an added block the rep range of a saved lift", () => {
+  const workout = session({...done("bench",30,20),routineBlockId:null},
+    {...done("bench",60,9),routineBlockId:"re-bench"});
+  const next = updatedRoutineExercises(routine,workout);
+  expect(next[0]!.sets[0]!.targetReps).toBe(20);
+  expect(next[1]!.id).toBe("re-bench");
+});

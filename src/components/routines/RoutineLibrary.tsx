@@ -14,6 +14,8 @@ import { Sheet } from "@/components/ui/Sheet";
 import type { Routine } from "@/types/workout";
 import { Tabs, tabPanelProps } from "@/components/ui/Tabs";
 import dynamic from "next/dynamic";
+import { RoutineReview } from "./RoutineReview";
+import { routineTime } from "@/lib/routine-review";
 import { RoutineCard } from "@/components/routines/RoutineCard";
 import { routineEditPath } from "@/lib/routes";
 import { useT, type T } from "@/i18n";
@@ -48,6 +50,16 @@ export function RoutineLibrary() {
   const now = useNow(60_000);
   const t = useT();
   const lastDone = useMemo(() => lastDoneByRoutine(sessions), [sessions]);
+  const times = useMemo(() => {
+    const history = new Map<string, typeof sessions>();
+    for (const session of sessions) {
+      if (!session.routineId) continue;
+      const rows = history.get(session.routineId) ?? [];
+      rows.push(session);
+      history.set(session.routineId, rows);
+    }
+    return new Map(routines.map(r => [r.id, routineTime(r, history.get(r.id) ?? [], now).minutes]));
+  }, [routines, sessions, now]);
   // What to train today: the schedule's routine, else the one after the last trained.
   const next = useMemo(() => nextProtocol(routines, sessions, schedule, now), [routines, sessions, schedule, now]);
 
@@ -163,6 +175,7 @@ export function RoutineLibrary() {
             </div>
           )}
 
+          {routines.some(r => r.exercises.length) && <RoutineReview />}
           {folderNames.map((folder) => (
             <section key={folder || "__none"} aria-labelledby={`folder-${folder || "none"}`}>
               <h2 id={`folder-${folder || "none"}`} className="section-title">
@@ -172,7 +185,7 @@ export function RoutineLibrary() {
                 <AnimatePresence initial={false}>
                   {folders.get(folder)!.map((r) => (
                     <motion.li key={r.id} {...LIST_ITEM} className="overflow-hidden">
-                      <RoutineCard grid={view === "grid"} routine={r} byId={byId} lastDone={lastDoneText(lastDone[r.id], now, t)} onStart={() => start(r)} onDuplicate={() => duplicate(r.id)} onDelete={() => setToDelete(r)} />
+                      <RoutineCard minutes={times.get(r.id)} grid={view === "grid"} routine={r} byId={byId} lastDone={lastDoneText(lastDone[r.id], now, t)} onStart={() => start(r)} onDuplicate={() => duplicate(r.id)} onDelete={() => setToDelete(r)} />
                     </motion.li>
                   ))}
                 </AnimatePresence>

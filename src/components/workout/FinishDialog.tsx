@@ -5,6 +5,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { Button } from "@/components/ui/Button";
 import { countSets, formatDuration, sessionDurationSec, sessionVolume } from "@/lib/calc";
 import { formatVolume, formatWeight } from "@/lib/units";
+import { readyToComplete } from "@/lib/sets";
 import { useT } from "@/i18n";
 
 const PR_LABEL = {
@@ -36,7 +37,7 @@ export function FinishDialog({
   const { total, completed } = countSets(session);
   const pending = session.exercises.filter(e => e.deferredFrom !== undefined && e.sets.some(st => !st.completed));
   const markable = session.exercises.filter(e => e.deferredFrom === undefined).reduce(
-    (n, ex) => n + ex.sets.filter((s) => !s.completed && s.reps !== null && s.reps > 0).length,
+    (n, ex) => n + ex.sets.filter(readyToComplete).length,
     0,
   );
   const skipped = total - completed;

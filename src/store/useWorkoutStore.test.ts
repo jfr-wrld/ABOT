@@ -1,3 +1,4 @@
+import { normalizeSession } from "@/data/normalize";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useWorkoutStore } from "./useWorkoutStore";
 import { sessionDurationSec } from "@/lib/calc";
@@ -60,12 +61,19 @@ it("added sets and bulk completion honor the selected assistance mode", async ()
   s.setAssisted(ex.id,true);
   s.addSet(ex.id);
   const added=useWorkoutStore.getState().active!.exercises[0].sets.at(-1)!;
-  expect(added.weightKg).toBe(-10);
+  expect(added).toMatchObject({ weightKg: null, reps: 10 });
+  s.updateSet(ex.id, added.id, { weightKg: 10 });
+  expect(useWorkoutStore.getState().active!.exercises[0].sets.at(-1)?.weightKg).toBe(-10);
   s.completeSet(ex.id,added.id,true);
   expect(sessionVolume(useWorkoutStore.getState().active!)).toBe(1400);
   s.updateSet(ex.id,ex.sets[1].id,{reps:10});
-  s.completeAllRemaining({"pull-up":[{...ex.sets[0],weightKg:10},{...ex.sets[1],weightKg:20}]});
-  expect(useWorkoutStore.getState().active!.exercises[0].sets[1].weightKg).toBe(-20);
+  s.updateSet(ex.id, ex.sets[2].id, { reps: 10 });
+  s.completeAllRemaining({ "pull-up": [
+    { ...ex.sets[0], weightKg: 10 }, { ...ex.sets[1], weightKg: 20 }, { ...ex.sets[2], weightKg: -20 },
+  ] });
+  const done = useWorkoutStore.getState().active!;
+  expect(done.exercises[0].sets.map(set => set.weightKg)).toEqual([10, null, -20, -10]);
+  expect(sessionVolume(done)).toBe(2600);
 });
 
 describe("completeAllRemaining", () => {
@@ -291,6 +299,29 @@ describe("supersets", () => {
     expect(ex[2]!.supersetId).toBe(ex[0]!.supersetId);
   });
 
+  it("undo restores a pair and its timer without overwriting later edits", () => {
+    const [a, b, c] = three();
+    const s = useWorkoutStore.getState();
+    const rows = () => useWorkoutStore.getState().active!.exercises;
+    s.linkSuperset(a, b);
+    const group = rows()[0].supersetId;
+    const timer = { sessionExerciseId: b, endsAt: Date.now() + 20000, totalSec: 20 };
+    useWorkoutStore.setState({ restTimer: timer });
+    const undo = s.removeExercise(b)!;
+    expect(useWorkoutStore.getState().restTimer).toBeNull();
+    s.updateSet(a, rows()[0].sets[0].id, { reps: 11 });
+    undo();
+    undo();
+    expect(rows().map(e => e.id)).toEqual([a, b, c]);
+    expect(rows().slice(0, 2).map(e => e.supersetId)).toEqual([group, group]);
+    expect(rows()[0].sets[0].reps).toBe(11);
+    expect(useWorkoutStore.getState().restTimer).toEqual(timer);
+    s.discardActive();
+    s.startEmpty(90);
+    undo();
+    expect(rows()).toHaveLength(0);
+  });
+
   it("removing one of two leaves no lonely superset behind", () => {
     const [a, b] = three();
     useWorkoutStore.getState().linkSuperset(a, b);
@@ -353,6 +384,17 @@ describe("supersets", () => {
 });
 
 describe("starting from a routine", () => {
+  it.each([true,false])("preserves one source link through a split and reload (update %s)", update => {
+    const store = useWorkoutStore.getState();
+    const target = {id:"s",type:"normal" as const,targetWeightKg:60,targetReps:8};
+    store.startFromRoutine({id:"r",name:"Bench",createdAt:1,updatedAt:1,
+      exercises:[{id:"heavy",exerciseId:"bench-press-barbell",restSeconds:90,sets:[target,{...target,id:"s2"}]}]});
+    const block = useWorkoutStore.getState().active!.exercises[0]!;
+    store.completeSet(block.id,block.sets[0]!.id,true);
+    store.swapExercise(block.id,"bench-press-dumbbell",25,false,update);
+    const saved = normalizeSession(JSON.parse(JSON.stringify(useWorkoutStore.getState().active)))!;
+    expect(saved.exercises.map(row=>row.routineBlockId)).toEqual(update ? [null,"heavy"] : ["heavy",null]);
+  });
   it("prefills routine reps by work set across blocks and keeps unmatched targets", () => {
     const { exId, setIds } = setup();
     const store = useWorkoutStore.getState();
@@ -396,6 +438,33 @@ describe("starting from a routine", () => {
 });
 
 describe("swapExercise", () => {
+  it("clears the old variation and carries notes only on request", () => {
+    const { exId } = setup();
+    const store = useWorkoutStore.getState();
+    store.setExerciseNotes(exId, "Wide grip");
+    store.setExerciseVariation(exId, "wide");
+    store.swapExercise(exId, "bench-press-dumbbell", 20);
+    const changed = useWorkoutStore.getState().active!.exercises[0];
+    expect(changed.variation).toBeUndefined();
+    expect(changed.notes).toBeUndefined();
+    store.setExerciseNotes(exId, "Pause");
+    store.replaceExercise(exId, "bench-press-barbell", false, true);
+    expect(useWorkoutStore.getState().active!.exercises[0].notes).toBe("Pause");
+  });
+
+  it.each([true,false])("preserves the completed block on split with carry=%s", carry => {
+    const {exId,setIds} = setup();
+    const store = useWorkoutStore.getState();
+    store.setExerciseNotes(exId,"Pause");
+    store.setExerciseVariation(exId,"wide");
+    store.updateSet(exId,setIds[0],{weightKg:40,reps:8});
+    store.completeSet(exId,setIds[0],true);
+    store.replaceExercise(exId,"bench-press-dumbbell",false,carry);
+    const [original,next] = useWorkoutStore.getState().active!.exercises;
+    expect(original).toMatchObject({notes:"Pause",variation:"wide"});
+    expect(next.notes).toBe(carry ? "Pause" : undefined);
+    expect(next.variation).toBeUndefined();
+  });
   const start = () => {
     useWorkoutStore.setState({ ...initial, sessions: [], active: null, restTimer: null }, true);
     useWorkoutStore.getState().startEmpty(90);
@@ -532,4 +601,73 @@ it("adds 30 seconds only for hard work sets with adaptive rest enabled", () => {
   s.setExerciseRest(exId, 0);
   s.completeSet(exId, setIds[1], true);
   expect(rest()).toBeUndefined();
+});
+
+it("Coach preserves warm-ups and completed sets and limits extra sets across restore", () => {
+  const { exId, setIds } = setup();
+  const s = useWorkoutStore.getState();
+  s.updateSet(exId, setIds[0], { type: "warmup", weightKg: 20, reps: 6 });
+  s.updateSet(exId, setIds[1], { weightKg: 60, reps: 5 });
+  s.completeSet(exId, setIds[1], true);
+  s.applyCoach(exId, 65, 6, "extra");
+  useWorkoutStore.setState({ active: normalizeSession(useWorkoutStore.getState().active) });
+  s.applyCoach(exId, 65, 6, "extra");
+  expect(useWorkoutStore.getState().active!.exercises[0].sets.map(x => [x.weightKg, x.reps]))
+    .toEqual([[20, 6], [60, 5], [65, 6], [65, 6]]);
+});
+
+it("Coach cannot trim twice or extend a time budget", () => {
+  const { exId } = setup();
+  const s = useWorkoutStore.getState();
+  useWorkoutStore.setState({ active: { ...s.active!, timeBudgetMin: 15 } });
+  s.applyCoach(exId, 65, 6, "extra");
+  expect(useWorkoutStore.getState().active!.exercises[0].sets).toHaveLength(3);
+  s.applyCoach(exId, 65, 6, "trim");
+  s.applyCoach(exId, 65, 6, "trim");
+  expect(useWorkoutStore.getState().active!.exercises[0].sets).toHaveLength(2);
+});
+
+it("captures only relevant targets at finish, including a deliberate empty snapshot",()=>{
+  const old = useSettingsStore.getState().exerciseGoals;
+  const key='["bench-press-barbell","Estimated 1RM",null]';
+  try {
+    for(const target of [70,0]){
+      const {exId,setIds}=setup();
+      const store=useWorkoutStore.getState();
+      const expected: Record<string, number> = target ? {[key]:target} : {};
+      useSettingsStore.setState({exerciseGoals:{...expected,'["plank","Duration",null]':45}});
+      store.updateSet(exId,setIds[0],{weightKg:60,reps:5});
+      store.completeSet(exId,setIds[0],true);
+      const done=store.finishActive()!;
+      useSettingsStore.setState({exerciseGoals:{[key]:100}});
+      expect(done.goalsAtFinish).toEqual(expected);
+      expect(normalizeSession(JSON.parse(JSON.stringify(done)))?.goalsAtFinish).toEqual(expected);
+      expect(store.saveSession({...done,name:"Edited"})).toBe(true);
+      expect(useWorkoutStore.getState().sessions[0].goalsAtFinish).toEqual(expected);
+    }
+  } finally {useSettingsStore.setState({exerciseGoals:old});}
+});
+
+it("keeps history inside each repeated routine block through reorder, add set and bulk finish", () => {
+  const store = useWorkoutStore.getState();
+  const exerciseId = "bench-press-barbell";
+  const plan = (id:string) => ({id,exerciseId,restSeconds:90,sets:[
+    {id:"s"+id,type:"normal" as const,targetWeightKg:null,targetReps:9},
+  ]});
+  const routine = {id:"press",name:"Press",createdAt:1,updatedAt:1,exercises:[plan("heavy"),plan("light")]};
+  store.startFromRoutine(routine);
+  const [heavy,light] = useWorkoutStore.getState().active!.exercises;
+  store.updateSet(heavy.id,heavy.sets[0].id,{weightKg:80,reps:5});
+  store.updateSet(light.id,light.sets[0].id,{weightKg:55,reps:12});
+  store.completeAllRemaining();
+  store.moveExercise(light.id,-1);
+  store.finishActive();
+  store.startFromRoutine(routine);
+  const blocks = useWorkoutStore.getState().active!.exercises;
+  expect(blocks.map(b=>b.sets[0].reps)).toEqual([5,12]);
+  store.addSet(blocks[0].id);
+  expect(useWorkoutStore.getState().active!.exercises[0].sets[1].weightKg).toBeNull();
+  store.completeAllRemaining();
+  const result = useWorkoutStore.getState().active!.exercises;
+  expect(result.map(b=>b.sets.map(s=>s.weightKg))).toEqual([[80,null],[55]]);
 });

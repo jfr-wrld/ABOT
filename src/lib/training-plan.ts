@@ -141,7 +141,7 @@ export function adaptForPlace(routine: Routine, place: Place, library: Exercise[
     const pick = swapCandidates(from, pool, "all", 12)
       .filter((c) => !used.has(c.exercise.id) && c.match >= MIN_MATCH)
       .sort((a, b) => b.match + (EQUIPMENT_PREFERENCE[b.exercise.equipment] ?? 0) - (a.match + (EQUIPMENT_PREFERENCE[a.exercise.equipment] ?? 0)))[0];
-    exercises = pick ? (swapInRoutine(exercises, from.id, pick.exercise.id, null) ?? exercises) : exercises.filter((e) => e.id !== re.id);
+    exercises = pick ? (swapInRoutine(exercises, re.id, pick.exercise.id, null) ?? exercises) : exercises.filter((e) => e.id !== re.id);
   }
   return exercises === routine.exercises ? routine : { ...routine, exercises };
 }

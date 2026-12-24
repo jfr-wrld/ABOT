@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { SEED_EXERCISES } from "@/data/exercises";
 import type { Exercise, WorkoutSession, WorkoutSet } from "@/types/workout";
-import { suggestOverload } from "./progressive-overload";
+import { coachConfidence, suggestOverload } from "./progressive-overload";
 import { lbsToKg } from "./calc";
 import { setPhaseSource, type ActivePhaseConfig } from "./phase-engine";
 
@@ -154,5 +154,58 @@ describe("body phase calibration", () => {
     const s = suggestOverload(byId["bench-press-barbell"], [session(2, "bench-press-barbell", [set(80, 8), set(80, 8)])], kg);
     // e1RM 80 × (1 + 8/30) = 101.3; ÷ (1 + 5/30) = 86.9, down to 85.
     expect(s).toMatchObject({ kind: "load", weightKg: 85, reps: 5, label: "Strength peak" });
+  });
+});
+
+describe("coach evidence", () => {
+  const id = "bench-press-barbell";
+  const lift = (days: number) => session(days, id, [set(80, 8, 8), set(80, 8, 8)]);
+  const target = (logs: WorkoutSession[]) => suggestOverload(byId[id], logs, { ...kg, now: Date.now() })!;
+  it("shows only the eligible sessions, limiting confidence on a break or a single day", () => {
+    const s = target([lift(-1), lift(1), lift(3), lift(6), lift(9)]);
+    expect(s.history).toHaveLength(3);
+    expect(s.history[0]).toEqual(s.last);
+    expect(coachConfidence(s).level).toBe("High confidence");
+    expect(coachConfidence(target([lift(1), lift(1)])).level).toBe("Limited confidence");
+    expect(coachConfidence(target([lift(12), lift(15), lift(20)])).level).toBe("Limited confidence");
+    expect(coachConfidence(target([lift(1), lift(2)])).level).toBe("Moderate confidence");
+    expect(suggestOverload(byId[id], [lift(-1)], { ...kg, now: Date.now() })).toBeNull();
+  });
+  it("does not double the rep increase on partial RPE or mistake a short session for falling performance", () => {
+    const partial = session(1, id, [set(80, 8, 6), set(80, 8)]);
+    const result = target([partial, lift(3), lift(5)]);
+    expect(result.reps).toBe(9);
+    expect(coachConfidence(result).level).toBe("Moderate confidence");
+    const short = { ...session(1, id, [set(80, 8)]), timeBudgetMin: 15 as const };
+    const full = session(5, id, [set(80, 8), set(80, 8), set(80, 8)]);
+    expect(target([short, lift(3), full]).kind).toBe("reps");
+  });
+});
+
+describe("routine block coaching", () => {
+  const id = "bench-press-barbell";
+  const opts = { ...kg, routineId:"press", routineBlockId:"light", repeated:true };
+  function visit(day:number) {
+    const log = session(day,id,[set(80,5,10,"failure")]);
+    log.routineId = "press";
+    const first = log.exercises[0]!;
+    first.routineBlockId = "heavy";
+    log.exercises.push({...first,id:"light-"+day,routineBlockId:"light",
+      sets:[set(20,12,6,"warmup"),set(55,10,8),set(30,15,9,"dropset")]});
+    if (day % 2) log.exercises.reverse();
+    return log;
+  }
+  it("isolates the prescription, confidence and volume across reorder and other routines", () => {
+    const logs = [visit(2),visit(4),visit(7),{...visit(1),routineId:"other"}];
+    const result = suggestOverload(byId[id],logs,opts)!;
+    expect(result).toMatchObject({kind:"reps",weightKg:55,reps:11,basedOn:3});
+    for (const row of result.history) expect(row).toMatchObject({topReps:[10],avgRpe:8,volume:550,failed:false});
+    expect(coachConfidence(result).level).toBe("High confidence");
+  });
+  it("does not substitute a sibling, another routine, or ambiguous legacy sets", () => {
+    const older = session(2,id,[set(80,5),set(55,10)]);
+    expect(suggestOverload(byId[id],[older,{...visit(1),routineId:"other"}],opts)).toBeNull();
+    expect(suggestOverload(byId[id],[visit(1)],{...opts,routineBlockId:"missing"})).toBeNull();
+    expect(suggestOverload(byId[id],[visit(1)],{...opts,routineBlockId:null})).toBeNull();
   });
 });

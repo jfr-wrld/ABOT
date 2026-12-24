@@ -7,6 +7,7 @@ import type {
   WorkoutSession,
   WorkoutSet,
 } from "@/types/workout";
+import { readyToComplete } from "@/lib/sets";
 import { newId } from "@/lib/id";
 import { linkSupersetIn, removeFromList, supersetNext, unlinkSupersetIn, type SupersetHandoff } from "@/lib/superset";
 import { useLocationStore } from "./useLocationStore";
@@ -16,7 +17,8 @@ import { exerciseById } from "./useExerciseStore";
 import { useSettingsStore } from "./useSettingsStore";
 import { bodyLoadFor } from "@/data/bodyweight-load";
 import { hasMeasure } from "@/lib/set-metrics";
-import { historyForBlock, previousFor, previousSets, type VariantOptions } from "@/lib/calc";
+import { targetsFor } from "@/lib/exercise-goals";
+import { variantKey, matchingLoad, historyForBlock, previousFor, previousExerciseHistory, previousBlockSets, blockHistory, type VariantOptions } from "@/lib/calc";
 
 /** A ticked set records the body weight it lifted (bodyweight exercises); unticking clears it. */
 function ticked(st: WorkoutSet, exerciseId: string, completed: boolean, at: number, assisted?: boolean): WorkoutSet {
@@ -60,19 +62,19 @@ interface WorkoutState {
   /** Which gym this workout is at; undefined when no gym is set. */
   setLocation: (locationId: string | undefined) => void;
   addExercise: (exerciseId: string, restSeconds: number) => void;
-  removeExercise: (sessionExerciseId: string) => void;
+  removeExercise: (sessionExerciseId: string) => (() => void) | undefined;
   deferExercise: (id: string, undo?: boolean) => string | undefined;
   moveExercise: (sessionExerciseId: string, dir: -1 | 1) => void;
   /** Puts the exercises in this order (ids from the current workout; unknown or missing ids are ignored). */
   reorderExercises: (sessionExerciseIds: string[]) => void;
   /** Swaps the movement of one exercise, keeping its sets as typed (for picking the wrong variant). */
-  replaceExercise: (sessionExerciseId: string, exerciseId: string, correctDone?: boolean) => void;
+  replaceExercise: (sessionExerciseId: string, exerciseId: string, correctDone?: boolean, carryNote?: boolean) => void;
   /**
    * Smart swap mid-workout: the sets still to do move to `exerciseId` at `weightKg` (null leaves
    * them empty). Sets already ticked stay on the old exercise as what was done, and the new one
    * goes right after it, in the same superset. With nothing ticked it is a plain replace.
    */
-  swapExercise: (sessionExerciseId: string, exerciseId: string, weightKg: number | null) => void;
+  swapExercise: (sessionExerciseId: string, exerciseId: string, weightKg: number | null, carryNote?: boolean, updateRoutine?: boolean) => void;
   /** Stops the workout clock and the rest timer; ticking a set or resume starts it again. */
   pauseActive: () => void;
   resumeActive: () => void;
@@ -87,6 +89,7 @@ interface WorkoutState {
   setExerciseVariation: (sessionExerciseId: string, variation: string | undefined) => void;
   /** Bodyweight exercises: the weight column means assistance; existing weights change sign. */
   setAssisted: (sessionExerciseId: string, assisted: boolean) => void;
+  applyCoach: (id: string, weightKg: number | null, reps: number, adjustment?: "extra" | "trim") => void;
   addSet: (sessionExerciseId: string) => void;
   removeSet: (sessionExerciseId: string, setId: string) => void;
   /** Puts a removed set back where it was (the undo after a swipe delete). */
@@ -202,9 +205,11 @@ export const useWorkoutStore = create<WorkoutState>()(
       startFromRoutine: (routine, timeBudgetMin, adaptedRoutine) => {
         if (get().active) return;
         const locationId = defaultLocationId();
-        const exercises: SessionExercise[] = routine.exercises.map((re) => ({
+        const exercises: SessionExercise[] = routine.exercises.map((re, routineOrder) => ({
           id: newId(),
           exerciseId: re.exerciseId,
+          routineBlockId: re.id,
+          routineOrder,
           assisted: exerciseById(re.exerciseId)?.defaultAssisted || undefined,
           restSeconds: re.restSeconds,
           notes: re.notes,
@@ -216,16 +221,17 @@ export const useWorkoutStore = create<WorkoutState>()(
           ),
         }));
         // Only seed new routine targets. Untargeted sets keep the live history placeholder.
-        const history = new Map<string, WorkoutSet[] | null>();
+        const history = new Map<string, ReturnType<typeof previousExerciseHistory>>();
         for (const block of exercises) {
           const id = block.exerciseId;
           if (!history.has(id)) {
             const definition = exerciseById(id);
-            history.set(id, previousSets(id, get().sessions, undefined, {
+            history.set(id, previousExerciseHistory(id, get().sessions, undefined, {
+              routineId: routine.id, startedAt: Date.now(),
               byId: definition ? { [id]: definition } : {}, locationId,
             }));
           }
-          const previous = historyForBlock(exercises, block, history.get(id) ?? null);
+          const previous = blockHistory(exercises, block, routine.id, history.get(id) ?? null).sets;
           block.sets.forEach((st, index) => {
             if (st.reps == null) return;
             const reps = previousFor(block.sets, index, previous)?.reps;
@@ -258,17 +264,38 @@ export const useWorkoutStore = create<WorkoutState>()(
             ...a,
             exercises: [
               ...a.exercises,
-              { id: newId(), exerciseId, restSeconds, assisted: exerciseById(exerciseId)?.defaultAssisted || undefined, sets: [newSet(), newSet(), newSet()] },
+              { id: newId(), routineBlockId: null, exerciseId, restSeconds, assisted: exerciseById(exerciseId)?.defaultAssisted || undefined, sets: [newSet(), newSet(), newSet()] },
             ],
           })),
         ),
 
-      removeExercise: (id) =>
-        set((s) => ({
-          ...patchActive(s, (a) => ({ ...a, exercises: removeFromList(a.exercises, id) })),
+      removeExercise: (id) => {
+        const { active, restTimer } = get();
+        const index = active?.exercises.findIndex(e => e.id === id) ?? -1;
+        if (!active || index < 0) return;
+        const removed = active.exercises[index]!;
+        const remaining = removeFromList(active.exercises, id);
+        set(s => ({
+          active: { ...active, exercises: remaining },
           restTimer: s.restTimer?.sessionExerciseId === id ? null : s.restTimer,
           handoff: s.handoff?.sessionExerciseId === id ? null : s.handoff,
-        })),
+        }));
+        return () => {
+          const current = get();
+          if (current.active?.id !== active.id) return;
+          const rows = current.active.exercises;
+          if (rows.some(e => e.id === id)) return;
+          // Reconnect a dissolved pair only if its partner has not joined another group.
+          const partners = active.exercises.filter(e => e.id !== id && removed.supersetId && e.supersetId === removed.supersetId);
+          const restoreGroup = partners.length > 0 && partners.every(p => rows.some(e =>
+            e.id === p.id && e.exerciseId === p.exerciseId && e.supersetId === remaining.find(r => r.id === p.id)?.supersetId));
+          const exercises = rows.map(e => restoreGroup && partners.some(p => p.id === e.id)
+            ? { ...e, supersetId: removed.supersetId } : e);
+          exercises.splice(index, 0, restoreGroup ? removed : { ...removed, supersetId: undefined });
+          const resumeRest = !current.restTimer && restTimer?.sessionExerciseId === id && restTimer.endsAt > Date.now();
+          set({ active: { ...current.active, exercises }, ...(resumeRest ? { restTimer } : {}) });
+        };
+      },
 
       deferExercise: (id, undo = false) => {
         const active = get().active;
@@ -313,42 +340,46 @@ export const useWorkoutStore = create<WorkoutState>()(
           }),
         ),
 
-      swapExercise: (id, exerciseId, weightKg) =>
+      swapExercise: (id, exerciseId, weightKg, carryNote = false, updateRoutine = false) =>
         set((s) =>
           patchActive(s, (a) => {
             const i = a.exercises.findIndex((e) => e.id === id);
             const ex = a.exercises[i];
-            if (!ex) return a;
+            if (!ex || ex.exerciseId === exerciseId) return a;
+            const notes = carryNote ? ex.notes : undefined;
             const assisted = exerciseById(exerciseId)?.defaultAssisted || undefined;
             const todo = ex.sets.filter((st) => !st.completed).map((st) => ({ ...st, loadMode: undefined, weightKg: assisted && weightKg != null ? -Math.abs(weightKg) : weightKg }));
             const done = ex.sets.filter((st) => st.completed);
             if (done.length === 0) {
-              return { ...a, exercises: a.exercises.map((e) => (e.id === id ? { ...e, exerciseId, assisted, sets: todo } : e)) };
+              return { ...a, exercises: a.exercises.map((e) => (e.id === id ? { ...e, exerciseId, assisted, notes, variation: undefined, coachSetAdjusted: undefined, sets: todo } : e)) };
             }
             const next = {
               id: newId(),
               exerciseId,
+              routineBlockId: updateRoutine ? ex.routineBlockId : null,
+              routineOrder: updateRoutine ? ex.routineOrder : undefined,
               assisted,
+              notes,
               restSeconds: ex.restSeconds,
               sets: todo.length ? todo : [newSet({ weightKg })],
               ...(ex.supersetId ? { supersetId: ex.supersetId } : {}),
             };
             const exercises = [...a.exercises];
-            exercises.splice(i, 1, { ...ex, sets: done }, next);
+            exercises.splice(i, 1, { ...ex, routineBlockId: updateRoutine ? null : ex.routineBlockId, sets: done }, next);
             return { ...a, exercises };
           }),
         ),
 
-      replaceExercise: (id, exerciseId, correctDone = false) => {
+      replaceExercise: (id, exerciseId, correctDone = false, carryNote = false) => {
         const item = get().active?.exercises.find(e => e.id === id);
         if (!item || item.exerciseId === exerciseId) return;
         if (!correctDone && item.sets.some(st => st.completed)) {
-          if (item.sets.some(st => !st.completed)) get().swapExercise(id, exerciseId, null);
+          if (item.sets.some(st => !st.completed)) get().swapExercise(id, exerciseId, null, carryNote);
           return;
         }
         const assisted = exerciseById(exerciseId)?.defaultAssisted || undefined;
         set(s => patchActive(s, a => patchExercise(a, id, e => ({
-          ...e, exerciseId, assisted, variation: undefined,
+          ...e, exerciseId, assisted, notes: carryNote ? e.notes : undefined, coachSetAdjusted: undefined, variation: undefined,
           sets: e.sets.map(st => {
             const clean = { ...st, weightKg: st.weightKg == null ? null : (assisted ? -1 : 1) * Math.abs(st.weightKg), loadMode: undefined, bodyLoadKg: undefined };
             return st.completed ? ticked(clean, exerciseId, true, st.completedAt ?? a.startedAt, assisted) : clean;
@@ -401,18 +432,36 @@ export const useWorkoutStore = create<WorkoutState>()(
           ),
         ),
 
+      applyCoach: (id, weightKg, reps, adjustment) =>
+        set(s => patchActive(s, a => patchExercise(a, id, ex => {
+          const todo = ex.sets.filter(st => !st.completed && st.type !== "warmup");
+          if (!todo.length) return ex;
+          if (adjustment === "trim") {
+            if (ex.coachSetAdjusted || todo.length < 2) return ex;
+            return { ...ex, coachSetAdjusted: true, sets: ex.sets.filter(st => st.id !== todo.at(-1)!.id) };
+          }
+          const sets = ex.sets.map(st => st.completed || st.type === "warmup" ? st : { ...st, weightKg, reps });
+          const extra = adjustment === "extra" && !ex.coachSetAdjusted && !a.timeBudgetMin && !a.adaptedRoutine;
+          if (extra) sets.push(newSet({ weightKg, reps }));
+          return {
+            ...ex, sets,
+            ...(extra ? { coachSetAdjusted: true } : {}),
+            ...(exerciseById(ex.exerciseId)?.isBodyweight ? { assisted: (weightKg ?? 0) < 0 } : {}),
+          };
+        }))),
+
       addSet: (id) =>
         set((s) =>
           patchActive(s, (a) =>
             patchExercise(a, id, (ex) => {
               const definition = exerciseById(ex.exerciseId);
-              const from = carryFrom(ex, s.sessions, { byId: definition ? { [ex.exerciseId]: definition } : {}, locationId: a.locationId }, a.exercises);
+              const from = matchingLoad(carryFrom(ex, s.sessions, { byId: definition ? { [ex.exerciseId]: definition } : {}, locationId: a.locationId }, a), definition, ex.assisted);
               return {
                 ...ex,
                 sets: [
                   ...ex.sets,
                   newSet({
-                    weightKg: definition?.isBodyweight && from?.weightKg != null ? ((ex.assisted ?? definition.defaultAssisted ?? false) ? -1 : 1) * Math.abs(from.weightKg) : from?.weightKg ?? null,
+                    weightKg: from?.weightKg ?? null,
                     reps: from?.reps ?? null,
                     ...(from?.durationSec != null ? { durationSec: from.durationSec } : {}),
                     ...(from?.distanceM != null ? { distanceM: from.distanceM } : {}),
@@ -501,16 +550,20 @@ export const useWorkoutStore = create<WorkoutState>()(
         if (!a) return 0;
         const now = Date.now();
         let n = 0;
-        const exercises = a.exercises.map((ex) => ({
-          ...ex,
-          sets: ex.sets.map((st, i) => {
-            const measured = (st.reps ?? 0) > 0 || (st.durationSec ?? 0) > 0 || (st.distanceM ?? 0) > 0;
-            if (ex.deferredFrom !== undefined || st.completed || !measured) return st;
+        const exercises = a.exercises.map(ex => {
+          const definition = exerciseById(ex.exerciseId);
+          const prior = previous
+            ? historyForBlock(a.exercises, ex, previous[ex.exerciseId] ?? null)
+            : previousBlockSets(a, ex, get().sessions, { byId: definition ? { [ex.exerciseId]: definition } : {} });
+          const sets = ex.sets.map((st, i) => {
+            if (ex.deferredFrom !== undefined || !readyToComplete(st)) return st;
             n++;
-            const weightKg = st.weightKg ?? previousFor(ex.sets, i, historyForBlock(a.exercises, ex, previous?.[ex.exerciseId] ?? null))?.weightKg ?? null;
-            return ticked(weightKg === st.weightKg ? st : { ...st, weightKg }, ex.exerciseId, true, now, ex.assisted ?? exerciseById(ex.exerciseId)?.defaultAssisted ?? false);
-          }),
-        }));
+            const last = previousFor(ex.sets, i, prior);
+            const weightKg = st.weightKg ?? matchingLoad(last, definition, ex.assisted)?.weightKg ?? null;
+            return ticked(weightKg === st.weightKg ? st : { ...st, weightKg }, ex.exerciseId, true, now, ex.assisted ?? definition?.defaultAssisted ?? false);
+          });
+          return { ...ex, sets };
+        });
         if (n > 0) set({ active: { ...a, exercises } });
         return n;
       },
@@ -552,6 +605,15 @@ export const useWorkoutStore = create<WorkoutState>()(
             .map((ex) => ({ ...ex, deferredFrom: undefined, sets: ex.sets.filter((st) => st.completed) }))
             .filter((ex) => ex.sets.length > 0),
         };
+        const goals = useSettingsStore.getState().exerciseGoals;
+        const snapshot: Record<string,number> = {};
+        if (!done.adaptedRoutine && Object.keys(goals).length) {
+          for (const id of new Set(done.exercises.map(e => e.exerciseId))) {
+            const key = variantKey(id, exerciseById(id), done.locationId);
+            for (const goal of targetsFor(key,goals)) snapshot[goal.id] = goal.target;
+          }
+        }
+        done.goalsAtFinish = snapshot;
         set((s) => ({ sessions: [...s.sessions, done], active: null, restTimer: null, handoff: null }));
         return done;
       },
@@ -592,8 +654,9 @@ const filled = (st: WorkoutSet) => st.weightKg !== null || st.reps !== null || s
 /**
  * Match the new working set's position in the last workout before falling back to this exercise's numbers.
  */
-export function carryFrom(ex: SessionExercise, sessions: WorkoutSession[], opts?: VariantOptions, blocks: SessionExercise[] = []): WorkoutSet | undefined {
-  const previous = historyForBlock(blocks, ex, previousSets(ex.exerciseId, sessions, undefined, opts));
+export function carryFrom(ex: SessionExercise, sessions: WorkoutSession[], opts?: VariantOptions, active?: WorkoutSession): WorkoutSet | undefined {
+  const previous = active ? previousBlockSets(active, ex, sessions, opts)
+    : previousExerciseHistory(ex.exerciseId, sessions, undefined, opts)?.sets ?? null;
   const matched = previousFor([...ex.sets, { type: "normal" }], ex.sets.length, previous);
   if (matched) return matched;
   const sets = [...ex.sets].reverse();

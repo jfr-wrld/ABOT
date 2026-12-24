@@ -1,5 +1,6 @@
 "use client";
 
+import { WorkoutGoals } from "@/components/workout/WorkoutGoals";
 import { setText } from "@/lib/set-metrics";
 import { asRoutine } from "@/lib/comeback";
 import { setNumbers } from "@/lib/sets";
@@ -17,6 +18,7 @@ import { HydrationGate } from "@/components/ui/Loading";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button, PRESS_SPRING } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
+import { IncompleteSetRow } from "@/components/workout/IncompleteSetRow";
 import { SetTypeChip } from "@/components/workout/SetTypeChip";
 import { ShareStoryButton } from "@/components/share/ShareStoryButton";
 import { GymTag } from "@/components/workout/GymTag";
@@ -27,8 +29,8 @@ import { MuscleMap } from "@/components/anatomy/MuscleMap";
 import { useActionBarSpace } from "@/components/layout/useActionBarSpace";
 import { CountFromZero, Rise, useEntrance } from "@/components/motion/Entrance";
 import { sessionRecords, workedMuscles } from "@/lib/session-insights";
-import { countSets, estimate1RM, formatDuration, isWorkingSet, sessionDurationSec, sessionVolume } from "@/lib/calc";
-import { formatVolume } from "@/lib/units";
+import { countSets, estimate1RM, formatDuration, isWorkingSet, setLoadKg, setLoadMode, setVolume, volumeFactor, sessionDurationSec, sessionVolume } from "@/lib/calc";
+import { formatVolume, formatWeight } from "@/lib/units";
 import {
   EQUIPMENT_LABELS,
   type Exercise,
@@ -52,7 +54,9 @@ export default function SessionPage() {
 
 function SessionDetail() {
   const t = useT();
-  const id = useSearchParams().get("id") ?? "";
+  const params = useSearchParams();
+  const id = params.get("id") ?? "";
+  const parent = params.get("from") === "all" ? "/history/all" : "/";
   const router = useRouter();
   const sessions = useWorkoutStore((s) => s.sessions);
   const active = useWorkoutStore((s) => s.active);
@@ -75,7 +79,7 @@ function SessionDetail() {
   if (!session) {
     return (
       <main>
-        <PageHeader title={t("Workout not found")} back={{ href: "/", label: t("Home") }} />
+        <PageHeader title={t("Workout not found")} back={{ href: parent, label: parent === "/" ? t("Home") : t("All workouts") }} />
         <p className="px-4 pt-4 text-sm text-text-muted">{t("This workout is not on this device. It may have been deleted.")}</p>
       </main>
     );
@@ -99,6 +103,8 @@ function SessionDetail() {
             <Stat icon={<Trophy size={16} />} label={t("Records")} value={prLifts} format={(n) => String(Math.round(n))} pr={prLifts > 0} />
           </dl>
         </Rise>
+
+        {session.goalsAtFinish && <WorkoutGoals session={session} byId={byId} unit={weightUnit} />}
 
         <Rise order={2}>
           <WorkoutPhotos state={photos} sessionName={session.name} />
@@ -180,7 +186,7 @@ function SessionDetail() {
               variant="danger"
               onClick={() => {
                 deleteSession(session.id);
-                router.push("/");
+                router.push(parent);
               }}
             >
               {t("Delete")}
@@ -216,6 +222,7 @@ function Hero({
   onMenu: () => void;
 }) {
   const t = useT();
+  const fromList = useSearchParams().get("from") === "all";
   const reduce = useReducedMotionConfig();
   const defs = session.exercises.map((e) => byId[e.exerciseId]).filter(Boolean) as Exercise[];
   const photos = cover ? [cover] : (defs.map((d) => exercisePhoto(d)).filter(Boolean).slice(0, 4) as string[]);
@@ -243,11 +250,11 @@ function Hero({
       <div className="relative flex flex-col gap-3 px-4 pb-3 pt-3">
         <div className="flex items-center justify-between">
           <BackLink
-            href="/"
+            href={fromList ? "/history/all" : "/"}
             className="glass-icon rounded-full inline-flex min-h-11 items-center gap-1 pl-1.5 pr-3 text-sm font-semibold"
           >
             <ChevronLeft aria-hidden="true" size={18} />
-            {t("Home")}
+            {fromList ? t("All workouts") : t("Home")}
           </BackLink>
           <button
             type="button"
@@ -329,17 +336,18 @@ function ExerciseCard({
 }) {
   const t = useT();
   const [open, setOpen] = useState(true);
+  const [showVolume, setShowVolume] = useState(false);
   const controls = useEntrance();
   const nums = setNumbers(ex.sets);
-  const volume = ex.sets.filter(isWorkingSet).reduce((n, s) => n + (s.weightKg ?? 0) * (s.reps ?? 0), 0);
+  const volume = ex.sets.reduce((sum, set) => sum + setVolume(set, def), 0);
   const share = total > 0 ? Math.min(1, volume / total) : 0;
-  const maxKg = Math.max(...ex.sets.map((s) => s.weightKg ?? 0), 0);
-  const best = ex.sets
-    .filter((s) => isWorkingSet(s) && (s.weightKg ?? 0) > 0)
-    .reduce<{ id: string; e: number } | null>((b, s) => {
-      const e = estimate1RM(s.weightKg!, s.reps!);
-      return !b || e > b.e ? { id: s.id, e } : b;
-    }, null);
+  const loads = ex.sets.map(s => isWorkingSet(s) ? Math.max(0, setLoadKg(s) ?? 0) : 0);
+  const maxKg = Math.max(...loads, 0);
+  const best = ex.sets.reduce<{ id: string; e: number } | null>((best, set, i) => {
+    if (!loads[i]) return best;
+    const e = estimate1RM(loads[i], set.reps!);
+    return !best || e > best.e ? { id: set.id, e } : best;
+  }, null);
   const panelId = `sets-${ex.id}`;
 
   return (
@@ -381,7 +389,7 @@ function ExerciseCard({
         </div>
         <motion.button
           type="button"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => { setShowVolume(false); setOpen((o) => !o); }}
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={open ? t("Hide sets of {name}", { name: def?.name ?? t("exercise") }) : t("Show sets of {name}", { name: def?.name ?? t("exercise") })}
@@ -394,7 +402,7 @@ function ExerciseCard({
           </motion.span>
         </motion.button>
       </div>
-      {ex.notes && <p className="-mt-1 px-3 pb-2 text-xs text-text-muted">{ex.notes}</p>}
+      {ex.notes?.trim() && <p className="-mt-1 whitespace-pre-wrap wrap-anywhere px-3 pb-2 text-xs text-text-muted">{ex.notes}</p>}
 
       <AnimatePresence initial={false}>
         {open && (
@@ -409,14 +417,16 @@ function ExerciseCard({
           >
             {ex.sets.map((s, i) => {
               const num = nums[i] ?? null;
+              const text = setText(s, def?.logType, unit, { isBodyweight: def?.isBodyweight && (!def.defaultAssisted || s.loadMode !== undefined || s.bodyLoadKg !== undefined), reps: (n) => t.n(n, "{n} rep", "{n} reps") });
+              if (!s.completed) return <IncompleteSetRow key={s.id} set={s} number={num} text={text} />;
               const isPr = prSetIds.has(s.id);
               const isBest = best?.id === s.id;
-              const fill = maxKg > 0 && s.weightKg ? s.weightKg / maxKg : 0;
+              const fill = maxKg > 0 ? loads[i] / maxKg : 0;
               return (
-                <li key={s.id} className={`flex min-h-10 items-center gap-3 rounded-lg px-1 text-sm ${s.completed ? "" : "opacity-45"}`}>
+                <li key={s.id} className="flex min-h-10 items-center gap-3 rounded-lg px-1 text-sm">
                   <SetTypeChip type={s.type} number={num} />
                   <span className="num w-28 shrink-0">
-                    {setText(s, def?.logType, unit, { isBodyweight: def?.isBodyweight && (!def.defaultAssisted || s.loadMode !== undefined || s.bodyLoadKg !== undefined), reps: (n) => t.n(n, "{n} rep", "{n} reps") })}
+                    {text}
                   </span>
                   <span aria-hidden="true" className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-zinc-800/80">
                     <motion.span
@@ -447,6 +457,38 @@ function ExerciseCard({
           </motion.ol>
         )}
       </AnimatePresence>
+      {open && volume > 0 && (
+        <details className="mx-3 border-t border-line" onToggle={event => setShowVolume(event.currentTarget.open)}>
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">
+            {t("Volume by set")} · <span className="num">{formatWeight(volume, unit)}</span>
+          </summary>
+          {showVolume && <ol className="mb-3 divide-y divide-line rounded-xl bg-well px-3 shadow-[var(--sink)]">
+            {ex.sets.map((set, i) => {
+              if (!isWorkingSet(set)) return null;
+              const mode = setLoadMode(set, def);
+              const amount = setVolume(set, def);
+              const extra = set.weightKg ?? 0;
+              const body = set.bodyLoadKg;
+              const weight = (kg: number) => formatWeight(kg, unit);
+              return <li key={set.id} className="py-2 text-xs">
+                <div className="flex flex-wrap justify-between gap-1">
+                  <span>{t("Set {n}", {n: nums[i]!})}
+                    {mode === "per_hand" ? " · " + t("Per hand") : mode === "unilateral" ? " · " + t("Per side") : ""}
+                  </span>
+                  <strong className="num">{amount ? weight(amount) : "—"}</strong>
+                </div>
+                <p className="num mt-1 text-text-muted">
+                  {body !== undefined && extra !== 0 &&
+                    <>{weight(body)} {extra < 0 ? "−" : "+"} {weight(Math.abs(extra))} → </>}
+                  {amount || body !== undefined ?
+                    <>{weight(loads[i])} × {set.reps}{volumeFactor(mode) === 2 && " × 2"}</> :
+                    t("No recorded load")}
+                </p>
+              </li>;
+            })}
+          </ol>}
+        </details>
+      )}
     </section>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { getActivePersistence } from "@/store/persistence";
 import { setNumbers } from "@/lib/sets";
 import { Select } from "@/components/ui/Select";
 import { useRef, useState } from "react";
@@ -29,6 +30,10 @@ import { EQUIPMENT_LABELS } from "@/types/workout";
 import { useT } from "@/i18n";
 import { muscleNames } from "@/components/exercise/MuscleTags";
 import { SPLITS } from "@/lib/seed-routines";
+import { RoutineReview } from "@/components/routines/RoutineReview";
+import { useWorkoutStore } from "@/store/useWorkoutStore";
+import { useNow } from "@/lib/useNow";
+import { routineTime } from "@/lib/routine-review";
 import { routineSummary } from "@/lib/routine-summary";
 import { MusclesWorked, SummaryMeta } from "@/components/routines/RoutineCard";
 import type { Exercise, Routine } from "@/types/workout";
@@ -52,6 +57,7 @@ function Editor() {
   const { byId } = useAllExercises();
   const [pickerOpen, setPickerOpen] = useState(false);
   const [menu, setMenu] = useState<{ exId: string; setId: string } | null>(null);
+  const [savingPair, setSavingPair] = useState(false);
   const [supersetFor, setSupersetFor] = useState<string | null>(null);
   const nameBefore = useRef("");
   const t = useT();
@@ -140,7 +146,10 @@ function Editor() {
           </div>
         </div>
 
-        {routine.exercises.length > 0 && <RoutineOverview routine={routine} byId={byId} />}
+        {routine.exercises.length > 0 && <>
+          <RoutineOverview routine={routine} byId={byId} />
+          <RoutineReview editing={routine.id} />
+        </>}
 
         {routine.exercises.length === 0 && (
           <div className="panel flex flex-col gap-3 px-4 py-6 text-center">
@@ -370,9 +379,16 @@ function Editor() {
                     <li key={e.id}>
                       <button
                         type="button"
-                        onClick={() => {
+                        disabled={savingPair}
+                        onClick={async () => {
+                          setSavingPair(true);
                           setExercises(routine.id, linkSupersetIn(routine.exercises, supersetFor, e.id, newId));
-                          setSupersetFor(null);
+                          try {
+                            await getActivePersistence()?.flush();
+                            setSupersetFor(current => current === supersetFor ? null : current);
+                          } finally {
+                            setSavingPair(false);
+                          }
                         }}
                         className="flex min-h-14 w-full items-center gap-3 rounded-xl px-2 text-left hover:bg-surface-2 active:bg-ink/[0.08]"
                       >
@@ -403,7 +419,9 @@ function Editor() {
 /** What the routine adds up to as it is built: the numbers a Templates card shows. */
 function RoutineOverview({ routine, byId }: { routine: Routine; byId: Record<string, Exercise> }) {
   const t = useT();
+  const sessions = useWorkoutStore(s => s.sessions);
   const sum = routineSummary(routine, byId);
+  sum.minutes = routineTime(routine, sessions, useNow(60000)).minutes;
   return (
     <section aria-label={t("Routine overview")} className="flex items-center justify-between gap-3 rounded-card border border-ink/[0.07] bg-surface p-3">
       <div className="min-w-0">

@@ -82,3 +82,131 @@ test("assisted keypad subtracts load and starts the chosen adaptive rest", async
   await expect(page.locator("dd").nth(1)).toHaveText("400 kg");
   await waitForSavedKv(page, "restTimer", expect.objectContaining({ totalSec: 120 }));
 });
+
+test("assistance never becomes added load on a fresh pull-up", async ({ page }) => {
+  await seedDb(page, { settings: { bodyweightKg: 70 }, sessions: [
+    finishedSession({ "pull-up": [[-20, 10], [-15, 8]] }, { bodyLoadKg: 70 }),
+  ] });
+  await startEmptyWorkout(page);
+  await addExercise(page, "Pull Up");
+  await page.getByRole("button", { name: "Added", exact: true }).click();
+  await page.getByRole("button", { name: "Mark Set 1 done", exact: true }).click();
+  await expect(page.locator("dd").nth(1)).toHaveText("700 kg");
+  await page.getByRole("button", { name: "Assisted", exact: true }).click();
+  await page.getByRole("button", { name: "Keypad" }).click();
+  await page.getByRole("button", { name: "Complete set" }).click();
+  await expect(page.locator("dd").nth(1)).toHaveText("1,140 kg");
+});
+
+test("changing plate mode preserves taps and undo", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await freshStart(page);
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  await page.getByRole("button", { name: "Weight", exact: true }).click();
+  const sheet = page.getByRole("dialog");
+  const key = (name: string) => sheet.getByRole("button", { name, exact: true });
+  for (const name of ["20", "Add 10 kg", "Both sides"]) await key(name).click();
+  await expect(key("Use 40 kg for set 1")).toBeVisible();
+  await expect(key("Undo")).toBeEnabled({timeout: 1500});
+  await key("Add 5 kg").click();
+  await key("Per side").click();
+  await expect(key("Use 45 kg for set 1")).toBeVisible();
+  await key("Undo").click();
+  await key("Use 40 kg for set 1").click();
+  await expect(page.getByLabel("Set 1 weight in kg")).toHaveValue("40");
+});
+
+test("clearing the keypad load requires an explicit zero or a replacement", async ({ page }) => {
+  await seedDb(page, { sessions: [finishedSession({ "bench-press-barbell": [[70, 8]] })] });
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  await page.getByRole("button", { name: "Keypad" }).click();
+  const key = (name: string) => page.getByRole("dialog").getByRole("button", { name, exact: true });
+  await key("Backspace").click();
+  await key("Backspace").click();
+  await expect(key("Enter weight or 0")).toBeDisabled();
+  await key("0").click();
+  await key("Complete set").click();
+  await expect(page.getByLabel("Set 1 weight in kg")).toHaveValue("0");
+});
+
+test("Next selects reps, Done logs once and reload keeps the draft on the next row", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await freshStart(page);
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  const weight = page.getByLabel("Set 1 weight in kg");
+  const reps = page.getByLabel("Set 1 reps", { exact: true });
+  await reps.fill("8");
+  await weight.fill("62,5");
+  await weight.press("Enter");
+  await expect(reps).toBeFocused({ timeout: 2000 });
+  await page.keyboard.type("10");
+  await reps.press("Enter");
+  await expect(page.locator("dd").nth(1)).toHaveText("625 kg");
+  const draft = page.getByLabel("Set 2 weight in kg");
+  await draft.fill("57.5");
+  await page.reload();
+  await expect(draft).toHaveValue("57.5");
+  await expect(reps).toHaveValue("10");
+  await expectNoHorizontalOverflow(page);
+});
+
+test("undo removal restores completed sets, draft and position after reload", async ({ page }) => {
+  await freshStart(page);
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  await page.getByLabel("Set 1 weight in kg").fill("50");
+  await page.getByLabel("Set 1 reps", { exact: true }).fill("8");
+  await page.getByRole("button", { name: "Mark Set 1 done" }).click();
+  await page.getByLabel("Set 2 weight in kg").fill("45");
+  await page.getByRole("button", { name: "Options for Bench Press (Barbell)" }).click();
+  for (const name of ["Remove exercise", "Remove"]) {
+    await page.getByRole("dialog").getByRole("button", { name, exact: true }).click();
+  }
+  await expect(page.getByText("No exercises yet. Add one below.")).toBeVisible();
+  await page.getByRole("button", { name: "Undo", exact: true }).click({ timeout: 2000 });
+  await expect(page.locator("dd").nth(1)).toHaveText("400 kg");
+  await page.reload();
+  await expect(page.getByLabel("Set 2 weight in kg")).toHaveValue("45");
+  await expect(page.locator("dd").nth(1)).toHaveText("400 kg");
+});
+
+test("keypad draft survives closing the tab without starting rest or logging a set", async ({ page, context }) => {
+  await freshStart(page);
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  await page.getByRole("button", { name: "Keypad" }).click();
+  for (const name of ["6", "0", "Next", "8", "Save draft"]) {
+    await page.getByRole("dialog").getByRole("button", { name, exact: true }).click({ timeout: 2500 });
+  }
+  await waitForSavedKv(page, "activeWorkout", expect.objectContaining({
+    exercises: [expect.objectContaining({ sets: expect.arrayContaining([
+      expect.objectContaining({ weightKg: 60, reps: 8, completed: false }),
+    ]) })],
+  }));
+  await page.close();
+  const resumed = await context.newPage();
+  await resumed.goto("/workout");
+  await expect(resumed.getByLabel("Set 1 weight in kg")).toHaveValue("60");
+  await expect(resumed.getByLabel("Set 1 reps", { exact: true })).toHaveValue("8");
+  await expect(resumed.getByRole("button", { name: "Mark Set 1 done" })).toBeVisible();
+  await expect(resumed.locator("dd").nth(1)).toHaveText("0 kg");
+});
+
+test("keyboard follows optional RPE and handles 10 digit by digit", async ({ page }) => {
+  await seedDb(page, { settings: { showRpe: true } });
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  await page.getByLabel("Set 1 weight in kg").fill("60");
+  const reps = page.getByLabel("Set 1 reps", { exact: true });
+  await reps.fill("8");
+  await reps.press("Enter");
+  const rpe = page.getByLabel("Set 1 RPE, 6 to 10");
+  await expect(rpe).toBeFocused();
+  await rpe.pressSequentially("10");
+  await expect(rpe).toHaveValue("10", { timeout: 1200 });
+  await rpe.press("Enter");
+  await expect(page.locator("dd").nth(1)).toHaveText("480 kg");
+});

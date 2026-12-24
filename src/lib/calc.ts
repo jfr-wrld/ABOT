@@ -305,16 +305,62 @@ export function previousSets(
   excludeSessionId?: string,
   opts?: VariantOptions,
 ): WorkoutSet[] | null {
-  const ordered = [...sessions]
-    .filter((s) => s.status === "completed" && s.id !== excludeSessionId && matchesVariant(exerciseId, s, opts))
+  return previousExerciseHistory(exerciseId, sessions, excludeSessionId, opts)?.sets ?? null;
+}
+
+/** Notes follow block order, including empty slots, from the same session as Previous. */
+export function previousExerciseHistory(
+  exerciseId: string,
+  sessions: WorkoutSession[],
+  excludeSessionId?: string,
+  opts?: VariantOptions & { routineId?: string; startedAt?: number },
+) {
+  const ordered = sessions
+    .filter(s => s.status === "completed" && s.id !== excludeSessionId &&
+      s.startedAt <= (opts?.startedAt ?? Infinity) && matchesVariant(exerciseId, s, opts))
     .sort((a, b) => b.startedAt - a.startedAt);
-  for (const s of ordered) {
-    const done = s.exercises
-      .filter((e) => e.exerciseId === exerciseId)
-      .flatMap((e) => e.sets.filter((set) => set.completed && !legacyAssistance(set, opts?.byId?.[exerciseId])));
-    if (done.length) return done;
+  // Prefer a comparable visit to this routine. Keep ordinary history for a new routine.
+  const candidates = opts?.routineId
+    ? [...ordered.filter(s => s.routineId === opts.routineId), ...ordered.filter(s => s.routineId !== opts.routineId)]
+    : ordered;
+  for (const session of candidates) {
+    const blocks = session.exercises.flatMap(block => {
+      if (block.exerciseId !== exerciseId) return [];
+      const sets = block.sets.filter(set => set.completed && !legacyAssistance(set, opts?.byId?.[exerciseId]));
+      return sets.length ? [{ id: block.routineBlockId, sets, note: block.notes?.trim() || undefined }] : [];
+    });
+    if (blocks.length) return {
+      routineId: session.routineId, blocks,
+      sets: blocks.flatMap(block => block.sets), notes: blocks.map(block => block.note),
+    };
   }
   return null;
+}
+
+/** Linked visits have hard block boundaries. Legacy logs share a positional set stream. */
+export function blockHistory(
+  blocks: SessionExercise[], block: SessionExercise, routineId: string | undefined,
+  history: ReturnType<typeof previousExerciseHistory>,
+) {
+  if (!history) return { sets: null, note: undefined };
+  if (routineId && history.routineId === routineId && history.blocks.some(b => b.id)) {
+    const match = block.routineBlockId && history.blocks.find(b => b.id === block.routineBlockId);
+    return match ? { sets: match.sets, note: match.note } : { sets: null, note: undefined };
+  }
+  const same = blocks.filter(b => b.exerciseId === block.exerciseId);
+  if (block.routineOrder !== undefined) {
+    same.sort((a,b) => (a.routineOrder ?? Infinity) - (b.routineOrder ?? Infinity));
+  }
+  const index = same.findIndex(b => b.id === block.id);
+  return { sets: historyForBlock(same, block, history.sets), note: history.notes[index] };
+}
+
+export function previousBlockSets(session: WorkoutSession, block: SessionExercise, sessions: WorkoutSession[], opts?: VariantOptions) {
+  const { routineId, startedAt, locationId } = session;
+  const history = previousExerciseHistory(block.exerciseId, sessions, session.id, {
+    locationId, ...opts, startedAt, routineId,
+  });
+  return blockHistory(session.exercises, block, routineId, history).sets;
 }
 
 /** Earlier blocks of the same movement have already used their own history slots. */
@@ -432,4 +478,11 @@ export function formatClock(sec: number): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${m}:${s.toString().padStart(2, "0")}`;
+}
+
+/** Reuse reps across bodyweight modes, never turn assistance into added weight or vice versa. */
+export function matchingLoad(previous: WorkoutSet | undefined, exercise: Exercise | undefined, assisted?: boolean) {
+  if (!exercise?.isBodyweight || !previous?.weightKg ||
+      (previous.weightKg < 0) === (assisted ?? exercise.defaultAssisted ?? false)) return previous;
+  return { ...previous, weightKg: null };
 }

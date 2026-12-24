@@ -25,6 +25,10 @@ test("machine records and previous sets are kept per gym", async ({ page }) => {
   await expect(page.getByLabel("Gym", { exact: true })).not.toHaveText("No gym");
   await choose(page, page.getByLabel("Gym", { exact: true }), "Gym A");
   await addExercise(page, "Lat Pulldown (Cable)");
+  await page.getByRole("button",{name:/Add a note for Lat Pulldown/}).click();
+  const note = page.getByRole("dialog",{name:/Note for Lat Pulldown/});
+  await note.getByLabel("Notes for this exercise").fill("Seat 4");
+  await note.getByRole("button",{name:"Done"}).click();
   await logSet(page, 1, "60", "10");
   await finishWorkout(page);
 
@@ -32,8 +36,10 @@ test("machine records and previous sets are kept per gym", async ({ page }) => {
   await choose(page, page.getByLabel("Gym", { exact: true }), "Gym B");
   await addExercise(page, "Lat Pulldown (Cable)");
   await expect(page.getByLabel("No previous set").first()).toBeVisible();
+  await expect(page.getByText("Seat 4")).toHaveCount(0);
   await choose(page, page.getByLabel("Gym", { exact: true }), "Gym A");
   await expect(page.getByRole("button", { name: /^Previous 60 × 10/ })).toBeVisible();
+  await expect(page.getByRole("button",{name:/Previous note.*Seat 4/})).toBeVisible();
 });
 
 test("per-hand dumbbell volume counts both hands", async ({ page }) => {

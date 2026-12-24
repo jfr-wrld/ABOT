@@ -1,15 +1,20 @@
 "use client";
 
-import { setText } from "@/lib/set-metrics";
+import { isTimed, setText } from "@/lib/set-metrics";
 import { isoTime } from "@/lib/safe-date";
 import { setNumbers } from "@/lib/sets";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { BackLink } from "@/components/navigation/BackLink";
 import { useSearchParams, useRouter } from "next/navigation";
-import { CalendarClock, ChevronLeft, Dumbbell, Play, Plus, Repeat, Trophy, TrendingDown, TrendingUp, Pencil, Trash2 } from "@/components/icons";
-import { m as motion, useReducedMotionConfig } from "framer-motion";
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CalendarClock, ChevronLeft, Dumbbell, Play, Plus, Repeat, Trophy, Pencil, Trash2 } from "@/components/icons";
+import { m as motion } from "framer-motion";
+import { RangeTabs } from "@/components/progress/RangeTabs";
+import { RANGES } from "@/store/useProgressRange";
+import { rangeStart } from "@/lib/progress";
+import { ExerciseProgress } from "@/components/exercise/ExerciseProgress";
+import { Select } from "@/components/ui/Select";
+import { useLocationStore } from "@/store/useLocationStore";
 import { useAllExercises, useExerciseStore, useExtendedLibrary } from "@/store/useExerciseStore";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
@@ -24,10 +29,9 @@ import { SmartExerciseMedia } from "@/components/exercise/SmartExerciseMedia";
 import { Alternatives } from "@/components/exercise/Alternatives";
 import { ExerciseGuide } from "@/components/exercise/ExerciseGuide";
 import { RecordsSummary } from "@/components/exercise/RecordsSummary";
+import { IncompleteSetRow } from "@/components/workout/IncompleteSetRow";
 import { SetTypeChip } from "@/components/workout/SetTypeChip";
-import { CHART, numTick, tooltipStyle } from "@/components/analytics/chartTheme";
-import { exerciseHistory } from "@/lib/calc";
-import { formatWeight, toDisplay } from "@/lib/units";
+import { formatWeight } from "@/lib/units";
 import { EQUIPMENT_LABELS, type Exercise } from "@/types/workout";
 import { Tabs, tabPanelProps } from "@/components/ui/Tabs";
 import { MuscleMap } from "@/components/anatomy/MuscleMap";
@@ -38,7 +42,7 @@ import { useNow } from "@/lib/useNow";
 import { useActionBarSpace } from "@/components/layout/useActionBarSpace";
 import { estimate1RM, isWorkingSet, legacyAssistance, setLoadKg } from "@/lib/calc";
 import type { WeightUnit, WorkoutSession, WorkoutSet } from "@/types/workout";
-import { exercisePath, historyPath } from "@/lib/routes";
+import { historyPath } from "@/lib/routes";
 import { useT } from "@/i18n";
 import { FavoriteButton } from "@/components/exercise/FavoriteButton";
 import { muscleNames } from "@/components/exercise/MuscleTags";
@@ -58,7 +62,7 @@ export default function ExerciseDetailPage() {
   );
 }
 
-/** Workouts listed on the History tab; older ones are in the main history. */
+/** Add one batch at a time so long histories open quickly. */
 const HISTORY_SHOWN = 10;
 
 function Detail() {
@@ -71,22 +75,39 @@ function Detail() {
   const { updateCustom, removeCustom } = useExerciseStore();
   const extendedTried = useExerciseStore((s) => s.extendedTried);
   const sessions = useWorkoutStore((s) => s.sessions);
-  const { weightUnit } = useSettingsStore();
+  const { weightUnit, firstDayOfWeek } = useSettingsStore();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   // The open tab lives in the address, so Back from a past workout returns to History.
   const asked = params.get("tab");
   const tab: DetailTab = DETAIL_TABS.some((d) => d.value === asked) ? (asked as DetailTab) : "summary";
-  const setTab = (next: DetailTab) => router.replace(next === "summary" ? exercisePath(id) : `${exercisePath(id)}&tab=${next}`, { scroll: false });
-  const reduce = useReducedMotionConfig();
+  // Keep the range and expanded list when coming back from a workout.
+  function updateView(changes: Record<string, string | null>) {
+    const query = new URLSearchParams(params.toString());
+    for (const [key,value] of Object.entries(changes)) {
+      if (value === null) query.delete(key);
+      else query.set(key, value);
+    }
+    router.replace("/exercises/detail?" + query.toString(), { scroll: false });
+  }
+  const setTab = (next: DetailTab) => updateView({tab: next === "summary" ? null : next});
+  const weeks = RANGES.find(n => String(n) === params.get("weeks")) ?? 0;
   const t = useT();
-
   const exercise = byId[id];
-  const history = useMemo(() => exerciseHistory(id, sessions, { byId, allGyms: true }), [id, sessions, byId]);
-  const done = useMemo(
-    () => sessions.filter((s) => s.status === "completed" && s.exercises.some((e) => e.exerciseId === id)).sort((a, b) => b.startedAt - a.startedAt),
-    [sessions, id],
-  );
+  const now = useNow(60_000);
+  const gyms = useLocationStore(s => s.locations);
+  const active = useWorkoutStore(s => s.active);
+  const chosen = params.get("gym");
+  const sessionsHere = useMemo(() => sessions.filter(s => s.status === "completed" && s.startedAt <= now &&
+    s.exercises.some(e=>e.exerciseId === id)).sort((a,b)=>b.startedAt-a.startedAt), [sessions,id,now]);
+  const gymIds = new Set(gyms.map(g=>g.id));
+  for (const session of sessionsHere) gymIds.add(session.locationId ?? "");
+  if (active) gymIds.add(active.locationId ?? "");
+  const initial = active ? active.locationId : gyms.find(g=>g.isDefault)?.id ?? sessionsHere[0]?.locationId ?? (sessionsHere.length ? undefined : gyms[0]?.id);
+  const selected = chosen !== null && gymIds.has(chosen) ? chosen : initial ?? "";
+  const machine = exercise?.isMachineDependent;
+  const gym = machine && selected ? selected : undefined;
+  const done = useMemo(() => machine ? sessionsHere.filter(s=>s.locationId === gym) : sessionsHere, [sessionsHere,machine,gym]);
 
   if (!exercise) {
     // The larger library loads a moment after the page: a link to one of its exercises waits for it.
@@ -107,15 +128,14 @@ function Detail() {
     );
   }
 
-  const recent = done.slice(0, HISTORY_SHOWN);
-
-  // The year joins the date once the line spans more than one.
-  const years = new Set(history.map((h) => new Date(h.date).getFullYear()));
-  const chartData = history.map((h) => ({
-    date: new Date(h.date).toLocaleDateString(t.locale, years.size > 1 ? { day: "numeric", month: "short", year: "2-digit" } : { day: "numeric", month: "short" }),
-    e1rm: Math.round(toDisplay(h.estimated1RM, weightUnit) * 10) / 10,
-    best: `${formatWeight(h.bestSetWeightKg, weightUnit, false)} × ${h.bestSetReps}`,
-  }));
+  const from = weeks ? rangeStart(weeks, now, firstDayOfWeek) : -Infinity;
+  const history = weeks ? done.filter(session => session.startedAt >= from) : done;
+  const page = Number(params.get("page"));
+  const batches = Number.isSafeInteger(page) && page > 0 ? page : 1;
+  const recent = history.slice(0, batches * HISTORY_SHOWN);
+  const range = done.length > 0 && <RangeTabs<number> id="exercise-range" label={t("Range")}
+    options={[...RANGES.map(n => ({value:n, label:t("{n} wk", {n})})), {value:0, label:t("All")}]}
+    value={weeks} onChange={n => updateView({weeks:n ? String(n) : null, page:null})} />;
 
   return (
     <main className="flex flex-1 flex-col">
@@ -149,6 +169,10 @@ function Detail() {
         }
       />
 
+      {machine && gymIds.size > 0 && <div className="px-4 pt-3">
+        <Select className="w-full" aria-label={t("Gym")} value={selected} onChange={gym => updateView({gym, page:null})}
+          options={[...gymIds].map((value,i) => ({value,label:value ? gyms.find(g=>g.id===value)?.name ?? t("Gym")+" "+(i+1) : t("No gym")}))} />
+      </div>}
       {done.length > 0 && (
         <div className="px-4 pt-4">
           <Rise order={1}>
@@ -163,74 +187,32 @@ function Detail() {
         {tab === "summary" && (
           <div {...tabPanelProps("ex-detail", "summary")} className="flex flex-col gap-3 outline-none">
             <MusclesWorked exercise={exercise} />
-            <RecordsSummary exercise={exercise} />
+            <ExerciseProgress range={range} from={from} key={id + ":" + selected} exercise={exercise} done={done} gym={gym} unit={weightUnit} now={now} />
+            {!isTimed(exercise.logType) && <RecordsSummary exercise={exercise} locationId={gym} scopedSessions={done} />}
             <Alternatives key={exercise.id} exercise={exercise} />
-            {!exercise.isBodyweight && (
-              <figure className="panel p-3">
-                <figcaption className="flex items-center justify-between gap-2 text-sm font-semibold">
-                  <span>{t("Estimated 1RM over time ({unit}, Epley)", { unit: weightUnit })}</span>
-                  {chartData.length >= 2 && <TrendChip from={chartData[0].e1rm} to={chartData[chartData.length - 1].e1rm} unit={weightUnit} />}
-                </figcaption>
-                {chartData.length < 2 ? (
-                  <p className="py-6 text-center text-sm text-text-muted">
-                    {chartData.length === 0
-                      ? t("The line starts after your first workout with this.")
-                      : t("One point so far. A second workout draws the line.")}
-                  </p>
-                ) : (
-                  <div className="mt-2 h-44">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                        <CartesianGrid vertical={false} stroke={CHART.grid} />
-                        <XAxis dataKey="date" tick={numTick} axisLine={false} tickLine={false} />
-                        <YAxis tick={numTick} axisLine={false} tickLine={false} width={40} domain={["auto", "auto"]} />
-                        <Tooltip
-                          {...tooltipStyle}
-                          cursor={{ stroke: CHART.axis }}
-                          formatter={(v, _n, item) => [
-                            t("{value} {unit} (best set {best})", { value: String(v), unit: weightUnit, best: (item.payload as { best: string }).best }),
-                            t("1RM"),
-                          ]}
-                        />
-                        <Line
-                          type="monotone"
-                          dataKey="e1rm"
-                          stroke={CHART.series}
-                          strokeWidth={2}
-                          dot={{ r: 4, fill: CHART.series, stroke: CHART.surface, strokeWidth: 2 }}
-                          activeDot={{ r: 6 }}
-                          isAnimationActive={!reduce}
-                          animationDuration={900}
-                        />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </div>
-                )}
-              </figure>
-            )}
-
           </div>
         )}
 
         {tab === "history" && (
           <section {...tabPanelProps("ex-detail", "history")} aria-label={t("History")} className="outline-none">
+            {range}
             {recent.length === 0 ? (
               <p className="mt-2 panel px-4 py-6 text-center text-sm text-text-muted">
-                {t("Not logged yet.")}
+                {done.length ? t("No workouts in this range.") : t("Not logged yet.")}
               </p>
             ) : (
               <>
                 <ul className="mt-2 flex flex-col gap-2">
                   {recent.map((s, i) => (
-                    <Rise key={s.id} order={i} step={0.05}>
+                    <Rise key={s.id} order={i % HISTORY_SHOWN} step={0.03}>
                       <HistoryCard session={s} exercise={exercise} unit={weightUnit} />
                     </Rise>
                   ))}
                 </ul>
-                {done.length > HISTORY_SHOWN && (
-                  <p className="mt-3 text-center text-xs text-text-muted">
-                    {t("The last {shown} of {n} workouts. The rest are in History.", { shown: HISTORY_SHOWN, n: done.length })}
-                  </p>
+                {recent.length < history.length && (
+                  <Button className="mt-3 min-h-11 w-full" onClick={() => updateView({page:String(batches + 1)})}>
+                    {t("Show more")} · {recent.length}/{history.length}
+                  </Button>
                 )}
               </>
             )}
@@ -247,7 +229,7 @@ function Detail() {
 
       {/* Room for the action bar, so the last block scrolls clear of it. */}
       <div className="h-24" aria-hidden="true" />
-      <TrainBar exercise={exercise} />
+      <TrainBar exercise={exercise} gym={gyms.some(g => g.id === gym) ? gym : undefined} />
 
       {editOpen && (
         <ExerciseForm
@@ -397,12 +379,12 @@ function QuickStats({ exercise, done, unit }: { exercise: Exercise; done: Workou
   const now = useNow(60_000);
   const t = useT();
   const tiles = [
-    exercise.isBodyweight
+    exercise.isBodyweight || exercise.logType === "reps_only"
       ? { icon: <Trophy size={16} />, label: t("Most reps"), value: mostReps, format: (n: number) => String(Math.round(n)), pr: mostReps > 0 }
       : { icon: <Trophy size={16} />, label: t("Best e1RM"), value: bestE1rm, format: (n: number) => (bestE1rm ? formatWeight(n, unit) : "–"), pr: bestE1rm > 0 },
     { icon: <Dumbbell size={16} />, label: t("Heaviest"), value: heaviest, format: (n: number) => (heaviest ? formatWeight(n, unit) : "–") },
     { icon: <Repeat size={16} />, label: t("Workouts"), value: done.length, format: (n: number) => String(Math.round(n)) },
-  ];
+  ].slice(isTimed(exercise.logType) ? 2 : 0);
   return (
     <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line">
       {tiles.map((tile) => (
@@ -434,30 +416,14 @@ function QuickStats({ exercise, done, unit }: { exercise: Exercise; done: Workou
   );
 }
 
-/** First to latest point of the e1RM line, as a chip: Volt when it went up. */
-function TrendChip({ from, to, unit }: { from: number; to: number; unit: WeightUnit }) {
-  const diff = Math.round((to - from) * 10) / 10;
-  const up = diff >= 0;
-  return (
-    <span
-      className={`num inline-flex shrink-0 items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-bold ${
-        up ? "bg-accent text-on-accent" : "bg-surface-2 text-text-muted"
-      }`}
-    >
-      {up ? <TrendingUp aria-hidden="true" size={13} /> : <TrendingDown aria-hidden="true" size={13} />}
-      {up ? "+" : ""}
-      {diff} {unit}
-    </span>
-  );
-}
-
 /** One past workout with this lift: when, and each set with a bar for its load. */
 function HistoryCard({ session, exercise, unit }: { session: WorkoutSession; exercise: Exercise; unit: WeightUnit }) {
   const controls = useEntrance();
   const t = useT();
   const now = useNow(60_000);
-  const ex = session.exercises.find((e) => e.exerciseId === exercise.id)!;
-  const nums = setNumbers(ex.sets);
+  const blocks = session.exercises.filter(e => e.exerciseId === exercise.id);
+  const sets = blocks.flatMap(block => block.sets);
+  const nums = setNumbers(sets);
   // The bar measures what the lift is measured in: load, else reps, time or distance.
   const measure = (s: WorkoutSet) =>
     exercise.logType === "duration"
@@ -467,7 +433,7 @@ function HistoryCard({ session, exercise, unit }: { session: WorkoutSession; exe
         : exercise.logType === "reps_only" || exercise.isBodyweight
           ? (s.reps ?? 0)
           : (s.weightKg ?? 0);
-  const max = Math.max(...ex.sets.map(measure), 0);
+  const max = Math.max(...sets.filter(set => set.completed).map(measure), 0);
   return (
     <li className="panel p-3">
       <Link href={historyPath(session.id)} className="-mx-1 -mt-1 flex min-h-11 items-center justify-between gap-2 rounded-ctl px-1 hover:underline">
@@ -477,14 +443,16 @@ function HistoryCard({ session, exercise, unit }: { session: WorkoutSession; exe
         </time>
       </Link>
       <ol className="mt-2 flex flex-col gap-1">
-        {ex.sets.map((st, i) => {
+        {sets.map((st, i) => {
           const num = nums[i] ?? null;
+          const text = setText(st, exercise.logType, unit, { isBodyweight: exercise.isBodyweight && (!exercise.defaultAssisted || st.loadMode !== undefined || st.bodyLoadKg !== undefined), reps: (n) => t.n(n, "{n} rep", "{n} reps") });
+          if (!st.completed) return <IncompleteSetRow key={st.id} set={st} number={num} text={text} />;
           const fill = max > 0 ? measure(st) / max : 0;
           return (
             <li key={st.id} className="num flex items-center gap-3 text-sm">
               <SetTypeChip type={st.type} number={num} />
               <span className="w-28 shrink-0">
-                {setText(st, exercise.logType, unit, { isBodyweight: exercise.isBodyweight && (!exercise.defaultAssisted || st.loadMode !== undefined || st.bodyLoadKg !== undefined), reps: (n) => t.n(n, "{n} rep", "{n} reps") })}
+                {text}
               </span>
               <span aria-hidden="true" className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-track">
                 <motion.span
@@ -502,6 +470,17 @@ function HistoryCard({ session, exercise, unit }: { session: WorkoutSession; exe
           );
         })}
       </ol>
+      {blocks.some(block => block.notes?.trim()) && (
+        <details className="mt-2 border-t border-line">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">{t("Note")}</summary>
+          {blocks.map((block, index) => block.notes?.trim() && (
+            <p key={block.id} className="mb-2 whitespace-pre-wrap wrap-anywhere text-sm">
+              {blocks.length > 1 && <strong className="num">{index + 1} · </strong>}
+              {block.notes.trim()}
+            </p>
+          ))}
+        </details>
+      )}
     </li>
   );
 }
@@ -510,7 +489,7 @@ function HistoryCard({ session, exercise, unit }: { session: WorkoutSession; exe
  * Within thumb reach: add this lift to the workout that is running, or start one with it.
  * After adding, the bar says so for a moment instead of jumping away.
  */
-function TrainBar({ exercise }: { exercise: Exercise }) {
+function TrainBar({ exercise, gym }: { exercise: Exercise; gym?: string }) {
   const router = useRouter();
   const active = useWorkoutStore((s) => s.active);
   const { startEmpty, addExercise } = useWorkoutStore.getState();
@@ -547,7 +526,9 @@ function TrainBar({ exercise }: { exercise: Exercise }) {
         <Button
           variant="primary"
           onClick={() => {
+            if (useWorkoutStore.getState().active) return;
             startEmpty(rest);
+            if (exercise.isMachineDependent) useWorkoutStore.getState().setLocation(gym);
             useWorkoutStore.getState().addExercise(exercise.id, rest);
             router.push("/workout");
           }}

@@ -1,3 +1,4 @@
+import { normalizeGoals } from "@/lib/exercise-goals";
 import type { Repository, RepoSnapshot, StoredSettings } from "@/data/repo";
 import type { OpenedRepository } from "@/data/repo";
 import { normalizeExercise } from "@/data/normalize";
@@ -50,6 +51,7 @@ function pickSettings(s: SettingsState): StoredSettings {
     appIcon: s.appIcon,
     tapFeedback: s.tapFeedback,
     checkIn: s.checkIn,
+    exerciseGoals: s.exerciseGoals,
     weeklyGoal: s.weeklyGoal,
     showRecent: s.showRecent,
     reduceMotion: s.reduceMotion,
@@ -93,7 +95,7 @@ export async function hydrateStores(repo: Repository, opts: { keepActive?: boole
     useLocationStore.setState({ locations: snap.locations });
     // A repository without settings means defaults, not "keep whatever was in memory".
     // Defaults first: rows saved before a field existed must not keep a stale in-memory value.
-    useSettingsStore.setState({ ...DEFAULT_STORED_SETTINGS, ...snap.settings });
+    useSettingsStore.setState({ ...DEFAULT_STORED_SETTINGS, ...snap.settings, exerciseGoals: normalizeGoals(snap.settings?.exerciseGoals) });
     useBodyStore.setState({ entries: snap.bodyweightLog });
     useFoodLog.setState({ entries: snap.foodLog ?? [] });
   } finally {
@@ -153,8 +155,7 @@ function currentRows(table: TableName): { id: string }[] {
   }
 }
 
-async function writeKey(repo: Repository, key: WriteKey): Promise<void> {
-  if (key === "kv:activeWorkout") return repo.kv.set("activeWorkout", useWorkoutStore.getState().active);
+async function writeKey(repo: Repository, key: Exclude<WriteKey, "kv:activeWorkout">): Promise<void> {
   if (key === "kv:restTimer") return repo.kv.set("restTimer", useWorkoutStore.getState().restTimer);
   if (key === "kv:settings") return repo.kv.set("settings", pickSettings(useSettingsStore.getState()));
   if (key === "kv:exerciseMedia") return repo.kv.set("exerciseMedia", useExerciseStore.getState().mediaOverrides);
@@ -179,14 +180,6 @@ async function writeKey(repo: Repository, key: WriteKey): Promise<void> {
   const row = currentRows(table).find((r) => r.id === id);
   const t = repo[table] as { put(x: unknown): Promise<void>; remove(id: string): Promise<void> };
   return row ? t.put(row) : t.remove(id);
-}
-
-/**
- * What a keystroke cannot change: the exercises (and which movement each is: a swap keeps the
- * item and its sets), their sets, and which sets are done.
- */
-function shape(session: { exercises: { id: string; exerciseId: string; sets: { id: string; completed: boolean }[] }[]; pausedAt?: number }): string {
-  return `${session.pausedAt ?? ""}|${session.exercises.map((e) => `${e.id}=${e.exerciseId}:${e.sets.map((x) => `${x.id}${x.completed ? "+" : ""}`).join(",")}`).join(";")}`;
 }
 
 function changedIds<T extends { id: string }>(prev: T[], next: T[]): string[] {
@@ -221,9 +214,29 @@ export function attachPersistence(repo: Repository): PersistenceHandle {
   const failed = new Set<WriteKey>();
   let retrying = false;
 
+  // Coalesce edits while a save waits in the queue. Capture the active session before
+  // finish clears memory so a failed finish still leaves the latest recoverable draft.
+  let pending: { active: RepoSnapshot["activeWorkout"] } | undefined;
   const enqueue = (key: WriteKey) => {
+    let write: () => Promise<void>;
+    if (key === "kv:activeWorkout") {
+      const active = useWorkoutStore.getState().active;
+      if (pending) {
+        pending.active = active;
+        return;
+      }
+      const draft = { active };
+      pending = draft;
+      write = () => {
+        if (pending === draft) pending = undefined;
+        return repo.kv.set("activeWorkout", draft.active);
+      };
+    } else {
+      if (key.startsWith("finish:")) pending = undefined;
+      write = () => writeKey(repo, key);
+    }
     chain = chain
-      .then(() => writeKey(repo, key))
+      .then(write)
       .then(
         () => {
           failed.delete(key);
@@ -245,26 +258,7 @@ export function attachPersistence(repo: Repository): PersistenceHandle {
     });
   };
 
-  // The active workout is rewritten whole on every change, and typing a weight changes it on
-  // every key. Those writes are coalesced into one, 750 ms after the last change; flush() and a
-  // finished workout write it at once.
-  let activeTimer: ReturnType<typeof setTimeout> | null = null;
-  const writeActiveSoon = () => {
-    if (activeTimer) clearTimeout(activeTimer);
-    activeTimer = setTimeout(() => {
-      activeTimer = null;
-      enqueue("kv:activeWorkout");
-    }, 750);
-  };
-  const writeActiveNow = () => {
-    if (!activeTimer) return;
-    clearTimeout(activeTimer);
-    activeTimer = null;
-    enqueue("kv:activeWorkout");
-  };
-
   const flush = async () => {
-    writeActiveNow();
     let current: Promise<void>;
     do {
       current = chain;
@@ -281,20 +275,10 @@ export function attachPersistence(repo: Repository): PersistenceHandle {
         if (id !== finishedId) enqueue(`sessions:${id}`);
       }
       if (finishedId) {
-        if (activeTimer) clearTimeout(activeTimer);
-        activeTimer = null;
         enqueue(`finish:${finishedId}`);
         return; // the commit writes activeWorkout and restTimer
       }
-      if (next.active !== prev.active) {
-        // Starting or discarding a workout, ticking a set, adding an exercise or a set: saved at
-        // once, so nothing that matters waits. Typing in a field is coalesced.
-        if (!prev.active || !next.active || shape(prev.active) !== shape(next.active)) {
-          if (activeTimer) clearTimeout(activeTimer);
-          activeTimer = null;
-          enqueue("kv:activeWorkout");
-        } else writeActiveSoon();
-      }
+      if (next.active !== prev.active) enqueue("kv:activeWorkout");
       if (next.restTimer !== prev.restTimer) enqueue("kv:restTimer");
     }),
     useRoutineStore.subscribe((next, prev) => {
@@ -338,7 +322,6 @@ export function attachPersistence(repo: Repository): PersistenceHandle {
       return run;
     },
     detach: () => {
-      writeActiveNow();
       unsubs.forEach((u) => u());
     },
   };

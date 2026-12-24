@@ -75,7 +75,7 @@ export function ProgressHero({
 function Delta({ value, weeks }: { value: number | null; weeks: number }) {
   const t = useT();
   if (value === null)
-    return <p className="mt-2 text-sm text-text-muted">{t("Nothing logged in the {n} weeks before, so no comparison yet.", { n: weeks })}</p>;
+    return <p className="mt-2 text-sm text-text-muted">{t("No volume to compare at the same point {n} weeks ago.", { n: weeks })}</p>;
   const up = value > 0;
   return (
     <p className="mt-2 text-sm">
@@ -83,7 +83,7 @@ function Delta({ value, weeks }: { value: number | null; weeks: number }) {
         {up ? "+" : value < 0 ? "-" : "±"}
         {Math.abs(value)}%
       </span>{" "}
-      <span className="text-text-muted">{t("vs the {n} weeks before", { n: weeks })}</span>
+      <span className="text-text-muted">{t("vs the same point {n} weeks ago", { n: weeks })}</span>
     </p>
   );
 }

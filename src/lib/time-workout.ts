@@ -25,6 +25,11 @@ function seconds(block: Block) {
   return total + rests.reduce((a, b) => a + b, 0);
 }
 
+export function plannedMinutes(routine: Routine) {
+  const blocks = blocksOf(routine);
+  return blocks.length ? Math.ceil((300 + blocks.reduce((sum, block) => sum + seconds(block), 0)) / 60) : 0;
+}
+
 function rounds(block: Block, count: number) {
   return block.map(ex => {
     let work = 0;

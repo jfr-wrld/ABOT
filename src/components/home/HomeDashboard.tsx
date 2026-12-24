@@ -1169,6 +1169,7 @@ export function RecentCard({
   byId,
   now,
   order,
+  fromHistory = false,
 }: {
   session: WorkoutSession;
   pr: number;
@@ -1176,6 +1177,7 @@ export function RecentCard({
   byId: Record<string, Exercise>;
   now: number;
   order: number;
+  fromHistory?: boolean;
 }) {
   const t = useT();
   const controls = useEntrance();
@@ -1239,7 +1241,7 @@ export function RecentCard({
       }}
     >
       <motion.div whileTap={{ scale: 0.98 }} transition={PRESS_SPRING}>
-        <Link href={historyPath(s.id)} className="flex items-center gap-3 px-3 py-3 transition-colors hover:bg-ink/[0.03]">
+        <Link href={historyPath(s.id) + (fromHistory ? "&from=all" : "")} className="flex items-center gap-3 px-3 py-3 transition-colors hover:bg-ink/[0.03]">
           {/* The muscles it worked, one small map instead of a row of photos: quicker to read, and
               the same for every lift. It leads the row, about as tall as the title and figures. */}
           {muscles.length > 0 && (
@@ -1249,9 +1251,9 @@ export function RecentCard({
           )}
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex min-w-0 items-center gap-2">
-              <span className="min-w-0 line-clamp-2 break-words text-base font-semibold">{s.name}</span>
+              <span className="min-w-0 truncate text-sm font-semibold">{s.name}</span>
               {prChip}
-              <span className="ml-auto">{when}</span>
+              <span className="ml-auto shrink-0 whitespace-nowrap">{when}</span>
             </div>
             {stats}
           </div>

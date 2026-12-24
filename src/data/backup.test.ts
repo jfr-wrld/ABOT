@@ -227,7 +227,7 @@ describe("profile fields in backups", () => {
 
   it("restores optional check-ins and preferences, ignoring malformed values", () => {
     const checkIn = { at: 1700000000000, sleep: 1, energy: 2, soreness: 3 };
-    const settings = { checkIn, weeklyGoal: 4, showRecent: false, reduceMotion: true, tapVibration: false };
+    const settings = { exerciseGoals: {'["bench","Estimated 1RM",null]':80}, checkIn, weeklyGoal: 4, showRecent: false, reduceMotion: true, tapVibration: false };
     const valid = parseBackup(withSettings(settings));
     if (!valid.ok) throw new Error(valid.error);
     expect(valid.backup.data.settings).toMatchObject(settings);
@@ -235,7 +235,7 @@ describe("profile fields in backups", () => {
     const invalid = parseBackup(withSettings({ checkIn: { ...checkIn, sleep: 0 }, weeklyGoal: 8 }));
     if (!invalid.ok) throw new Error(invalid.error);
     expect(invalid.backup.data.settings).toMatchObject({
-      checkIn: null, weeklyGoal: 0, showRecent: true, reduceMotion: false, tapVibration: true,
+      exerciseGoals: {}, checkIn: null, weeklyGoal: 0, showRecent: true, reduceMotion: false, tapVibration: true,
     });
   });
 
@@ -404,4 +404,21 @@ it("restores only valid equipment weights and adaptive rest", async () => {
   expect(parsed.backup.data.locations[0].availableEquipment).toEqual(["cable"]);
   expect(parsed.backup.data.locations[0].startingKg).toEqual({ smith: 7.5, sled: 0 });
   expect(parsed.backup.data.activeWorkout?.exercises[0].adaptiveRest).toBe(true);
+});
+
+it("preserves goals at finish, explicit empty snapshots and legacy sessions across restore", async()=>{
+  const repo=await seeded();
+  const goals={'["squat-barbell","Estimated 1RM",null]':110};
+  await repo.sessions.put({...session("with"),goalsAtFinish:goals});
+  await repo.sessions.put({...session("empty"),goalsAtFinish:{}});
+  const parsed=parseBackup(JSON.stringify(await exportBackup(repo)));
+  if (!parsed.ok) throw new Error(parsed.error);
+  for(const mode of ["replace","merge"] as const){
+    const target=createMemoryRepository();
+    await importBackup(target,parsed.backup,mode);
+    const result=(await target.snapshot()).sessions;
+    expect(result.find(s=>s.id==="with")?.goalsAtFinish).toEqual(goals);
+    expect(result.find(s=>s.id==="empty")?.goalsAtFinish).toEqual({});
+    expect(result.find(s=>s.id==="a")).not.toHaveProperty("goalsAtFinish");
+  }
 });

@@ -21,6 +21,7 @@ import { useT } from "@/i18n";
  */
 export function RoutineCard({
   routine: r,
+  minutes,
   byId,
   onStart,
   onDuplicate,
@@ -28,6 +29,7 @@ export function RoutineCard({
   lastDone,
   grid = false,
 }: {
+  minutes?: number;
   /** When it was last trained, for "Last done 3 days ago". */
   lastDone?: string;
   /** A compact tile for the two-column grid view. */
@@ -40,6 +42,7 @@ export function RoutineCard({
 }) {
   const t = useT();
   const sum = routineSummary(r, byId);
+  if (minutes !== undefined) sum.minutes = minutes;
   const ssCount = new Set(Object.values(supersetLabels(r.exercises)).map((x) => x.letter)).size;
   const empty = r.exercises.length === 0;
   if (grid) {

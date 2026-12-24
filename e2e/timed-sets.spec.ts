@@ -41,3 +41,15 @@ test("a custom cardio exercise logs distance and time", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Set 1 done. Mark as not done" })).toBeVisible();
   await expect(time).toHaveValue("28:10");
 });
+
+test("Finish counts pending timed sets and skips empty rows", async ({ page }) => {
+  await startEmptyWorkout(page);
+  await addExercise(page, "Plank");
+  const first = page.getByLabel("Set 1 time, minutes and seconds");
+  await first.fill("45");
+  await first.press("Enter");
+  await page.getByLabel("Set 2 time, minutes and seconds").fill("30");
+  await page.getByRole("button", { name: "Finish", exact: true }).click();
+  await page.getByRole("button", { name: "Mark 1 remaining set done" }).click({ timeout: 2500 });
+  await expect(page.getByText("1 set was not marked done and will not be saved.")).toBeVisible();
+});

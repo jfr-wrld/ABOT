@@ -6,6 +6,7 @@ import {
   muscleSplit,
   historyForBlock,
   previousSets,
+  previousExerciseHistory,
   sessionVolume,
   setLoadKg,
 } from "./calc";
@@ -103,6 +104,16 @@ describe("PR detection", () => {
 });
 
 describe("previousSets", () => {
+  it("keeps empty note slots and ignores unfinished blocks", () => {
+    const a = session("a", 1, [set({id:"first"})]);
+    a.exercises.push(
+      {...a.exercises[0]!, id:"skip", notes:"Plan", sets:[set({id:"unchecked", completed:false})]},
+      {...a.exercises[0]!, id:"second", notes:"  Pause  ", sets:[set({id:"last"})]},
+    );
+    const history = previousExerciseHistory("bench-press-barbell", [a]);
+    expect(history?.notes).toEqual([undefined,"Pause"]);
+    expect(history?.sets.map(s=>s.id)).toEqual(["first","last"]);
+  });
   it("keeps completed sets from repeated blocks in order", () => {
     const a = session("a", 1, [set({ id: "w", type: "warmup" })]);
     a.exercises.push({ ...a.exercises[0]!, id: "second", sets: [set({ id: "work" }), set({ id: "skip", completed: false })] });

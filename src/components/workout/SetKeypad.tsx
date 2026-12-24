@@ -10,15 +10,16 @@ import type { WeightUnit, WorkoutSet } from "@/types/workout";
 
 type Field = "weight" | "reps";
 
-export function SetKeypad({ title, unit, weightLabel, assisted, set, previous, close, submit }: {
+export function SetKeypad({ title, unit, weightLabel, assisted, bodyweight, set, previous, close, submit }: {
   title: string;
   unit: WeightUnit;
   weightLabel?: string;
   assisted: boolean;
+  bodyweight: boolean;
   set: WorkoutSet;
   previous?: WorkoutSet;
   close: () => void;
-  submit: (patch: Partial<WorkoutSet>) => void;
+  submit: (patch: Partial<WorkoutSet>, completeNow: boolean) => void;
 }) {
   const t = useT();
   const kg = set.weightKg ?? previous?.weightKg;
@@ -26,7 +27,8 @@ export function SetKeypad({ title, unit, weightLabel, assisted, set, previous, c
   const [values, setValues] = useState({ weight: initial, reps: String(set.reps ?? previous?.reps ?? "") });
   const [field, setField] = useState<Field>(weightLabel ? "weight" : "reps");
   const [replace, setReplace] = useState(true);
-  const valid = Number(values.reps) > 0 && Number(values.reps) <= 999 &&
+  const missingWeight = !!weightLabel && !bodyweight && !values.weight;
+  const valid = !missingWeight && Number(values.reps) > 0 && Number(values.reps) <= 999 &&
     (!weightLabel || (Number(values.weight) <= 2000 && !values.weight.endsWith(".")));
 
   function select(next: Field) {
@@ -52,22 +54,28 @@ export function SetKeypad({ title, unit, weightLabel, assisted, set, previous, c
     </button>;
   }
 
+  function save(completeNow: boolean) {
+    const magnitude = values.weight === initial && kg != null ? Math.abs(kg) : fromDisplay(Number(values.weight), unit);
+    submit({
+      reps: Number(values.reps) || null,
+      ...(weightLabel ? { weightKg: values.weight ? (assisted ? -magnitude : magnitude) : null } : {}),
+    }, completeNow);
+  }
+
   return <Sheet open title={title} onClose={close} footer={
     <div className="flex gap-2">
-      {field === "weight" && <Button onClick={() => select("reps")}>{t("Next")}</Button>}
-      <Button variant="primary" className="flex-1" disabled={!valid} onClick={() => {
-        const magnitude = values.weight === initial && kg != null ? Math.abs(kg) : fromDisplay(Number(values.weight), unit);
-        submit({
-          reps: Number(values.reps),
-          ...(weightLabel ? { weightKg: values.weight ? (assisted ? -magnitude : magnitude) : null } : {}),
-        });
-      }}>{t("Complete set")}</Button>
+      {field === "weight" ? <Button onClick={() => select("reps")}>{t("Next")}</Button> :
+        <Button disabled={!values.weight && !Number(values.reps)} onClick={() => save(false)}>{t("Save draft")}</Button>}
+      <Button variant="primary" className="flex-1" disabled={!valid} onClick={() => save(true)}>{missingWeight ? t("Enter weight or 0") : t("Complete set")}</Button>
     </div>
   }>
     <div className="flex gap-3 p-1">
       {weightLabel && display("weight", weightLabel)}
       {display("reps", t("Reps"))}
     </div>
+    {missingWeight && <p role="status" className="px-1 pt-2 text-xs text-text-muted">
+      {t("Enter 0 to record reps without weight.")}
+    </p>}
     <div className="grid grid-cols-3 gap-2 px-1 pb-1 pt-3">
       {["1","2","3","4","5","6","7","8","9",".","0","⌫"].map(key =>
         <Button key={key} className="num raised min-h-12 !text-xl" aria-label={key === "⌫" ? t("Backspace") : key}

@@ -1,3 +1,4 @@
+import { normalizeGoals } from "@/lib/exercise-goals";
 import { normalizeCheckIn } from "@/lib/check-in";
 import { normalizePhase } from "@/lib/phase-engine";
 import { normalizeHandle } from "@/lib/profile";
@@ -162,6 +163,7 @@ function normalizeSettings(raw: unknown): StoredSettings | null {
     appIcon: APP_ICON_IDS.includes(raw.appIcon as AppIconId) ? (raw.appIcon as AppIconId) : "classic",
     tapFeedback: raw.tapFeedback !== false,
     checkIn: normalizeCheckIn(raw.checkIn),
+    exerciseGoals: normalizeGoals(raw.exerciseGoals),
     weeklyGoal: typeof raw.weeklyGoal === "number" && Number.isInteger(raw.weeklyGoal) && raw.weeklyGoal >= 1 && raw.weeklyGoal <= 7 ? raw.weeklyGoal : 0,
     showRecent: raw.showRecent !== false,
     reduceMotion: raw.reduceMotion === true,

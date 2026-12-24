@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { Exercise, WeightUnit, WorkoutSession, WorkoutSet } from "@/types/workout";
-import { historyForBlock, previousFor, previousSets, sessionVolume } from "@/lib/calc";
+import { matchingLoad, previousBlockSets, previousFor, sessionVolume } from "@/lib/calc";
 import { supersetNext, type SupersetHandoff } from "@/lib/superset";
 import { formatVolume, formatWeight } from "@/lib/units";
 import { currentT, type T } from "@/i18n";
@@ -87,7 +87,7 @@ function target(session: WorkoutSession, sessions: WorkoutSession[], byId: Recor
   const st = ex.sets[i]!;
   const before =
     st.reps === null || st.weightKg === null
-      ? previousFor(ex.sets, i, historyForBlock(session.exercises, ex, previousSets(ex.exerciseId, sessions, session.id, { byId, locationId: session.locationId })))
+      ? previousFor(ex.sets, i, previousBlockSets(session, ex, sessions, { byId }))
       : undefined;
   const ticked = session.exercises.map((e) => (e.id === ex.id ? { ...e, sets: e.sets.map((s, j) => (j === i ? { ...s, completed: true } : s)) } : e));
   return {
@@ -98,7 +98,7 @@ function target(session: WorkoutSession, sessions: WorkoutSession[], byId: Recor
     set: i + 1,
     of: ex.sets.length,
     // What the lifter typed wins; only a blank field takes last time's value.
-    weightKg: st.weightKg ?? before?.weightKg ?? null,
+    weightKg: st.weightKg ?? matchingLoad(before, byId[ex.exerciseId], ex.assisted)?.weightKg ?? null,
     reps: st.reps ?? before?.reps ?? null,
     restSec: supersetNext(ticked, ex.id) ? 0 : ex.restSeconds,
   };

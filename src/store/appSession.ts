@@ -59,14 +59,15 @@ async function attach(): Promise<void> {
   const onVisibility = () => (document.visibilityState === "visible" ? retry() : void persistence.flush());
   document.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("online", retry);
-  window.addEventListener("pagehide", onVisibility);
+  const onHide = () => void persistence.flush();
+  window.addEventListener("pagehide", onHide);
   // The Android app never fires visibilitychange: its pause and resume do the same jobs.
   const offPause = onAppPause(() => void persistence.flush());
   const offActive = subscribeAppActive(() => isAppActive() && retry());
   detach = () => {
     document.removeEventListener("visibilitychange", onVisibility);
     window.removeEventListener("online", retry);
-    window.removeEventListener("pagehide", onVisibility);
+    window.removeEventListener("pagehide", onHide);
     offPause();
     offActive();
     persistence.detach();

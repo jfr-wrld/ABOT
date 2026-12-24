@@ -74,6 +74,12 @@ in again after installing.
 - Tap Weight on a barbell lift, select the empty bar and tap a plate size once for each
   pair. Use Both sides to count individual plates. Save confirmed starting resistance
   per exercise at a selected gym.
+- Use Next on the keyboard to move from weight to reps, or distance to time.
+  If RPE is enabled it comes last. Done completes the set.
+- On the keypad, choose Save draft from the reps field to keep the numbers without
+  completing the set or starting rest. Close cancels unsaved keypad edits.
+- Removing an exercise offers Undo for 15 seconds on the workout screen. This applies
+  to the most recent removal and does not undo discarding the entire session.
 - Tap Keypad to enter weight and reps for the next set. In exercise options, you can
   add 30 seconds of rest after failure sets or RPE 9–10 for this workout.
 - A rest timer starts when you tick a set; it sits above the tab bar within thumb reach.
@@ -85,7 +91,13 @@ in again after installing.
 - Add up to six photos to a workout from the camera or the gallery. They show on the summary and
   in history, can be saved to the phone's gallery, and go into backup files.
 - The Coach Pill under each exercise suggests the next target from your last three sessions:
-  more weight, one more rep, or a deload when you are grinding.
+  more weight, more reps, or a lighter session. Tap the target to see dates, top
+  sets, work volume, average RPE and the number of sets that Apply will update.
+  Confidence describes the available history. One day or a return after a break
+  gives limited confidence. High confidence for progression requires three distinct
+  consistent days with complete effort ratings. It does not predict success.
+  Apply skips warm-ups and finished sets. Coach can change set count once per
+  exercise block, and never adds an extra set to a timed or adjusted routine.
 - Sounds, synthesised on the phone so your music keeps playing: a tick on steppers, a latch when
   a set is done, a chord for a record, a tone when a workout starts and a chord when it ends,
   three pips at 3, 2, 1 seconds of rest and a beep at zero. Settings > Workout switches the
@@ -116,6 +128,14 @@ in again after installing.
   shows the count, the last twelve weeks, the workouts since the streak began and your @username.
 
 ### Routines and templates
+- In My Routines or the editor, open Review training plan to compare planned work
+  sets for one routine or the scheduled week. Each scheduled slot counts separately.
+  Warm-ups are excluded. A set can train more than one primary muscle or group.
+  Repeated exercises and similar movement patterns within a session are suggestions
+  for review. ABOT never edits the routine from this report.
+- Saved routine durations use the median of up to five matching full workouts,
+  excluding pauses, sessions under a minute and adjusted or time-limited sessions.
+  The fallback uses planned sets and rest, sharing one rest per superset round.
 - On Home, open a missed day to train today or preview how a flexible schedule would
   move upcoming workouts. Confirm the change to apply it.
 - Choose duration offers 15, 20, 30 or 45 minutes and a full session. Adjust this session
@@ -133,8 +153,46 @@ in again after installing.
   while ABOT is closed, with Start and Snooze buttons. The schedule also exports to your calendar.
 
 ### Progress and records
+- All workouts searches session and exercise names and notes. Combine focus and gym
+  filters with inclusive local dates, this week or the last 30 calendar days.
+  Filtered totals include every matching workout, even before Show more. Search,
+  filters and the expanded result count stay in the current tab per account.
+  Use Clear filters to reset them. Opening a result links back to All workouts.
+- Open Volume by set in a logged exercise to inspect working-set loads, reps and
+  multipliers. Bodyweight calculations use the load recorded at training time.
+- Training insights → Consistency lets you change the weekly training-day goal
+  shown on Home. Multiple sessions on the same day count once. Expand a week to see
+  training dates, workouts, sets, volume and time. Only finished weeks are evaluated
+  against the current goal. The current week accounts for days still available.
+- Exercise detail → Summary lets you set a goal before your first workout and track daily bests by metric. Choose 4, 8 or 12 weeks or all history, then expand Compare sessions to review work sets side by side. For machines, the selected saved gym also applies to a new workout.
+- Coach uses up to three eligible visits for the same routine block. For repeated movements, ambiguous history is excluded. Apply changes only the active block’s remaining work sets.
+- Previous uses the latest compatible session from the same routine when available. Sets and notes follow each saved block through reordering. Older history without block IDs falls back to original set order, with warm-ups counted separately.
+- Routine workouts track each original block separately. Moving a block during training keeps its saved position and rep range when updating targets. Swap updates only the linked routine row. If an older active workout has multiple possible matches, Swap applies to the workout only.
+- When replacing a movement during a workout, choose whether to carry its note. Completed sets keep their original notes when only remaining sets move. Updating a routine uses its own note, separate from the workout.
+- During a workout, tap Previous note to review the last matching exercise block. Use note copies it only into an empty field. Machine notes stay with the gym where they were logged.
+- Exercise detail → History uses the same range and loads ten more workouts at a time. Expand Note to see notes from each block of that exercise. Any incomplete sets present in saved history are labeled and excluded from the bar scale. Finish still discards unchecked sets.
+- Exercise trends → Set exercise goal compares the best result in the selected range
+  to a personal target. One qualifying session is enough. Targets use estimated
+  1RM, fixed-load reps, seconds or distance, with separate machine targets by gym.
+  Changing the goal does not edit the workout or the Coach recommendation.
+- Training insights → Goals lists all saved targets. The selected range only affects
+  the best result shown. You can edit or remove targets without a recent workout.
+  In a live workout, goal progress uses the best completed work set across matching
+  blocks. Unchecking a set recalculates progress. Multiple targets fold into one row.
+  Finish saves applicable targets with the session, including when none applied.
+  Summary and History count each reached goal once against those targets. Editing
+  a logged set recalculates its result. Older summaries without saved targets label
+  comparisons against current goals. Older History entries omit that comparison.
 - Open Training insights under Profile → Progress for daily estimated strength, records,
   weekly muscle volume and monthly totals. Machine strength is tracked per gym.
+  Exercise trends compare the first and latest daily best in the selected range,
+  excluding adjusted sessions. Reps at a fixed load, distance and duration are separate
+  from estimated 1RM. Compare periods aligns both windows to the same weekday and
+  local time. Consistency counts each day with a completed non-warmup set once.
+  In Exercise trends, Compare sessions starts with the two most recent comparable visits.
+  Choose earlier visits, including separate workouts on one day. The percentage uses
+  the best set for the selected metric. The table shows completed working sets in
+  logged order, including drop sets, failure and recorded RPE. Select a date to open history.
   A possible plateau means the last four comparable training days span at least two
   weeks with estimates within 2% and no gap longer than three weeks.
 - Muscle recovery offers an optional sleep, energy and soreness check-in. Only the

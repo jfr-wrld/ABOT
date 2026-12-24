@@ -20,7 +20,7 @@ describe("routineSummary", () => {
     expect(s.muscles[0]).toBe("chest");
     expect(s.sets).toBe(7);
     expect(s.lines.map((l) => [l.sets, l.reps])).toEqual([[3, "8"], [3, "8-12"]]);
-    expect(s.minutes % 5).toBe(0);
+    expect(s.minutes).toBe(Math.ceil((300 + 120 + 4 * 165 + 3 * 135) / 60));
     expect(s.minutes).toBeGreaterThanOrEqual(20);
   });
 

@@ -81,6 +81,7 @@ describe.each([
       locations: [location("z")],
       settings: {
         checkIn: { at: 1700000000000, sleep: 1, energy: 2, soreness: 3 },
+        exerciseGoals: { '["bench-press-barbell","Estimated 1RM",null]': 90 },
         weeklyGoal: 4, showRecent: false, reduceMotion: true, tapVibration: false,
         weightUnit: "lbs",
         defaultRestSeconds: 120,

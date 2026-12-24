@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { setGridColumns } from "./setGrid";
 import { Trash2, Trophy } from "@/components/icons";
 import { animate, m as motion, useMotionValue, useReducedMotionConfig, useTransform } from "framer-motion";
-import { setLoadMode, setLoadKg, setVolume } from "@/lib/calc";
+import { matchingLoad, setLoadMode, setLoadKg, setVolume } from "@/lib/calc";
 import type { Exercise, LogType, PRKind, SetType, WeightUnit, WorkoutSet } from "@/types/workout";
 import { NumberField } from "@/components/ui/NumberField";
 import { TimeField } from "@/components/ui/TimeField";
@@ -72,6 +72,8 @@ export function SetRow({
   const [error, setError] = useState<string | null>(null);
   // Bumped only by the lifter's own tap, so a restored or bulk-completed set does not flash.
   const [sweep, setSweep] = useState(0);
+  const timeRef = useRef<HTMLInputElement>(null);
+  const rpeRef = useRef<HTMLInputElement>(null);
   const repsRef = useRef<HTMLInputElement>(null);
   const reduceMotion = useReducedMotionConfig();
   const x = useMotionValue(0);
@@ -96,6 +98,10 @@ export function SetRow({
   const sign = isBodyweight && assisted ? -1 : 1;
   const shown = (kg: number) => toInput(Math.abs(kg), unit);
 
+  const compatible = matchingLoad(previous, exercise, assisted);
+  const priorWeight = compatible?.weightKg;
+  const modeChanged = previous !== compatible;
+
   function fillFromPrevious() {
     if (!previous) return;
     if (timed) {
@@ -106,7 +112,7 @@ export function SetRow({
       return;
     }
     onUpdate({
-      weightKg: previous.weightKg,
+      weightKg: modeChanged ? set.weightKg : priorWeight ?? null,
       reps: previous.reps,
     });
   }
@@ -138,7 +144,7 @@ export function SetRow({
     // A blank box counts as what it shows: last time's number, in grey. Weight and reps fill
     // on their own, so reps typed over a blank weight keep last time's weight.
     const reps = set.reps ?? previous?.reps ?? null;
-    const weightKg = set.weightKg ?? previous?.weightKg ?? null;
+    const weightKg = set.weightKg ?? priorWeight ?? null;
     if (reps !== set.reps || weightKg !== set.weightKg) onUpdate({ reps, weightKg });
     if (reps === null || reps <= 0) {
       setError(t("Enter reps before completing this set"));
@@ -149,6 +155,16 @@ export function SetRow({
     setSweep((n) => n + 1);
     feedback.setComplete();
     onComplete(true);
+  }
+
+  function advance(event: React.KeyboardEvent<HTMLInputElement>, next?: HTMLInputElement | null) {
+    if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    if (event.repeat || set.completed) return;
+    if (next) {
+      next.focus();
+      next.select();
+    } else toggleComplete();
   }
 
   const comparable = !timed && set.completed && previous?.completed && set.type === previous.type &&
@@ -232,10 +248,11 @@ export function SetRow({
             type="button"
             onClick={fillFromPrevious}
             disabled={set.completed}
-            aria-label={t("Previous {value}. Use these values", { value: prevLabel })}
+            aria-label={t(modeChanged ? "Previous {value}. Use reps only" : "Previous {value}. Use these values", { value: prevLabel })}
             className="block h-11 w-full truncate rounded-ctl px-0.5 text-left hover:bg-ink/[0.05] hover:text-text disabled:hover:bg-transparent"
           >
             {prevLabel}
+            {modeChanged && <span className="block">{t("Reps only")}</span>}
           </button>
         ) : (
           <span className="block truncate" aria-label={t("No previous set")}>
@@ -266,13 +283,17 @@ export function SetRow({
           }}
           disabled={set.completed}
           className={set.completed ? "border-transparent bg-transparent" : ""}
+          enterKeyHint="next"
+          onKeyDown={event => advance(event, timeRef.current)}
           max={1000}
         />
       )}
 
       {timed && (
         <TimeField
-          ref={logType === "duration" ? repsRef : undefined}
+          ref={logType === "duration" ? repsRef : timeRef}
+          enterKeyHint={showRpe ? "next" : "done"}
+          onKeyDown={event => advance(event, rpeRef.current)}
           aria-label={
             logType === "duration"
               ? t("{set} time, minutes and seconds", { set: a11yName })
@@ -300,11 +321,13 @@ export function SetRow({
                 : t("{set} added weight in {unit}", { set: a11yName, unit })
               : t("{set} weight in {unit}", { set: a11yName, unit })
           }
-          placeholder={previous?.weightKg != null ? String(shown(previous.weightKg)) : "0"}
+          placeholder={priorWeight != null ? String(shown(priorWeight)) : "0"}
           value={set.weightKg === null ? null : shown(set.weightKg)}
           onCommit={(n) => onUpdate({ weightKg: n === null ? null : sign * fromDisplay(Math.abs(n), unit) })}
           disabled={set.completed}
           className={set.completed ? "border-transparent bg-transparent" : ""}
+          enterKeyHint="next"
+          onKeyDown={event => advance(event, repsRef.current)}
           step={0.5}
           max={2000}
         />}
@@ -312,6 +335,8 @@ export function SetRow({
       <NumberField
         ref={repsRef}
         aria-label={t("{set} reps", { set: a11yName })}
+        enterKeyHint={showRpe ? "next" : "done"}
+        onKeyDown={event => advance(event, rpeRef.current)}
         inputMode="numeric"
         aria-invalid={error ? true : undefined}
         placeholder={previous?.reps != null ? String(previous.reps) : "0"}
@@ -329,6 +354,9 @@ export function SetRow({
       {showRpe && (
         <NumberField
           aria-label={t("{set} RPE, 6 to 10", { set: a11yName })}
+          ref={rpeRef}
+          enterKeyHint="done"
+          onKeyDown={event => advance(event)}
           placeholder="RPE"
           value={set.rpe}
           onCommit={(n) => onUpdate({ rpe: n === null ? null : Math.min(10, Math.max(6, Math.round(n * 2) / 2)) })}
@@ -385,7 +413,7 @@ export function SetRow({
               <StepButton
                 label={t("{n} {unit} less on {set}", { set: a11yName, n: weightStep, unit })}
                 onClick={() => {
-                  const cur = set.weightKg !== null ? shown(set.weightKg) : previous?.weightKg != null ? shown(previous.weightKg) : 0;
+                  const cur = set.weightKg !== null ? shown(set.weightKg) : priorWeight != null ? shown(priorWeight) : 0;
                   onUpdate({ weightKg: sign * fromDisplay(stepped(cur, -weightStep), unit) });
                 }}
               >
@@ -395,7 +423,7 @@ export function SetRow({
               <StepButton
                 label={t("{n} {unit} more on {set}", { set: a11yName, n: weightStep, unit })}
                 onClick={() => {
-                  const cur = set.weightKg !== null ? shown(set.weightKg) : previous?.weightKg != null ? shown(previous.weightKg) : 0;
+                  const cur = set.weightKg !== null ? shown(set.weightKg) : priorWeight != null ? shown(priorWeight) : 0;
                   onUpdate({ weightKg: sign * fromDisplay(stepped(cur, weightStep), unit) });
                 }}
               >

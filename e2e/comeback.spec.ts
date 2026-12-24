@@ -14,7 +14,7 @@ test("after twelve days away Home offers the last workout and the Coach starts i
   await page.getByRole("button", { name: /^Repeat / }).click();
   await page.waitForURL("**/workout");
   // The Coach Pill starts the comeback 10% lighter: 60 kg becomes 52.5 kg (rounded down to a plate step).
-  await expect(page.getByRole("group", { name: "Coach: Welcome back" })).toContainText("-10%");
+  await expect(page.getByRole("group", { name: "Coach: Welcome back" })).toContainText("-12.5%");
 });
 
 test("Not now hides the welcome until the next workout", async ({ page }) => {

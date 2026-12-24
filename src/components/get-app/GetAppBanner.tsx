@@ -26,7 +26,7 @@ export function GetAppBanner() {
   }, [visible]);
   if (!visible) return null;
 
-  const line = platform === "ios" ? t("Add ABOT to your Home Screen: full screen, offline, one tap away.") : t("The app rings your rest timer with the screen off.");
+  const line = platform === "ios" ? t("Add ABOT to your Home Screen: full screen, offline, one tap away.") : t("ABOT rings your rest timer even with the screen off.");
   const cta = platform === "ios" ? t("How") : t("Get the app");
 
   function later() {
@@ -36,11 +36,11 @@ export function GetAppBanner() {
   }
 
   return (
-    <section aria-label={t("ABOT app")} className="raised-card flex items-center gap-3 rounded-card border bg-surface py-2 pl-2 pr-1">
-      <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center logo-tile rounded-lg">
+    <section aria-label={t("ABOT app")} className="raised-card flex items-center gap-2 rounded-card border bg-surface py-2 pl-2 pr-1">
+      <span aria-hidden="true" className="hidden size-10 shrink-0 min-[400px]:flex items-center justify-center logo-tile rounded-lg">
         <AbotMark size={22} />
       </span>
-      <p className="min-w-0 flex-1 text-sm leading-snug">{line}</p>
+      <p className="min-w-0 flex-1 pl-1 text-xs font-medium leading-snug">{line}</p>
       <button
         type="button"
         onClick={show}

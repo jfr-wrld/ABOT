@@ -16,7 +16,7 @@ import { useT } from "@/i18n";
  * both in view while lifting instead of behind the options menu. With neither set, two quiet
  * buttons offer them.
  */
-export function ExerciseExtras({ item, exercise, name }: { item: SessionExercise; exercise: Exercise | undefined; name: string }) {
+export function ExerciseExtras({ item, exercise, name, previousNote }: { previousNote?: string; item: SessionExercise; exercise: Exercise | undefined; name: string }) {
   const t = useT();
   const [variationOpen, setVariationOpen] = useState(false);
   const [noteOpen, setNoteOpen] = useState(false);
@@ -41,7 +41,7 @@ export function ExerciseExtras({ item, exercise, name }: { item: SessionExercise
             <ChevronDown aria-hidden="true" size={14} />
           </button>
         )}
-        {!note && (
+        {!note && !previousNote && (
           <button
             type="button"
             onClick={() => setNoteOpen(true)}
@@ -54,15 +54,23 @@ export function ExerciseExtras({ item, exercise, name }: { item: SessionExercise
           </button>
         )}
       </div>
+      {!note && previousNote && (
+        <button type="button" aria-haspopup="dialog" onClick={() => setNoteOpen(true)}
+          className="flex min-h-11 min-w-0 items-center gap-2 rounded-ctl bg-well px-3 text-left text-xs shadow-[var(--sink)]">
+          <NotebookPen aria-hidden="true" size={15} className="shrink-0 text-text-muted" />
+          <span className="shrink-0 font-semibold">{t("Previous note")}</span>
+          <span className="truncate text-text-muted">{previousNote}</span>
+        </button>
+      )}
       {note && (
         <button
           type="button"
           onClick={() => setNoteOpen(true)}
           aria-label={t("Note for {name}: {note}. Edit", { name, note })}
-          className="flex items-start gap-1.5 rounded-ctl bg-surface-2 px-2.5 py-2 text-left text-sm text-text-muted hover:text-text"
+          className="flex min-h-11 items-start gap-1.5 rounded-ctl bg-surface-2 px-2.5 py-2 text-left text-sm text-text-muted hover:text-text"
         >
           <NotebookPen aria-hidden="true" size={14} className="mt-0.5 shrink-0" />
-          <span className="line-clamp-2 whitespace-pre-line">{note}</span>
+          <span className="line-clamp-2 min-w-0 whitespace-pre-line wrap-anywhere">{note}</span>
         </button>
       )}
 
@@ -95,6 +103,7 @@ export function ExerciseExtras({ item, exercise, name }: { item: SessionExercise
       </Sheet>
 
       <Sheet open={noteOpen} onClose={() => setNoteOpen(false)} title={t("Note for {name}", { name })}>
+        <PreviousNote item={item} previousNote={previousNote} />
         <textarea
           aria-label={t("Notes for this exercise")}
           value={item.notes ?? ""}
@@ -107,6 +116,24 @@ export function ExerciseExtras({ item, exercise, name }: { item: SessionExercise
           {t("Done")}
         </Button>
       </Sheet>
+    </div>
+  );
+}
+
+export function PreviousNote({ item, previousNote }: { item: SessionExercise; previousNote?: string }) {
+  const t = useT();
+  if (!previousNote || previousNote === item.notes?.trim()) return null;
+  return (
+    <div className="mb-3 rounded-ctl bg-well px-3 py-2 text-sm shadow-[var(--sink)]">
+      <div className="flex flex-wrap items-center justify-between gap-1">
+        <strong className="text-xs text-text-muted">{t("Previous note")}</strong>
+        {!item.notes?.trim() && (
+          <Button variant="ghost" className="min-h-11" onClick={() => useWorkoutStore.getState().setExerciseNotes(item.id, previousNote)}>
+            {t("Use note")}
+          </Button>
+        )}
+      </div>
+      <p className="max-h-32 overflow-y-auto whitespace-pre-wrap wrap-anywhere">{previousNote}</p>
     </div>
   );
 }

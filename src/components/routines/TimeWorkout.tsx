@@ -10,6 +10,8 @@ import { timeWorkout, type WorkoutMinutes } from "@/lib/time-workout";
 import { useWorkoutCatalog } from "@/components/exercise/useWorkoutCatalog";
 import { useLocationStore } from "@/store/useLocationStore";
 import { swapCandidates } from "@/lib/exercise-swapper";
+import { routineTime } from "@/lib/routine-review";
+import { useNow } from "@/lib/useNow";
 import { adaptSession } from "@/lib/time-workout";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import type { Routine } from "@/types/workout";
@@ -61,6 +63,9 @@ function Preview({ routine, close, onStarted }: { routine: Routine; close: () =>
   const [priority, setPriority] = useState<string>();
   const adapted = adaptSession(routine, reduction, useSwaps ? swaps : undefined);
   const plan = timeWorkout(adapted, minutes, byId, priority);
+  const sessions = useWorkoutStore(s => s.sessions);
+  const now = useNow(60000);
+  const estimate = !minutes && !reduction && !useSwaps ? routineTime(routine, sessions, now).minutes : plan.minutes;
   const counts = new Map(plan.routine.exercises.map(e => [e.id, e.sets.length]));
   function start() {
     const store = useWorkoutStore.getState();
@@ -106,7 +111,7 @@ function Preview({ routine, close, onStarted }: { routine: Routine; close: () =>
         </div>}
       </details>
       <p className="mt-4 text-lg font-bold num" aria-live="polite">
-        ~{t("{n} min", { n: plan.minutes })} · {t.n(plan.sets, "{n} set", "{n} sets")}
+        ~{t("{n} min", { n: estimate })} · {t.n(plan.sets, "{n} set", "{n} sets")}
       </p>
       {plan.over && <p role="alert" className="mt-2 text-sm text-caution">{t("Choose more time or another priority to keep the warm-up and rest.")}</p>}
       {(reduction > 0 || useSwaps) && <p className="text-xs text-text-muted">{t("Your saved routine stays the same.")}</p>}

@@ -33,7 +33,7 @@ test("progress compares heaviest sets for the chosen period and links to the log
   await page.clock.setFixedTime(now);
   const bench = (kg: number, daysAgo: number) =>
     finishedSession({ "bench-press-barbell": [[kg, 8]] }, { now, daysAgo });
-  await seedDb(page, { sessions: [bench(70, 1), bench(65, 60)] });
+  await seedDb(page, { sessions: [bench(70, 1), bench(65, 60), bench(95, 54)] });
   await page.goto("/profile");
   const section = page.getByRole("region", { name: "Heaviest sets" });
   await expect(section).toContainText("65 kg × 8");

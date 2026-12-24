@@ -132,6 +132,11 @@ export interface WorkoutSet {
 }
 
 export interface SessionExercise {
+  /** Source routine row, independent of live order. Null for additions, absent in older sessions. */
+  routineBlockId?: string | null;
+  /** Original order for visits logged before block IDs were available. */
+  routineOrder?: number;
+  coachSetAdjusted?: boolean;
   adaptiveRest?: boolean;
   id: string;
   exerciseId: string;
@@ -152,6 +157,8 @@ export interface SessionExercise {
 export type SessionStatus = "active" | "completed" | "discarded";
 
 export interface WorkoutSession {
+  /** Absent on legacy sessions. An empty snapshot means no applicable goal at finish. */
+  goalsAtFinish?: Record<string, number>;
   id: string;
   name: string;
   /** Routine this session was started from, if any. */
@@ -292,6 +299,7 @@ export interface UserSettings {
   /** Tick, latch and PR sounds with matching vibration on taps (Phase 2 tactile feedback). */
   tapFeedback: boolean;
   checkIn: import("@/lib/check-in").CheckIn | null;
+  exerciseGoals: Record<string, number>;
   weeklyGoal: number;
   showRecent: boolean;
   reduceMotion: boolean;
@@ -385,6 +393,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   appIcon: "classic",
   tapFeedback: true,
   checkIn: null,
+  exerciseGoals: {},
   weeklyGoal: 0,
   showRecent: true,
   reduceMotion: false,

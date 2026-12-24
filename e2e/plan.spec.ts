@@ -146,3 +146,24 @@ test("carry a missed Monday into Wednesday after confirmation", async ({ page })
   await page.reload();
   await expect(first).toBeVisible();
 });
+
+test("weekly review uses the scheduled routines and switches to a single session", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await freshStart(page);
+  await page.goto("/plan");
+  await setUpWeek(page, "3", /^Gym/);
+  await page.getByRole("button", { name: "Go to Home" }).click();
+  await page.waitForURL("**/");
+  await page.goto("/routines");
+  await page.getByRole("button", { name: "Review training plan" }).click();
+  const sheet = page.getByRole("dialog", { name: "Review training plan" });
+  await expect(sheet).toContainText("3 planned sessions over seven days");
+  await expectNoHorizontalOverflow(page);
+  await sheet.getByRole("combobox", { name: "Plan to review" }).click();
+  await page.getByRole("option", { name: "Full Body Day 1" }).click();
+  await expect(sheet).toContainText("One session only.");
+  await sheet.getByRole("link", { name: "Edit Full Body Day 1" }).click();
+  await page.waitForURL(/\/routines\/edit\?id=/);
+  await page.getByRole("button", { name: "Review training plan" }).click();
+  await expect(sheet).toContainText("One session only.");
+});
