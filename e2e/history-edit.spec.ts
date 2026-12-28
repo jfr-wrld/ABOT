@@ -95,3 +95,37 @@ test("leaving the editor with changes asks first, and Cancel goes back without a
   await page.goBack();
   await expect(page).not.toHaveURL(/\/history\/edit/);
 });
+
+test("create a lift while training, edit the clock and continue the same saved session", async ({ page }) => {
+  await startEmptyWorkout(page);
+  await page.getByRole("button", { name: "Add exercise" }).click();
+  await page.getByRole("button", { name: "New exercise", exact: true }).click();
+  const form = page.getByRole("dialog", { name: "New exercise" });
+  await form.getByLabel("Name").fill("Tempo Press Test");
+  await form.getByRole("button", { name: "Add to library" }).click();
+  await expect(page.getByRole("heading", { name: "Tempo Press Test" })).toBeVisible();
+  await logSet(page, 1, "40", "8");
+  await finishWorkout(page);
+  await page.getByRole("region", { name: "Recent workouts" }).getByRole("list").getByRole("link").first().click();
+  await page.waitForURL(/\/history\?id=/);
+  const id = new URL(page.url()).searchParams.get("id");
+  await page.getByRole("link", { name: "Edit workout" }).click();
+  await page.getByLabel("Duration (minutes)").fill("1440");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByText(/would end in the future/)).toBeVisible();
+  await page.getByLabel("Duration (minutes)").fill("0");
+  await page.getByLabel("Seconds", { exact: true }).fill("1");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.waitForURL(/\/history\?id=/);
+  await page.getByRole("button", { name: "Continue workout", exact: true }).click();
+  await page.waitForURL("**/workout");
+  await expect(page.getByRole("heading", { name: "Tempo Press Test" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Tempo Press Test" })).toBeVisible();
+  await page.getByRole("button", { name: "Add set", exact: true }).click();
+  await logSet(page, 2, "45", "6");
+  await finishWorkout(page);
+  const recent = page.getByRole("region", { name: "Recent workouts" }).getByRole("list").getByRole("link");
+  await expect(recent).toHaveCount(1);
+  await expect(recent.first()).toHaveAttribute("href", new RegExp(String(id)));
+});

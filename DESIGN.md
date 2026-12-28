@@ -1,10 +1,9 @@
 # ABOT: design direction
 
 Reading this as: a mobile-first workout logger used mid-set, one hand, between reps.
-Direction (owner, 2026-11-15): **obsidian and Volt**, dark by default. The owner tried a chalk
-and plate-red palette during the redesign and chose to keep the original colours: near-black
-with the neon Volt accent. What the redesign kept: Barlow and Anton type, sentence-case labels,
-and plain copy ("ABOT Pro", "Templates", "Upper day at 17:30").
+Default appearance uses Graphite with the Night logo. The accent adapts to the page.
+Volt remains an optional swatch. Retain the raised controls, Barlow and Anton type,
+sentence-case labels and plain copy.
 
 ## Palette (and why)
 
@@ -14,7 +13,7 @@ and plain copy ("ABOT Pro", "Templates", "Upper day at 17:30").
 | `surface` | `#121215` | `#ffffff` | One step off the background. |
 | `text` | `#f4f4f5` | `#18181b` | 16:1 on both. |
 | `text-muted` | `#a1a1aa` | `#52525b` | 7.7:1. |
-| `accent` | `#ccff00` Volt, black text | Volt where its contrast holds (owner, 2026-11-16): pressable fills that carry black content (primary buttons, selected choice pills, the done set's check, the dock's centre button) and Home's week card, Volt with a `#8db300` edge and lime shadow. Small or thin shapes black `#18181b`: segmented tab indicators, switches, bars, dots, icon tiles, icons, links, borders, rings, chart lines, muscle maps. The dock keeps a clear glass lens with the current tab in black; the logo tile is black with Volt. Always-dark areas keep their Volt | The brand colour (owner's choice). Black on Volt reads at 17:1, but Volt on white is about 1.1:1, so on light pages Volt is only ever a fill under black content, edged to hold its shape. |
+| `accent` | Bone `#edece7` with black text | Graphite `#18181b` with white text | Keep the primary action legible in both themes. |
 | `pr` | `#f5c542` gold | `#8a5d00` | Records only: the medal colour (owner, 2026-11-15). |
 | `warmup` | `#7dd3fc` sky | `#0369a1` | Warm-up sets, kept clear of the record gold. |
 | `caution` | `#fb923c` | `#c2410c` | The coach calling a step back (deload, one set fewer). |

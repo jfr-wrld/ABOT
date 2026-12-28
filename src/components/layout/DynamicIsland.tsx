@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { LayoutGroup, m as motion } from "framer-motion";
 import { ArrowUpRight, Check, Crosshair, Pause, Play, Plus, X, Zap } from "@/components/icons";
@@ -142,8 +142,10 @@ function CompactCapsule({ session, onWorkoutPage }: { session: WorkoutSession; o
   const elapsed = formatDuration(sessionDurationSec(session, now));
   const paused = session.pausedAt !== undefined;
   const sessions = useWorkoutStore((s) => s.sessions);
-  const live = liveSet(session, sessions, { byId, locationId: session.locationId });
-  const { done, total } = setProgress(session);
+  // A clock tick changes elapsed time only. Revisit history when the workout or catalog changes.
+  const live = useMemo(() => liveSet(session, sessions, { byId, locationId: session.locationId }),
+    [session, sessions, byId]);
+  const { done, total } = useMemo(() => setProgress(session), [session]);
 
   // A tap outside or Escape folds it too.
   useEffect(() => {
@@ -367,12 +369,12 @@ function RestCapsule() {
   // Whole seconds are all the label shows, so one render a second. The zero is caught by its own
   // timeout below, not by polling.
   const now = useNow(1000, timer !== null);
-  const [, setZeroTick] = useState(0);
+  const [expiredAt, setExpiredAt] = useState<number>();
   const firedFor = useRef<number | null>(null);
   const glass = useRef<HTMLDivElement>(null);
   useLiquidGlass(glass, { ...BAR_GLASS, on: timer !== null });
 
-  const remainingMs = timer ? Math.max(0, timer.endsAt - now) : 0;
+  const remainingMs = timer && expiredAt !== timer.endsAt ? Math.max(0, timer.endsAt - now) : 0;
   const remainingSec = Math.ceil(remainingMs / 1000);
   const endsAt = timer?.endsAt;
   const totalSec = timer?.totalSec ?? 0;
@@ -387,7 +389,7 @@ function RestCapsule() {
       if (wait >= 0) ids.push(setTimeout(fn, wait));
     };
     if (alert && totalSec >= 10) for (const ms of [3000, 2000, 1000]) at(ms, () => isAppActive() && feedback.restCountdown());
-    at(0, () => setZeroTick((n) => n + 1));
+    at(0, () => setExpiredAt(endsAt));
     return () => ids.forEach(clearTimeout);
   }, [endsAt, totalSec, alert]);
 

@@ -13,7 +13,7 @@ import { APP_ICONS } from "@/lib/app-icons";
 import { isNativeApp } from "@/lib/native/files";
 
 /**
- * Settings > General > Appearance: the primary colour (eight swatches or any colour from the
+ * Settings > General > Appearance: the primary colour (preset swatches or any colour from the
  * picker, with a small live preview), the app icon, and raised 3D or flat components.
  */
 export function AppearanceSettings() {
@@ -49,7 +49,7 @@ export function AppearanceSettings() {
                 className={`flex size-11 items-center justify-center rounded-full border-2 transition-transform active:scale-95 ${on ? "border-text" : "border-transparent"}`}
               >
                 <span className="flex size-8 items-center justify-center rounded-full border border-ink/15" style={{ background: sw.hex }}>
-                  {on && <Check aria-hidden="true" size={16} className={sw.id === "white" || sw.id === "volt" || sw.id === "cyan" ? "text-black" : "text-white"} />}
+                  {on && <Check aria-hidden="true" size={16} className={sw.id === "graphite" || sw.id === "white" || sw.id === "volt" || sw.id === "cyan" ? "text-black" : "text-white"} />}
                 </span>
               </button>
             );

@@ -26,7 +26,7 @@ export function AppearanceController() {
     try {
       localStorage.setItem(ACCENT_KEY, JSON.stringify(tokens));
     } catch {
-      // Without storage the next start paints Volt for a moment; the colour still applies here.
+      // Without storage the next start paints Graphite for a moment; the colour still applies here.
     }
   }, [accent, icon]);
 
@@ -37,7 +37,7 @@ export function AppearanceController() {
       return;
     }
     const link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]') ?? document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (link && icon !== "classic") link.href = `/app-icons/${icon}.svg`;
+    if (link) link.href = `/app-icons/${icon}.svg`;
   }, [icon]);
 
   useEffect(() => {

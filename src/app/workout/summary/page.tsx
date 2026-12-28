@@ -1,5 +1,7 @@
 "use client";
 
+import { FinishedActions } from "@/components/workout/FinishedActions";
+
 import { WorkoutGoals } from "@/components/workout/WorkoutGoals";
 import Link from "next/link";
 import { GetAppNudge } from "@/components/get-app/GetAppNudge";
@@ -238,6 +240,7 @@ function Summary() {
       </div>
 
       <div className="grid gap-2 px-4 pt-3">
+        <FinishedActions id={session.id} />
         <Link href={historyPath(session.id)}
           className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl text-sm font-semibold hover:bg-surface-2">
           <ListOrdered aria-hidden="true" size={16} />

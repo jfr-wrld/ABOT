@@ -160,7 +160,7 @@ function normalizeSettings(raw: unknown): StoredSettings | null {
     visualEffects: raw.visualEffects === "full" || raw.visualEffects === "lite" ? raw.visualEffects : "auto",
     accentColor: isHex(raw.accentColor) ? raw.accentColor.toLowerCase() : DEFAULT_SETTINGS.accentColor,
     componentStyle: raw.componentStyle === "flat" ? "flat" : "3d",
-    appIcon: APP_ICON_IDS.includes(raw.appIcon as AppIconId) ? (raw.appIcon as AppIconId) : "classic",
+    appIcon: APP_ICON_IDS.includes(raw.appIcon as AppIconId) ? (raw.appIcon as AppIconId) : DEFAULT_SETTINGS.appIcon,
     tapFeedback: raw.tapFeedback !== false,
     checkIn: normalizeCheckIn(raw.checkIn),
     exerciseGoals: normalizeGoals(raw.exerciseGoals),

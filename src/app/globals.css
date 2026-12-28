@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Obsidian and Volt: near-black with the neon lime accent (owner's choice, 2026-11-15). Values and reasons: DESIGN.md. */
+/* Obsidian and Graphite. Values and reasons: DESIGN.md. */
 @theme {
   --color-bg: #09090b; /* Matte Obsidian */
   --color-surface: #121215; /* Carbon Surface */
@@ -11,7 +11,7 @@
   --color-line-strong: #71717a;
   --color-text: #f4f4f5;
   --color-text-muted: #a1a1aa;
-  --color-accent: var(--brand); /* High-Voltage Volt, or the lifter's colour (lib/accent.ts) */
+  --color-accent: var(--brand); /* Graphite, or the lifter's colour (lib/accent.ts) */
   --color-accent-solid: var(--brand);
   --color-on-accent: var(--brand-on);
   --color-accent-tint: rgb(var(--brand-rgb) / 0.08);
@@ -65,27 +65,26 @@
   --shadow-volt: 0 0 0 1px rgb(var(--brand-rgb) / 0.5), 0 0 22px rgb(var(--brand-rgb) / 0.28);
 }
 
-/* The primary colour. Volt by default; AccentController (and the pre-paint script) set these on
+/* The primary colour. Graphite by default; AccentController (and the pre-paint script) set these on
    <html> from Settings > General > Appearance, derived in lib/accent.ts. */
 :root {
-  --brand: #ccff00;
-  --brand-text: #ccff00;
+  --brand: #edece7;
+  --brand-text: #edece7;
   --brand-on: #000000;
-  --brand-rgb: 204 255 0;
-  --brand-dim: #4d5c12;
-  --brand-edge: #b3e600;
-  --brand-lip: #7fa300;
-  --brand-deep-rgb: 60 90 0;
-  --brand-glow-rgb: 150 200 0;
-  --brand-light: #ccff00;
-  --brand-light-on: #000000;
-  --brand-light-edge: #8db300;
-  --brand-light-deep-rgb: 80 110 0;
-  --brand-light-glow-rgb: 110 150 0;
+  --brand-rgb: 237 236 231;
+  --brand-dim: #595858;
+  --brand-edge: #d1d0cb;
+  --brand-lip: #93928f;
+  --brand-deep-rgb: 71 71 69;
+  --brand-glow-rgb: 190 189 185;
+  --brand-light: #18181b;
+  --brand-light-on: #ffffff;
+  --brand-light-edge: #111113;
+  --brand-light-deep-rgb: 10 10 11;
+  --brand-light-glow-rgb: 16 16 18;
 }
 
-/* Light theme (Settings > General > Theme). Same token names; contrast checked against white:
-   text 16:1, muted 7.7:1, accent text 7:1, accent fill 3.1:1 with black text on it at 6.8:1. */
+/* Light theme uses graphite with white text by default. */
 [data-theme="light"] {
   color-scheme: light;
   --color-bg: #f4f4f2;
@@ -155,8 +154,8 @@
 /* The app icon as a small tile: the chosen icon's colours (Settings > Appearance > App icon,
    lib/app-icons), exactly as on the phone, in both themes. Classic is black with the Volt mark. */
 .logo-tile {
-  background: var(--logo-bg, #09090b);
-  color: var(--logo-fg, #ccff00);
+  background: var(--logo-bg, #000000);
+  color: var(--logo-fg, #ffffff);
 }
 
 /* Volt where its contrast holds, on light pages (owner, 2026-11-16): pressable fills big enough
@@ -860,7 +859,7 @@ input.bg-well:not(:focus) {
   border: 1px solid var(--color-accent-edge);
   box-shadow: var(--raise-accent);
 }
-/* Icon tiles on the Volt card lie flat: one raised surface is enough there. */
+/* Icon tiles on the accent card lie flat: one raised surface is enough there. */
 .wallet-card .tile {
   background-image: none;
   box-shadow: none;

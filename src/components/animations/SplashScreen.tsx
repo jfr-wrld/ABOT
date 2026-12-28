@@ -8,7 +8,7 @@ import { useHydration } from "@/store/hydration";
 import { useT } from "@/i18n";
 
 /** Long enough for the plate to assemble; short enough that it never feels like a wait. */
-const MIN_MS = 1150;
+const MIN_MS = 850;
 export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
 
 /**
@@ -27,17 +27,17 @@ export function SplashScreen() {
   const reduce = useReducedMotionConfig();
 
   useEffect(() => {
-    const id = setTimeout(() => setMinDone(true), MIN_MS);
+    const id = setTimeout(() => setMinDone(true), reduce ? 200 : MIN_MS);
     return () => clearTimeout(id);
-  }, []);
+  }, [reduce]);
 
   const show = !(hydrated && minDone);
   useEffect(() => {
     if (show) return;
-    // After its 0.4 s fade.
-    const id = setTimeout(() => useSplashGone.setState({ gone: true }), 400);
+    // Keep page entrances in sync with the exit animation.
+    const id = setTimeout(() => useSplashGone.setState({ gone: true }), reduce ? 0 : 220);
     return () => clearTimeout(id);
-  }, [show]);
+  }, [show, reduce]);
 
   return (
     <AnimatePresence>
@@ -49,7 +49,7 @@ export function SplashScreen() {
           className="force-dark fixed inset-0 z-50 flex flex-col items-center justify-center bg-black"
           initial={false}
           exit={{ opacity: 0, scale: 1.04 }}
-          transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+          transition={{ duration: reduce ? 0 : 0.22, ease: EASE_OUT_EXPO }}
         >
           {/* Once assembled, the plate glows once as if switched on, then holds while data loads. */}
           <motion.span

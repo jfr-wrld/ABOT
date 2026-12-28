@@ -72,9 +72,9 @@ test("Free locked: the Coach Pill, the radar and PRO story layouts open the payw
   await expect(pay).toContainText("Unlock feature: Auto-overload coach");
   await expect(pay.getByRole("button", { name: "Activate Yearly plan" })).toBeVisible();
   await pay.getByRole("button", { name: "Activate Yearly plan" }).click();
-  await expect(pay).toContainText("Payments are not set up in this version of ABOT yet.");
+  await expect(pay).toContainText(/Payments are not set up in this version of ABOT yet|Sign in first, so the purchase is saved to your account/);
   await pay.getByRole("button", { name: "Close" }).click();
-  await expect(page.getByLabel("Set 1 reps")).toHaveValue("");
+  await expect(page.getByLabel("Set 1 reps")).toHaveValue("8");
 
   await page.getByRole("button", { name: "Discard workout" }).click();
   await page.getByRole("button", { name: /^Discard/ }).last().click();

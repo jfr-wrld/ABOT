@@ -69,6 +69,17 @@ describe.each([
     expect((await repo.sync.get("routine", "r")).record).toBeNull();
   });
 
+  it("acknowledges a batch without clearing edits made during upload", async () => {
+    const repo = make();
+    await repo.sessions.put(session("a"));
+    await repo.routines.put(routine("a"));
+    const sent = await repo.sync.pending();
+    await repo.sessions.put({ ...session("a"), name: "changed" });
+    await repo.sync.markBatchSynced(sent, 99);
+    expect(await keys(repo)).toEqual(["session:a"]);
+    expect((await repo.sync.get("routine", "a")).status?.lastSyncedAt).toBe(99);
+  });
+
   it("markSynced clears pending, but not if the row changed after it was read", async () => {
     const repo = make();
     await repo.sessions.put(session("a"));

@@ -303,6 +303,17 @@ export function createDexieRepository(name = "abot", db: AbotDB = new AbotDB(nam
           const s = await db.syncStatus.get([kind, id]);
           if (s && s.localUpdatedAt === version) await db.syncStatus.put({ ...s, status: "synced", lastSyncedAt: at });
         }),
+      markBatchSynced: (records, at) =>
+        db.transaction("rw", db.syncStatus, async () => {
+          const rows = await db.syncStatus.bulkGet(records.map(r => [r.kind, r.id] as [SyncKind, string]));
+          const updates: SyncStatusRow[] = [];
+          rows.forEach((row, i) => {
+            if (row && row.localUpdatedAt === records[i]!.updatedAt) {
+              updates.push({ ...row, status: "synced", lastSyncedAt: at });
+            }
+          });
+          if (updates.length) await db.syncStatus.bulkPut(updates);
+        }),
       purgeTombstones: (olderThan) =>
         rw(async () => {
           const old = await db.syncStatus

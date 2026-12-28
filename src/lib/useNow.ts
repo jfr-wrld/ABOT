@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useAppActive } from "./native/app-active";
+import { subscribeClock } from "./shared-clock";
 
 /**
  * Re-renders on an interval so elapsed/remaining times stay live. Stops while ABOT is in the
@@ -14,10 +15,10 @@ export function useNow(intervalMs = 1000, enabled = true): number {
     if (!enabled || !active) return;
     // Catch up at once on return, then tick.
     const first = setTimeout(() => setNow(Date.now()), 0);
-    const id = setInterval(() => setNow(Date.now()), intervalMs);
+    const unsubscribe = subscribeClock(intervalMs, setNow);
     return () => {
       clearTimeout(first);
-      clearInterval(id);
+      unsubscribe();
     };
   }, [intervalMs, enabled, active]);
   return now;

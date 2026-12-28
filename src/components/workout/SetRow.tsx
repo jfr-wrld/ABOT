@@ -321,6 +321,7 @@ export function SetRow({
                 : t("{set} added weight in {unit}", { set: a11yName, unit })
               : t("{set} weight in {unit}", { set: a11yName, unit })
           }
+          suggestion={!set.completed && priorWeight != null ? shown(priorWeight) : null}
           placeholder={priorWeight != null ? String(shown(priorWeight)) : "0"}
           value={set.weightKg === null ? null : shown(set.weightKg)}
           onCommit={(n) => onUpdate({ weightKg: n === null ? null : sign * fromDisplay(Math.abs(n), unit) })}
@@ -339,6 +340,7 @@ export function SetRow({
         onKeyDown={event => advance(event, rpeRef.current)}
         inputMode="numeric"
         aria-invalid={error ? true : undefined}
+        suggestion={set.completed ? null : previous?.reps}
         placeholder={previous?.reps != null ? String(previous.reps) : "0"}
         value={set.reps}
         onCommit={(n) => {

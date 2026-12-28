@@ -11,7 +11,7 @@ const brand = (page: import("@playwright/test").Page) =>
 test("a chosen primary colour recolours the app and is there from the first paint after a reload", async ({ page }) => {
   await page.goto("/settings?section=general");
   const colours = page.getByRole("radiogroup", { name: "Primary colour" });
-  await expect(colours.getByRole("radio", { name: "Volt" })).toHaveAttribute("aria-checked", "true");
+  await expect(colours.getByRole("radio", { name: "Graphite" })).toHaveAttribute("aria-checked", "true");
   await colours.getByRole("radio", { name: "Blue" }).click();
   await expect(colours.getByRole("radio", { name: "Blue" })).toHaveAttribute("aria-checked", "true");
   await waitForSavedSetting(page, "accentColor", "#3b82f6");
@@ -41,7 +41,7 @@ test("flat components lose their raise", async ({ page }) => {
 test("a chosen app icon colours the logo tile in the app", async ({ page }) => {
   await page.goto("/settings?section=general");
   const icons = page.getByRole("radiogroup", { name: "App icon" });
-  await expect(icons.getByRole("radio", { name: "Classic" })).toHaveAttribute("aria-checked", "true");
+  await expect(icons.getByRole("radio", { name: "Night" })).toHaveAttribute("aria-checked", "true");
   await icons.getByRole("radio", { name: "Ocean" }).click();
   await waitForSavedSetting(page, "appIcon", "ocean");
   await page.goto("/");

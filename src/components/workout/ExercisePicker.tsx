@@ -15,12 +15,14 @@ import { muscleText } from "@/lib/home";
 import { Check, Plus } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { EquipmentIcon } from "@/components/icons/EquipmentIcon";
-import { ExerciseForm } from "@/components/exercises/ExerciseForm";
+import dynamic from "next/dynamic";
 import { filterExercises } from "@/lib/exercise-search";
 import { hasPhoto } from "@/lib/exercise-photo";
 import { recentExercises } from "@/lib/exercise-usage";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useIncremental } from "@/lib/useIncremental";
+
+const ExerciseForm = dynamic(() => import("@/components/exercises/ExerciseForm").then(m => m.ExerciseForm));
 
 const MUSCLES = Object.keys(MUSCLE_GROUP_LABELS) as MuscleGroup[];
 const EQUIPMENT = Object.keys(EQUIPMENT_LABELS) as Equipment[];
@@ -93,6 +95,7 @@ export function ExercisePicker({
     if (!open) return;
     const id = setTimeout(() => {
       clear();
+      setCreating(false);
       setSelected([]);
     }, 0);
     return () => clearTimeout(id);
@@ -157,6 +160,10 @@ export function ExercisePicker({
           autoComplete="off"
           className="h-11 min-w-0 flex-1 search-pill px-3 text-base placeholder:text-text-muted"
         />
+        <Button aria-label={t("New exercise")}
+          onClick={() => setCreating(true)} className="size-11 shrink-0 !p-0">
+          <Plus aria-hidden="true" size={20} />
+        </Button>
         <ViewToggle value={view} onChange={setView} />
       </div>
 
@@ -248,7 +255,7 @@ export function ExercisePicker({
           onSave={(data) => {
             const made = addCustom(data);
             setCreating(false);
-            pick(made);
+            tap(made);
           }}
         />
       )}

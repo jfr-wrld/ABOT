@@ -11,6 +11,7 @@
  *   sets that were actually performed. They share the same `SetType`.
  */
 
+import { DEFAULT_ACCENT } from "@/lib/accent";
 import { DEFAULT_ENTITLEMENT, type EntitlementState } from "@/lib/entitlements";
 import type { ActivePhaseConfig } from "@/lib/phase-engine";
 import type { TrainingPlan } from "@/lib/training-plan";
@@ -290,7 +291,7 @@ export interface UserSettings {
   theme: AppTheme;
   /** Glass and motion: "auto" picks light effects on modest phones (lib/effects). */
   visualEffects: VisualEffects;
-  /** The primary colour, #rrggbb; Volt by default (lib/accent). */
+  /** The primary colour, #rrggbb; Graphite by default (lib/accent). */
   accentColor: string;
   /** Raised 3D buttons and cards, or flat ones. */
   componentStyle: ComponentStyle;
@@ -388,9 +389,9 @@ export const DEFAULT_SETTINGS: UserSettings = {
   language: "auto",
   theme: "system",
   visualEffects: "auto",
-  accentColor: "#ccff00",
+  accentColor: DEFAULT_ACCENT,
   componentStyle: "3d",
-  appIcon: "classic",
+  appIcon: "night",
   tapFeedback: true,
   checkIn: null,
   exerciseGoals: {},

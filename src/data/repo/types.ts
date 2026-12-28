@@ -111,6 +111,7 @@ export interface Repository {
     applyRemote(rec: SyncRecord, at: number, expected?: number | null): Promise<boolean>;
     /** Marks synced only if the item is still at `version`, so an edit made meanwhile stays pending. */
     markSynced(kind: SyncKind, id: string, version: number, at: number): Promise<void>;
+    markBatchSynced(records: SyncRecord[], at: number): Promise<void>;
     /** Forgets synced tombstones whose last sync is older than `olderThan`; returns how many. */
     purgeTombstones(olderThan: number): Promise<number>;
     /** Queues every local item for upload (first sign-in, or a different account). */

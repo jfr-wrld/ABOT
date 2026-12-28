@@ -315,26 +315,33 @@ export function previousExerciseHistory(
   excludeSessionId?: string,
   opts?: VariantOptions & { routineId?: string; startedAt?: number },
 ) {
-  const ordered = sessions
-    .filter(s => s.status === "completed" && s.id !== excludeSessionId &&
-      s.startedAt <= (opts?.startedAt ?? Infinity) && matchesVariant(exerciseId, s, opts))
-    .sort((a, b) => b.startedAt - a.startedAt);
-  // Prefer a comparable visit to this routine. Keep ordinary history for a new routine.
-  const candidates = opts?.routineId
-    ? [...ordered.filter(s => s.routineId === opts.routineId), ...ordered.filter(s => s.routineId !== opts.routineId)]
-    : ordered;
-  for (const session of candidates) {
-    const blocks = session.exercises.flatMap(block => {
-      if (block.exerciseId !== exerciseId) return [];
-      const sets = block.sets.filter(set => set.completed && !legacyAssistance(set, opts?.byId?.[exerciseId]));
-      return sets.length ? [{ id: block.routineBlockId, sets, note: block.notes?.trim() || undefined }] : [];
-    });
-    if (blocks.length) return {
-      routineId: session.routineId, blocks,
-      sets: blocks.flatMap(block => block.sets), notes: blocks.map(block => block.note),
-    };
+  // Sessions can arrive out of order after sync. Keep the newest eligible visit,
+  // preferring this routine and retaining the first session on timestamp ties.
+  let session: WorkoutSession | undefined;
+  let preferred = false;
+  const definition = opts?.byId?.[exerciseId];
+  const eligible = (set: WorkoutSet) => set.completed && !legacyAssistance(set, definition);
+  for (const candidate of sessions) {
+    if (candidate.status !== "completed" || candidate.id === excludeSessionId ||
+        candidate.startedAt > (opts?.startedAt ?? Infinity)) continue;
+    const sameRoutine = !!opts?.routineId && candidate.routineId === opts.routineId;
+    if (preferred && !sameRoutine) continue;
+    if (session && preferred === sameRoutine && candidate.startedAt <= session.startedAt) continue;
+    if (!matchesVariant(exerciseId, candidate, opts)) continue;
+    if (!candidate.exercises.some(block => block.exerciseId === exerciseId && block.sets.some(eligible))) continue;
+    session = candidate;
+    preferred = sameRoutine;
   }
-  return null;
+  if (!session) return null;
+  const blocks = session.exercises.flatMap(block => {
+    if (block.exerciseId !== exerciseId) return [];
+    const sets = block.sets.filter(eligible);
+    return sets.length ? [{ id: block.routineBlockId, sets, note: block.notes?.trim() || undefined }] : [];
+  });
+  return {
+    routineId: session.routineId, blocks,
+    sets: blocks.flatMap(block => block.sets), notes: blocks.map(block => block.note),
+  };
 }
 
 /** Linked visits have hard block boundaries. Legacy logs share a positional set stream. */
@@ -348,6 +355,7 @@ export function blockHistory(
     return match ? { sets: match.sets, note: match.note } : { sets: null, note: undefined };
   }
   const same = blocks.filter(b => b.exerciseId === block.exerciseId);
+  if (same.length === 1 && same[0]?.id === block.id) return { sets: history.sets, note: history.notes[0] };
   if (block.routineOrder !== undefined) {
     same.sort((a,b) => (a.routineOrder ?? Infinity) - (b.routineOrder ?? Infinity));
   }
@@ -396,7 +404,10 @@ export function previousFor(
   const kind = warm(set);
   let k = 0;
   for (let j = 0; j < i; j++) if (warm(sets[j]!) === kind) k++;
-  return previous.filter((p) => warm(p) === kind)[k];
+  for (const prior of previous) {
+    if (warm(prior) === kind && k-- === 0) return prior;
+  }
+  return undefined;
 }
 
 export function exerciseHistory(

@@ -25,7 +25,7 @@ test("keypad compares matching sets, preserves the next set and cancels edits", 
   await key(".");
   await key("5");
   await key("Close");
-  await expect(page.getByLabel("Set 2 weight in kg")).toHaveValue("");
+  await expect(page.getByLabel("Set 2 weight in kg")).toHaveValue("65");
   await open.click();
   await key("Complete set");
   await expect(page.getByLabel("Set 2 weight in kg")).toHaveValue("65");
@@ -209,4 +209,25 @@ test("keyboard follows optional RPE and handles 10 digit by digit", async ({ pag
   await expect(rpe).toHaveValue("10", { timeout: 1200 });
   await rpe.press("Enter");
   await expect(page.locator("dd").nth(1)).toHaveText("480 kg");
+});
+
+test("each working set follows its own history until edited", async ({ page }) => {
+  await seedDb(page, { sessions: [finishedSession({ "bench-press-barbell": [[50, 12], [55, 10], [60, 8]] })] });
+  await startEmptyWorkout(page);
+  await addExercise(page, "Bench Press (Barbell)");
+  const weight = (i: number) => page.getByLabel(`Set ${i} weight in kg`);
+  const reps = (i: number) => page.getByLabel(`Set ${i} reps`, { exact: true });
+  await expect(weight(1)).toHaveValue("50");
+  await expect(reps(1)).toHaveValue("12");
+  await weight(1).fill("52.5");
+  await reps(1).fill("11");
+  await expect(weight(2)).toHaveValue("55");
+  await expect(reps(2)).toHaveValue("10");
+  await page.getByRole("button", { name: "Mark Set 2 done" }).click();
+  await expect(page.locator("dd").nth(1)).toHaveText("550 kg");
+  await page.reload();
+  await expect(weight(1)).toHaveValue("52.5");
+  await expect(reps(1)).toHaveValue("11");
+  await expect(weight(3)).toHaveValue("60");
+  await expect(reps(3)).toHaveValue("8");
 });

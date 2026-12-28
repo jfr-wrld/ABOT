@@ -13,6 +13,7 @@ import { autoSyncFinished } from "@/store/useHealthSyncStore";
 import { newSet, useWorkoutStore } from "@/store/useWorkoutStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { useAllExercises } from "@/store/useExerciseStore";
+import { sessionDurationSec } from "@/lib/calc";
 import { isTimed } from "@/lib/set-metrics";
 import { fromDisplay, toInput } from "@/lib/units";
 import { newId } from "@/lib/id";
@@ -72,12 +73,14 @@ function SessionEditor() {
   const { byId } = useAllExercises();
   const original = id ? sessions.find((s) => s.id === id) : undefined;
   const [draft, setDraft] = useState<WorkoutSession | null>(() => (id ? (original ? structuredClone(original) : null) : blankWorkout(t("Workout"), Number.isFinite(atParam) && atParam > 0 ? atParam : null)));
-  const [minutes, setMinutes] = useState<number | null>(() => (draft ? Math.max(1, Math.round(((draft.finishedAt ?? draft.startedAt) - draft.startedAt - (draft.pausedMs ?? 0)) / 60_000)) : 60));
+  const [initialDuration] = useState(() => draft ? sessionDurationSec(draft) : 3600);
+  const [minutes, setMinutes] = useState<number | null>(Math.floor(initialDuration / 60));
+  const [seconds, setSeconds] = useState<number | null>(initialDuration % 60);
   const [picker, setPicker] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [today] = useState(() => dateValue(Date.now()));
   // What the page opened with, to tell whether leaving would lose anything.
-  const [initial] = useState(() => JSON.stringify({ draft, minutes }));
+  const [initial] = useState(() => JSON.stringify({ draft, minutes, seconds }));
   const [asking, setAsking] = useState(false);
   const [removed, setRemoved] = useState<{ ex: SessionExercise; at: number; name: string } | null>(null);
   const errorRef = useRef<HTMLParagraphElement>(null);
@@ -94,7 +97,7 @@ function SessionEditor() {
   }
 
   const back = id ? { href: historyPath(id), label: t("Workout") } : { href: "/history/all", label: t("All workouts") };
-  const dirty = JSON.stringify({ draft, minutes }) !== initial;
+  const dirty = JSON.stringify({ draft, minutes, seconds }) !== initial;
   // Back to where the editor was opened from, without a new history entry: Cancel used to push
   // the workout page, so the phone's Back then reopened the editor.
   const leave = () => {
@@ -126,17 +129,26 @@ function SessionEditor() {
 
   function save() {
     if (!draft) return;
-    const dur = Math.round((minutes ?? 0) * 60_000);
+    const duration = (minutes ?? 0) * 60 + (seconds ?? 0);
+    const sameDuration = !!original && duration === initialDuration;
     // The message shows in the bar beside Save, where the eye already is.
     const fail = (m: string) => {
       setError(m);
       requestAnimationFrame(() => errorRef.current?.focus());
     };
-    if (dur <= 0) return fail(t("Enter how long the workout took"));
+    if (!sameDuration && duration <= 0) return fail(t("Enter how long the workout took"));
     if (draft.startedAt > Date.now()) return fail(t("The start time cannot be in the future"));
     if (!draft.name.trim()) return fail(t("Give the workout a name"));
-    // Logged afterwards, "started 30 minutes ago, 90 minutes long" would end in the future.
-    const ok = saveSession({ ...draft, name: draft.name.trim(), finishedAt: Math.min(draft.startedAt + dur, Date.now()) });
+    const state = useWorkoutStore.getState();
+    if (state.active?.id === draft.id) return fail(t("Finish the active workout before editing it."));
+    if (id && !state.sessions.some((s) => s.id === id)) return fail(t("Workout not found"));
+    // Preserve sub-second timing and pauses when editing only the workout details.
+    const elapsed = sameDuration && draft.finishedAt != null && original
+      ? draft.finishedAt - original.startedAt
+      : duration * 1000;
+    const finishedAt = draft.startedAt + elapsed;
+    if (finishedAt > Date.now()) return fail(t("This workout would end in the future. Choose an earlier start or a shorter duration."));
+    const ok = saveSession({ ...draft, name: draft.name.trim(), finishedAt, pausedMs: sameDuration ? draft.pausedMs : 0 });
     if (!ok) return fail(t("Add at least one set with reps or a time"));
     // With Auto-sync on, the health apps get the corrected workout (it replaces the old record).
     const saved = useWorkoutStore.getState().sessions.find((s) => s.id === draft.id);
@@ -193,11 +205,15 @@ function SessionEditor() {
               className="h-11 w-full rounded-ctl border border-line-strong bg-surface-2 px-3 text-base"
             />
           </div>
-          <div className="col-span-2">
+          <div>
             <label htmlFor="ed-min" className="mb-1 block text-sm font-semibold">
               {t("Duration (minutes)")}
             </label>
-            <NumberField id="ed-min" value={minutes} onCommit={setMinutes} min={1} max={600} inputMode="numeric" className="!text-left px-3" />
+            <NumberField id="ed-min" value={minutes} onCommit={setMinutes} min={0} max={1440} inputMode="numeric" className="!text-left px-3" />
+          </div>
+          <div>
+            <label htmlFor="ed-sec" className="mb-1 block text-sm font-semibold">{t("Seconds")}</label>
+            <NumberField id="ed-sec" value={seconds} onCommit={setSeconds} min={0} max={59} inputMode="numeric" className="!text-left px-3" />
           </div>
         </section>
 

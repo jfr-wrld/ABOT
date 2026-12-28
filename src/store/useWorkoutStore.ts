@@ -110,6 +110,7 @@ interface WorkoutState {
   adjustRest: (deltaSec: number) => void;
   skipRest: () => void;
 
+  continueSession: (id: string) => boolean;
   finishActive: () => WorkoutSession | null;
   discardActive: () => void;
   deleteSession: (id: string) => void;
@@ -149,7 +150,7 @@ export function finishedFromDraft(draft: WorkoutSession): WorkoutSession | null 
   if (exercises.length === 0) return null;
   const { pausedAt: _p, ...rest } = draft;
   void _p;
-  return { ...rest, status: "completed", finishedAt: at, pausedMs: 0, exercises };
+  return { ...rest, status: "completed", finishedAt: at, pausedMs: Math.min(Math.max(0, at - draft.startedAt), draft.pausedMs ?? 0), exercises };
 }
 
 /** The first rep range planned for a routine exercise, to show while logging it. */
@@ -220,7 +221,7 @@ export const useWorkoutStore = create<WorkoutState>()(
             newSet({ type: rs.type, weightKg: exerciseById(re.exerciseId)?.defaultAssisted && rs.targetWeightKg != null ? -Math.abs(rs.targetWeightKg) : rs.targetWeightKg, reps: rs.targetReps }),
           ),
         }));
-        // Only seed new routine targets. Untargeted sets keep the live history placeholder.
+        // Only seed new routine targets. Untargeted sets follow live history until edited or confirmed.
         const history = new Map<string, ReturnType<typeof previousExerciseHistory>>();
         for (const block of exercises) {
           const id = block.exerciseId;
@@ -233,9 +234,9 @@ export const useWorkoutStore = create<WorkoutState>()(
           }
           const previous = blockHistory(exercises, block, routine.id, history.get(id) ?? null).sets;
           block.sets.forEach((st, index) => {
-            if (st.reps == null) return;
-            const reps = previousFor(block.sets, index, previous)?.reps;
-            if (reps != null && reps > 0) st.reps = reps;
+            const last = matchingLoad(previousFor(block.sets, index, previous), exerciseById(id), block.assisted);
+            if (st.reps != null && last?.reps != null && last.reps > 0) st.reps = last.reps;
+            if (st.weightKg != null && last?.weightKg != null) st.weightKg = last.weightKg;
           });
         }
         set({
@@ -592,6 +593,25 @@ export const useWorkoutStore = create<WorkoutState>()(
 
       skipRest: () => set({ restTimer: null }),
 
+      // Leave the completed snapshot in history until Finish, so Discard is reversible.
+      continueSession: (id) => {
+        const { active, sessions } = get();
+        const saved = sessions.find((x) => x.id === id);
+        const now = Date.now();
+        if (active || saved?.status !== "completed" || saved.finishedAt == null || saved.finishedAt > now) return false;
+        set({
+          active: {
+            ...structuredClone(saved),
+            status: "active",
+            finishedAt: undefined,
+            pausedAt: undefined,
+            pausedMs: (saved.pausedMs ?? 0) + (now - saved.finishedAt),
+          },
+          restTimer: null, handoff: null,
+        });
+        return true;
+      },
+
       finishActive: () => {
         const a = get().active;
         if (!a) return null;
@@ -613,14 +633,19 @@ export const useWorkoutStore = create<WorkoutState>()(
             for (const goal of targetsFor(key,goals)) snapshot[goal.id] = goal.target;
           }
         }
-        done.goalsAtFinish = snapshot;
-        set((s) => ({ sessions: [...s.sessions, done], active: null, restTimer: null, handoff: null }));
+        done.goalsAtFinish = { ...snapshot, ...a.goalsAtFinish };
+        set((s) => ({
+          sessions: s.sessions.some((x) => x.id === done.id)
+            ? s.sessions.map((x) => x.id === done.id ? done : x)
+            : [...s.sessions, done],
+          active: null, restTimer: null, handoff: null,
+        }));
         return done;
       },
 
       discardActive: () => set({ active: null, restTimer: null, handoff: null }),
 
-      deleteSession: (id) => set((s) => ({ sessions: s.sessions.filter((x) => x.id !== id) })),
+      deleteSession: (id) => set((s) => s.active?.id === id ? s : { sessions: s.sessions.filter((x) => x.id !== id) }),
 
       renameSession: (id, name) => {
         const trimmed = name.trim();
@@ -629,6 +654,7 @@ export const useWorkoutStore = create<WorkoutState>()(
       },
 
       saveSession: (draft) => {
+        if (get().active?.id === draft.id) return false;
         const done = finishedFromDraft(draft);
         if (!done) return false;
         set((s) => ({

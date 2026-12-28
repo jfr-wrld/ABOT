@@ -395,15 +395,15 @@ describe("starting from a routine", () => {
     const saved = normalizeSession(JSON.parse(JSON.stringify(useWorkoutStore.getState().active)))!;
     expect(saved.exercises.map(row=>row.routineBlockId)).toEqual(update ? [null,"heavy"] : ["heavy",null]);
   });
-  it("prefills routine reps by work set across blocks and keeps unmatched targets", () => {
+  it("prefills routine loads and reps by work set across blocks and keeps unmatched targets", () => {
     const { exId, setIds } = setup();
     const store = useWorkoutStore.getState();
     [12, 9, 7].forEach((reps, i) => {
-      store.updateSet(exId, setIds[i]!, { reps, weightKg: 60 });
+      store.updateSet(exId, setIds[i]!, { reps, weightKg: 60 + i * 5 });
       store.completeSet(exId, setIds[i]!, true);
     });
     store.finishActive();
-    const target = { id: "s", type: "normal" as const, targetWeightKg: null, targetReps: 10 };
+    const target = { id: "s", type: "normal" as const, targetWeightKg: 40, targetReps: 10 };
     const block = { id: "a", exerciseId: "bench-press-barbell", restSeconds: 60 };
     store.startFromRoutine({
       id: "r", name: "Upper", createdAt: 1, updatedAt: 1,
@@ -415,6 +415,8 @@ describe("starting from a routine", () => {
     });
     const blocks = useWorkoutStore.getState().active!.exercises;
     expect(blocks.map(ex => ex.sets.map(st => st.reps))).toEqual([[5, 12, 9], [7, 10], [10]]);
+    expect(blocks.map(ex => ex.sets.map(st => st.weightKg))).toEqual([[40, 60, 65], [70, 40], [40]]);
+    expect(target.targetWeightKg).toBe(40);
     expect(target.targetReps).toBe(10);
   });
 
@@ -559,6 +561,36 @@ describe("saveSession", () => {
       },
     ],
   };
+
+  it("continues without counting the gap, keeps pauses through edits and replaces history once", () => {
+    const store = useWorkoutStore.getState();
+    const saved = { ...base, pausedMs: 60_000, goalsAtFinish: { old: 45 } };
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(base.finishedAt! + 7200000);
+      useWorkoutStore.setState({ sessions: [saved] });
+      expect(store.continueSession("missing")).toBe(false);
+      expect(store.continueSession(base.id)).toBe(true);
+      expect(store.continueSession(base.id)).toBe(false);
+      expect(store.saveSession(saved)).toBe(false);
+      expect(sessionDurationSec(useWorkoutStore.getState().active!)).toBe(3540);
+      store.renameActive("Discard me");
+      store.discardActive();
+      expect(useWorkoutStore.getState().sessions).toEqual([saved]);
+      expect(store.continueSession(base.id)).toBe(true);
+      vi.advanceTimersByTime(90000);
+      const done = store.finishActive()!;
+      expect(done.id).toBe(base.id);
+      expect(done.goalsAtFinish).toEqual({ old: 45 });
+      expect(sessionDurationSec(done)).toBe(3630);
+      expect(store.saveSession({ ...done, name: "Corrected" })).toBe(true);
+      const { sessions } = useWorkoutStore.getState();
+      expect(sessions).toHaveLength(1);
+      expect(sessionDurationSec(sessions[0]!)).toBe(3630);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it("replaces the workout with the same id, drops sets without a measure, ticks new sets", () => {
     useWorkoutStore.setState({ sessions: [structuredClone(base)] });

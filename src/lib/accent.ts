@@ -3,13 +3,14 @@
  * the CSS reads: the fill, the colour of content on it, the 3D rim, tints and glows, and a text
  * shade that stays readable on the dark page. Pure, so it is tested without a browser.
  *
- * Volt keeps the hand-tuned values it always had (DESIGN.md), so the default looks exactly as before.
+ * Graphite adapts to the page. Volt remains available as an explicit choice.
  */
 
-export const DEFAULT_ACCENT = "#ccff00";
+export const DEFAULT_ACCENT = "#edece7";
 
 /** The curated choices; any other #rrggbb comes from the colour picker. */
 export const ACCENT_SWATCHES: { id: string; label: string; hex: string }[] = [
+  { id: "graphite", label: "Graphite", hex: DEFAULT_ACCENT },
   { id: "volt", label: "Volt", hex: "#ccff00" },
   { id: "blue", label: "Blue", hex: "#3b82f6" },
   { id: "red", label: "Red", hex: "#ef4444" },
@@ -102,10 +103,10 @@ const VOLT_TOKENS: AccentTokens = {
   "--brand-light-glow-rgb": "110 150 0",
 };
 
-/** Every --brand* token for `hex`; anything that is not #rrggbb falls back to Volt. */
+/** Every --brand* token for `hex`; anything that is not #rrggbb falls back to Graphite. */
 export function accentTokens(hex: string | undefined | null): AccentTokens {
-  if (!isHex(hex) || hex.toLowerCase() === DEFAULT_ACCENT) return VOLT_TOKENS;
-  const base = hex.toLowerCase();
+  const base = isHex(hex) ? hex.toLowerCase() : DEFAULT_ACCENT;
+  if (base === VOLT_TOKENS["--brand"]) return VOLT_TOKENS;
   // On the dark page a fill or a ring needs 3:1 to be seen, and text 4.5:1 to be read.
   const fill = lightenTo(base, DARK_BG, 3);
   const text = lightenTo(base, DARK_BG, 4.5);

@@ -104,6 +104,18 @@ describe("PR detection", () => {
 });
 
 describe("previousSets", () => {
+  it("selects the latest eligible routine visit from unordered history without changing it", () => {
+    const visit = (id: string, at: number, routineId = "r", completed = true) =>
+      ({ ...session(id, at, [set({ id, completed })]), routineId });
+    const visits = [visit("other", 8, "s"), visit("older", 2), visit("empty", 7, "r", false),
+      visit("best", 4), visit("tie", 4), visit("active", 9), visit("future", 11)];
+    const lookup = (routineId: string) => previousExerciseHistory("bench-press-barbell", visits, "active",
+      { startedAt: 10, routineId })?.sets[0]?.id;
+    expect(lookup("r")).toBe("best");
+    expect(lookup("new")).toBe("other");
+    expect(visits[0]?.id).toBe("other");
+  });
+
   it("keeps empty note slots and ignores unfinished blocks", () => {
     const a = session("a", 1, [set({id:"first"})]);
     a.exercises.push(

@@ -168,3 +168,20 @@ test("a broken illustration reverts to the original pair and thumbnail", async (
   await expect(media.locator('img[src*="free-exercise-db"]')).toHaveCount(2);
   await expect(page.locator('[data-thumb] img[src="/thumbs/bench-press-barbell.webp"]').first()).toBeAttached();
 });
+
+test("reduced motion fetches only the selected illustration until playback", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const loaded: string[] = [];
+  page.on("request", req => {
+    const path = new URL(req.url()).pathname;
+    if (/power-clean-(start|mid|end)\.webp$/.test(path)) loaded.push(path);
+  });
+  await page.goto("/exercises/detail?id=power-clean");
+  await expect(page.getByRole("button", { name: "Play photos" })).toBeVisible();
+  await expect.poll(() => loaded).toEqual(["/illustrations/power-clean-start.webp"]);
+  await page.getByRole("button", { name: "Show Middle" }).click();
+  await expect(page.getByTestId("hero-phase")).toHaveText("Middle");
+  await expect.poll(() => loaded).toEqual(["/illustrations/power-clean-start.webp", "/illustrations/power-clean-mid.webp"]);
+  await page.getByRole("button", { name: "Play photos" }).click();
+  await expect.poll(() => loaded).toContain("/illustrations/power-clean-end.webp");
+});

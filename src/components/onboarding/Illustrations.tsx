@@ -5,6 +5,7 @@ import { m as motion, useReducedMotionConfig } from "framer-motion";
 import { Check, ClipboardList, CloudCheck, DumbbellLarge, Home, Search, Trophy, WifiOff } from "@/components/icons";
 import { AbotMark } from "@/components/brand/AbotMark";
 import { useSettingsStore } from "@/store/useSettingsStore";
+import { useAppActive } from "@/lib/native/app-active";
 import { useT } from "@/i18n";
 
 /*
@@ -27,9 +28,10 @@ const ROUNDS = 4;
  */
 function useStory(steps: number, ms: number): number {
   const reduce = useReducedMotionConfig();
+  const active = useAppActive();
   const [tick, setTick] = useState(0);
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !active) return;
     const timer = setInterval(() => {
       setTick((n) => {
         if (n >= steps * ROUNDS - 1) {
@@ -40,7 +42,7 @@ function useStory(steps: number, ms: number): number {
       });
     }, ms);
     return () => clearInterval(timer);
-  }, [reduce, steps, ms]);
+  }, [reduce, steps, ms, active]);
   return reduce ? steps - 1 : tick % steps;
 }
 

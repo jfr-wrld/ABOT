@@ -55,6 +55,11 @@ const nextConfig: NextConfig = {
     : {
         async headers() {
           return [
+            // Only bundled public artwork. URLs are stable across releases, so revalidate daily.
+            ...["illustrations", "thumbs", "food"].map(folder => ({
+              source: `/${folder}/:path*`,
+              headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+            })),
             {
               source: "/:path*",
               headers: [

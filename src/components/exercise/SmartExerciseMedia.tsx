@@ -172,7 +172,8 @@ function PhotoMotion({ exercise }: { exercise: Exercise }) {
           // eslint-disable-next-line @next/next/no-img-element -- external dataset images, unknown size, static PWA without the image optimizer
           <img
             key={src}
-            src={src}
+            src={illustrated && !playing && frame !== i ? undefined : src}
+            decoding="async"
             alt={count === 1 ? exercise.name : i === 1 && count === 3 ? t("{name}, middle position", { name: exercise.name }) : i === 0 ? t("{name}, start position", { name: exercise.name }) : t("{name}, end position", { name: exercise.name })}
             width={400}
             height={300}

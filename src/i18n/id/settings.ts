@@ -582,6 +582,7 @@ export const settings: Record<string, string> = {
   "3D gives buttons and cards depth; Flat keeps them plain.": "3D memberi kedalaman pada tombol dan kartu; Flat membuatnya polos.",
   "3D": "3D",
   Flat: "Flat",
+  Graphite: "Grafit",
   Volt: "Volt",
   Orange: "Oranye",
   Purple: "Ungu",

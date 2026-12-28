@@ -1,5 +1,7 @@
 "use client";
 
+import { FinishedActions } from "@/components/workout/FinishedActions";
+
 import { WorkoutGoals } from "@/components/workout/WorkoutGoals";
 import { setText } from "@/lib/set-metrics";
 import { asRoutine } from "@/lib/comeback";
@@ -94,6 +96,7 @@ function SessionDetail() {
       <Hero session={session} byId={byId} muscles={muscles} cover={photos.photos[0]?.url} onMenu={() => setMenu(true)} />
 
       <div className="flex flex-col gap-3 px-4 pt-4">
+        <FinishedActions id={session.id} />
         {/* The four figures in one strip, so the photos and the lifts start higher. */}
         <Rise order={1}>
           <dl className="panel grid grid-cols-4 divide-x divide-line py-2">
@@ -153,6 +156,7 @@ function SessionDetail() {
       <Sheet open={menu} onClose={() => setMenu(false)} title={session.name}>
         <button
           type="button"
+          disabled={active?.id === session.id}
           onClick={() => {
             setMenu(false);
             router.push(historyEditPath(session.id));
@@ -164,6 +168,7 @@ function SessionDetail() {
         <SaveAsRoutineButton session={session} className="mb-2 mt-1 w-full justify-start !min-h-12 !rounded-ctl !text-base" />
         <button
           type="button"
+          disabled={active?.id === session.id}
           onClick={() => {
             setMenu(false);
             setConfirm(true);

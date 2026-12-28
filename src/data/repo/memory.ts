@@ -193,6 +193,9 @@ export function createMemoryRepository(): Repository {
         const s = status.get(key(kind, id));
         if (s && s.localUpdatedAt === version) status.set(key(kind, id), { ...s, status: "synced", lastSyncedAt: at });
       },
+      async markBatchSynced(records, at) {
+        for (const rec of records) await this.markSynced(rec.kind, rec.id, rec.updatedAt, at);
+      },
       async purgeTombstones(olderThan) {
         let n = 0;
         for (const [k, s] of status) {

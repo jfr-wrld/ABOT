@@ -62,7 +62,8 @@ export function PhotoLoop({ exercise, className = "" }: { exercise: Exercise; cl
           // eslint-disable-next-line @next/next/no-img-element -- dataset photos, static app without the image optimizer
           <img
             key={src}
-            src={src}
+            src={illustrated && !moving && frame !== i ? undefined : src}
+            decoding="async"
             alt={frames.length === 1 ? exercise.name : i === 1 && frames.length === 3 ? t("{name}, middle position", { name: exercise.name }) : i === 0 ? t("{name}, start position", { name: exercise.name }) : t("{name}, end position", { name: exercise.name })}
             width={640}
             height={480}

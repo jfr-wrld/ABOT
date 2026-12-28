@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createMemoryRepository } from "@/data/repo";
 import type { Repository } from "@/data/repo";
 import type { Routine, WorkoutSession } from "@/types/workout";
@@ -20,6 +20,17 @@ describe("syncOnce", () => {
     expect(res).toMatchObject({ pulled: 2, pushed: 0, conflicts: 0, changedLocal: true });
     expect((await repo.routines.all()).map((r) => r.id)).toEqual(["r"]);
     expect(await pendingKeys(repo)).toEqual([]);
+  });
+
+  it("confirms large uploads in bounded batches and does not resend on the next sync", async () => {
+    const remote = createFakeRemote();
+    const repo = createMemoryRepository();
+    for (let i = 0; i < 501; i++) await repo.routines.put(routine(String(i)));
+    const batches = vi.spyOn(repo.sync, "markBatchSynced");
+    expect((await syncOnce(repo, remote, T)).pushed).toBe(501);
+    expect(batches.mock.calls.map(([records]) => records.length)).toEqual([500, 1]);
+    expect(await pendingKeys(repo)).toEqual([]);
+    expect((await syncOnce(repo, remote, T + 1)).pushed).toBe(0);
   });
 
   it("guest data uploads on the first sync", async () => {

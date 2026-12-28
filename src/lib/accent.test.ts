@@ -11,9 +11,9 @@ describe("accent tokens", () => {
     expect(v["--brand-light-edge"]).toBe("#8db300");
   });
 
-  it("falls back to Volt for anything that is not #rrggbb", () => {
-    expect(accentTokens("blue")["--brand"]).toBe("#ccff00");
-    expect(accentTokens(undefined)["--brand"]).toBe("#ccff00");
+  it("falls back to Graphite for anything that is not #rrggbb", () => {
+    expect(accentTokens("blue")["--brand"]).toBe("#edece7");
+    expect(accentTokens(undefined)["--brand"]).toBe("#edece7");
   });
 
   it("keeps fills visible (3:1) and text readable (4.5:1) on the dark page, swatches and any colour", () => {

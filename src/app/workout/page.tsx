@@ -349,7 +349,9 @@ function WorkoutScreen() {
         }
       >
         <p className="text-sm text-text-muted">
-          {t("Everything logged in this workout will be deleted. This cannot be undone.")}
+          {active && sessions.some((s) => s.id === active.id)
+            ? t("Only changes since you continued will be discarded. The saved workout stays in history.")
+            : t("Everything logged in this workout will be deleted. This cannot be undone.")}
         </p>
       </Sheet>
     </main>

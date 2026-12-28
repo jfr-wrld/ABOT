@@ -12,8 +12,7 @@ import { join } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
 const RES = join(ROOT, "android/app/src/main/res");
-const VOLT = "#ccff00";
-const OBSIDIAN = "#09090b";
+
 // The logo variants (Settings > Appearance > App icon); Classic keeps the original file names.
 const VARIANTS = JSON.parse(readFileSync(join(ROOT, "src/data/app-icons.json"), "utf8"));
 
@@ -30,10 +29,10 @@ const MARK = ["MARK_A", "MARK_BAR", "MARK_PLATE_LEFT", "MARK_PLATE_RIGHT"].map(p
 const markAt = (scale, color) =>
   `<g transform="translate(${50 - 50 * scale} ${50 - 50 * scale}) scale(${scale})"><path d="${MARK}" fill="${color}"/></g>`;
 
-// Favicon: Obsidian tile, Volt mark.
+const favicon = VARIANTS.find(v => v.id === "night");
 writeFileSync(
   join(ROOT, "src/app/icon.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="${OBSIDIAN}"/>${markAt(0.72, VOLT)}</svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="${favicon.bg}"/>${markAt(0.72, favicon.fg)}</svg>\n`,
 );
 
 // Status-bar icon: one colour (Android tints it), with a little air around the mark.

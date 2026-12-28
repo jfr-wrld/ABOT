@@ -48,12 +48,11 @@ export async function syncOnce(repo: Repository, remote: RemoteAdapter, now = Da
   if (pending.length > 0) {
     const { accepted, rejected } = await remote.pushIfNewer(pending);
     const byKey = new Map(pending.map((p) => [syncKey(p), p]));
-    for (const k of accepted) {
-      const rec = byKey.get(k);
-      if (!rec) continue;
-      await repo.sync.markSynced(rec.kind, rec.id, rec.updatedAt, now);
-      pushed++;
+    const confirmed = accepted.map(k => byKey.get(k)).filter((r): r is SyncRecord => !!r);
+    for (let i = 0; i < confirmed.length; i += PAGE) {
+      await repo.sync.markBatchSynced(confirmed.slice(i, i + PAGE), now);
     }
+    pushed = confirmed.length;
     // The server holds something newer that this device has not seen (its cursor is past it).
     // Start the next pull from the beginning so those rows come down and win or conflict.
     if (rejected.length > 0) cursor = null;

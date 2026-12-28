@@ -8,6 +8,7 @@ import { useState, type InputHTMLAttributes, type Ref } from "react";
  */
 export function NumberField({
   value,
+  suggestion,
   onCommit,
   min = 0,
   max,
@@ -16,11 +17,13 @@ export function NumberField({
   ...rest
 }: Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type"> & {
   value: number | null;
+  suggestion?: number | null;
   onCommit: (n: number | null) => void;
   min?: number;
   max?: number;
   ref?: Ref<HTMLInputElement>;
 }) {
+  const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value === null ? "" : String(value));
   const [seenValue, setSeenValue] = useState(value);
 
@@ -37,7 +40,8 @@ export function NumberField({
       type="text"
       inputMode="decimal"
       autoComplete="off"
-      value={draft}
+      value={!editing && value === null && suggestion != null ? String(suggestion) : draft}
+      onFocus={() => setEditing(true)}
       onChange={(e) => {
         const raw = e.target.value.replace(",", ".");
         if (!/^\d*\.?\d*$/.test(raw)) return;
@@ -50,7 +54,10 @@ export function NumberField({
         setSeenValue(next);
         onCommit(next);
       }}
-      onBlur={() => setDraft(value === null ? "" : String(value))}
+      onBlur={() => {
+        setEditing(false);
+        setDraft(value === null ? "" : String(value));
+      }}
       // Focus: the Volt edge plus a soft Volt ring replaces the default outline.
       className={`num h-11 w-full min-w-0 rounded-ctl border border-zinc-800 bg-well px-0.5 text-center text-lg font-bold tracking-tight text-text transition-colors placeholder:font-medium placeholder:text-text-muted hover:border-zinc-700 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 ${className}`}
       {...rest}
