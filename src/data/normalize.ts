@@ -158,6 +158,8 @@ export function normalizeSession(raw: unknown): WorkoutSession | null {
     routineId: str(raw.routineId),
     ...(raw.status === "completed" && isObj(raw.goalsAtFinish)
       ? { goalsAtFinish: normalizeGoals(raw.goalsAtFinish) } : {}),
+    ...(isObj(raw.homeSetup) && typeof raw.homeSetup.bench === "boolean" && typeof raw.homeSetup.dumbbells === "boolean"
+      ? { homeSetup: { bench: raw.homeSetup.bench, dumbbells: raw.homeSetup.dumbbells } } : {}),
     ...(raw.adaptedRoutine === true ? { adaptedRoutine: true } : {}),
     timeBudgetMin: raw.timeBudgetMin === 15 || raw.timeBudgetMin === 20 || raw.timeBudgetMin === 30 || raw.timeBudgetMin === 45 ? raw.timeBudgetMin : undefined,
     locationId: str(raw.locationId),

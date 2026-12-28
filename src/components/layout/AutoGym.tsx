@@ -20,7 +20,7 @@ export function AutoGym() {
     if (pinned.length === 0) return;
     const active = useWorkoutStore.getState().active;
     // Only a workout that just started: reopening ABOT mid-workout keeps the gym it has.
-    if (!active || Date.now() - active.startedAt > 2 * 60_000) return;
+    if (!active || active.homeSetup || Date.now() - active.startedAt > 2 * 60_000) return;
     const startedWith = active.locationId;
     let cancelled = false;
     void (async () => {

@@ -115,7 +115,7 @@ function ExerciseCardView({
   const t = useT();
   // Actions only, read at call time: a whole-store subscription re-rendered every card on each keystroke.
   const store = useWorkoutStore.getState();
-  const { list: library } = useWorkoutCatalog();
+  const { list: library } = useWorkoutCatalog(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [howToOpen, setHowToOpen] = useState(false);
@@ -570,6 +570,7 @@ function ExerciseCardView({
       )}
       {picker && (
         <ExercisePicker
+          forSession
           open
           title={picker === "correct" ? t("Correct exercise") : t("Replace {name}", { name })}
           suggestionsTitle={t("Similar to {name}", { name })}

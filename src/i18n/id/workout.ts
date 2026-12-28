@@ -1,5 +1,11 @@
 /** The workout logger, Home, the workout summary and history, the live bar and notifications. */
 export const workout: Record<string, string> = {
+  "Outside home setup": "Di luar pilihan alat",
+  "Home workout": "Latihan di rumah",
+  "With bench": "Dengan bangku",
+  "Without bench": "Tanpa bangku",
+  "Flat bench": "Bangku datar",
+  "Dumbbells": "Dumbel",
   "Only changes since you continued will be discarded. The saved workout stays in history.": "Hanya perubahan sejak latihan dilanjutkan yang dibuang. Latihan sebelumnya tetap ada di riwayat.",
   "Finish the active workout before editing it.": "Selesaikan latihan yang sedang berjalan sebelum mengeditnya.",
   "This workout would end in the future. Choose an earlier start or a shorter duration.": "Waktu selesai melebihi waktu sekarang. Majukan jam mulai atau kurangi durasi.",

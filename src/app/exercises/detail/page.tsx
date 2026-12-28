@@ -1,5 +1,6 @@
 "use client";
 
+import { availableAtHome } from "@/lib/home-workout";
 import { isTimed, setText } from "@/lib/set-metrics";
 import { isoTime } from "@/lib/safe-date";
 import { setNumbers } from "@/lib/sets";
@@ -498,21 +499,22 @@ function TrainBar({ exercise, gym }: { exercise: Exercise; gym?: string }) {
   const [added, setAdded] = useState(false);
   const t = useT();
   useActionBarSpace(76);
+  const unavailable = active?.homeSetup && !exercise.isCustom && !availableAtHome(exercise, active.homeSetup);
   return (
     <div className="fixed inset-x-0 bottom-0 z-20 mx-auto max-w-[640px] border-t border-line bg-bg/85 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
       {active ? (
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
           <Button
             variant="primary"
-            disabled={inWorkout}
+            disabled={inWorkout || unavailable}
             onClick={() => {
               addExercise(exercise.id, rest);
               setAdded(true);
             }}
             className="min-h-12 text-base"
           >
-            <Plus aria-hidden="true" size={18} />
-            {added || inWorkout ? t("In your workout") : t("Add to workout")}
+            {!unavailable && <Plus aria-hidden="true" size={18} />}
+            {unavailable ? t("Outside home setup") : added || inWorkout ? t("In your workout") : t("Add to workout")}
           </Button>
           <Link
             href="/workout"

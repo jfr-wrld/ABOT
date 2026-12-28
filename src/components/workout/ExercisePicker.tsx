@@ -36,9 +36,11 @@ export function ExercisePicker({
   onPickMany,
   inWorkout = new Set<string>(),
   title,
+  forSession = false,
   suggestions = [],
   suggestionsTitle,
 }: {
+  forSession?: boolean;
   title?: string;
   /**
    * Shown above the library while nothing is searched or filtered: similar exercises when
@@ -60,7 +62,7 @@ export function ExercisePicker({
   const t = useT();
   useExtendedLibrary(open);
   const sessions = useWorkoutStore((s) => s.sessions);
-  const { list, byId, usage, favorites } = useWorkoutCatalog();
+  const { list, byId, usage, favorites, home } = useWorkoutCatalog(forSession);
   const addCustom = useExerciseStore((s) => s.addCustom);
   const searchId = `exercise-search-${useId()}`;
   const [query, setQuery] = useState("");
@@ -147,6 +149,9 @@ export function ExercisePicker({
         ) : undefined
       }
     >
+      {home && <p className="mb-2 text-xs text-text-muted">
+        {home.bench ? t("With bench") : t("Without bench")} · {home.dumbbells ? t("Dumbbells") : t("Bodyweight")}
+      </p>}
       <label htmlFor={searchId} className="sr-only">
         {t("Search exercises")}
       </label>
@@ -187,7 +192,7 @@ export function ExercisePicker({
             <EquipmentIcon size={18} />
             {t("All equipment")}
           </FilterChip>
-          {EQUIPMENT.map((eq) => (
+          {EQUIPMENT.filter(eq => !home || eq === "bodyweight" || (eq === "dumbbell" && home.dumbbells)).map((eq) => (
             <FilterChip key={eq} pressed={equipment === eq} onClick={() => setEquipment(equipment === eq ? null : eq)}>
               <EquipmentIcon equipment={eq} size={18} />
               {t(EQUIPMENT_LABELS[eq])}

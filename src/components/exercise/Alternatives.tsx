@@ -15,10 +15,10 @@ import { muscleNames } from "./MuscleTags";
 
 export function Alternatives({ exercise }: { exercise: Exercise }) {
   const t = useT();
-  const { list } = useWorkoutCatalog();
+  const { list, home } = useWorkoutCatalog(true);
   const [gymId] = useSessionState("abot.lib.gym", "");
   const gym = useLocationStore(s => s.locations.find(g => g.id === gymId));
-  const allowed = gym?.availableEquipment;
+  const allowed = home ? undefined : gym?.availableEquipment;
   const [selected, setSelected] = useState("");
   const choices = swapCandidates(exercise, allowed?.length ? list.filter(e => allowed.includes(e.equipment)) : list, "all", 3);
   const compare = choices.find(c => c.exercise.id === selected)?.exercise;

@@ -165,6 +165,7 @@ export interface WorkoutSession {
   /** Routine this session was started from, if any. */
   routineId?: string;
   adaptedRoutine?: boolean;
+  homeSetup?: { bench: boolean; dumbbells: boolean };
   timeBudgetMin?: 15 | 20 | 30 | 45;
   /** Gym the workout was done at; drives per-location records for machine exercises. */
   locationId?: string;

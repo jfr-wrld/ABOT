@@ -83,7 +83,7 @@ function WorkoutScreen() {
   const weightUnit = useSettingsStore((s) => s.weightUnit);
   const showRpe = useSettingsStore((s) => s.showRpe);
   const defaultRestSeconds = useSettingsStore((s) => s.defaultRestSeconds);
-  const { byId, list: library } = useWorkoutCatalog();
+  const { byId, list: library } = useWorkoutCatalog(true);
   const [pickerOpen, setPickerOpen] = useState(false);
   const routines = useRoutineStore((st) => st.routines);
   const schedule = useTrainingSchedule();
@@ -282,6 +282,7 @@ function WorkoutScreen() {
 
       {pickerOpen && (
         <ExercisePicker
+          forSession
           open={pickerOpen}
           onClose={() => setPickerOpen(false)}
           inWorkout={inWorkout}

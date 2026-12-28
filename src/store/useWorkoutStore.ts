@@ -56,7 +56,7 @@ interface WorkoutState {
    */
   handoff: SupersetHandoff | null;
 
-  startEmpty: (defaultRest: number) => void;
+  startEmpty: (defaultRest: number, homeSetup?: WorkoutSession["homeSetup"]) => void;
   startFromRoutine: (routine: Routine, timeBudgetMin?: WorkoutSession["timeBudgetMin"], adaptedRoutine?: boolean) => void;
   renameActive: (name: string) => void;
   /** Which gym this workout is at; undefined when no gym is set. */
@@ -188,13 +188,13 @@ export const useWorkoutStore = create<WorkoutState>()(
       active: null,
       restTimer: null, handoff: null,
 
-      startEmpty: () => {
+      startEmpty: (_rest, homeSetup) => {
         if (get().active) return;
         set({
           active: {
             id: newId(),
-            name: defaultWorkoutName(),
-            locationId: defaultLocationId(),
+            name: homeSetup ? currentT()("Home workout") : defaultWorkoutName(),
+            ...(homeSetup ? { homeSetup } : { locationId: defaultLocationId() }),
             startedAt: Date.now(),
             status: "active",
             exercises: [],

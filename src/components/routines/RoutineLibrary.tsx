@@ -8,6 +8,7 @@ import { useWorkoutStore } from "@/store/useWorkoutStore";
 import { useAllExercises } from "@/store/useExerciseStore";
 import { useSettingsStore } from "@/store/useSettingsStore";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { HomeWorkout } from "./HomeWorkout";
 import { TimeWorkout } from "@/components/routines/TimeWorkout";
 import { Button } from "@/components/ui/Button";
 import { Sheet } from "@/components/ui/Sheet";
@@ -146,6 +147,7 @@ export function RoutineLibrary() {
         >
           {t("Start an empty workout")}
         </Button>
+        {!active && <HomeWorkout rest={defaultRest} />}
         <div className="flex items-end gap-2">
           <div className="min-w-0 flex-1">
             <Tabs

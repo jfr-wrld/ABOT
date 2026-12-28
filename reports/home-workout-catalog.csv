@@ -1,0 +1,1173 @@
+ID,Exercise,Equipment,Catalog,Home setup
+bench-press-barbell,Bench Press (Barbell),barbell,Default,Di luar pilihan alat
+bench-press-dumbbell,Bench Press (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+incline-bench-press-barbell,Incline Bench Press (Barbell),barbell,Default,Di luar pilihan alat
+incline-bench-press-dumbbell,Incline Bench Press (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+chest-press-machine,Chest Press (Machine),machine,Default,Di luar pilihan alat
+cable-fly,Cable Fly,cable,Default,Di luar pilihan alat
+push-up,Push Up,bodyweight,Default,Tanpa alat
+chest-dip,Chest Dip,bodyweight,Default,Perlu tinjauan atau alat tambahan
+deadlift-barbell,Deadlift (Barbell),barbell,Default,Di luar pilihan alat
+pull-up,Pull Up,bodyweight,Default,Perlu tinjauan atau alat tambahan
+lat-pulldown-cable,Lat Pulldown (Cable),cable,Default,Di luar pilihan alat
+bent-over-row-barbell,Bent Over Row (Barbell),barbell,Default,Di luar pilihan alat
+seated-row-cable,Seated Row (Cable),cable,Default,Di luar pilihan alat
+one-arm-row-dumbbell,One Arm Row (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+t-bar-row,T-Bar Row (Machine),machine,Default,Di luar pilihan alat
+overhead-press-barbell,Overhead Press (Barbell),barbell,Default,Di luar pilihan alat
+shoulder-press-dumbbell,Shoulder Press (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+lateral-raise-dumbbell,Lateral Raise (Dumbbell),dumbbell,Default,Dumbbell
+face-pull-cable,Face Pull (Cable),cable,Default,Di luar pilihan alat
+rear-delt-fly-machine,Rear Delt Fly (Machine),machine,Default,Di luar pilihan alat
+bicep-curl-barbell,Bicep Curl (Barbell),barbell,Default,Di luar pilihan alat
+bicep-curl-dumbbell,Bicep Curl (Dumbbell),dumbbell,Default,Dumbbell
+hammer-curl-dumbbell,Hammer Curl (Dumbbell),dumbbell,Default,Dumbbell
+preacher-curl-machine,Preacher Curl (Machine),machine,Default,Di luar pilihan alat
+triceps-pushdown-cable,Triceps Pushdown (Cable),cable,Default,Di luar pilihan alat
+skullcrusher-barbell,Skullcrusher (Barbell),barbell,Default,Di luar pilihan alat
+overhead-triceps-extension-dumbbell,Overhead Triceps Extension (Dumbbell),dumbbell,Default,Dumbbell
+triceps-dip,Triceps Dip,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+squat-barbell,Squat (Barbell),barbell,Default,Di luar pilihan alat
+front-squat-barbell,Front Squat (Barbell),barbell,Default,Di luar pilihan alat
+leg-press-machine,Leg Press (Machine),machine,Default,Di luar pilihan alat
+leg-extension-machine,Leg Extension (Machine),machine,Default,Di luar pilihan alat
+bulgarian-split-squat,Bulgarian Split Squat,dumbbell,Default,Bench datar + dumbbell
+romanian-deadlift-barbell,Romanian Deadlift (Barbell),barbell,Default,Di luar pilihan alat
+leg-curl-machine,Leg Curl (Machine),machine,Default,Di luar pilihan alat
+hip-thrust-barbell,Hip Thrust (Barbell),barbell,Default,Di luar pilihan alat
+walking-lunge-dumbbell,Walking Lunge (Dumbbell),dumbbell,Optional,Dumbbell
+standing-calf-raise-machine,Standing Calf Raise (Machine),machine,Default,Di luar pilihan alat
+seated-calf-raise-machine,Seated Calf Raise (Machine),machine,Default,Di luar pilihan alat
+plank,Plank,bodyweight,Default,Tanpa alat
+hanging-leg-raise,Hanging Leg Raise,bodyweight,Default,Perlu tinjauan atau alat tambahan
+cable-crunch,Cable Crunch,cable,Default,Di luar pilihan alat
+shrug-barbell,Shrug (Barbell),barbell,Default,Di luar pilihan alat
+kettlebell-swing,Kettlebell Swing,kettlebell,Default,Di luar pilihan alat
+decline-bench-press-barbell,Decline Bench Press (Barbell),barbell,Default,Di luar pilihan alat
+fly-dumbbell,Fly (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+pec-deck-machine,Pec Deck (Machine),machine,Default,Di luar pilihan alat
+close-grip-bench-press-barbell,Close Grip Bench Press (Barbell),barbell,Default,Di luar pilihan alat
+chin-up,Chin Up,bodyweight,Default,Perlu tinjauan atau alat tambahan
+straight-arm-pulldown-cable,Straight Arm Pulldown (Cable),cable,Default,Di luar pilihan alat
+iso-row-machine,Iso Row (Machine),machine,Optional,Di luar pilihan alat
+rack-pull-barbell,Rack Pull (Barbell),barbell,Default,Di luar pilihan alat
+back-extension,Back Extension,bodyweight,Default,Perlu tinjauan atau alat tambahan
+shrug-dumbbell,Shrug (Dumbbell),dumbbell,Default,Dumbbell
+upright-row-barbell,Upright Row (Barbell),barbell,Default,Di luar pilihan alat
+arnold-press-dumbbell,Arnold Press (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+front-raise-dumbbell,Front Raise (Dumbbell),dumbbell,Default,Dumbbell
+lateral-raise-cable,Lateral Raise (Cable),cable,Default,Di luar pilihan alat
+reverse-fly-dumbbell,Reverse Fly (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+ez-bar-curl,EZ Bar Curl,barbell,Default,Di luar pilihan alat
+incline-curl-dumbbell,Incline Curl (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+concentration-curl-dumbbell,Concentration Curl (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+bicep-curl-cable,Bicep Curl (Cable),cable,Default,Di luar pilihan alat
+reverse-curl-barbell,Reverse Curl (Barbell),barbell,Default,Di luar pilihan alat
+wrist-curl-barbell,Wrist Curl (Barbell),barbell,Default,Di luar pilihan alat
+farmers-walk-dumbbell,Farmer's Walk (Dumbbell),dumbbell,Default,Dumbbell
+triceps-rope-pushdown-cable,Triceps Rope Pushdown (Cable),cable,Optional,Di luar pilihan alat
+goblet-squat,Goblet Squat,kettlebell,Default,Di luar pilihan alat
+hack-squat-machine,Hack Squat (Machine),machine,Default,Di luar pilihan alat
+squat-smith-machine,Squat (Smith Machine),smith_machine,Default,Di luar pilihan alat
+step-up-dumbbell,Step Up (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+sumo-deadlift-barbell,Sumo Deadlift (Barbell),barbell,Default,Di luar pilihan alat
+good-morning-barbell,Good Morning (Barbell),barbell,Default,Di luar pilihan alat
+seated-leg-curl-machine,Seated Leg Curl (Machine),machine,Default,Di luar pilihan alat
+glute-bridge-barbell,Glute Bridge (Barbell),barbell,Default,Di luar pilihan alat
+hip-abduction-machine,Hip Abduction (Machine),machine,Default,Di luar pilihan alat
+hip-adduction-machine,Hip Adduction (Machine),machine,Default,Di luar pilihan alat
+bench-press-smith-machine,Bench Press (Smith Machine),smith_machine,Default,Di luar pilihan alat
+crunch,Crunch,bodyweight,Default,Tanpa alat
+russian-twist,Russian Twist,bodyweight,Default,Perlu tinjauan atau alat tambahan
+ab-wheel-rollout,Ab Wheel Rollout,other,Default,Di luar pilihan alat
+diamond-push-up,Diamond Push Up,bodyweight,Default,Tanpa alat
+pike-push-up,Pike Push Up,bodyweight,Default,Tanpa alat
+bodyweight-squat,Bodyweight Squat,bodyweight,Default,Tanpa alat
+single-leg-calf-raise,Single Leg Calf Raise,bodyweight,Default,Perlu tinjauan atau alat tambahan
+mountain-climber,Mountain Climber,bodyweight,Default,Tanpa alat
+cable-woodchopper,Cable Woodchopper,cable,Default,Di luar pilihan alat
+chest-supported-row-dumbbell,Chest Supported Row (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+decline-bench-press-dumbbell,Decline Bench Press (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+incline-fly-dumbbell,Incline Fly (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+low-to-high-cable-fly,Low to High Cable Fly,cable,Default,Di luar pilihan alat
+incline-chest-press-machine,Incline Chest Press (Machine),machine,Default,Di luar pilihan alat
+pullover-dumbbell,Pullover (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+floor-press-dumbbell,Floor Press (Dumbbell),dumbbell,Default,Dumbbell
+incline-push-up,Incline Push Up,bodyweight,Default,Bench datar
+trap-bar-deadlift,Trap Bar Deadlift,other,Default,Di luar pilihan alat
+close-grip-lat-pulldown,Close Grip Lat Pulldown (Cable),cable,Default,Di luar pilihan alat
+reverse-grip-lat-pulldown,Reverse Grip Lat Pulldown (Cable),cable,Default,Di luar pilihan alat
+single-arm-lat-pulldown,Single Arm Lat Pulldown (Cable),cable,Optional,Di luar pilihan alat
+single-arm-seated-row-cable,Single Arm Seated Row (Cable),cable,Optional,Di luar pilihan alat
+inverted-row,Inverted Row,bodyweight,Default,Perlu tinjauan atau alat tambahan
+high-row-machine,High Row (Machine),machine,Default,Di luar pilihan alat
+bent-over-row-smith,Bent Over Row (Smith Machine),smith_machine,Default,Di luar pilihan alat
+chest-supported-t-bar-row,Chest Supported T-Bar Row,machine,Default,Di luar pilihan alat
+shoulder-press-machine,Shoulder Press (Machine),machine,Default,Di luar pilihan alat
+seated-overhead-press-barbell,Seated Overhead Press (Barbell),barbell,Optional,Di luar pilihan alat
+push-press,Push Press (Barbell),barbell,Default,Di luar pilihan alat
+rear-delt-fly-cable,Rear Delt Fly (Cable),cable,Optional,Di luar pilihan alat
+shrug-machine,Shrug (Machine),machine,Optional,Di luar pilihan alat
+preacher-curl-barbell,Preacher Curl (Barbell),barbell,Default,Di luar pilihan alat
+preacher-curl-dumbbell,Preacher Curl (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+spider-curl,Spider Curl (EZ Bar),barbell,Default,Di luar pilihan alat
+rope-hammer-curl-cable,Rope Hammer Curl (Cable),cable,Default,Di luar pilihan alat
+overhead-curl-cable,Overhead Curl (Cable),cable,Optional,Di luar pilihan alat
+zottman-curl,Zottman Curl (Dumbbell),dumbbell,Default,Dumbbell
+drag-curl,Drag Curl (Barbell),barbell,Optional,Di luar pilihan alat
+overhead-triceps-extension-cable,Overhead Triceps Extension (Cable),cable,Default,Di luar pilihan alat
+triceps-kickback-dumbbell,Triceps Kickback (Dumbbell),dumbbell,Default,Dumbbell
+reverse-grip-pushdown-cable,Reverse Grip Pushdown (Cable),cable,Optional,Di luar pilihan alat
+bench-dip,Bench Dip,bodyweight,Default,Bench datar
+jm-press,JM Press (Barbell),barbell,Optional,Di luar pilihan alat
+romanian-deadlift-dumbbell,Romanian Deadlift (Dumbbell),dumbbell,Default,Dumbbell
+reverse-lunge-dumbbell,Reverse Lunge (Dumbbell),dumbbell,Default,Dumbbell
+lunge-barbell,Lunge (Barbell),barbell,Default,Di luar pilihan alat
+sumo-squat-dumbbell,Sumo Squat (Dumbbell),dumbbell,Default,Dumbbell
+box-squat,Box Squat (Barbell),barbell,Optional,Di luar pilihan alat
+glute-kickback-cable,Glute Kickback (Cable),cable,Default,Di luar pilihan alat
+pull-through-cable,Pull Through (Cable),cable,Default,Di luar pilihan alat
+calf-press-leg-press,Calf Press (Leg Press),machine,Default,Di luar pilihan alat
+dead-bug,Dead Bug,bodyweight,Default,Tanpa alat
+side-plank,Side Plank,bodyweight,Default,Tanpa alat
+bicycle-crunch,Bicycle Crunch,bodyweight,Default,Tanpa alat
+lying-leg-raise,Lying Leg Raise,bodyweight,Default,Bench datar
+decline-crunch,Decline Crunch,bodyweight,Default,Perlu tinjauan atau alat tambahan
+knee-raise-captains-chair,Knee Raise (Captain's Chair),bodyweight,Default,Perlu tinjauan atau alat tambahan
+pallof-press,Pallof Press (Cable),cable,Default,Di luar pilihan alat
+power-clean,Power Clean (Barbell),barbell,Default,Di luar pilihan alat
+box-jump,Box Jump,bodyweight,Default,Perlu tinjauan atau alat tambahan
+fedb-3_4_Sit-Up,3/4 Sit-Up,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-90_90_Hamstring,90/90 Hamstring,bodyweight,Optional,Tanpa alat
+fedb-Ab_Crunch_Machine,Ab Crunch (Machine),machine,Optional,Di luar pilihan alat
+fedb-Adductor,Adductor,other,Optional,Di luar pilihan alat
+fedb-Adductor_Groin,Adductor/Groin,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Advanced_Kettlebell_Windmill,Advanced Windmill (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-All_Fours_Quad_Stretch,All Fours Quad Stretch,bodyweight,Optional,Tanpa alat
+fedb-Alternate_Hammer_Curl,Alternate Hammer Curl,dumbbell,Optional,Dumbbell
+fedb-Alternate_Heel_Touchers,Alternate Heel Touchers,bodyweight,Optional,Tanpa alat
+fedb-Alternate_Incline_Dumbbell_Curl,Alternate Incline Curl (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Alternate_Leg_Diagonal_Bound,Alternate Leg Diagonal Bound,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Alternating_Cable_Shoulder_Press,Alternating Shoulder Press (Cable),cable,Optional,Di luar pilihan alat
+fedb-Alternating_Deltoid_Raise,Alternating Deltoid Raise,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Alternating_Floor_Press,Alternating Floor Press,kettlebell,Optional,Di luar pilihan alat
+fedb-Alternating_Hang_Clean,Alternating Hang Clean,kettlebell,Optional,Di luar pilihan alat
+fedb-Alternating_Kettlebell_Press,Alternating Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Alternating_Kettlebell_Row,Alternating Row (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Alternating_Renegade_Row,Alternating Renegade Row,kettlebell,Optional,Di luar pilihan alat
+fedb-Ankle_Circles,Ankle Circles,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Ankle_On_The_Knee,Ankle On The Knee,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Anterior_Tibialis-SMR,Anterior Tibialis-SMR,other,Optional,Di luar pilihan alat
+fedb-Anti-Gravity_Press,Anti-Gravity Press,barbell,Optional,Di luar pilihan alat
+fedb-Arm_Circles,Arm Circles,bodyweight,Optional,Tanpa alat
+fedb-Around_The_Worlds,Around The Worlds,dumbbell,Optional,Bench datar + dumbbell
+fedb-Atlas_Stone_Trainer,Atlas Stone Trainer,other,Optional,Di luar pilihan alat
+fedb-Atlas_Stones,Atlas Stones,other,Optional,Di luar pilihan alat
+fedb-Axle_Deadlift,Axle Deadlift,other,Optional,Di luar pilihan alat
+fedb-Back_Flyes_-_With_Bands,"Back Flyes, With Bands",band,Optional,Di luar pilihan alat
+fedb-Backward_Drag,Backward Drag,other,Optional,Di luar pilihan alat
+fedb-Backward_Medicine_Ball_Throw,Backward Medicine Ball Throw,other,Optional,Di luar pilihan alat
+fedb-Balance_Board,Balance Board,other,Optional,Di luar pilihan alat
+fedb-Ball_Leg_Curl,Ball Leg Curl,other,Optional,Di luar pilihan alat
+fedb-Band_Assisted_Pull-Up,Band Assisted Pull-Up,other,Optional,Di luar pilihan alat
+fedb-Band_Good_Morning,Band Good Morning,band,Optional,Di luar pilihan alat
+fedb-Band_Good_Morning_Pull_Through,Band Good Morning (Pull Through),band,Optional,Di luar pilihan alat
+fedb-Band_Hip_Adductions,Band Hip Adductions,band,Optional,Di luar pilihan alat
+fedb-Band_Pull_Apart,Band Pull Apart,band,Optional,Di luar pilihan alat
+fedb-Band_Skull_Crusher,Band Skull Crusher,band,Optional,Di luar pilihan alat
+fedb-Barbell_Ab_Rollout,Ab Rollout (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Ab_Rollout_-_On_Knees,"Ab Rollout, On Knees (Barbell)",barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Curls_Lying_Against_An_Incline,Curls Lying Against An Incline (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Guillotine_Bench_Press,Guillotine Bench Press (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Hack_Squat,Hack Squat (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Incline_Shoulder_Raise,Incline Shoulder Raise (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Rear_Delt_Row,Rear Delt Row (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Rollout_from_Bench,Rollout from Bench (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Seated_Calf_Raise,Seated Calf Raise (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Shoulder_Press,Shoulder Press (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Shrug_Behind_The_Back,Shrug Behind The Back (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Side_Bend,Side Bend (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Side_Split_Squat,Side Split Squat (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Squat,Barbell Squat,barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Squat_To_A_Bench,Squat To A Bench (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Step_Ups,Step Ups (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Barbell_Walking_Lunge,Walking Lunge (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Battling_Ropes,Battling Ropes,other,Optional,Di luar pilihan alat
+fedb-Bear_Crawl_Sled_Drags,Bear Crawl Sled Drags,other,Optional,Di luar pilihan alat
+fedb-Behind_Head_Chest_Stretch,Behind Head Chest Stretch,other,Optional,Di luar pilihan alat
+fedb-Bench_Jump,Bench Jump,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Bench_Press_-_Powerlifting,"Bench Press, Powerlifting",barbell,Optional,Di luar pilihan alat
+fedb-Bench_Press_-_With_Bands,"Bench Press, With Bands",band,Optional,Di luar pilihan alat
+fedb-Bench_Press_with_Chains,Bench Press with Chains,barbell,Optional,Di luar pilihan alat
+fedb-Bench_Sprint,Bench Sprint,other,Optional,Di luar pilihan alat
+fedb-Bent-Arm_Barbell_Pullover,Bent-Arm Pullover (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Bent-Knee_Hip_Raise,Bent-Knee Hip Raise,bodyweight,Optional,Tanpa alat
+fedb-Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench,Bent Over Rear Delt Raise With Head On Bench (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Bent_Over_Low-Pulley_Side_Lateral,Bent Over Low-Pulley Side Lateral (Cable),cable,Optional,Di luar pilihan alat
+fedb-Bent_Over_One-Arm_Long_Bar_Row,Bent Over One-Arm Long Bar Row,barbell,Optional,Di luar pilihan alat
+fedb-Bent_Over_Two-Arm_Long_Bar_Row,Bent Over Two-Arm Long Bar Row,barbell,Optional,Di luar pilihan alat
+fedb-Bent_Over_Two-Dumbbell_Row,Bent Over Two-Dumbbell Row,dumbbell,Optional,Dumbbell
+fedb-Bent_Over_Two-Dumbbell_Row_With_Palms_In,Bent Over Two-Dumbbell Row With Palms In,dumbbell,Optional,Dumbbell
+fedb-Bent_Press,Bent Press,kettlebell,Optional,Di luar pilihan alat
+fedb-Bicycling,Bicycling,other,Optional,Di luar pilihan alat
+fedb-Bicycling_Stationary,"Bicycling, Stationary",machine,Optional,Di luar pilihan alat
+fedb-Board_Press,Board Press,barbell,Optional,Di luar pilihan alat
+fedb-Body-Up,Body-Up,bodyweight,Optional,Tanpa alat
+fedb-Body_Tricep_Press,Body Tricep Press,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Bodyweight_Flyes,Bodyweight Flyes,barbell,Optional,Di luar pilihan alat
+fedb-Bodyweight_Mid_Row,Bodyweight Mid Row,other,Optional,Di luar pilihan alat
+fedb-Bodyweight_Walking_Lunge,Bodyweight Walking Lunge,bodyweight,Optional,Tanpa alat
+fedb-Bosu_Ball_Cable_Crunch_With_Side_Bends,Bosu Ball Crunch With Side Bends (Cable),cable,Optional,Di luar pilihan alat
+fedb-Bottoms-Up_Clean_From_The_Hang_Position,Bottoms-Up Clean From The Hang Position,kettlebell,Optional,Di luar pilihan alat
+fedb-Bottoms_Up,Bottoms Up,bodyweight,Optional,Tanpa alat
+fedb-Box_Skip,Box Skip,other,Optional,Di luar pilihan alat
+fedb-Box_Squat_with_Bands,Box Squat with Bands,barbell,Optional,Di luar pilihan alat
+fedb-Box_Squat_with_Chains,Box Squat with Chains,barbell,Optional,Di luar pilihan alat
+fedb-Brachialis-SMR,Brachialis-SMR,other,Optional,Di luar pilihan alat
+fedb-Bradford_Rocky_Presses,Bradford/Rocky Presses,barbell,Optional,Di luar pilihan alat
+fedb-Butt-Ups,Butt-Ups,bodyweight,Optional,Tanpa alat
+fedb-Butt_Lift_Bridge,Butt Lift (Bridge),bodyweight,Optional,Tanpa alat
+fedb-Cable_Chest_Press,Chest Press (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Deadlifts,Cable Deadlifts,cable,Optional,Di luar pilihan alat
+fedb-Cable_Hip_Adduction,Hip Adduction (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Incline_Pushdown,Incline Pushdown (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Incline_Triceps_Extension,Incline Triceps Extension (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Internal_Rotation,Internal Rotation (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Iron_Cross,Iron Cross (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Judo_Flip,Judo Flip (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Lying_Triceps_Extension,Lying Triceps Extension (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_One_Arm_Tricep_Extension,One Arm Tricep Extension (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Preacher_Curl,Preacher Curl (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Reverse_Crunch,Reverse Crunch (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Rope_Rear-Delt_Rows,Rope Rear-Delt Rows (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Russian_Twists,Russian Twists (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Seated_Crunch,Seated Crunch (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Shoulder_Press,Shoulder Press (Cable),cable,Optional,Di luar pilihan alat
+fedb-Cable_Shrugs,Cable Shrugs,cable,Optional,Di luar pilihan alat
+fedb-Cable_Wrist_Curl,Wrist Curl (Cable),cable,Optional,Di luar pilihan alat
+fedb-Calf-Machine_Shoulder_Shrug,Calf-Machine Shoulder Shrug (Machine),machine,Optional,Di luar pilihan alat
+fedb-Calf_Press,Calf Press (Machine),machine,Optional,Di luar pilihan alat
+fedb-Calf_Raises_-_With_Bands,"Calf Raises, With Bands",band,Optional,Di luar pilihan alat
+fedb-Calf_Stretch_Elbows_Against_Wall,Calf Stretch Elbows Against Wall,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Calf_Stretch_Hands_Against_Wall,Calf Stretch Hands Against Wall,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Calves-SMR,Calves-SMR,other,Optional,Di luar pilihan alat
+fedb-Car_Deadlift,Car Deadlift,other,Optional,Di luar pilihan alat
+fedb-Car_Drivers,Car Drivers,barbell,Optional,Di luar pilihan alat
+fedb-Carioca_Quick_Step,Carioca Quick Step,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Cat_Stretch,Cat Stretch,bodyweight,Optional,Tanpa alat
+fedb-Catch_and_Overhead_Throw,Catch and Overhead Throw,other,Optional,Di luar pilihan alat
+fedb-Chain_Handle_Extension,Chain Handle Extension,other,Optional,Di luar pilihan alat
+fedb-Chain_Press,Chain Press,other,Optional,Di luar pilihan alat
+fedb-Chair_Leg_Extended_Stretch,Chair Leg Extended Stretch,other,Optional,Di luar pilihan alat
+fedb-Chair_Lower_Back_Stretch,Chair Lower Back Stretch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Chair_Squat,Chair Squat (Machine),machine,Optional,Di luar pilihan alat
+fedb-Chair_Upper_Body_Stretch,Chair Upper Body Stretch,other,Optional,Di luar pilihan alat
+fedb-Chest_And_Front_Of_Shoulder_Stretch,Chest And Front Of Shoulder Stretch,other,Optional,Di luar pilihan alat
+fedb-Chest_Push_from_3_point_stance,Chest Push from 3 point stance,other,Optional,Di luar pilihan alat
+fedb-Chest_Push_multiple_response,Chest Push (multiple response),other,Optional,Di luar pilihan alat
+fedb-Chest_Push_single_response,Chest Push (single response),other,Optional,Di luar pilihan alat
+fedb-Chest_Push_with_Run_Release,Chest Push with Run Release,other,Optional,Di luar pilihan alat
+fedb-Chest_Stretch_on_Stability_Ball,Chest Stretch on Stability Ball,other,Optional,Di luar pilihan alat
+fedb-Childs_Pose,Child's Pose,bodyweight,Optional,Tanpa alat
+fedb-Chin_To_Chest_Stretch,Chin To Chest Stretch,bodyweight,Optional,Tanpa alat
+fedb-Circus_Bell,Circus Bell,other,Optional,Di luar pilihan alat
+fedb-Clean,Clean,barbell,Optional,Di luar pilihan alat
+fedb-Clean_Deadlift,Clean Deadlift,barbell,Optional,Di luar pilihan alat
+fedb-Clean_Pull,Clean Pull,barbell,Optional,Di luar pilihan alat
+fedb-Clean_Shrug,Clean Shrug,barbell,Optional,Di luar pilihan alat
+fedb-Clean_and_Jerk,Clean and Jerk,barbell,Optional,Di luar pilihan alat
+fedb-Clean_and_Press,Clean and Press,barbell,Optional,Di luar pilihan alat
+fedb-Clean_from_Blocks,Clean from Blocks,barbell,Optional,Di luar pilihan alat
+fedb-Clock_Push-Up,Clock Push-Up,bodyweight,Optional,Tanpa alat
+fedb-Close-Grip_Dumbbell_Press,Close-Grip Press (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Close-Grip_EZ-Bar_Curl_with_Band,Close-Grip Curl with Band (EZ Bar),barbell,Optional,Di luar pilihan alat
+fedb-Close-Grip_EZ-Bar_Press,Close-Grip Press (EZ Bar),barbell,Optional,Di luar pilihan alat
+fedb-Close-Grip_EZ_Bar_Curl,Close-Grip EZ Bar Curl,barbell,Optional,Di luar pilihan alat
+fedb-Close-Grip_Push-Up_off_of_a_Dumbbell,Close-Grip Push-Up off of a Dumbbell,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Close-Grip_Standing_Barbell_Curl,Close-Grip Standing Curl (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Cocoons,Cocoons,bodyweight,Optional,Tanpa alat
+fedb-Conans_Wheel,Conan's Wheel,other,Optional,Di luar pilihan alat
+fedb-Cross-Body_Crunch,Cross-Body Crunch,bodyweight,Optional,Tanpa alat
+fedb-Cross_Body_Hammer_Curl,Cross Body Hammer Curl,dumbbell,Optional,Dumbbell
+fedb-Cross_Over_-_With_Bands,"Cross Over, With Bands",band,Optional,Di luar pilihan alat
+fedb-Crossover_Reverse_Lunge,Crossover Reverse Lunge,bodyweight,Optional,Tanpa alat
+fedb-Crucifix,Crucifix,other,Optional,Di luar pilihan alat
+fedb-Crunch_-_Hands_Overhead,"Crunch, Hands Overhead",bodyweight,Optional,Tanpa alat
+fedb-Crunch_-_Legs_On_Exercise_Ball,"Crunch, Legs On Exercise Ball",bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Cuban_Press,Cuban Press,dumbbell,Optional,Dumbbell
+fedb-Dancers_Stretch,Dancer's Stretch,bodyweight,Optional,Tanpa alat
+fedb-Deadlift_with_Bands,Deadlift with Bands,barbell,Optional,Di luar pilihan alat
+fedb-Deadlift_with_Chains,Deadlift with Chains,barbell,Optional,Di luar pilihan alat
+fedb-Decline_Close-Grip_Bench_To_Skull_Crusher,Decline Close-Grip Bench To Skull Crusher,barbell,Optional,Di luar pilihan alat
+fedb-Decline_Dumbbell_Flyes,Decline Flyes (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Decline_Dumbbell_Triceps_Extension,Decline Triceps Extension (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Decline_EZ_Bar_Triceps_Extension,Decline EZ Bar Triceps Extension,barbell,Optional,Di luar pilihan alat
+fedb-Decline_Oblique_Crunch,Decline Oblique Crunch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Decline_Push-Up,Decline Push-Up,bodyweight,Optional,Bench datar
+fedb-Decline_Reverse_Crunch,Decline Reverse Crunch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Decline_Smith_Press,Decline Bench Press (Smith Machine),smith_machine,Alias,Di luar pilihan alat
+fedb-Deficit_Deadlift,Deficit Deadlift,barbell,Optional,Di luar pilihan alat
+fedb-Depth_Jump_Leap,Depth Jump Leap,other,Optional,Di luar pilihan alat
+fedb-Dip_Machine,Dip Machine,machine,Optional,Di luar pilihan alat
+fedb-Donkey_Calf_Raises,Donkey Calf Raises,other,Optional,Di luar pilihan alat
+fedb-Double_Kettlebell_Alternating_Hang_Clean,Double Kettlebell Alternating Hang Clean,kettlebell,Optional,Di luar pilihan alat
+fedb-Double_Kettlebell_Jerk,Double Kettlebell Jerk,kettlebell,Optional,Di luar pilihan alat
+fedb-Double_Kettlebell_Push_Press,Double Kettlebell Push Press,kettlebell,Optional,Di luar pilihan alat
+fedb-Double_Kettlebell_Snatch,Double Kettlebell Snatch,kettlebell,Optional,Di luar pilihan alat
+fedb-Double_Kettlebell_Windmill,Double Kettlebell Windmill,kettlebell,Optional,Di luar pilihan alat
+fedb-Double_Leg_Butt_Kick,Double Leg Butt Kick,bodyweight,Optional,Tanpa alat
+fedb-Downward_Facing_Balance,Downward Facing Balance,other,Optional,Di luar pilihan alat
+fedb-Drop_Push,Drop Push,other,Optional,Di luar pilihan alat
+fedb-Dumbbell_Alternate_Bicep_Curl,Alternate Bicep Curl (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Dumbbell_Bench_Press_with_Neutral_Grip,Bench Press with Neutral Grip (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Dumbbell_Clean,Dumbbell Clean,dumbbell,Optional,Dumbbell
+fedb-Dumbbell_Incline_Shoulder_Raise,Incline Shoulder Raise (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_Lying_One-Arm_Rear_Lateral_Raise,Lying One-Arm Rear Lateral Raise (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_Lying_Pronation,Lying Pronation (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_Lying_Rear_Lateral_Raise,Lying Rear Lateral Raise (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_Lying_Supination,Lying Supination (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_One-Arm_Shoulder_Press,One-Arm Shoulder Press (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_One-Arm_Triceps_Extension,One-Arm Triceps Extension (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_One-Arm_Upright_Row,One-Arm Upright Row (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Dumbbell_Prone_Incline_Curl,Prone Incline Curl (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_Raise,Dumbbell Raise,dumbbell,Optional,Dumbbell
+fedb-Dumbbell_Scaption,Dumbbell Scaption,dumbbell,Optional,Dumbbell
+fedb-Dumbbell_Seated_Box_Jump,Seated Box Jump (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_Seated_One-Leg_Calf_Raise,Seated One-Leg Calf Raise (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_Side_Bend,Side Bend (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Dumbbell_Squat,Dumbbell Squat,dumbbell,Optional,Dumbbell
+fedb-Dumbbell_Squat_To_A_Bench,Squat To A Bench (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Dumbbell_Tricep_Extension_-Pronated_Grip,Tricep Extension -Pronated Grip (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Dynamic_Back_Stretch,Dynamic Back Stretch,bodyweight,Optional,Tanpa alat
+fedb-Dynamic_Chest_Stretch,Dynamic Chest Stretch,bodyweight,Optional,Tanpa alat
+fedb-Elbow_Circles,Elbow Circles,bodyweight,Optional,Tanpa alat
+fedb-Elbow_to_Knee,Elbow to Knee,bodyweight,Optional,Tanpa alat
+fedb-Elbows_Back,Elbows Back,bodyweight,Optional,Tanpa alat
+fedb-Elevated_Back_Lunge,Elevated Back Lunge,barbell,Optional,Di luar pilihan alat
+fedb-Elevated_Cable_Rows,Elevated Rows (Cable),cable,Optional,Di luar pilihan alat
+fedb-Elliptical_Trainer,Elliptical Trainer,machine,Optional,Di luar pilihan alat
+fedb-Exercise_Ball_Crunch,Exercise Ball Crunch,other,Optional,Di luar pilihan alat
+fedb-Exercise_Ball_Pull-In,Exercise Ball Pull-In,other,Optional,Di luar pilihan alat
+fedb-Extended_Range_One-Arm_Kettlebell_Floor_Press,Extended Range One-Arm Floor Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-External_Rotation,External Rotation,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-External_Rotation_with_Band,External Rotation with Band,band,Optional,Di luar pilihan alat
+fedb-External_Rotation_with_Cable,External Rotation (Cable),cable,Optional,Di luar pilihan alat
+fedb-Fast_Skipping,Fast Skipping,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Finger_Curls,Finger Curls,barbell,Optional,Di luar pilihan alat
+fedb-Flat_Bench_Cable_Flyes,Flat Bench Flyes (Cable),cable,Optional,Di luar pilihan alat
+fedb-Flat_Bench_Leg_Pull-In,Flat Bench Leg Pull-In,bodyweight,Optional,Bench datar
+fedb-Flexor_Incline_Dumbbell_Curls,Flexor Incline Curls (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Floor_Glute-Ham_Raise,Floor Glute-Ham Raise,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Floor_Press,Floor Press,barbell,Optional,Di luar pilihan alat
+fedb-Floor_Press_with_Chains,Floor Press with Chains,barbell,Optional,Di luar pilihan alat
+fedb-Flutter_Kicks,Flutter Kicks,bodyweight,Optional,Bench datar
+fedb-Foot-SMR,Foot-SMR,other,Optional,Di luar pilihan alat
+fedb-Forward_Drag_with_Press,Forward Drag with Press,other,Optional,Di luar pilihan alat
+fedb-Frankenstein_Squat,Frankenstein Squat,barbell,Optional,Di luar pilihan alat
+fedb-Freehand_Jump_Squat,Freehand Jump Squat,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Frog_Hops,Frog Hops,bodyweight,Optional,Tanpa alat
+fedb-Frog_Sit-Ups,Frog Sit-Ups,bodyweight,Optional,Tanpa alat
+fedb-Front_Barbell_Squat_To_A_Bench,Front Squat To A Bench (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Front_Box_Jump,Front Box Jump,other,Optional,Di luar pilihan alat
+fedb-Front_Cable_Raise,Front Raise (Cable),cable,Optional,Di luar pilihan alat
+fedb-Front_Cone_Hops_or_hurdle_hops,Front Cone Hops (or hurdle hops),other,Optional,Di luar pilihan alat
+fedb-Front_Incline_Dumbbell_Raise,Front Incline Raise (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Front_Leg_Raises,Front Leg Raises,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Front_Plate_Raise,Front Plate Raise,other,Optional,Di luar pilihan alat
+fedb-Front_Raise_And_Pullover,Front Raise And Pullover,barbell,Optional,Di luar pilihan alat
+fedb-Front_Squat_Clean_Grip,Front Squat (Clean Grip),barbell,Optional,Di luar pilihan alat
+fedb-Front_Squats_With_Two_Kettlebells,Front Squats With Two (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Front_Two-Dumbbell_Raise,Front Two-Dumbbell Raise,dumbbell,Optional,Dumbbell
+fedb-Full_Range-Of-Motion_Lat_Pulldown,Full Range-Of-Motion Lat Pulldown (Cable),cable,Optional,Di luar pilihan alat
+fedb-Gironda_Sternum_Chins,Gironda Sternum Chins,other,Optional,Di luar pilihan alat
+fedb-Glute_Ham_Raise,Glute Ham Raise (Machine),machine,Optional,Di luar pilihan alat
+fedb-Glute_Kickback,Glute Kickback,bodyweight,Optional,Tanpa alat
+fedb-Good_Morning_off_Pins,Good Morning off Pins,barbell,Optional,Di luar pilihan alat
+fedb-Gorilla_Chin_Crunch,Gorilla Chin/Crunch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Groin_and_Back_Stretch,Groin and Back Stretch,bodyweight,Optional,Tanpa alat
+fedb-Groiners,Groiners,bodyweight,Optional,Tanpa alat
+fedb-Hammer_Grip_Incline_DB_Bench_Press,Hammer Grip Incline DB Bench Press,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Hamstring-SMR,Hamstring-SMR,other,Optional,Di luar pilihan alat
+fedb-Hamstring_Stretch,Hamstring Stretch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Handstand_Push-Ups,Handstand Push-Ups,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Hang_Clean,Hang Clean,barbell,Optional,Di luar pilihan alat
+fedb-Hang_Clean_-_Below_the_Knees,"Hang Clean, Below the Knees",barbell,Optional,Di luar pilihan alat
+fedb-Hang_Snatch,Hang Snatch,barbell,Optional,Di luar pilihan alat
+fedb-Hang_Snatch_-_Below_Knees,"Hang Snatch, Below Knees",barbell,Optional,Di luar pilihan alat
+fedb-Hanging_Bar_Good_Morning,Hanging Bar Good Morning,barbell,Optional,Di luar pilihan alat
+fedb-Hanging_Pike,Hanging Pike,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Heaving_Snatch_Balance,Heaving Snatch Balance,barbell,Optional,Di luar pilihan alat
+fedb-Heavy_Bag_Thrust,Heavy Bag Thrust,other,Optional,Di luar pilihan alat
+fedb-High_Cable_Curls,High Curls (Cable),cable,Optional,Di luar pilihan alat
+fedb-Hip_Circles_prone,Hip Circles (prone),bodyweight,Optional,Tanpa alat
+fedb-Hip_Extension_with_Bands,Hip Extension with Bands,band,Optional,Di luar pilihan alat
+fedb-Hip_Flexion_with_Band,Hip Flexion with Band,band,Optional,Di luar pilihan alat
+fedb-Hip_Lift_with_Band,Hip Lift with Band,band,Optional,Di luar pilihan alat
+fedb-Hug_A_Ball,Hug A Ball,other,Optional,Di luar pilihan alat
+fedb-Hug_Knees_To_Chest,Hug Knees To Chest,bodyweight,Optional,Tanpa alat
+fedb-Hurdle_Hops,Hurdle Hops,other,Optional,Di luar pilihan alat
+fedb-Hyperextensions_With_No_Hyperextension_Bench,Hyperextensions With No Hyperextension Bench,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-IT_Band_and_Glute_Stretch,IT Band and Glute Stretch,other,Optional,Di luar pilihan alat
+fedb-Iliotibial_Tract-SMR,Iliotibial Tract-SMR,other,Optional,Di luar pilihan alat
+fedb-Inchworm,Inchworm,bodyweight,Optional,Tanpa alat
+fedb-Incline_Barbell_Triceps_Extension,Incline Triceps Extension (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Incline_Bench_Pull,Incline Bench Pull,barbell,Optional,Di luar pilihan alat
+fedb-Incline_Cable_Chest_Press,Incline Chest Press (Cable),cable,Optional,Di luar pilihan alat
+fedb-Incline_Cable_Flye,Incline Flye (Cable),cable,Optional,Di luar pilihan alat
+fedb-Incline_Dumbbell_Bench_With_Palms_Facing_In,Incline Bench With Palms Facing In (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Incline_Dumbbell_Flyes_-_With_A_Twist,"Incline Flyes, With A Twist (Dumbbell)",dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Incline_Hammer_Curls,Incline Hammer Curls,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Incline_Inner_Biceps_Curl,Incline Inner Biceps Curl,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Incline_Push-Up_Close-Grip,Incline Push-Up Close-Grip,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Incline_Push-Up_Depth_Jump,Incline Push-Up Depth Jump,other,Optional,Di luar pilihan alat
+fedb-Incline_Push-Up_Medium,Incline Push-Up Medium,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Incline_Push-Up_Reverse_Grip,Incline Push-Up Reverse Grip,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Incline_Push-Up_Wide,Incline Push-Up Wide,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Intermediate_Groin_Stretch,Intermediate Groin Stretch,other,Optional,Di luar pilihan alat
+fedb-Intermediate_Hip_Flexor_and_Quad_Stretch,Intermediate Hip Flexor and Quad Stretch,other,Optional,Di luar pilihan alat
+fedb-Internal_Rotation_with_Band,Internal Rotation with Band,band,Optional,Di luar pilihan alat
+fedb-Inverted_Row_with_Straps,Inverted Row with Straps,other,Optional,Di luar pilihan alat
+fedb-Iron_Cross,Iron Cross,dumbbell,Optional,Dumbbell
+fedb-Iron_Crosses_stretch,Iron Crosses (stretch),bodyweight,Optional,Tanpa alat
+fedb-Isometric_Chest_Squeezes,Isometric Chest Squeezes,bodyweight,Optional,Tanpa alat
+fedb-Isometric_Neck_Exercise_-_Front_And_Back,"Isometric Neck Exercise, Front And Back",bodyweight,Optional,Tanpa alat
+fedb-Isometric_Neck_Exercise_-_Sides,"Isometric Neck Exercise, Sides",bodyweight,Optional,Tanpa alat
+fedb-Isometric_Wipers,Isometric Wipers,bodyweight,Optional,Tanpa alat
+fedb-Jackknife_Sit-Up,Jackknife Sit-Up,bodyweight,Optional,Tanpa alat
+fedb-Janda_Sit-Up,Janda Sit-Up,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Jefferson_Squats,Jefferson Squats,barbell,Optional,Di luar pilihan alat
+fedb-Jerk_Balance,Jerk Balance,barbell,Optional,Di luar pilihan alat
+fedb-Jerk_Dip_Squat,Jerk Dip Squat,barbell,Optional,Di luar pilihan alat
+fedb-Jogging_Treadmill,"Jogging, Treadmill",machine,Optional,Di luar pilihan alat
+fedb-Keg_Load,Keg Load,other,Optional,Di luar pilihan alat
+fedb-Kettlebell_Arnold_Press,Arnold Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Dead_Clean,Dead Clean (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Figure_8,Figure 8 (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Halo,Kettlebell Halo,kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Halo_With_Overhead_Extension,Halo with Overhead Extension (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Hang_Clean,Hang Clean (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_One-Legged_Deadlift,One-Legged Deadlift (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Overhead_Triceps_Extension,Overhead Triceps Extension (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Pass_Between_The_Legs,Pass Between The Legs (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Pirate_Ships,Pirate Ships (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Pistol_Squat,Pistol Squat (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Seated_Press,Seated Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Seesaw_Press,Seesaw Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Sumo_High_Pull,Sumo High Pull (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Thruster,Kettlebell Thruster,kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Turkish_Get-Up_Lunge_style,Kettlebell Turkish Get-Up (Lunge style),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Turkish_Get-Up_Squat_style,Kettlebell Turkish Get-Up (Squat style),kettlebell,Optional,Di luar pilihan alat
+fedb-Kettlebell_Windmill,Kettlebell Windmill,kettlebell,Optional,Di luar pilihan alat
+fedb-Kipping_Muscle_Up,Kipping Muscle Up,other,Optional,Di luar pilihan alat
+fedb-Knee_Across_The_Body,Knee Across The Body,bodyweight,Optional,Tanpa alat
+fedb-Knee_Circles,Knee Circles,bodyweight,Optional,Tanpa alat
+fedb-Knee_Tuck_Jump,Knee Tuck Jump,bodyweight,Optional,Tanpa alat
+fedb-Kneeling_Arm_Drill,Kneeling Arm Drill,bodyweight,Optional,Tanpa alat
+fedb-Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists,Kneeling Crunch With Alternating Oblique Twists (Cable),cable,Optional,Di luar pilihan alat
+fedb-Kneeling_Cable_Triceps_Extension,Kneeling Triceps Extension (Cable),cable,Optional,Di luar pilihan alat
+fedb-Kneeling_Forearm_Stretch,Kneeling Forearm Stretch,bodyweight,Optional,Tanpa alat
+fedb-Kneeling_High_Pulley_Row,Kneeling High Pulley Row (Cable),cable,Optional,Di luar pilihan alat
+fedb-Kneeling_Hip_Flexor,Kneeling Hip Flexor,bodyweight,Optional,Tanpa alat
+fedb-Kneeling_Jump_Squat,Kneeling Jump Squat,barbell,Optional,Di luar pilihan alat
+fedb-Kneeling_Single-Arm_High_Pulley_Row,Kneeling Single-Arm High Pulley Row (Cable),cable,Optional,Di luar pilihan alat
+fedb-Kneeling_Squat,Kneeling Squat,barbell,Optional,Di luar pilihan alat
+fedb-Landmine_180s,Landmine 180's,barbell,Optional,Di luar pilihan alat
+fedb-Landmine_Linear_Jammer,Landmine Linear Jammer,barbell,Optional,Di luar pilihan alat
+fedb-Lateral_Bound,Lateral Bound,bodyweight,Optional,Tanpa alat
+fedb-Lateral_Box_Jump,Lateral Box Jump,other,Optional,Di luar pilihan alat
+fedb-Lateral_Cone_Hops,Lateral Cone Hops,other,Optional,Di luar pilihan alat
+fedb-Lateral_Raise_-_With_Bands,"Lateral Raise, With Bands",band,Optional,Di luar pilihan alat
+fedb-Latissimus_Dorsi-SMR,Latissimus Dorsi-SMR,other,Optional,Di luar pilihan alat
+fedb-Leg-Over_Floor_Press,Leg-Over Floor Press,kettlebell,Optional,Di luar pilihan alat
+fedb-Leg-Up_Hamstring_Stretch,Leg-Up Hamstring Stretch,bodyweight,Optional,Tanpa alat
+fedb-Leg_Lift,Leg Lift,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Leg_Pull-In,Leg Pull-In,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Leverage_Deadlift,Leverage Deadlift (Machine),machine,Optional,Di luar pilihan alat
+fedb-Leverage_Decline_Chest_Press,Leverage Decline Chest Press (Machine),machine,Optional,Di luar pilihan alat
+fedb-Leverage_Shoulder_Press,Leverage Shoulder Press (Machine),machine,Optional,Di luar pilihan alat
+fedb-Linear_3-Part_Start_Technique,Linear 3-Part Start Technique,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Linear_Acceleration_Wall_Drill,Linear Acceleration Wall Drill,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Linear_Depth_Jump,Linear Depth Jump,other,Optional,Di luar pilihan alat
+fedb-Log_Lift,Log Lift,other,Optional,Di luar pilihan alat
+fedb-London_Bridges,London Bridges,other,Optional,Di luar pilihan alat
+fedb-Looking_At_Ceiling,Looking At Ceiling,bodyweight,Optional,Tanpa alat
+fedb-Low_Cable_Triceps_Extension,Low Triceps Extension (Cable),cable,Optional,Di luar pilihan alat
+fedb-Low_Pulley_Row_To_Neck,Low Pulley Row To Neck (Cable),cable,Optional,Di luar pilihan alat
+fedb-Lower_Back-SMR,Lower Back-SMR,other,Optional,Di luar pilihan alat
+fedb-Lower_Back_Curl,Lower Back Curl,bodyweight,Optional,Tanpa alat
+fedb-Lunge_Pass_Through,Lunge Pass Through,kettlebell,Optional,Di luar pilihan alat
+fedb-Lunge_Sprint,Lunge Sprint (Machine),machine,Optional,Di luar pilihan alat
+fedb-Lying_Bent_Leg_Groin,Lying Bent Leg Groin,other,Optional,Di luar pilihan alat
+fedb-Lying_Cable_Curl,Lying Curl (Cable),cable,Optional,Di luar pilihan alat
+fedb-Lying_Cambered_Barbell_Row,Lying Cambered Row (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Lying_Close-Grip_Bar_Curl_On_High_Pulley,Lying Close-Grip Bar Curl On High Pulley (Cable),cable,Optional,Di luar pilihan alat
+fedb-Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head,Lying Close-Grip Triceps Extension Behind The Head (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Lying_Close-Grip_Barbell_Triceps_Press_To_Chin,Lying Close-Grip Triceps Press To Chin (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Lying_Crossover,Lying Crossover,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Lying_Dumbbell_Tricep_Extension,Lying Tricep Extension (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Lying_Face_Down_Plate_Neck_Resistance,Lying Face Down Plate Neck Resistance,other,Optional,Di luar pilihan alat
+fedb-Lying_Face_Up_Plate_Neck_Resistance,Lying Face Up Plate Neck Resistance,other,Optional,Di luar pilihan alat
+fedb-Lying_Glute,Lying Glute,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Lying_Hamstring,Lying Hamstring,other,Optional,Di luar pilihan alat
+fedb-Lying_High_Bench_Barbell_Curl,Lying High Bench Curl (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Lying_Machine_Squat,Lying Squat (Machine),machine,Optional,Di luar pilihan alat
+fedb-Lying_One-Arm_Lateral_Raise,Lying One-Arm Lateral Raise,dumbbell,Optional,Bench datar + dumbbell
+fedb-Lying_Prone_Quadriceps,Lying Prone Quadriceps,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Lying_Rear_Delt_Raise,Lying Rear Delt Raise,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Lying_Supine_Dumbbell_Curl,Lying Supine Curl (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Lying_Triceps_Press,Lying Triceps Press,barbell,Optional,Di luar pilihan alat
+fedb-Machine_Bench_Press,Bench Press (Machine),machine,Optional,Di luar pilihan alat
+fedb-Machine_Bicep_Curl,Bicep Curl (Machine),machine,Optional,Di luar pilihan alat
+fedb-Machine_Triceps_Extension,Triceps Extension (Machine),machine,Optional,Di luar pilihan alat
+fedb-Medicine_Ball_Chest_Pass,Medicine Ball Chest Pass,other,Optional,Di luar pilihan alat
+fedb-Medicine_Ball_Full_Twist,Medicine Ball Full Twist,other,Optional,Di luar pilihan alat
+fedb-Medicine_Ball_Scoop_Throw,Medicine Ball Scoop Throw,other,Optional,Di luar pilihan alat
+fedb-Middle_Back_Shrug,Middle Back Shrug,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Middle_Back_Stretch,Middle Back Stretch,bodyweight,Optional,Tanpa alat
+fedb-Mixed_Grip_Chin,Mixed Grip Chin,other,Optional,Di luar pilihan alat
+fedb-Monster_Walk,Monster Walk,band,Optional,Di luar pilihan alat
+fedb-Moving_Claw_Series,Moving Claw Series,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Muscle_Snatch,Muscle Snatch,barbell,Optional,Di luar pilihan alat
+fedb-Muscle_Up,Muscle Up,other,Optional,Di luar pilihan alat
+fedb-Narrow_Stance_Hack_Squats,Narrow Stance Hack Squats (Machine),machine,Optional,Di luar pilihan alat
+fedb-Narrow_Stance_Leg_Press,Narrow Stance Leg Press (Machine),machine,Optional,Di luar pilihan alat
+fedb-Narrow_Stance_Squats,Narrow Stance Squats,barbell,Optional,Di luar pilihan alat
+fedb-Natural_Glute_Ham_Raise,Natural Glute Ham Raise,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Neck-SMR,Neck-SMR,other,Optional,Di luar pilihan alat
+fedb-Neck_Press,Neck Press,barbell,Optional,Di luar pilihan alat
+fedb-Oblique_Crunches,Oblique Crunches,bodyweight,Optional,Bench datar
+fedb-Oblique_Crunches_-_On_The_Floor,"Oblique Crunches, On The Floor",bodyweight,Optional,Tanpa alat
+fedb-Olympic_Squat,Olympic Squat,barbell,Optional,Di luar pilihan alat
+fedb-On-Your-Back_Quad_Stretch,On-Your-Back Quad Stretch,other,Optional,Di luar pilihan alat
+fedb-On_Your_Side_Quad_Stretch,On Your Side Quad Stretch,bodyweight,Optional,Tanpa alat
+fedb-One-Arm_Flat_Bench_Dumbbell_Flye,One-Arm Flat Bench Flye (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-One-Arm_High-Pulley_Cable_Side_Bends,One-Arm High-Pulley Side Bends (Cable),cable,Optional,Di luar pilihan alat
+fedb-One-Arm_Incline_Lateral_Raise,One-Arm Incline Lateral Raise,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-One-Arm_Kettlebell_Clean,One-Arm Clean (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Clean_and_Jerk,One-Arm Clean and Jerk (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Floor_Press,One-Arm Floor Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Jerk,One-Arm Jerk (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Military_Press_To_The_Side,One-Arm Military Press To The Side (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Para_Press,One-Arm Para Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Push_Press,One-Arm Push Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Row,One-Arm Row (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Snatch,One-Arm Snatch (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Split_Jerk,One-Arm Split Jerk (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Kettlebell_Split_Snatch,One-Arm Split Snatch (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Long_Bar_Row,One-Arm Long Bar Row,barbell,Optional,Di luar pilihan alat
+fedb-One-Arm_Medicine_Ball_Slam,One-Arm Medicine Ball Slam,other,Optional,Di luar pilihan alat
+fedb-One-Arm_Open_Palm_Kettlebell_Clean,One-Arm Open Palm Clean (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Overhead_Kettlebell_Squats,One-Arm Overhead Squats (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-One-Arm_Side_Deadlift,One-Arm Side Deadlift,barbell,Optional,Di luar pilihan alat
+fedb-One-Arm_Side_Laterals,One-Arm Side Laterals,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-One_Arm_Against_Wall,One Arm Against Wall,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-One_Arm_Chin-Up,One Arm Chin-Up,other,Optional,Di luar pilihan alat
+fedb-One_Arm_Dumbbell_Bench_Press,One Arm Bench Press (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-One_Arm_Floor_Press,One Arm Floor Press,barbell,Optional,Di luar pilihan alat
+fedb-One_Arm_Pronated_Dumbbell_Triceps_Extension,One Arm Pronated Triceps Extension (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-One_Arm_Supinated_Dumbbell_Triceps_Extension,One Arm Supinated Triceps Extension (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-One_Half_Locust,One Half Locust,bodyweight,Optional,Tanpa alat
+fedb-One_Handed_Hang,One Handed Hang,other,Optional,Di luar pilihan alat
+fedb-One_Knee_To_Chest,One Knee To Chest,bodyweight,Optional,Tanpa alat
+fedb-One_Leg_Barbell_Squat,One Leg Squat (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Open_Palm_Kettlebell_Clean,Open Palm Clean (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Otis-Up,Otis-Up,other,Optional,Di luar pilihan alat
+fedb-Overhead_Lat,Overhead Lat,other,Optional,Di luar pilihan alat
+fedb-Overhead_Slam,Overhead Slam,other,Optional,Di luar pilihan alat
+fedb-Overhead_Squat,Overhead Squat,barbell,Optional,Di luar pilihan alat
+fedb-Overhead_Stretch,Overhead Stretch,bodyweight,Optional,Tanpa alat
+fedb-Overhead_Triceps,Overhead Triceps,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Pallof_Press_With_Rotation,Pallof Press With Rotation (Cable),cable,Optional,Di luar pilihan alat
+fedb-Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench,Palms-Down Wrist Curl Over A Bench (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Palms-Down_Wrist_Curl_Over_A_Bench,Palms-Down Wrist Curl Over A Bench,barbell,Optional,Di luar pilihan alat
+fedb-Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench,Palms-Up Wrist Curl Over A Bench (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Parallel_Bar_Dip,Parallel Bar Dip,other,Optional,Di luar pilihan alat
+fedb-Pelvic_Tilt_Into_Bridge,Pelvic Tilt Into Bridge,bodyweight,Optional,Tanpa alat
+fedb-Peroneals-SMR,Peroneals-SMR,other,Optional,Di luar pilihan alat
+fedb-Peroneals_Stretch,Peroneals Stretch,other,Optional,Di luar pilihan alat
+fedb-Physioball_Hip_Bridge,Physioball Hip Bridge,other,Optional,Di luar pilihan alat
+fedb-Pin_Presses,Pin Presses,barbell,Optional,Di luar pilihan alat
+fedb-Piriformis-SMR,Piriformis-SMR,other,Optional,Di luar pilihan alat
+fedb-Plate_Pinch,Plate Pinch,other,Optional,Di luar pilihan alat
+fedb-Plate_Twist,Plate Twist,other,Optional,Di luar pilihan alat
+fedb-Platform_Hamstring_Slides,Platform Hamstring Slides,other,Optional,Di luar pilihan alat
+fedb-Plyo_Kettlebell_Pushups,Plyo Pushups (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Plyo_Push-up,Plyo Push-up,bodyweight,Optional,Tanpa alat
+fedb-Posterior_Tibialis_Stretch,Posterior Tibialis Stretch,other,Optional,Di luar pilihan alat
+fedb-Power_Clean_from_Blocks,Power Clean from Blocks,barbell,Optional,Di luar pilihan alat
+fedb-Power_Jerk,Power Jerk,barbell,Optional,Di luar pilihan alat
+fedb-Power_Partials,Power Partials,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Power_Snatch,Power Snatch,barbell,Optional,Di luar pilihan alat
+fedb-Power_Snatch_from_Blocks,Power Snatch from Blocks,barbell,Optional,Di luar pilihan alat
+fedb-Power_Stairs,Power Stairs,other,Optional,Di luar pilihan alat
+fedb-Preacher_Hammer_Dumbbell_Curl,Preacher Hammer Curl (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Press_Sit-Up,Press Sit-Up,barbell,Optional,Di luar pilihan alat
+fedb-Prone_Manual_Hamstring,Prone Manual Hamstring,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Prowler_Sprint,Prowler Sprint,other,Optional,Di luar pilihan alat
+fedb-Push-Up_Wide,Push-Up Wide,bodyweight,Optional,Tanpa alat
+fedb-Push-Ups_With_Feet_Elevated,Push-Ups With Feet Elevated,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Push-Ups_With_Feet_On_An_Exercise_Ball,Push-Ups With Feet On An Exercise Ball,other,Optional,Di luar pilihan alat
+fedb-Push_Press_-_Behind_the_Neck,"Push Press, Behind the Neck",barbell,Optional,Di luar pilihan alat
+fedb-Push_Up_to_Side_Plank,Push Up to Side Plank,bodyweight,Optional,Tanpa alat
+fedb-Pushups_Close_and_Wide_Hand_Positions,Pushups (Close and Wide Hand Positions),bodyweight,Optional,Tanpa alat
+fedb-Pyramid,Pyramid,other,Optional,Di luar pilihan alat
+fedb-Quad_Stretch,Quad Stretch,other,Optional,Di luar pilihan alat
+fedb-Quadriceps-SMR,Quadriceps-SMR,other,Optional,Di luar pilihan alat
+fedb-Quick_Leap,Quick Leap,other,Optional,Di luar pilihan alat
+fedb-Rack_Delivery,Rack Delivery,barbell,Optional,Di luar pilihan alat
+fedb-Rack_Pull_with_Bands,Rack Pull with Bands,barbell,Optional,Di luar pilihan alat
+fedb-Rear_Leg_Raises,Rear Leg Raises,bodyweight,Optional,Tanpa alat
+fedb-Recumbent_Bike,Recumbent Bike,machine,Optional,Di luar pilihan alat
+fedb-Return_Push_from_Stance,Return Push from Stance,other,Optional,Di luar pilihan alat
+fedb-Reverse_Band_Bench_Press,Reverse Band Bench Press,barbell,Optional,Di luar pilihan alat
+fedb-Reverse_Band_Box_Squat,Reverse Band Box Squat,barbell,Optional,Di luar pilihan alat
+fedb-Reverse_Band_Deadlift,Reverse Band Deadlift,barbell,Optional,Di luar pilihan alat
+fedb-Reverse_Band_Power_Squat,Reverse Band Power Squat,barbell,Optional,Di luar pilihan alat
+fedb-Reverse_Band_Sumo_Deadlift,Reverse Band Sumo Deadlift,barbell,Optional,Di luar pilihan alat
+fedb-Reverse_Barbell_Preacher_Curls,Reverse Preacher Curls (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Reverse_Cable_Curl,Reverse Curl (Cable),cable,Optional,Di luar pilihan alat
+fedb-Reverse_Crunch,Reverse Crunch,bodyweight,Optional,Tanpa alat
+fedb-Reverse_Flyes_With_External_Rotation,Reverse Flyes With External Rotation,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Reverse_Grip_Bent-Over_Rows,Reverse Grip Bent-Over Rows,barbell,Optional,Di luar pilihan alat
+fedb-Reverse_Hyperextension,Reverse Hyperextension (Machine),machine,Optional,Di luar pilihan alat
+fedb-Reverse_Plate_Curls,Reverse Plate Curls,other,Optional,Di luar pilihan alat
+fedb-Reverse_Triceps_Bench_Press,Reverse Triceps Bench Press,barbell,Optional,Di luar pilihan alat
+fedb-Rhomboids-SMR,Rhomboids-SMR,other,Optional,Di luar pilihan alat
+fedb-Rickshaw_Carry,Rickshaw Carry,other,Optional,Di luar pilihan alat
+fedb-Rickshaw_Deadlift,Rickshaw Deadlift,other,Optional,Di luar pilihan alat
+fedb-Ring_Dips,Ring Dips,other,Optional,Di luar pilihan alat
+fedb-Rocket_Jump,Rocket Jump,bodyweight,Optional,Tanpa alat
+fedb-Rocking_Standing_Calf_Raise,Rocking Standing Calf Raise,barbell,Optional,Di luar pilihan alat
+fedb-Rocky_Pull-Ups_Pulldowns,Rocky Pull-Ups/Pulldowns,other,Optional,Di luar pilihan alat
+fedb-Romanian_Deadlift_from_Deficit,Romanian Deadlift from Deficit,barbell,Optional,Di luar pilihan alat
+fedb-Rope_Climb,Rope Climb,other,Optional,Di luar pilihan alat
+fedb-Rope_Crunch,Rope Crunch (Cable),cable,Optional,Di luar pilihan alat
+fedb-Rope_Jumping,Rope Jumping,other,Optional,Di luar pilihan alat
+fedb-Rope_Straight-Arm_Pulldown,Rope Straight-Arm Pulldown (Cable),cable,Optional,Di luar pilihan alat
+fedb-Round_The_World_Shoulder_Stretch,Round The World Shoulder Stretch,other,Optional,Di luar pilihan alat
+fedb-Rowing_Stationary,"Rowing, Stationary",machine,Optional,Di luar pilihan alat
+fedb-Runners_Stretch,Runner's Stretch,bodyweight,Optional,Tanpa alat
+fedb-Running_Treadmill,"Running, Treadmill",machine,Optional,Di luar pilihan alat
+fedb-Sandbag_Load,Sandbag Load,other,Optional,Di luar pilihan alat
+fedb-Scapular_Pull-Up,Scapular Pull-Up,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Scissor_Kick,Scissor Kick,bodyweight,Optional,Tanpa alat
+fedb-Scissors_Jump,Scissors Jump,bodyweight,Optional,Tanpa alat
+fedb-Seated_Band_Hamstring_Curl,Seated Band Hamstring Curl,other,Optional,Di luar pilihan alat
+fedb-Seated_Barbell_Twist,Seated Twist (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension,Seated Bent-Over One-Arm Triceps Extension (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Bent-Over_Rear_Delt_Raise,Seated Bent-Over Rear Delt Raise,dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension,Seated Bent-Over Two-Arm Triceps Extension (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Biceps,Seated Biceps,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Cable_Shoulder_Press,Seated Shoulder Press (Cable),cable,Optional,Di luar pilihan alat
+fedb-Seated_Calf_Stretch,Seated Calf Stretch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Close-Grip_Concentration_Barbell_Curl,Seated Close-Grip Concentration Curl (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Seated_Dumbbell_Curl,Seated Curl (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Dumbbell_Inner_Biceps_Curl,Seated Inner Biceps Curl (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Dumbbell_Palms-Down_Wrist_Curl,Seated Palms-Down Wrist Curl (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Dumbbell_Palms-Up_Wrist_Curl,Seated Palms-Up Wrist Curl (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Dumbbell_Press,Seated Press (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Flat_Bench_Leg_Pull-In,Seated Flat Bench Leg Pull-In,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Floor_Hamstring_Stretch,Seated Floor Hamstring Stretch,bodyweight,Optional,Tanpa alat
+fedb-Seated_Front_Deltoid,Seated Front Deltoid,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Glute,Seated Glute,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Good_Mornings,Seated Good Mornings,barbell,Optional,Di luar pilihan alat
+fedb-Seated_Hamstring,Seated Hamstring,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Hamstring_and_Calf_Stretch,Seated Hamstring and Calf Stretch,other,Optional,Di luar pilihan alat
+fedb-Seated_Head_Harness_Neck_Resistance,Seated Head Harness Neck Resistance,other,Optional,Di luar pilihan alat
+fedb-Seated_Leg_Tucks,Seated Leg Tucks,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl,Seated One-Arm Palms-Down Wrist Curl (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl,Seated One-Arm Palms-Up Wrist Curl (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Overhead_Stretch,Seated Overhead Stretch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Palm-Up_Barbell_Wrist_Curl,Seated Palm-Up Wrist Curl (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Seated_Palms-Down_Barbell_Wrist_Curl,Seated Palms-Down Wrist Curl (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Seated_Side_Lateral_Raise,Seated Side Lateral Raise,dumbbell,Optional,Bench datar + dumbbell
+fedb-Seated_Triceps_Press,Seated Triceps Press,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl,Seated Two-Arm Palms-Up Low-Pulley Wrist Curl (Cable),cable,Optional,Di luar pilihan alat
+fedb-See-Saw_Press_Alternating_Side_Press,See-Saw Press (Alternating Side Press),dumbbell,Optional,Dumbbell
+fedb-Shotgun_Row,Shotgun Row (Cable),cable,Optional,Di luar pilihan alat
+fedb-Shoulder_Circles,Shoulder Circles,bodyweight,Optional,Tanpa alat
+fedb-Shoulder_Press_-_With_Bands,"Shoulder Press, With Bands",band,Optional,Di luar pilihan alat
+fedb-Shoulder_Raise,Shoulder Raise,bodyweight,Optional,Tanpa alat
+fedb-Shoulder_Stretch,Shoulder Stretch,bodyweight,Optional,Tanpa alat
+fedb-Side-Lying_Floor_Stretch,Side-Lying Floor Stretch,bodyweight,Optional,Tanpa alat
+fedb-Side_Hop-Sprint,Side Hop-Sprint,other,Optional,Di luar pilihan alat
+fedb-Side_Jackknife,Side Jackknife,bodyweight,Optional,Tanpa alat
+fedb-Side_Laterals_to_Front_Raise,Side Laterals to Front Raise,dumbbell,Optional,Dumbbell
+fedb-Side_Leg_Raises,Side Leg Raises,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Side_Lying_Groin_Stretch,Side Lying Groin Stretch,bodyweight,Optional,Tanpa alat
+fedb-Side_Neck_Stretch,Side Neck Stretch,bodyweight,Optional,Tanpa alat
+fedb-Side_Standing_Long_Jump,Side Standing Long Jump,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Side_To_Side_Chins,Side To Side Chins,other,Optional,Di luar pilihan alat
+fedb-Side_Wrist_Pull,Side Wrist Pull,bodyweight,Optional,Tanpa alat
+fedb-Side_to_Side_Box_Shuffle,Side to Side Box Shuffle,other,Optional,Di luar pilihan alat
+fedb-Single-Arm_Cable_Crossover,Single-Arm Crossover (Cable),cable,Optional,Di luar pilihan alat
+fedb-Single-Arm_Linear_Jammer,Single-Arm Linear Jammer,barbell,Optional,Di luar pilihan alat
+fedb-Single-Arm_Push-Up,Single-Arm Push-Up,bodyweight,Optional,Tanpa alat
+fedb-Single-Cone_Sprint_Drill,Single-Cone Sprint Drill,other,Optional,Di luar pilihan alat
+fedb-Single-Leg_High_Box_Squat,Single-Leg High Box Squat,other,Optional,Di luar pilihan alat
+fedb-Single-Leg_Hop_Progression,Single-Leg Hop Progression,other,Optional,Di luar pilihan alat
+fedb-Single-Leg_Lateral_Hop,Single-Leg Lateral Hop,other,Optional,Di luar pilihan alat
+fedb-Single-Leg_Leg_Extension,Single-Leg Leg Extension (Machine),machine,Optional,Di luar pilihan alat
+fedb-Single-Leg_Stride_Jump,Single-Leg Stride Jump,other,Optional,Di luar pilihan alat
+fedb-Single_Dumbbell_Raise,Single Dumbbell Raise,dumbbell,Optional,Dumbbell
+fedb-Single_Leg_Butt_Kick,Single Leg Butt Kick,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Single_Leg_Glute_Bridge,Single Leg Glute Bridge,bodyweight,Optional,Tanpa alat
+fedb-Single_Leg_Push-off,Single Leg Push-off,other,Optional,Di luar pilihan alat
+fedb-Sit-Up,Sit-Up,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Sit_Squats,Sit Squats,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Skating,Skating,other,Optional,Di luar pilihan alat
+fedb-Sled_Drag_-_Harness,"Sled Drag, Harness",other,Optional,Di luar pilihan alat
+fedb-Sled_Overhead_Backward_Walk,Sled Overhead Backward Walk,other,Optional,Di luar pilihan alat
+fedb-Sled_Overhead_Triceps_Extension,Sled Overhead Triceps Extension,other,Optional,Di luar pilihan alat
+fedb-Sled_Push,Sled Push,other,Optional,Di luar pilihan alat
+fedb-Sled_Reverse_Flye,Sled Reverse Flye,other,Optional,Di luar pilihan alat
+fedb-Sled_Row,Sled Row,other,Optional,Di luar pilihan alat
+fedb-Sledgehammer_Swings,Sledgehammer Swings,other,Optional,Di luar pilihan alat
+fedb-Smith_Incline_Shoulder_Raise,Incline Shoulder Raise (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Behind_the_Back_Shrug,Behind the Back Shrug (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Calf_Raise,Calf Raise (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Close-Grip_Bench_Press,Close-Grip Bench Press (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Decline_Press,Decline Bench Press (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Hang_Power_Clean,Hang Power Clean (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Hip_Raise,Hip Raise (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Incline_Bench_Press,Incline Bench Press (Smith Machine),smith_machine,Alias,Di luar pilihan alat
+fedb-Smith_Machine_Leg_Press,Leg Press (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_One-Arm_Upright_Row,One-Arm Upright Row (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Overhead_Shoulder_Press,Overhead Shoulder Press (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Pistol_Squat,Pistol Squat (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Reverse_Calf_Raises,Reverse Calf Raises (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Stiff-Legged_Deadlift,Stiff-Legged Deadlift (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Machine_Upright_Row,Upright Row (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Smith_Single-Leg_Split_Squat,Single-Leg Split Squat (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+fedb-Snatch,Snatch,barbell,Optional,Di luar pilihan alat
+fedb-Snatch_Balance,Snatch Balance,barbell,Optional,Di luar pilihan alat
+fedb-Snatch_Deadlift,Snatch Deadlift,barbell,Optional,Di luar pilihan alat
+fedb-Snatch_Pull,Snatch Pull,barbell,Optional,Di luar pilihan alat
+fedb-Snatch_Shrug,Snatch Shrug,barbell,Optional,Di luar pilihan alat
+fedb-Snatch_from_Blocks,Snatch from Blocks,barbell,Optional,Di luar pilihan alat
+fedb-Speed_Band_Overhead_Triceps,Speed Band Overhead Triceps,band,Optional,Di luar pilihan alat
+fedb-Speed_Box_Squat,Speed Box Squat,barbell,Optional,Di luar pilihan alat
+fedb-Speed_Squats,Speed Squats,barbell,Optional,Di luar pilihan alat
+fedb-Spell_Caster,Spell Caster,dumbbell,Optional,Dumbbell
+fedb-Spider_Crawl,Spider Crawl,bodyweight,Optional,Tanpa alat
+fedb-Spinal_Stretch,Spinal Stretch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Split_Clean,Split Clean,barbell,Optional,Di luar pilihan alat
+fedb-Split_Jerk,Split Jerk,barbell,Optional,Di luar pilihan alat
+fedb-Split_Jump,Split Jump,bodyweight,Optional,Tanpa alat
+fedb-Split_Snatch,Split Snatch,barbell,Optional,Di luar pilihan alat
+fedb-Split_Squats,Split Squats,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Squat_Jerk,Squat Jerk,barbell,Optional,Di luar pilihan alat
+fedb-Squat_with_Bands,Squat with Bands,barbell,Optional,Di luar pilihan alat
+fedb-Squat_with_Chains,Squat with Chains,barbell,Optional,Di luar pilihan alat
+fedb-Squat_with_Plate_Movers,Squat with Plate Movers,barbell,Optional,Di luar pilihan alat
+fedb-Squats_-_With_Bands,"Squats, With Bands",band,Optional,Di luar pilihan alat
+fedb-Stairmaster,Stairmaster,machine,Optional,Di luar pilihan alat
+fedb-Standing_Alternating_Dumbbell_Press,Standing Alternating Press (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Barbell_Calf_Raise,Standing Calf Raise (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Standing_Barbell_Press_Behind_Neck,Standing Press Behind Neck (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension,Standing Bent-Over One-Arm Triceps Extension (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension,Standing Bent-Over Two-Arm Triceps Extension (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Biceps_Stretch,Standing Biceps Stretch,other,Optional,Di luar pilihan alat
+fedb-Standing_Bradford_Press,Standing Bradford Press,barbell,Optional,Di luar pilihan alat
+fedb-Standing_Cable_Chest_Press,Standing Chest Press (Cable),cable,Optional,Di luar pilihan alat
+fedb-Standing_Cable_Lift,Standing Lift (Cable),cable,Optional,Di luar pilihan alat
+fedb-Standing_Concentration_Curl,Standing Concentration Curl,dumbbell,Optional,Dumbbell
+fedb-Standing_Dumbbell_Calf_Raise,Standing Calf Raise (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Standing_Dumbbell_Press,Standing Press (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Dumbbell_Reverse_Curl,Standing Reverse Curl (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head,Standing Straight-Arm Front Delt Raise Above Head (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Dumbbell_Upright_Row,Standing Upright Row (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Elevated_Quad_Stretch,Standing Elevated Quad Stretch,other,Optional,Di luar pilihan alat
+fedb-Standing_Front_Barbell_Raise_Over_Head,Standing Front Raise Over Head (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Standing_Gastrocnemius_Calf_Stretch,Standing Gastrocnemius Calf Stretch,bodyweight,Optional,Tanpa alat
+fedb-Standing_Hamstring_and_Calf_Stretch,Standing Hamstring and Calf Stretch,other,Optional,Di luar pilihan alat
+fedb-Standing_Hip_Circles,Standing Hip Circles,bodyweight,Optional,Tanpa alat
+fedb-Standing_Hip_Flexors,Standing Hip Flexors,bodyweight,Optional,Tanpa alat
+fedb-Standing_Inner-Biceps_Curl,Standing Inner-Biceps Curl,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Standing_Lateral_Stretch,Standing Lateral Stretch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Standing_Leg_Curl,Standing Leg Curl (Machine),machine,Optional,Di luar pilihan alat
+fedb-Standing_Long_Jump,Standing Long Jump,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Standing_Low-Pulley_Deltoid_Raise,Standing Low-Pulley Deltoid Raise (Cable),cable,Optional,Di luar pilihan alat
+fedb-Standing_Low-Pulley_One-Arm_Triceps_Extension,Standing Low-Pulley One-Arm Triceps Extension (Cable),cable,Optional,Di luar pilihan alat
+fedb-Standing_Olympic_Plate_Hand_Squeeze,Standing Olympic Plate Hand Squeeze,other,Optional,Di luar pilihan alat
+fedb-Standing_One-Arm_Cable_Curl,Standing One-Arm Curl (Cable),cable,Optional,Di luar pilihan alat
+fedb-Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench,Standing One-Arm Curl Over Incline Bench (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Standing_One-Arm_Dumbbell_Triceps_Extension,Standing One-Arm Triceps Extension (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Overhead_Barbell_Triceps_Extension,Standing Overhead Triceps Extension (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Standing_Palm-In_One-Arm_Dumbbell_Press,Standing Palm-In One-Arm Press (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Standing_Palms-In_Dumbbell_Press,Standing Palms-In Press (Dumbbell),dumbbell,Optional,Dumbbell
+fedb-Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl,Standing Palms-Up Behind The Back Wrist Curl (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Standing_Pelvic_Tilt,Standing Pelvic Tilt,bodyweight,Optional,Tanpa alat
+fedb-Standing_Rope_Crunch,Standing Rope Crunch (Cable),cable,Optional,Di luar pilihan alat
+fedb-Standing_Soleus_And_Achilles_Stretch,Standing Soleus And Achilles Stretch,bodyweight,Optional,Tanpa alat
+fedb-Standing_Toe_Touches,Standing Toe Touches,bodyweight,Optional,Tanpa alat
+fedb-Standing_Towel_Triceps_Extension,Standing Towel Triceps Extension,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Standing_Two-Arm_Overhead_Throw,Standing Two-Arm Overhead Throw,other,Optional,Di luar pilihan alat
+fedb-Star_Jump,Star Jump,bodyweight,Optional,Tanpa alat
+fedb-Step-up_with_Knee_Raise,Step-up with Knee Raise,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Step_Mill,Step Mill,machine,Optional,Di luar pilihan alat
+fedb-Stiff-Legged_Barbell_Deadlift,Stiff-Legged Deadlift (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Stiff_Leg_Barbell_Good_Morning,Stiff Leg Good Morning (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Stomach_Vacuum,Stomach Vacuum,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Straight-Arm_Dumbbell_Pullover,Straight-Arm Pullover (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+fedb-Straight_Bar_Bench_Mid_Rows,Straight Bar Bench Mid Rows,barbell,Optional,Di luar pilihan alat
+fedb-Straight_Raises_on_Incline_Bench,Straight Raises on Incline Bench,barbell,Optional,Di luar pilihan alat
+fedb-Stride_Jump_Crossover,Stride Jump Crossover,other,Optional,Di luar pilihan alat
+fedb-Sumo_Deadlift_with_Bands,Sumo Deadlift with Bands,barbell,Optional,Di luar pilihan alat
+fedb-Sumo_Deadlift_with_Chains,Sumo Deadlift with Chains,barbell,Optional,Di luar pilihan alat
+fedb-Superman,Superman,bodyweight,Optional,Tanpa alat
+fedb-Supine_Chest_Throw,Supine Chest Throw,other,Optional,Di luar pilihan alat
+fedb-Supine_One-Arm_Overhead_Throw,Supine One-Arm Overhead Throw,other,Optional,Di luar pilihan alat
+fedb-Supine_Two-Arm_Overhead_Throw,Supine Two-Arm Overhead Throw,other,Optional,Di luar pilihan alat
+fedb-Suspended_Fallout,Suspended Fallout,other,Optional,Di luar pilihan alat
+fedb-Suspended_Push-Up,Suspended Push-Up,other,Optional,Di luar pilihan alat
+fedb-Suspended_Reverse_Crunch,Suspended Reverse Crunch,other,Optional,Di luar pilihan alat
+fedb-Suspended_Row,Suspended Row,other,Optional,Di luar pilihan alat
+fedb-Suspended_Split_Squat,Suspended Split Squat,other,Optional,Di luar pilihan alat
+fedb-Svend_Press,Svend Press,other,Optional,Di luar pilihan alat
+fedb-Tate_Press,Tate Press,dumbbell,Optional,Bench datar + dumbbell
+fedb-The_Straddle,The Straddle,bodyweight,Optional,Tanpa alat
+fedb-Tire_Flip,Tire Flip,other,Optional,Di luar pilihan alat
+fedb-Toe_Touchers,Toe Touchers,bodyweight,Optional,Tanpa alat
+fedb-Torso_Rotation,Torso Rotation,other,Optional,Di luar pilihan alat
+fedb-Trail_Running_Walking,Trail Running/Walking,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Tricep_Side_Stretch,Tricep Side Stretch,bodyweight,Optional,Tanpa alat
+fedb-Triceps_Overhead_Extension_with_Rope,Triceps Overhead Extension with Rope (Cable),cable,Optional,Di luar pilihan alat
+fedb-Triceps_Pushdown_-_V-Bar_Attachment,"Triceps Pushdown, V-Bar Attachment (Cable)",cable,Optional,Di luar pilihan alat
+fedb-Triceps_Stretch,Triceps Stretch,bodyweight,Optional,Tanpa alat
+fedb-Tuck_Crunch,Tuck Crunch,bodyweight,Optional,Tanpa alat
+fedb-Two-Arm_Dumbbell_Preacher_Curl,Two-Arm Preacher Curl (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+fedb-Two-Arm_Kettlebell_Clean,Two-Arm Clean (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Two-Arm_Kettlebell_Jerk,Two-Arm Jerk (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Two-Arm_Kettlebell_Military_Press,Two-Arm Military Press (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Two-Arm_Kettlebell_Row,Two-Arm Row (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+fedb-Upper_Back-Leg_Grab,Upper Back-Leg Grab,bodyweight,Optional,Tanpa alat
+fedb-Upper_Back_Stretch,Upper Back Stretch,bodyweight,Optional,Tanpa alat
+fedb-Upright_Cable_Row,Upright Row (Cable),cable,Optional,Di luar pilihan alat
+fedb-Upright_Row_-_With_Bands,"Upright Row, With Bands",band,Optional,Di luar pilihan alat
+fedb-Upward_Stretch,Upward Stretch,bodyweight,Optional,Tanpa alat
+fedb-V-Bar_Pulldown,V-Bar Pulldown (Cable),cable,Optional,Di luar pilihan alat
+fedb-V-Bar_Pullup,V-Bar Pullup,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Vertical_Swing,Vertical Swing,dumbbell,Optional,Dumbbell
+fedb-Walking_Treadmill,"Walking, Treadmill",machine,Optional,Di luar pilihan alat
+fedb-Weighted_Ball_Hyperextension,Weighted Ball Hyperextension,other,Optional,Di luar pilihan alat
+fedb-Weighted_Ball_Side_Bend,Weighted Ball Side Bend,other,Optional,Di luar pilihan alat
+fedb-Weighted_Bench_Dip,Weighted Bench Dip,other,Optional,Di luar pilihan alat
+fedb-Weighted_Crunches,Weighted Crunches,other,Optional,Di luar pilihan alat
+fedb-Weighted_Jump_Squat,Weighted Jump Squat,barbell,Optional,Di luar pilihan alat
+fedb-Weighted_Pull_Ups,Weighted Pull Ups,other,Optional,Di luar pilihan alat
+fedb-Weighted_Sissy_Squat,Weighted Sissy Squat,barbell,Optional,Di luar pilihan alat
+fedb-Weighted_Sit-Ups_-_With_Bands,"Weighted Sit-Ups, With Bands",other,Optional,Di luar pilihan alat
+fedb-Weighted_Squat,Weighted Squat,other,Optional,Di luar pilihan alat
+fedb-Wide-Grip_Barbell_Bench_Press,Wide-Grip Bench Press (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Wide-Grip_Decline_Barbell_Bench_Press,Wide-Grip Decline Bench Press (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Wide-Grip_Decline_Barbell_Pullover,Wide-Grip Decline Pullover (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Wide-Grip_Pulldown_Behind_The_Neck,Wide-Grip Pulldown Behind The Neck (Cable),cable,Optional,Di luar pilihan alat
+fedb-Wide-Grip_Rear_Pull-Up,Wide-Grip Rear Pull-Up,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Wide-Grip_Standing_Barbell_Curl,Wide-Grip Standing Curl (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Wide_Stance_Barbell_Squat,Wide Stance Squat (Barbell),barbell,Optional,Di luar pilihan alat
+fedb-Wide_Stance_Stiff_Legs,Wide Stance Stiff Legs,barbell,Optional,Di luar pilihan alat
+fedb-Wind_Sprints,Wind Sprints,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+fedb-Windmills,Windmills,bodyweight,Optional,Tanpa alat
+fedb-Worlds_Greatest_Stretch,World's Greatest Stretch,bodyweight,Optional,Tanpa alat
+fedb-Wrist_Circles,Wrist Circles,bodyweight,Optional,Tanpa alat
+fedb-Wrist_Roller,Wrist Roller,other,Optional,Di luar pilihan alat
+fedb-Wrist_Rotations_with_Straight_Bar,Wrist Rotations with Straight Bar,barbell,Optional,Di luar pilihan alat
+fedb-Yoke_Walk,Yoke Walk,other,Optional,Di luar pilihan alat
+fedb-Zercher_Squats,Zercher Squats,barbell,Optional,Di luar pilihan alat
+fedb-Zottman_Preacher_Curl,Zottman Preacher Curl,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-adductor-ball-squeeze,Adductor Ball Squeeze,other,Optional,Di luar pilihan alat
+atlas-adductor-squeeze-bridge,Adductor Squeeze Bridge,other,Optional,Di luar pilihan alat
+atlas-archer-push-up,Archer Push-Up,bodyweight,Default,Tanpa alat
+atlas-assisted-chin-up,Assisted Chin-Up (Machine),machine,Optional,Di luar pilihan alat
+atlas-assisted-dip,Assisted Dip (Machine),machine,Default,Di luar pilihan alat
+atlas-assisted-pull-up,Assisted Pull-Up (Machine),machine,Default,Di luar pilihan alat
+atlas-back-extension-45-degree,45-Degree Back Extension,bodyweight,Default,Perlu tinjauan atau alat tambahan
+atlas-band-resisted-lateral-neck-flexion,Band-Resisted Lateral Neck Flexion,band,Optional,Di luar pilihan alat
+atlas-band-resisted-neck-extension,Band-Resisted Neck Extension,band,Optional,Di luar pilihan alat
+atlas-band-resisted-neck-flexion,Band-Resisted Neck Flexion,band,Optional,Di luar pilihan alat
+atlas-banded-clamshell,Banded Clamshell,band,Optional,Di luar pilihan alat
+atlas-barbell-bulgarian-split-squat,Bulgarian Split Squat (Barbell),barbell,Optional,Di luar pilihan alat
+atlas-barbell-forward-lunge,Forward Lunge (Barbell),barbell,Default,Di luar pilihan alat
+atlas-barbell-front-foot-elevated-reverse-lunge,Front-Foot-Elevated Reverse Lunge (Barbell),barbell,Optional,Di luar pilihan alat
+atlas-barbell-lateral-lunge,Lateral Lunge (Barbell),barbell,Optional,Di luar pilihan alat
+atlas-barbell-pin-press,Pin Press (Barbell),barbell,Optional,Di luar pilihan alat
+atlas-barbell-reverse-lunge,Reverse Lunge (Barbell),barbell,Default,Di luar pilihan alat
+atlas-barbell-reverse-wrist-curl,Reverse Wrist Curl (Barbell),barbell,Default,Di luar pilihan alat
+atlas-barbell-seated-shoulder-press,Seated Shoulder Press (Barbell),barbell,Optional,Di luar pilihan alat
+atlas-barbell-step-up,Barbell Step-Up,barbell,Default,Di luar pilihan alat
+atlas-barbell-thruster,Barbell Thruster,barbell,Default,Di luar pilihan alat
+atlas-battle-rope-alternating-waves,Battle Rope Alternating Waves,other,Optional,Di luar pilihan alat
+atlas-battle-rope-double-arm-slam,Battle Rope Double-Arm Slam,other,Optional,Di luar pilihan alat
+atlas-bayesian-cable-curl,Bayesian Curl (Cable),cable,Optional,Di luar pilihan alat
+atlas-bear-crawl,Bear Crawl,bodyweight,Default,Tanpa alat
+atlas-bear-plank-shoulder-tap,Bear-Plank Shoulder Tap,bodyweight,Optional,Tanpa alat
+atlas-belt-squat,Belt Squat (Machine),machine,Default,Di luar pilihan alat
+atlas-bench-lat-stretch,Bench Lat Stretch,bodyweight,Optional,Bench datar
+atlas-bent-over-dumbbell-reverse-fly,Bent-Over Reverse Fly (Dumbbell),dumbbell,Default,Dumbbell
+atlas-bent-over-one-arm-landmine-row,Bent-Over One-Arm Landmine Row,barbell,Optional,Di luar pilihan alat
+atlas-bird-dog,Bird Dog,bodyweight,Default,Tanpa alat
+atlas-bird-dog-dumbbell-row,Bird-Dog Row (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-bodyweight-crab-reach,Bodyweight Crab Reach,bodyweight,Optional,Tanpa alat
+atlas-bodyweight-curtsy-lunge,Bodyweight Curtsy Lunge,bodyweight,Default,Tanpa alat
+atlas-bodyweight-jumping-jack,Bodyweight Jumping Jack,bodyweight,Default,Tanpa alat
+atlas-bodyweight-plank-jack,Bodyweight Plank Jack,bodyweight,Default,Tanpa alat
+atlas-bodyweight-plank-to-downward-dog,Bodyweight Plank to Downward Dog,bodyweight,Optional,Tanpa alat
+atlas-bodyweight-side-plank-hip-dip,Bodyweight Side-Plank Hip Dip,bodyweight,Default,Tanpa alat
+atlas-bodyweight-skater-squat,Bodyweight Skater Squat,bodyweight,Optional,Tanpa alat
+atlas-bodyweight-squat-thrust,Bodyweight Squat Thrust,bodyweight,Default,Tanpa alat
+atlas-burpee,Burpee,bodyweight,Default,Tanpa alat
+atlas-butterfly-stretch,Butterfly Stretch,bodyweight,Default,Tanpa alat
+atlas-cable-flat-bench-fly,Flat Bench Fly (Cable),cable,Optional,Di luar pilihan alat
+atlas-cable-hip-abduction,Hip Abduction (Cable),cable,Optional,Di luar pilihan alat
+atlas-cable-romanian-deadlift,Romanian Deadlift (Cable),cable,Optional,Di luar pilihan alat
+atlas-cable-triceps-kickback,Triceps Kickback (Cable),cable,Default,Di luar pilihan alat
+atlas-cable-woodchop,Cable Woodchop,cable,Default,Di luar pilihan alat
+atlas-cable-wrist-extension,Wrist Extension (Cable),cable,Optional,Di luar pilihan alat
+atlas-cable-y-raise,Y Raise (Cable),cable,Default,Di luar pilihan alat
+atlas-calf-raise,Standing Calf Raise,bodyweight,Default,Tanpa alat
+atlas-captains-chair-knee-raise,Captain's Chair Knee Raise,other,Default,Di luar pilihan alat
+atlas-cat-cow,Cat-Cow,bodyweight,Default,Tanpa alat
+atlas-chest-supported-dumbbell-shrug,Chest-Supported Shrug (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-chin-tuck,Chin Tuck,bodyweight,Optional,Tanpa alat
+atlas-close-grip-front-lat-pulldown,Close-Grip Front Lat Pulldown (Cable),cable,Default,Di luar pilihan alat
+atlas-close-grip-machine-chest-press,Close-Grip Chest Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-cossack-squat,Cossack Squat,bodyweight,Default,Tanpa alat
+atlas-cross-body-cable-triceps-extension,Cross-Body Triceps Extension (Cable),cable,Optional,Di luar pilihan alat
+atlas-cyclist-squat,Cyclist Squat,other,Optional,Di luar pilihan alat
+atlas-dead-hang,Dead Hang,bodyweight,Default,Perlu tinjauan atau alat tambahan
+atlas-decline-dumbbell-fly,Decline Fly (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-decline-dumbbell-press,Decline Press (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+atlas-decline-sit-up,Decline Sit-Up,bodyweight,Default,Perlu tinjauan atau alat tambahan
+atlas-deficit-push-up,Deficit Push-Up,other,Default,Di luar pilihan alat
+atlas-donkey-kick,Donkey Kick,bodyweight,Default,Tanpa alat
+atlas-double-kettlebell-front-squat,Double Kettlebell Front Squat,kettlebell,Optional,Di luar pilihan alat
+atlas-dumbbell-deadlift,Dumbbell Deadlift,dumbbell,Default,Dumbbell
+atlas-dumbbell-forearm-pronation-supination,Forearm Pronation-Supination (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+atlas-dumbbell-forward-lunge,Forward Lunge (Dumbbell),dumbbell,Default,Dumbbell
+atlas-dumbbell-front-squat,Front Squat (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-dumbbell-hip-thrust,Hip Thrust (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+atlas-dumbbell-kickstand-romanian-deadlift,Kickstand Romanian Deadlift (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-dumbbell-lateral-lunge,Lateral Lunge (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-dumbbell-power-clean,Power Clean (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-dumbbell-push-press,Push Press (Dumbbell),dumbbell,Default,Dumbbell
+atlas-dumbbell-radial-deviation,Radial Deviation (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+atlas-dumbbell-renegade-row,Renegade Row (Dumbbell),dumbbell,Default,Dumbbell
+atlas-dumbbell-reverse-wrist-curl,Reverse Wrist Curl (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+atlas-dumbbell-skull-crusher,Skull Crusher (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+atlas-dumbbell-snatch,Dumbbell Snatch,dumbbell,Optional,Dumbbell
+atlas-dumbbell-split-squat,Split Squat (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-dumbbell-squeeze-press,Squeeze Press (Dumbbell),dumbbell,Default,Bench datar + dumbbell
+atlas-dumbbell-step-up,Step Ups (Dumbbell),dumbbell,Default,Perlu tinjauan atau alat tambahan
+atlas-dumbbell-thruster,Dumbbell Thruster,dumbbell,Default,Dumbbell
+atlas-dumbbell-z-press,Z Press (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-farmers-carry,Farmer Carry,dumbbell,Optional,Dumbbell
+atlas-floor-crunch,Floor Crunch,bodyweight,Default,Tanpa alat
+atlas-forward-lunge,Forward Lunge,bodyweight,Optional,Tanpa alat
+atlas-frog-pump,Frog Pump,bodyweight,Default,Tanpa alat
+atlas-front-foot-elevated-split-squat,Front-Foot-Elevated Split Squat,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-full-copenhagen-plank,Full Copenhagen Plank,bodyweight,Default,Bench datar
+atlas-glute-bridge-march,Glute Bridge March,bodyweight,Default,Tanpa alat
+atlas-half-kneeling-band-chest-press,Half-Kneeling Band Chest Press,band,Optional,Di luar pilihan alat
+atlas-half-kneeling-band-lat-pulldown,Half-Kneeling Band Lat Pulldown,band,Optional,Di luar pilihan alat
+atlas-half-kneeling-landmine-press,Half-Kneeling Landmine Press,barbell,Optional,Di luar pilihan alat
+atlas-half-kneeling-single-arm-dumbbell-press,Half-Kneeling Single-Arm Press (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-hamstring-walkout,Hamstring Walkout,bodyweight,Default,Tanpa alat
+atlas-hand-gripper-squeeze,Hand Gripper Squeeze,other,Optional,Di luar pilihan alat
+atlas-hand-resisted-neck-isometric,Hand-Resisted Neck Isometric,bodyweight,Optional,Tanpa alat
+atlas-hanging-knee-raise,Hanging Knee Raise,other,Default,Di luar pilihan alat
+atlas-hanging-oblique-knee-raise,Hanging Oblique Knee Raise,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-hanging-straight-leg-raise,Hanging Straight-Leg Raise,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-hanging-windshield-wiper,Hanging Windshield Wiper,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-heel-drop-calf-raise,Heel-Drop Calf Raise,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-high-cable-double-biceps-curl,High-Double-Biceps Curl (Cable),cable,Optional,Di luar pilihan alat
+atlas-hip-airplane,Hip Airplane,bodyweight,Optional,Tanpa alat
+atlas-hip-hike,Hip Hike,other,Optional,Di luar pilihan alat
+atlas-hollow-body-hold,Hollow Body Hold,bodyweight,Default,Tanpa alat
+atlas-incline-bench-dumbbell-reverse-fly,Incline Bench Reverse Fly (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-incline-cable-fly,Incline Fly (Cable),cable,Optional,Di luar pilihan alat
+atlas-incline-cable-lat-pulldown,Incline Lat Pulldown (Cable),cable,Optional,Di luar pilihan alat
+atlas-jump-rope,Jump Rope,other,Default,Di luar pilihan alat
+atlas-kelso-shrug,Kelso Shrug,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-kettlebell-suitcase-deadlift,Suitcase Deadlift (Kettlebell),kettlebell,Optional,Di luar pilihan alat
+atlas-knee-supported-copenhagen-plank,Knee-Supported Copenhagen Plank,bodyweight,Optional,Bench datar
+atlas-knee-to-wall-ankle-rock,Knee-to-Wall Ankle Rock,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-kneeling-barbell-ab-rollout,Kneeling Ab Rollout (Barbell),barbell,Optional,Di luar pilihan alat
+atlas-kneeling-cable-lat-pulldown,Kneeling Lat Pulldown (Cable),cable,Optional,Di luar pilihan alat
+atlas-kneeling-machine-glute-press,Kneeling Glute Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-l-sit-hold,L-Sit Hold,other,Optional,Di luar pilihan alat
+atlas-landmine-rotation,Landmine Rotation,barbell,Default,Di luar pilihan alat
+atlas-landmine-row,Landmine Row,barbell,Optional,Di luar pilihan alat
+atlas-lateral-band-walk,Lateral Band Walk,band,Default,Di luar pilihan alat
+atlas-lateral-hand-resisted-neck-isometric,Lateral Hand-Resisted Neck Isometric,bodyweight,Optional,Tanpa alat
+atlas-lateral-lunge,Lateral Lunge,bodyweight,Default,Tanpa alat
+atlas-lateral-step-down,Lateral Step-Down,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-lateral-step-up,Lateral Step-Up,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-leg-press-calf-raise,Leg Press Calf Raise (Machine),machine,Default,Di luar pilihan alat
+atlas-lever-deadlift,Lever Deadlift (Machine),machine,Optional,Di luar pilihan alat
+atlas-lying-cable-leg-curl,Lying Leg Curl (Cable),cable,Optional,Di luar pilihan alat
+atlas-lying-leg-curls,Lying Leg Curls (Machine),machine,Optional,Di luar pilihan alat
+atlas-lying-overhead-dumbbell-triceps-extension,Lying Overhead Triceps Extension (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+atlas-machine-glute-kickback,Glute Kickback (Machine),machine,Default,Di luar pilihan alat
+atlas-machine-hip-thrust,Hip Thrust (Machine),machine,Default,Di luar pilihan alat
+atlas-machine-kneeling-leg-curl,Kneeling Leg Curl (Machine),machine,Optional,Di luar pilihan alat
+atlas-machine-lateral-raise,Lateral Raise (Machine),machine,Default,Di luar pilihan alat
+atlas-machine-low-row,Low Row (Machine),machine,Optional,Di luar pilihan alat
+atlas-machine-pullover,Machine Pullover,machine,Default,Di luar pilihan alat
+atlas-meadows-row,Meadows Row,barbell,Default,Di luar pilihan alat
+atlas-medicine-ball-overhead-slam,Medicine Ball Overhead Slam,other,Optional,Di luar pilihan alat
+atlas-neck-extension-isometric,Neck Extension Isometric,bodyweight,Optional,Tanpa alat
+atlas-neck-flexion-isometric,Neck Flexion Isometric,bodyweight,Optional,Tanpa alat
+atlas-neck-rotation-isometric,Neck Rotation Isometric,bodyweight,Optional,Tanpa alat
+atlas-neutral-grip-lat-pulldown,Neutral-Grip Lat Pulldown (Cable),cable,Optional,Di luar pilihan alat
+atlas-neutral-grip-pull-up,Neutral-Grip Pull-Up,other,Default,Di luar pilihan alat
+atlas-nordic-hamstring-curl,Nordic Hamstring Curl,bodyweight,Default,Perlu tinjauan atau alat tambahan
+atlas-one-arm-dumbbell-row,Single-Arm Row (Dumbbell),dumbbell,Alias,Bench datar + dumbbell
+atlas-overhead-dumbbell-shrug,Overhead Shrug (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-overhead-machine-triceps-extension,Overhead Triceps Extension (Machine),machine,Optional,Di luar pilihan alat
+atlas-pec-deck-fly,Pec Deck Fly (Machine),machine,Optional,Di luar pilihan alat
+atlas-pendlay-row,Pendlay Row,barbell,Default,Di luar pilihan alat
+atlas-pendulum-squat,Pendulum Squat (Machine),machine,Default,Di luar pilihan alat
+atlas-pistol-squat,Pistol Squat,bodyweight,Default,Perlu tinjauan atau alat tambahan
+atlas-plate-loaded-assisted-nordic-hamstring-curl,Plate-Loaded Assisted Nordic Hamstring Curl (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-ground-base-high-pull,Plate-Loaded Ground Base High Pull (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-ground-base-jammer-press,Plate-Loaded Ground Base Jammer Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-d-y-row,Plate-Loaded Iso-Lateral D.Y. Row (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-decline-chest-press,Plate-Loaded Iso-Lateral Decline Chest Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-front-lat-pulldown,Plate-Loaded Iso-Lateral Front Lat Pulldown (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-high-row,Plate-Loaded Iso-Lateral High Row (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-horizontal-bench-press,Plate-Loaded Iso-Lateral Horizontal Bench Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-incline-press,Plate-Loaded Iso-Lateral Incline Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-leg-curl,Plate-Loaded Iso-Lateral Leg Curl (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-leg-extension,Plate-Loaded Iso-Lateral Leg Extension (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-low-row,Plate-Loaded Iso-Lateral Low Row (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-row,Plate-Loaded Iso-Lateral Row (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-super-incline-press,Plate-Loaded Iso-Lateral Super Incline Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-wide-chest-press,Plate-Loaded Iso-Lateral Wide Chest Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-iso-lateral-wide-pulldown,Plate-Loaded Iso-Lateral Wide Pulldown (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-machine-gripper,Plate-Loaded Gripper (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-machine-shrug,Plate-Loaded Shrug (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-reverse-lunge,Plate-Loaded Reverse Lunge (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-seated-dip,Plate-Loaded Seated Dip (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-super-fly,Plate-Loaded Super Fly (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-super-squat-press,Plate-Loaded Super Squat Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-loaded-tibia-dorsi-flexion,Plate-Loaded Tibia Dorsi-Flexion (Machine),machine,Optional,Di luar pilihan alat
+atlas-plate-pinch-carry,Plate Pinch Carry,other,Optional,Di luar pilihan alat
+atlas-pogo-hops,Pogo Hops,bodyweight,Optional,Tanpa alat
+atlas-prone-cobra-hold,Prone Cobra Hold,bodyweight,Optional,Tanpa alat
+atlas-prone-incline-y-raise,Prone Incline Y Raise,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-prone-reverse-hyperextension,Prone Reverse Hyperextension,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-prone-snow-angel,Prone Snow Angel,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-prone-t-raise,Prone T Raise,dumbbell,Default,Perlu tinjauan atau alat tambahan
+atlas-prone-trap-3-raise,Prone Trap-3 Raise,dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-prone-w-raise,Prone W Raise,bodyweight,Default,Tanpa alat
+atlas-quadruped-adductor-rockback,Quadruped Adductor Rockback,bodyweight,Optional,Tanpa alat
+atlas-quadruped-fire-hydrant,Quadruped Fire Hydrant,bodyweight,Optional,Tanpa alat
+atlas-reverse-grip-triceps-pushdown,Reverse Grip Triceps Pushdown (Cable),cable,Optional,Di luar pilihan alat
+atlas-reverse-lunge-knee-drive,Reverse Lunge to Knee Drive,bodyweight,Optional,Tanpa alat
+atlas-reverse-nordic-curl,Reverse Nordic Curl,bodyweight,Optional,Tanpa alat
+atlas-reverse-plank-leg-lift,Reverse-Plank Leg Lift,bodyweight,Optional,Tanpa alat
+atlas-reverse-sled-drag,Reverse Sled Drag,other,Optional,Di luar pilihan alat
+atlas-rowing-machine,Indoor Rowing,machine,Default,Di luar pilihan alat
+atlas-seal-row,Seal Row,dumbbell,Default,Perlu tinjauan atau alat tambahan
+atlas-seated-active-neck-rotation,Seated Active Neck Rotation,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-seated-back-extension,Seated Back Extension (Machine),machine,Optional,Di luar pilihan alat
+atlas-seated-band-hip-abduction,Seated Band Hip Abduction,band,Optional,Di luar pilihan alat
+atlas-seated-cable-chest-press,Seated Chest Press (Cable),cable,Optional,Di luar pilihan alat
+atlas-seated-close-grip-cable-row,Seated Close-Grip Row (Cable),cable,Optional,Di luar pilihan alat
+atlas-seated-decline-cable-press,Seated Decline Press (Cable),cable,Optional,Di luar pilihan alat
+atlas-seated-dumbbell-finger-curl,Seated Finger Curl (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+atlas-seated-dumbbell-shoulder-press,Seated Shoulder Press (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-seated-high-back-row,Seated High Back Row (Cable),cable,Optional,Di luar pilihan alat
+atlas-seated-hip-adduction,Seated Hip Adduction (Machine),machine,Optional,Di luar pilihan alat
+atlas-seated-incline-cable-press,Seated Incline Press (Cable),cable,Optional,Di luar pilihan alat
+atlas-seated-machine-biceps-curl,Seated Biceps Curl (Machine),machine,Optional,Di luar pilihan alat
+atlas-seated-machine-crunch,Seated Crunch (Machine),machine,Optional,Di luar pilihan alat
+atlas-seated-machine-leg-press,Seated Leg Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-seated-machine-row,Seated Row (Machine),machine,Default,Di luar pilihan alat
+atlas-seated-machine-triceps-extension,Seated Triceps Extension (Machine),machine,Optional,Di luar pilihan alat
+atlas-seated-neck-cars,Seated Neck CARs,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-seated-one-arm-cable-row,Seated One-Arm Row (Cable),cable,Alias,Di luar pilihan alat
+atlas-selectorized-arc-leg-press,Selectorized Arc Leg Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-selectorized-dual-axis-chest-press,Selectorized Dual-Axis Chest Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-selectorized-dual-axis-lat-pulldown,Selectorized Dual-Axis Lat Pulldown (Machine),machine,Optional,Di luar pilihan alat
+atlas-selectorized-triceps-press,Selectorized Triceps Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-side-crunch,Side Crunch,bodyweight,Optional,Tanpa alat
+atlas-side-lying-dumbbell-shoulder-external-rotation,Side-Lying Shoulder External Rotation (Dumbbell),dumbbell,Optional,Perlu tinjauan atau alat tambahan
+atlas-side-lying-hip-abduction,Side-Lying Hip Abduction,bodyweight,Optional,Tanpa alat
+atlas-side-lying-hip-adduction,Side-Lying Hip Adduction,bodyweight,Optional,Tanpa alat
+atlas-side-lying-thoracic-windmill,Side-Lying Thoracic Windmill,bodyweight,Optional,Tanpa alat
+atlas-side-plank-hip-abduction,Side Plank Hip Abduction,bodyweight,Optional,Tanpa alat
+atlas-side-plank-reach-through,Side Plank Reach-Through,bodyweight,Optional,Tanpa alat
+atlas-side-plank-star,Side-Plank Star,bodyweight,Optional,Tanpa alat
+atlas-side-v-up,Side V-Up,bodyweight,Optional,Tanpa alat
+atlas-single-arm-cable-lateral-raise,Single-Arm Lateral Raise (Cable),cable,Optional,Di luar pilihan alat
+atlas-single-arm-cable-pushdown,Single-Arm Pushdown (Cable),cable,Optional,Di luar pilihan alat
+atlas-single-arm-dumbbell-chest-press,Single-Arm Chest Press (Dumbbell),dumbbell,Optional,Bench datar + dumbbell
+atlas-single-arm-dumbbell-clean,Single-Arm Clean (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-single-arm-iso-lateral-machine-row,Single-Arm Iso-Lateral Row (Machine),machine,Optional,Di luar pilihan alat
+atlas-single-arm-kneeling-lat-pulldown,Single-Arm Kneeling Lat Pulldown (Cable),cable,Optional,Di luar pilihan alat
+atlas-single-arm-overhead-dumbbell-triceps-extension,Single-Arm Overhead Triceps Extension (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-single-dumbbell-suitcase-march,Single-Suitcase March (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-single-leg-box-squat,Single-Leg Box Squat,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-single-leg-dumbbell-calf-raise,Single-Leg Calf Raise (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-single-leg-hip-thrust,Single-Leg Hip Thrust,bodyweight,Optional,Bench datar
+atlas-single-leg-leg-press,Single-Leg Leg Press (Machine),machine,Default,Di luar pilihan alat
+atlas-single-leg-romanian-deadlift,Single-Leg Romanian Deadlift,dumbbell,Optional,Dumbbell
+atlas-single-leg-seated-leg-curl,Single-Leg Seated Leg Curl (Machine),machine,Optional,Di luar pilihan alat
+atlas-sissy-squat,Sissy Squat,bodyweight,Default,Perlu tinjauan atau alat tambahan
+atlas-slider-leg-curl,Slider Leg Curl,other,Optional,Di luar pilihan alat
+atlas-sliding-lateral-lunge,Sliding Lateral Lunge,other,Optional,Di luar pilihan alat
+atlas-smith-machine-bulgarian-split-squat,Bulgarian Split Squat (Smith Machine),smith_machine,Alias,Di luar pilihan alat
+atlas-smith-machine-close-grip-bench-press,Close-Grip Bench Press (Smith Machine),smith_machine,Alias,Di luar pilihan alat
+atlas-smith-machine-deadlift,Smith Machine Deadlift,smith_machine,Optional,Di luar pilihan alat
+atlas-smith-machine-decline-bench-press,Decline Bench Press (Smith Machine),smith_machine,Alias,Di luar pilihan alat
+atlas-smith-machine-front-squat,Front Squat (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+atlas-smith-machine-hip-thrust,Hip Thrust (Smith Machine),smith_machine,Default,Di luar pilihan alat
+atlas-smith-machine-incline-bench-press,Incline Bench Press (Smith Machine),smith_machine,Default,Di luar pilihan alat
+atlas-smith-machine-pistol-squat,Pistol Squat (Smith Machine),smith_machine,Alias,Di luar pilihan alat
+atlas-smith-machine-reverse-lunge,Reverse Lunge (Smith Machine),smith_machine,Optional,Di luar pilihan alat
+atlas-smith-machine-romanian-deadlift,Romanian Deadlift (Smith Machine),smith_machine,Default,Di luar pilihan alat
+atlas-smith-machine-shoulder-press,Shoulder Press (Smith Machine),smith_machine,Alias,Di luar pilihan alat
+atlas-smith-machine-standing-calf-raise,Standing Calf Raise (Smith Machine),smith_machine,Alias,Di luar pilihan alat
+atlas-sorensen-hold,Sorensen Hold (Machine),machine,Optional,Di luar pilihan alat
+atlas-spanish-squat,Spanish Squat,band,Optional,Di luar pilihan alat
+atlas-stability-ball-leg-curl,Stability Ball Leg Curl,other,Optional,Di luar pilihan alat
+atlas-stability-ball-rollout,Stability Ball Rollout,other,Default,Di luar pilihan alat
+atlas-stair-climber,Stair Climber (Step Mill),machine,Default,Di luar pilihan alat
+atlas-standing-band-good-morning,Standing Band Good Morning,band,Alias,Di luar pilihan alat
+atlas-standing-band-hip-abduction,Standing Band Hip Abduction,band,Optional,Di luar pilihan alat
+atlas-standing-band-leg-curl,Standing Band Leg Curl,band,Optional,Di luar pilihan alat
+atlas-standing-band-pallof-press,Standing Band Pallof Press,band,Optional,Di luar pilihan alat
+atlas-standing-band-shoulder-external-rotation,Standing Band Shoulder External Rotation,band,Default,Di luar pilihan alat
+atlas-standing-band-shoulder-internal-rotation,Standing Band Shoulder Internal Rotation,band,Default,Di luar pilihan alat
+atlas-standing-barbell-ab-rollout,Standing Ab Rollout (Barbell),barbell,Optional,Di luar pilihan alat
+atlas-standing-bent-knee-calf-raise,Standing Bent-Knee Calf Raise,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-standing-cable-row,Standing Row (Cable),cable,Optional,Di luar pilihan alat
+atlas-standing-landmine-press,Standing Two-Arm Landmine Press,barbell,Optional,Di luar pilihan alat
+atlas-standing-machine-hip-abduction,Standing Hip Abduction (Machine),machine,Optional,Di luar pilihan alat
+atlas-standing-machine-hip-thrust,Standing Hip Thrust (Machine),machine,Optional,Di luar pilihan alat
+atlas-standing-wall-calf-stretch,Standing Wall Calf Stretch,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-stiff-leg-deadlift,Stiff-Leg Deadlift,barbell,Optional,Di luar pilihan alat
+atlas-stir-the-pot,Stir the Pot,other,Optional,Di luar pilihan alat
+atlas-suitcase-carry,Suitcase Carry,dumbbell,Default,Dumbbell
+atlas-sumo-squat,Sumo Squat,bodyweight,Optional,Tanpa alat
+atlas-supine-medicine-ball-chest-pass,Supine Medicine Ball Chest Pass,other,Optional,Di luar pilihan alat
+atlas-t-bar-row,T-Bar Row (Barbell),barbell,Default,Di luar pilihan alat
+atlas-tibialis-raise,Tibialis Raise,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-tiptoe-farmer-carry,Tiptoe Farmer Carry,dumbbell,Optional,Dumbbell
+atlas-toes-to-bar,Toes-to-Bar,bodyweight,Default,Perlu tinjauan atau alat tambahan
+atlas-torso-rotation-machine,Torso Rotation (Machine),machine,Optional,Di luar pilihan alat
+atlas-two-dumbbell-hang-clean,Two-Hang Clean (Dumbbell),dumbbell,Optional,Dumbbell
+atlas-upright-stationary-bike,Stationary Bike (Upright),machine,Optional,Di luar pilihan alat
+atlas-v-squat,V-Squat Machine,machine,Default,Di luar pilihan alat
+atlas-vertical-leg-press,Vertical Leg Press (Machine),machine,Optional,Di luar pilihan alat
+atlas-waiter-curl,Waiter Curl,dumbbell,Optional,Dumbbell
+atlas-wall-ball-shot,Wall-Ball Shot,other,Optional,Di luar pilihan alat
+atlas-wall-sit,Wall Sit,bodyweight,Default,Perlu tinjauan atau alat tambahan
+atlas-wall-slide,Wall Slide,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-weighted-dip,Weighted Dip,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-weighted-pull-up,Weighted Pull-Up,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-weighted-push-up,Weighted Push-Up,bodyweight,Optional,Perlu tinjauan atau alat tambahan
+atlas-wide-grip-lat-pulldown,Wide-Grip Lat Pulldown (Cable),cable,Optional,Di luar pilihan alat
+atlas-yates-row,Yates Row,barbell,Optional,Di luar pilihan alat

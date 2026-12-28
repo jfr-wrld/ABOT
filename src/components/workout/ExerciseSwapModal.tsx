@@ -42,7 +42,7 @@ export function ExerciseSwapModal({
 }) {
   const t = useT();
   const [filter, setFilter] = useState<EquipmentFilter>("all");
-  const { list } = useWorkoutCatalog();
+  const { list } = useWorkoutCatalog(true);
   const sessions = useWorkoutStore((s) => s.sessions);
   const activeId = useWorkoutStore((s) => s.active?.id);
   const locationId = useWorkoutStore((s) => s.active?.locationId);
