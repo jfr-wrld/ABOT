@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/prepare-vision.mjs",
+    "prebuild": "node scripts/prepare-vision.mjs",
+    "prebuild:android": "node scripts/prepare-vision.mjs",
     "dev": "next dev",
     "build": "next build",
     "build:android": "ABOT_TARGET=android next build && cap sync android",
@@ -23,6 +26,7 @@
     "@capacitor/haptics": "8.0.2",
     "@capacitor/local-notifications": "8.3.1",
     "@capacitor/share": "8.0.3",
+    "@mediapipe/tasks-vision": "1.5.0",
     "@supabase/supabase-js": "2.119.0",
     "@vercel/analytics": "^2.0.1",
     "date-fns": "^4.4.0",

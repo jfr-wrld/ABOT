@@ -1,3 +1,4 @@
+import { summarize, type VisionRep } from "@/lib/vision/analysis";
 import { normalizeGoals } from "@/lib/exercise-goals";
 import { EXERCISE_LOAD_RULES } from "./exercise-load-rules";
 import {
@@ -93,6 +94,23 @@ const time = (v: unknown): number | undefined => {
   return n !== undefined && n >= 0 && n <= MAX_TIME_MS ? n : undefined;
 };
 
+function visionStats(raw: unknown, reps: number | null): WorkoutSet["vision"] {
+  if (!isObj(raw) || raw.detected !== reps || !reps || !Number.isInteger(reps) || reps < 1 || reps > 999) return;
+  const { range, spread, outMs, backMs } = raw;
+  const valid = (n: unknown, max: number): n is number => typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= max;
+  if (valid(range, 180) && valid(spread, 180) && valid(outMs, 15000) && valid(backMs, 15000)) {
+    const aggregate = { detected: reps, range, spread, outMs, backMs };
+    if (!Array.isArray(raw.reps) || raw.reps.length !== reps) return aggregate;
+    const clean: VisionRep[] = [];
+    for (const r of raw.reps) {
+      if (!isObj(r) || !valid(r.range, 180) || !valid(r.outMs, 15000) || !valid(r.backMs, 15000)
+        || !r.range || !r.outMs || !r.backMs || r.outMs + r.backMs < 450 || r.outMs + r.backMs > 15000) return aggregate;
+      clean.push({ range: r.range, outMs: r.outMs, backMs: r.backMs });
+    }
+    return summarize(clean);
+  }
+}
+
 function normalizeSet(raw: unknown): WorkoutSet | null {
   if (!isObj(raw)) return null;
   const id = str(raw.id);
@@ -107,6 +125,7 @@ function normalizeSet(raw: unknown): WorkoutSet | null {
     rpe: numOrNull(raw.rpe) ?? null,
     completed: raw.completed === true,
     completedAt: time(raw.completedAt),
+    vision: visionStats(raw.vision, reps),
     durationSec: numOrNull(raw.durationSec) ?? undefined,
     distanceM: numOrNull(raw.distanceM) ?? undefined,
     bodyLoadKg: num(raw.bodyLoadKg),

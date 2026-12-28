@@ -53,3 +53,6 @@ next-env.d.ts
 
 # Supabase CLI local project metadata
 /supabase/.temp/
+
+# Copied from the pinned MediaPipe dependency before builds
+/public/vision/runtime/

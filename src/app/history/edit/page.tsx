@@ -110,7 +110,7 @@ function SessionEditor() {
     setDraft((d) => (d ? fn(d) : d));
   };
   const patchSet = (exId: string, setId: string, p: Partial<WorkoutSet>) =>
-    patch((d) => ({ ...d, exercises: d.exercises.map((e) => (e.id === exId ? { ...e, sets: e.sets.map((s) => (s.id === setId ? { ...s, ...p } : s)) } : e)) }));
+    patch((d) => ({ ...d, exercises: d.exercises.map((e) => (e.id === exId ? { ...e, sets: e.sets.map((s) => (s.id === setId ? { ...s, ...p, vision: "reps" in p && p.reps !== s.reps ? undefined : s.vision } : s)) } : e)) }));
 
   // Moving the workout moves its sets with it: records and the recovery map date each set by its
   // own completedAt, so a workout moved to Tuesday must not leave its sets on today.

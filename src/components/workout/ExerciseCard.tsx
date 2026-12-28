@@ -1,5 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import { Camera } from "@/components/icons";
+import { supported } from "@/lib/vision/tracker";
 import Link from "next/link";
 import { setNumbers } from "@/lib/sets";
 import { Select } from "@/components/ui/Select";
@@ -68,6 +71,8 @@ function ExercisePhotoLink({ exercise, size }: { exercise: Exercise; size: numbe
   );
 }
 
+const VisionSheet = dynamic(() => import("./VisionSheet"), { ssr: false });
+
 function ExerciseCardView({
   item,
   exercise,
@@ -127,6 +132,7 @@ function ExerciseCardView({
     else store.replaceExercise(item.id, to.id, correct);
   }
   const [correction, setCorrection] = useState<Exercise | null>(null);
+  const [visionId, setVisionId] = useState<string | null>(null);
   const [keypadId, setKeypadId] = useState<string | null>(null);
   const [showLoad, setShowLoad] = useState(false);
   const [swapOpen, setSwapOpen] = useState(false);
@@ -400,6 +406,13 @@ function ExerciseCardView({
             {showLoad ? <ChevronUp aria-hidden="true" size={14} /> : <ChevronDown aria-hidden="true" size={14} />}
           </button>
         )}
+        {nextSet && item.deferredFrom === undefined && supported(item.exerciseId) && (
+          <button type="button" aria-haspopup="dialog" aria-label={t("Check form with ABOT Vision")}
+            className="flex min-h-11 items-center gap-1 px-2 font-semibold text-accent-text"
+            onClick={() => setVisionId(nextSet.id)}>
+            <Camera size={16} aria-hidden="true" />Vision
+          </button>
+        )}
         {nextSet && (logType === "weight_reps" || logType === "reps_only") && (
           <button type="button" aria-haspopup="dialog" className="min-h-11 px-2 font-semibold text-text"
             onClick={() => setKeypadId(nextSet.id)}>{t("Keypad")}</button>
@@ -417,6 +430,17 @@ function ExerciseCardView({
           </button>
         )}
       </div>
+      {nextSet && visionId === nextSet.id && supported(item.exerciseId) && <VisionSheet
+        key={nextSet.id} id={item.exerciseId}
+        title={name + " · " + t("Set {n}", { n: numbers[nextIndex] ?? nextIndex + 1 })}
+        close={() => setVisionId(null)}
+        apply={(reps, vision) => {
+          setVisionId(null);
+          const current = useWorkoutStore.getState().active?.exercises.find(ex => ex.id === item.id);
+          if (current?.exerciseId !== item.exerciseId || current.sets.find(s => !s.completed)?.id !== nextSet.id) return;
+          store.updateSet(item.id, nextSet.id, { reps, vision });
+        }}
+      />}
       {nextSet && keypadId === nextSet.id && <SetKeypad
         key={[nextSet.id, exercise?.id, unit, assisted, locationId].join(":")}
         title={name + " · " + t("Set {n}", { n: numbers[nextIndex] ?? nextIndex + 1 })}

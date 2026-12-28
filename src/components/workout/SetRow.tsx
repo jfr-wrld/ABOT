@@ -459,6 +459,9 @@ export function SetRow({
         </div>
       )}
 
+      {set.vision && <p className="relative px-2 py-1 text-xs text-text-muted">
+        Vision · {set.vision.range}° · {((set.vision.outMs + set.vision.backMs) / 1000).toFixed(1)} {t("s/rep")}
+      </p>}
       <SetTypeMenu
         open={menuOpen}
         current={set.type}

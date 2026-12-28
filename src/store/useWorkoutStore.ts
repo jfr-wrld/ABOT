@@ -349,7 +349,7 @@ export const useWorkoutStore = create<WorkoutState>()(
             if (!ex || ex.exerciseId === exerciseId) return a;
             const notes = carryNote ? ex.notes : undefined;
             const assisted = exerciseById(exerciseId)?.defaultAssisted || undefined;
-            const todo = ex.sets.filter((st) => !st.completed).map((st) => ({ ...st, loadMode: undefined, weightKg: assisted && weightKg != null ? -Math.abs(weightKg) : weightKg }));
+            const todo = ex.sets.filter((st) => !st.completed).map((st) => ({ ...st, vision: undefined, loadMode: undefined, weightKg: assisted && weightKg != null ? -Math.abs(weightKg) : weightKg }));
             const done = ex.sets.filter((st) => st.completed);
             if (done.length === 0) {
               return { ...a, exercises: a.exercises.map((e) => (e.id === id ? { ...e, exerciseId, assisted, notes, variation: undefined, coachSetAdjusted: undefined, sets: todo } : e)) };
@@ -382,7 +382,7 @@ export const useWorkoutStore = create<WorkoutState>()(
         set(s => patchActive(s, a => patchExercise(a, id, e => ({
           ...e, exerciseId, assisted, notes: carryNote ? e.notes : undefined, coachSetAdjusted: undefined, variation: undefined,
           sets: e.sets.map(st => {
-            const clean = { ...st, weightKg: st.weightKg == null ? null : (assisted ? -1 : 1) * Math.abs(st.weightKg), loadMode: undefined, bodyLoadKg: undefined };
+            const clean = { ...st, vision: undefined, weightKg: st.weightKg == null ? null : (assisted ? -1 : 1) * Math.abs(st.weightKg), loadMode: undefined, bodyLoadKg: undefined };
             return st.completed ? ticked(clean, exerciseId, true, st.completedAt ?? a.startedAt, assisted) : clean;
           }),
         }))));
@@ -441,7 +441,9 @@ export const useWorkoutStore = create<WorkoutState>()(
             if (ex.coachSetAdjusted || todo.length < 2) return ex;
             return { ...ex, coachSetAdjusted: true, sets: ex.sets.filter(st => st.id !== todo.at(-1)!.id) };
           }
-          const sets = ex.sets.map(st => st.completed || st.type === "warmup" ? st : { ...st, weightKg, reps });
+          const sets = ex.sets.map(st => st.completed || st.type === "warmup" ? st : {
+            ...st, weightKg, reps, vision: st.vision?.detected === reps ? st.vision : undefined,
+          });
           const extra = adjustment === "extra" && !ex.coachSetAdjusted && !a.timeBudgetMin && !a.adaptedRoutine;
           if (extra) sets.push(newSet({ weightKg, reps }));
           return {
@@ -512,7 +514,9 @@ export const useWorkoutStore = create<WorkoutState>()(
                 const assisted = ex.assisted ?? definition?.defaultAssisted ?? false;
                 const weight = !st.completed && definition?.isBodyweight && patch.weightKg != null
                   ? { weightKg: (assisted ? -1 : 1) * Math.abs(patch.weightKg) } : {};
-                return { ...st, ...patch, ...weight };
+                const updated = { ...st, ...patch, ...weight };
+                if (updated.vision && updated.vision.detected !== updated.reps) updated.vision = undefined;
+                return updated;
               }),
             })),
           ),

@@ -56,7 +56,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
           {
             list: [
               "your account: email address, and the name and picture Google shares with the app;",
-              "your routines and finished workouts (exercises, sets, weights, reps, notes and times);",
+              "your routines and finished workouts (exercises, sets, weights, reps, notes, times and confirmed Vision measurements);",
               "your plan (free, PRO, lifetime) and any redeemed codes.",
             ],
           },
@@ -93,7 +93,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
           {
             list: [
               "Health Connect (optional): writes finished workouts and their estimated calories, and reads your latest weight and last night's sleep. That data stays on the phone.",
-              "Camera and photos: for your profile and workout photos, only when you take or pick one.",
+              "Camera and photos: for profile and workout photos, or when you start ABOT Vision. Vision processes live frames on this device without recording or uploading them. Joint coordinates are not saved.",
               "Location: for finding nearby gyms, only when you ask.",
               "Notifications: the workout in progress and the rest timer.",
               "Install apps: to open the installer for an ABOT update you chose to download.",
@@ -159,7 +159,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
           {
             list: [
               "akunmu: alamat email, serta nama dan foto yang dibagikan Google;",
-              "rutinitas dan latihan yang selesai (gerakan, set, beban, repetisi, catatan, dan waktu);",
+              "rutinitas dan latihan yang selesai (gerakan, set, beban, repetisi, catatan, waktu dan hasil Vision yang disetujui);",
               "paketmu (gratis, PRO, lifetime) dan kode yang ditukarkan.",
             ],
           },
@@ -196,7 +196,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
           {
             list: [
               "Health Connect (opsional): menulis latihan yang selesai beserta perkiraan kalorinya, dan membaca berat badan terakhir serta tidur semalam. Data itu tetap di HP.",
-              "Kamera dan foto: untuk foto profil dan foto latihan, hanya saat kamu memotret atau memilih foto.",
+              "Kamera dan foto: untuk foto profil dan latihan atau saat kamu memulai ABOT Vision. Vision memproses gambar langsung di perangkat tanpa merekam atau mengunggahnya. Koordinat sendi tidak disimpan.",
               "Lokasi: untuk mencari gym terdekat, hanya saat kamu memintanya.",
               "Notifikasi: latihan yang sedang berjalan dan timer istirahat.",
               "Memasang aplikasi: untuk membuka layar pemasangan pembaruan ABOT yang kamu pilih untuk diunduh.",

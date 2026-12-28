@@ -43,3 +43,10 @@ the Unlicense. ABOT still uses legacy photos from that project for unmatched exe
 fallbacks, including thumbnails in `public/thumbs/`. The project's
 [image rights discussion](https://github.com/yuhonas/free-exercise-db/issues/13)
 remains relevant. The data license does not establish rights to the photos.
+
+## ABOT Vision
+
+MediaPipe Tasks Vision 1.5.0 (Google), Apache-2.0. The build copies LICENSE
+and NOTICE to /vision/runtime/ along with the local WebAssembly runtime.
+[Pose Landmarker Lite, float16 revision 1](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task)
+is the unmodified Google model used for pose detection.

@@ -67,6 +67,21 @@ in again after installing.
 
 ## Features
 
+### Ask Coach
+
+Open **Profile → Ask Coach**. Ask about this week, the last workout, a comparison,
+a next-set target or confirmed Vision measurements. For example, ask
+“How is my bench press progress?” and then “Next target?” Pick the exercise
+when prompted. Open the linked workout to verify the logged sets.
+
+A small offline Naive Bayes classifier recognizes English and Indonesian
+questions. Replies use local calculations and the existing Coach rules.
+The chat cannot answer general health questions, change a workout or identify
+an injury. The last 12 turns stay in memory until the panel closes. No prompts
+go to a model provider. The web version needs the chat component loaded before
+going offline.
+
+
 ### Logging
 - Start an empty workout or one from a routine; add exercises, then log weight, reps and
   optional RPE per set. Warm-up, drop and failure sets are marked by letter.
@@ -88,6 +103,24 @@ in again after installing.
   solid wave along its edge while the workout runs. Tap it for shortcuts: Pause or Resume,
   Done set, Add set, and Go to it.
 - Pause and resume the workout clock.
+- Tap **Vision** on the next open set to try camera-assisted rep counting (beta).
+  Use a side view for Bodyweight Squat, Squat (Barbell), Front Squat (Barbell),
+  Goblet Squat, Push Up, Diamond Push Up and Reverse Lunge (Dumbbell).
+  Each return to standing counts once for lunges. Face the camera for Pull Up,
+  Chin Up, Shoulder Press (Dumbbell), Lateral Raise (Dumbbell), Hammer Curl
+  (Dumbbell), EZ Bar Curl and Bicep Curl (Dumbbell or Barbell). Move both arms
+  together. Keep the phone still and hold the starting position
+  for one second until Vision displays **Ready to move**. If tracking is lost
+  for more than 450 ms, repeat the hold. Completed reps remain in the count,
+  and the interrupted movement is discarded.
+  Open **Rep details** in review or History for each rep's estimated joint range
+  and time to peak and back. Variation is the difference between the largest and
+  smallest values. For four or more reps, Vision compares the last two with the
+  first two. It flags at least 20% longer duration or 15% less range. These
+  thresholds describe changes in movement and cannot establish fatigue.
+  Review the count, correct it if needed and tap **Use reps**. Check the set off
+  as usual. Camera angle and occlusion can affect estimates. The app cannot
+  verify exercise identity or certify that a movement is safe.
 - Add up to six photos to a workout from the camera or the gallery. They show on the summary and
   in history, can be saved to the phone's gallery, and go into backup files.
 - The Coach Pill under each exercise suggests the next target from your last three sessions:
@@ -296,6 +329,11 @@ in again after installing.
 ## Your data and privacy
 
 - Your training is stored on your phone (IndexedDB) and works with no connection.
+- Vision processes frames locally. Video and joint coordinates are never saved
+  or uploaded. Confirmed rep timings and ranges can sync with workout data. Changing the
+  detected count discards the movement measurements. The Android build bundles
+  MediaPipe. The web version loads the model and runtime from ABOT on demand
+  and may need a connection. Spoken cues require a local voice in the app language.
 - ABOT has no ads and no paid API. The web build (not the APK) counts page views with Vercel Web
   Analytics: cookieless, path only, `/admin` left out. It also adds one to ABOT's own daily
   per-page totals in Supabase (`track_visit()`), with nothing that identifies the visitor. The network is used only for exercise photos,

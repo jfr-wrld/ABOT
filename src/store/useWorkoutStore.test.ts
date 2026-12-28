@@ -10,11 +10,11 @@ import { sessionVolume } from "@/lib/calc";
 
 const initial = useWorkoutStore.getState();
 
-function setup() {
+function setup(exerciseId = "bench-press-barbell") {
   useWorkoutStore.setState({ ...initial, sessions: [], active: null, restTimer: null }, true);
   const s = useWorkoutStore.getState();
   s.startEmpty(90);
-  s.addExercise("bench-press-barbell", 90);
+  s.addExercise(exerciseId, 90);
   const ex = useWorkoutStore.getState().active!.exercises[0]!;
   return { exId: ex.id, setIds: ex.sets.map((x) => x.id) };
 }
@@ -702,4 +702,19 @@ it("keeps history inside each repeated routine block through reorder, add set an
   store.completeAllRemaining();
   const result = useWorkoutStore.getState().active!.exercises;
   expect(result.map(b=>b.sets.map(s=>s.weightKg))).toEqual([[80,null],[55]]);
+});
+
+it("keeps Vision measurements only while the applied reps match the observed set", () => {
+  const { exId, setIds } = setup("bicep-curl-dumbbell");
+  const s = useWorkoutStore.getState();
+  const vision = { detected: 8, range: 77, spread: 4, outMs: 900, backMs: 700 };
+  const sets = () => useWorkoutStore.getState().active!.exercises[0].sets;
+  for (const id of setIds.slice(0, 2)) s.updateSet(exId, id, { reps: 8, weightKg: 10, vision });
+  s.completeSet(exId, setIds[0], true);
+  s.applyCoach(exId, 12, 8);
+  expect(sets()[1].vision).toEqual(vision);
+  s.applyCoach(exId, 12, 10, "extra");
+  expect(sets().map(st => st.vision)).toEqual([vision, undefined, undefined, undefined]);
+  s.updateSet(exId, setIds[1], { reps: 8 });
+  expect(sets()[1].vision).toBeUndefined();
 });

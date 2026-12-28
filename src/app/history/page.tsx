@@ -1,5 +1,6 @@
 "use client";
 
+import { VisionDetails } from "@/components/workout/VisionDetails";
 import { FinishedActions } from "@/components/workout/FinishedActions";
 
 import { WorkoutGoals } from "@/components/workout/WorkoutGoals";
@@ -428,10 +429,15 @@ function ExerciseCard({
               const isBest = best?.id === s.id;
               const fill = maxKg > 0 ? loads[i] / maxKg : 0;
               return (
-                <li key={s.id} className="flex min-h-10 items-center gap-3 rounded-lg px-1 text-sm">
+                <li key={s.id} className="rounded-lg px-1 text-sm">
+                  <div className="flex min-h-10 items-center gap-3">
                   <SetTypeChip type={s.type} number={num} />
                   <span className="num w-28 shrink-0">
                     {text}
+                    {s.vision && <small className="block text-xs text-text-muted">
+                      Vision · {s.vision.range}°<br />
+                      {((s.vision.outMs + s.vision.backMs) / 1000).toFixed(1)} {t("s/rep")}
+                    </small>}
                   </span>
                   <span aria-hidden="true" className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-zinc-800/80">
                     <motion.span
@@ -456,6 +462,8 @@ function ExerciseCard({
                   ) : isBest ? (
                     <span className="field-label shrink-0 !text-text">{t("Best")}</span>
                   ) : null}
+                  </div>
+                  {s.vision?.reps && <VisionDetails result={s.vision} />}
                 </li>
               );
             })}

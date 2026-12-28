@@ -111,6 +111,8 @@ export type ExerciseDraft = Pick<Exercise, "name" | "primaryMuscles" | "secondar
 
 /** A single performed set inside an active or finished workout. */
 export interface WorkoutSet {
+  /** Confirmed timing and range measurements only. No frames, landmarks or camera metadata. */
+  vision?: import("@/lib/vision/analysis").VisionResult;
   id: string;
   type: SetType;
   /** kg; `null` while the input is empty. */
