@@ -1,8 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useSyncStore } from "@/store/useSyncStore";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { Camera, Pencil, Settings } from "@/components/icons";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -25,8 +23,6 @@ import { useNow } from "@/lib/useNow";
 import { formatVolume } from "@/lib/units";
 import { useT } from "@/i18n";
 import { ProfileCover } from "@/components/profile/ProfileCover";
-
-const CoachChat = dynamic(() => import("@/components/profile/CoachChat"), { ssr:false });
 
 export default function ProfilePage() {
   return (
@@ -56,8 +52,6 @@ function useTab(): [Tab, (t: Tab) => void] {
  * one-line record, then tabs. Progress (formerly its own tab) is the first of them.
  */
 function ProfileScreen() {
-  const [chat,setChat] = useState(false);
-  const account = useSyncStore(state=>state.userId);
   const s = useSettingsStore();
   const sessions = useWorkoutStore((st) => st.sessions);
   const { byId } = useAllExercises();
@@ -81,9 +75,6 @@ function ProfileScreen() {
     <main className="flex flex-1 flex-col">
       <header className="flex items-center justify-between px-4 pt-4">
         <h1 className="text-xl font-bold">{t("Profile")}</h1>
-        <button type="button" aria-haspopup="dialog" className="ml-auto mr-3 min-h-11 px-2 text-sm font-semibold text-accent-text"
-          onClick={()=>setChat(true)}>{t("Ask Coach")}</button>
-        {chat && <CoachChat key={account ?? "local"} close={()=>setChat(false)} />}
         <Link
           href="/settings"
           aria-label={t("Settings")}

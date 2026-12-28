@@ -69,7 +69,7 @@ in again after installing.
 
 ### Ask Coach
 
-Open **Profile → Ask Coach**. Ask about this week, the last workout, a comparison,
+Tap the floating chat icon to open **ABOT Coach**. Ask about this week, the last workout, a comparison,
 a next-set target or confirmed Vision measurements. For example, ask
 “How is my bench press progress?” and then “Next target?” Pick the exercise
 when prompted. Open the linked workout to verify the logged sets.
@@ -77,7 +77,7 @@ when prompted. Open the linked workout to verify the logged sets.
 A small offline Naive Bayes classifier recognizes English and Indonesian
 questions. Replies use local calculations and the existing Coach rules.
 The chat cannot answer general health questions, change a workout or identify
-an injury. The last 12 turns stay in memory until the panel closes. No prompts
+an injury. The last 12 turns stay in memory until you leave the chat page or start a new chat. No prompts
 go to a model provider. The web version needs the chat component loaded before
 going offline.
 

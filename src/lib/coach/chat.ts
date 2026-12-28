@@ -19,7 +19,13 @@ export interface Context {
   t: T;
 }
 
-export type Reply = { text: string; sources?: WorkoutSession[]; choices?: string[]; exercise?: string; intent?: Intent };
+export type Reply = {
+  week?: { days:number; goal?:number|null; rows:{sets:number; volume:string; kg:number}[] };
+  workout?: { volume:string; rows:{id:string; name:string; count:number}[] };
+  target?: { name:string; value:string; why:string };
+  vision?: { name:string; data:NonNullable<WorkoutSession["exercises"][number]["sets"][number]["vision"]> };
+  comparison?: { volumes:number[]; title: string; delta?: string; sets: string[]; totals: string[]; note?: string };
+  text: string; sources?: WorkoutSession[]; choices?: string[]; exercise?: string; intent?: Intent };
 
 export function answer(c: Context, question: string, selected?: string, forced?: Intent, pending?: Intent): Reply {
   const { t, byId, unit, now } = c;
@@ -35,7 +41,7 @@ export function answer(c: Context, question: string, selected?: string, forced?:
   if (intent === "week") {
     const [before, current] = weeklyBuckets(logs, 2, now, c.firstDay, byId);
     const days = weeklyChallenge(logs, now, c.firstDay).days;
-    return { text: t("This week · {days} training days · {sets} sets · {volume}", {
+    return { week:{days,goal:c.goal,rows:[current,before].map(w=>({sets:w.sets,volume:vol(w.volumeKg),kg:w.volumeKg}))}, text: t("This week · {days} training days · {sets} sets · {volume}", {
       days: c.goal ? days + "/" + c.goal : days, sets: current.sets, volume: vol(current.volumeKg),
     }) + "\n" + t("Last week · {sets} sets · {volume}", {sets: before.sets, volume:vol(before.volumeKg)}) };
   }
@@ -72,13 +78,18 @@ export function answer(c: Context, question: string, selected?: string, forced?:
         })];
         if (diff && (diff.slower || diff.shorter)) lines.push(t("Last two vs first two"),
           ...[diff.slower ? t("{n}% longer",{n:diff.slower}) : "", diff.shorter ? t("{n}% less range",{n:diff.shorter}) : ""].filter(Boolean));
-        return {text:lines.join("\n"), sources:[s], exercise:b.exerciseId};
+        return {vision:{name:lines[0],data:v},text:lines.join("\n"), sources:[s], exercise:b.exerciseId};
       }
     }
     return { text:t("No confirmed Vision sets here. Use Vision and complete the set first."), exercise:id };
   }
-  if (!ex) return { text: t("Last workout · {volume}", {volume:vol(sessionVolume(latest,byId))}) + "\n" +
-    latest.exercises.filter(b => b.sets.some(r=>r.completed)).map(b=> (byId[b.exerciseId]?.name ?? b.exerciseId) + " · " + t.n(b.sets.filter(r=>r.completed).length,"{n} set","{n} sets")).join("\n"), sources:[latest] };
+  if (!ex) {
+    const volume = vol(sessionVolume(latest,byId));
+    const rows = latest.exercises.map(b=>({id:b.exerciseId,name:byId[b.exerciseId]?.name ?? b.exerciseId,
+      count:b.sets.filter(r=>r.completed).length})).filter(r=>r.count);
+    return {workout:{volume,rows}, sources:[latest], text:[t("Last workout · {volume}",{volume}),
+      ...rows.map(r=>r.name+" · "+t.n(r.count,"{n} set","{n} sets"))].join("\n")};
+  }
   const blocks = (s: WorkoutSession) => s.exercises.filter(b => b.exerciseId === ex.id);
   const sets = (s: WorkoutSession) => blocks(s).flatMap(b=>b.sets).filter(r => r.completed && r.type !== "warmup");
   const label = (r: {weightKg:number|null; reps:number|null}) => setText(r,ex.logType,unit,{isBodyweight:ex.isBodyweight,reps:n=>t.n(n,"{n} rep","{n} reps")});
@@ -92,20 +103,23 @@ export function answer(c: Context, question: string, selected?: string, forced?:
       routineId:last.routineId, routineBlockId:blocks(last)[0].routineBlockId});
     if (!target) return {text:t("No Coach target yet. Review the last logged sets."),sources:[last],exercise:id};
     const evidence = sources.filter(s => target.history.some(h => h.startedAt === s.startedAt));
-    return {text:[name,t("Suggested next set"),label(target),t(target.why,{n:target.reps})].join("\n"),sources:evidence,exercise:id};
+    const value = label(target), why = t(target.why,{n:target.reps});
+    return {target:{name,value,why},text:[name,t("Suggested next set"),value,why].join("\n"),sources:evidence,exercise:id};
   }
   const recent = sources.filter(s=>sets(s).length).slice(0,topic === "latest" ? 1 : 2);
   if (!recent.length) return {text:t("No completed working sets here."), exercise:id};
   const volumes = recent.map(s => sets(s).reduce((sum,r)=>sum+setVolume(r,ex),0));
-  const lines = recent.map((s,i) => {
-    const work = sets(s);
-    const total = volumes[i];
-    return [new Date(s.startedAt).toLocaleDateString(t.locale),work.map(label).join(" · "),total ? vol(total) : ""].filter(Boolean).join(" — ");
-  });
+  const details = recent.map(s => sets(s).map(label).join(" · "));
+  const totals = volumes.map(v => v ? vol(v) : "");
+  const lines = recent.map((s,i) => [new Date(s.startedAt).toLocaleDateString(t.locale),details[i],totals[i]].filter(Boolean).join(" — "));
+  let change: string | undefined;
   if (volumes.length === 2 && volumes.every(v=>v>0)) {
     const delta = volumes[0]-volumes[1];
-    lines.unshift(t("Working volume change · {delta}",{delta:(delta<0?"−":delta>0?"+":"")+vol(Math.abs(delta))}));
+    change = t("Working volume change · {delta}",{delta:(delta<0?"−":delta>0?"+":"")+vol(Math.abs(delta))});
+    lines.unshift(change);
   }
-  if (topic === "compare" && recent.length < 2) lines.push(t("Log one more comparable session to see a change."));
-  return {text:[name,...lines].join("\n"),sources:recent,exercise:id};
+  const note = topic === "compare" && recent.length < 2 ? t("Log one more comparable session to see a change.") : undefined;
+  if (note) lines.push(note);
+  return {text:[name,...lines].join("\n"),sources:recent,exercise:id,
+    comparison:{title:name,volumes,delta:change,sets:details,totals,note}};
 }

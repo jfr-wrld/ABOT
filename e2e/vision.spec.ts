@@ -88,6 +88,14 @@ test("review applies confirmed reps only to the selected set and preserves metri
   await expect(page.getByText("1 rep", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Review reps" }).click();
   await expect(page.getByLabel("Reps to use")).toHaveValue("1");
+  await page.getByRole("button",{name:"Add one rep"}).click();
+  await expect(page.getByLabel("Reps to use")).toHaveValue("2");
+  await expect(page.getByText("Rep details")).toHaveCount(0);
+  await page.getByRole("button",{name:"Subtract one rep"}).click();
+  await expect(page.getByLabel("Reps to use")).toHaveValue("1");
+  await page.getByRole("button",{name:"Add one rep"}).click();
+  await page.getByRole("button",{name:"Restore detected count (1)"}).click();
+  await expect(page.getByLabel("Reps to use")).toHaveValue("1");
   await page.getByText("Rep details").click();
   await expect(page.getByRole("dialog").locator("tbody tr")).toHaveCount(1);
   await expectNoHorizontalOverflow(page);

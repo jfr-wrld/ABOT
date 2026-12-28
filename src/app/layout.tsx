@@ -3,6 +3,7 @@ import { JetBrains_Mono, Plus_Jakarta_Sans, Saira_Semi_Condensed } from "next/fo
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import "./globals.css";
+import { CoachFab } from "@/components/layout/CoachFab";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { StoreHydrator } from "@/components/layout/StoreHydrator";
 import { TabNotice } from "@/components/layout/TabNotice";
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Suspense>
             </div>
             <BottomNav />
+            <Suspense fallback={null}><CoachFab /></Suspense>
             <SignInReturn />
             {/* Web build only: the APK leaves both out entirely (next.config.ts sets the flag). They
                 read the search params, which a prerendered page only has in the browser. Vercel Web

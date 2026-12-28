@@ -1,4 +1,9 @@
 export const coachChat = {
+  "Last week":"Minggu lalu",
+  "Why this target?":"Alasan target ini",
+  "Go back":"Kembali",
+  "New chat":"Obrolan baru",
+  "What are we working on?":"Mau bahas latihan apa?",
   "Ask Coach":"Tanya Coach",
   "On this device · Chat clears when closed":"Di perangkat ini · Chat terhapus saat ditutup",
   "Ask about training":"Tanya soal latihan",

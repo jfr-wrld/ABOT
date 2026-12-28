@@ -22,6 +22,7 @@ export { CalendarClock } from "./solar/CalendarClock";
 export { CalendarDays } from "./solar/CalendarDays";
 export { CalendarPlus } from "./solar/CalendarPlus";
 export { Camera } from "./solar/Camera";
+export { ChatRound } from "./solar/ChatRound";
 export { Check } from "./solar/Check";
 export { ChevronDown } from "./solar/ChevronDown";
 export { ChevronLeft } from "./solar/ChevronLeft";

@@ -1,4 +1,8 @@
 export const vision = {
+  "On device · No video saved": "Di perangkat · Video tidak disimpan",
+  "Subtract one rep": "Kurangi satu repetisi",
+  "Add one rep": "Tambah satu repetisi",
+  "Restore detected count ({n})": "Kembalikan hasil deteksi ({n})",
   "Rep details": "Detail repetisi",
   "Rep number": "Nomor repetisi",
   "Range (°)": "Rentang (°)",

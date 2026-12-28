@@ -38,6 +38,7 @@ const MAP = {
   CalendarDays: ["calendar"],
   CalendarPlus: ["calendar-add"],
   Camera: ["camera"],
+  ChatRound: ["chat-round"],
   Check: ["check-read", "l"],
   ChevronDown: ["alt-arrow-down", "l"],
   ChevronLeft: ["alt-arrow-left", "l"],

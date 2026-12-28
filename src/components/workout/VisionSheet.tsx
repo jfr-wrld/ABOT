@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Camera, Check, Minus, Plus, ShieldCheck, Timer, VolumeOn } from "@/components/icons";
+import { illustrationFrames } from "@/lib/exercise-photo";
 import { VisionDetails } from "./VisionDetails";
 import { Sheet } from "@/components/ui/Sheet";
 import { Button } from "@/components/ui/Button";
@@ -121,9 +123,11 @@ export default function VisionSheet({ id, title, close, apply }: {
     setIssue(undefined);
     setStage("live");
   }
+  const illustration = illustrationFrames({ id, media: {} })?.[0];
+  const count = Number(draft) || 0;
   const valid = /^[1-9]\d{0,2}$/.test(draft);
   return <Sheet open title="ABOT Vision · Beta" onClose={close}
-    footer={stage === "setup" ? <Button className="w-full" variant="primary" onClick={start}>{t("Start camera")}</Button>
+    footer={stage === "setup" ? <Button className="w-full" variant="primary" onClick={start}><Camera size={20} aria-hidden="true" />{t("Start camera")}</Button>
       : stage === "live" ? <Button className="w-full" variant="primary" onClick={() => {
         setDraft(String(result?.detected ?? 0));
         setStage("review");
@@ -134,28 +138,46 @@ export default function VisionSheet({ id, title, close, apply }: {
           apply(Number(draft), Number(draft) === result?.detected ? result : undefined);
         }}>{t("Use reps")}</Button>
       </div>}>
-    <p className="font-semibold">{title}</p>
-    {stage === "setup" && <>
-      <p className="mt-3 text-sm">{guidance(id, t)}</p>
-      <p className="mt-2 text-sm text-text-muted">{t("Keep the phone steady and hold your starting position for one second.")}</p>
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <Button aria-pressed={!back} variant={!back ? "primary" : "secondary"} onClick={() => setBack(false)}>{t("Front camera")}</Button>
-        <Button aria-pressed={back} variant={back ? "primary" : "secondary"} onClick={() => setBack(true)}>{t("Rear camera")}</Button>
+    <div className="flex items-center gap-3">
+      {stage === "setup" && illustration &&
+        <span aria-hidden="true" className="size-20 shrink-0 rounded-xl bg-white bg-contain bg-center bg-no-repeat"
+          style={{ backgroundImage: `url("${illustration}")` }} />}
+      <div>
+        <p className="font-bold">{title}</p>
+        {stage === "setup" && <p className="mt-1 text-sm text-text-muted">{guidance(id,t)}</p>}
       </div>
-      <label className="mt-2 flex min-h-11 items-center gap-3 text-sm">
-        <input type="checkbox" className="size-5" checked={voice} onChange={e => {
+    </div>
+    {stage === "setup" && <>
+      <p className="my-4 flex items-center gap-3 text-sm"><Timer size={20} aria-hidden="true" className="shrink-0" />{t("Keep the phone steady and hold your starting position for one second.")}</p>
+      <div className="grid grid-cols-2 gap-1 rounded-2xl bg-well p-1">
+        {[false,true].map(rear => <button key={String(rear)} type="button" aria-pressed={back === rear}
+          className={`flex min-h-11 items-center justify-center gap-1 rounded-xl px-1 text-sm font-semibold ${back === rear ? "raised" : "text-text-muted"}`}
+          onClick={()=>setBack(rear)}>
+          {back === rear && <Check size={16} aria-hidden="true" />}
+          {rear ? t("Rear camera") : t("Front camera")}
+        </button>)}
+      </div>
+      <label className="my-2 flex min-h-12 items-center gap-3 text-sm font-semibold">
+        <VolumeOn size={20} aria-hidden="true" />{t("Spoken feedback")}
+        <input type="checkbox" className="peer sr-only" checked={voice} onChange={e => {
           const missing = e.target.checked && !localVoice(t.lang);
           setVoiceMissing(missing);
           setVoice(e.target.checked && !missing);
-        }} />{t("Spoken feedback")}
+        }} />
+        <span aria-hidden="true" className="ml-auto flex h-7 w-12 items-center rounded-full bg-ink/20 p-1 peer-checked:justify-end peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-text">
+          <span className={`size-5 rounded-full shadow ${voice ? "bg-on-accent" : "bg-surface"}`} />
+        </span>
       </label>
       {voiceMissing && <p role="status" className="text-sm">{t("No offline voice for this language.")}</p>}
-      <p className="mt-3 text-sm text-text-muted">{t("Video stays on this device and is not recorded. Only approved set results are saved.")}</p>
-      <p className="mt-2 text-xs text-text-muted">{t("Estimates depend on camera angle. Vision cannot verify that a movement is safe.")}</p>
+      <details className="border-t border-line text-xs text-text-muted">
+        <summary className="min-h-11 cursor-pointer py-3"><ShieldCheck className="mr-1 inline" size={16} aria-hidden="true" />{t("On device · No video saved")}</summary>
+        <p>{t("Video stays on this device and is not recorded. Only approved set results are saved.")}</p>
+        <p className="mt-2">{t("Estimates depend on camera angle. Vision cannot verify that a movement is safe.")}</p>
+      </details>
     </>}
     {stage === "live" && <>
       <div className={`relative mt-3 overflow-hidden rounded-card bg-black ${back ? "" : "-scale-x-100"}`}>
-        <video ref={video} muted playsInline className="max-h-[43dvh] w-full object-contain" />
+        <video ref={video} muted playsInline className="h-[min(40dvh,420px)] w-full object-contain" />
         <canvas aria-hidden="true" ref={canvas} className="pointer-events-none absolute inset-0 size-full object-contain" />
       </div>
       {reading?.calibration != null ? <div className="my-2">
@@ -163,24 +185,36 @@ export default function VisionSheet({ id, title, close, apply }: {
           {result && <span>{t.n(result.detected, "{n} rep", "{n} reps")}</span>}
         </p>
         <progress aria-label={t("Camera setup")} className="block mt-2 h-2 w-full accent-accent" value={reading.calibration} max={1} />
-      </div> : <div className="num my-2 flex justify-between text-lg font-bold">
-        <span>{t.n(result?.detected ?? 0, "{n} rep", "{n} reps")}</span>
-        {reading?.angle != null && <span>{label} {reading.angle}°</span>}
+      </div> : <div className="num my-2 flex items-center justify-between gap-2 font-bold">
+        <span className="text-3xl tracking-tight">{t.n(result?.detected ?? 0, "{n} rep", "{n} reps")}</span>
+        {reading?.angle != null && <span className="text-text-muted">{label} {reading.angle}°</span>}
       </div>}
-      <p role="status" className="min-h-11 text-sm">{reading ? cueText(reading.cue, t) : t("Starting camera and pose detection…")}</p>
+      <p role="status" className="min-h-12 text-base font-semibold">{reading ? cueText(reading.cue, t) : t("Starting camera and pose detection…")}</p>
     </>}
     {stage === "review" && <>
       {issue && <p role="alert" className="mt-3 text-sm">{issueText(issue, t)}</p>}
-      {result ? <div className="panel my-3 space-y-2 p-3 text-sm">
-        <p>{t("Detected reps")} <strong>{result.detected}</strong></p>
-        <p>{label} · {t("Average range")} <strong>{result.range}°</strong></p>
-        <p>{t("Out and back")} <strong>{(result.outMs / 1000).toFixed(1)}s / {(result.backMs / 1000).toFixed(1)}s</strong></p>
+      <div className="my-3 flex items-center justify-between gap-2">
+        <label htmlFor="vision-count" className="text-sm font-semibold">{t("Reps to use")}</label>
+        <div className="flex items-center gap-2">
+          <button type="button" className="raised grid size-11 place-items-center rounded-full disabled:opacity-40" aria-label={t("Subtract one rep")}
+            disabled={count <= 1} onClick={()=>setDraft(String(count-1))}><Minus size={18} aria-hidden="true" /></button>
+          <input id="vision-count" className="num h-14 w-[4.5rem] rounded-xl bg-well text-center text-3xl font-bold"
+            inputMode="numeric" value={draft} onFocus={e=>e.target.select()}
+            onChange={e=>{if (/^\d{0,3}$/.test(e.target.value)) setDraft(e.target.value);}} />
+          <button type="button" className="raised grid size-11 place-items-center rounded-full disabled:opacity-40" aria-label={t("Add one rep")}
+            disabled={count >= 999} onClick={()=>setDraft(String(count+1))}><Plus size={18} aria-hidden="true" /></button>
+        </div>
+      </div>
+      {result && count !== result.detected && <button type="button" className="min-h-11 text-sm font-semibold underline"
+        onClick={()=>setDraft(String(result.detected))}>{t("Restore detected count ({n})",{n:result.detected})}</button>}
+      {result && count === result.detected && <div className="panel my-3 space-y-3 p-3 text-sm">
+        <dl className="grid grid-cols-2 gap-3">
+          <div><dt className="text-xs text-text-muted">{label} · {t("Average range")}</dt><dd className="num text-xl font-bold">{result.range}°</dd></div>
+          <div><dt className="text-xs text-text-muted">{t("Out and back")}</dt><dd className="num text-xl font-bold">{(result.outMs / 1000).toFixed(1)}s / {(result.backMs / 1000).toFixed(1)}s</dd></div>
+        </dl>
         <VisionDetails result={result} review />
-      </div> : !issue && <p className="my-3 text-sm">{t("No complete reps detected.")}</p>}
-      <label className="mt-3 flex items-center justify-between text-sm font-semibold">{t("Reps to use")}
-        <input className="num h-12 w-24 rounded-xl bg-well text-center text-xl" inputMode="numeric" value={draft}
-          onChange={e => { if (/^\d{0,3}$/.test(e.target.value)) setDraft(e.target.value); }} />
-      </label>
+      </div>}
+      {!result && !issue && !count && <p className="my-3 text-sm">{t("No complete reps detected.")}</p>}
       <p className="mt-3 text-sm text-text-muted">{result && Number(draft) !== result.detected
         ? t("Changing reps keeps only your count.") : t("Check the set before marking it done.")}</p>
     </>}
