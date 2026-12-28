@@ -3,8 +3,9 @@ import type { Exercise, WorkoutSession } from "@/types/workout";
 export type HomeSetup = NonNullable<WorkoutSession["homeSetup"]>;
 
 // Equipment labels alone miss required supports. Only allow catalog IDs reviewed
-// for a flat bench and/or dumbbells. Unknown entries stay in the regular library.
+// for the selected equipment and supports. Unknown entries stay in the regular library.
 const dumbbellBench = new Set([
+  "atlas-bird-dog-dumbbell-row",
   "atlas-dumbbell-forearm-pronation-supination",
   "atlas-dumbbell-hip-thrust",
   "atlas-dumbbell-radial-deviation",
@@ -13,6 +14,7 @@ const dumbbellBench = new Set([
   "atlas-dumbbell-squeeze-press",
   "atlas-lying-overhead-dumbbell-triceps-extension",
   "atlas-one-arm-dumbbell-row",
+  "atlas-prone-t-raise",
   "atlas-seated-dumbbell-finger-curl",
   "atlas-single-arm-dumbbell-chest-press",
   "bench-press-dumbbell",
@@ -21,9 +23,14 @@ const dumbbellBench = new Set([
   "fedb-Around_The_Worlds",
   "fedb-Close-Grip_Dumbbell_Press",
   "fedb-Dumbbell_Bench_Press_with_Neutral_Grip",
+  "fedb-Dumbbell_Lying_Pronation",
+  "fedb-Dumbbell_Lying_Supination",
+  "fedb-Dumbbell_Squat_To_A_Bench",
   "fedb-Dumbbell_Tricep_Extension_-Pronated_Grip",
+  "fedb-External_Rotation",
   "fedb-Lying_Dumbbell_Tricep_Extension",
   "fedb-Lying_One-Arm_Lateral_Raise",
+  "fedb-Lying_Rear_Delt_Raise",
   "fedb-Lying_Supine_Dumbbell_Curl",
   "fedb-One-Arm_Flat_Bench_Dumbbell_Flye",
   "fedb-One_Arm_Dumbbell_Bench_Press",
@@ -81,6 +88,7 @@ const bodyweight = new Set([
   "atlas-neck-extension-isometric",
   "atlas-neck-flexion-isometric",
   "atlas-neck-rotation-isometric",
+  "atlas-pistol-squat",
   "atlas-pogo-hops",
   "atlas-prone-cobra-hold",
   "atlas-prone-w-raise",
@@ -106,6 +114,7 @@ const bodyweight = new Set([
   "fedb-90_90_Hamstring",
   "fedb-All_Fours_Quad_Stretch",
   "fedb-Alternate_Heel_Touchers",
+  "fedb-Ankle_On_The_Knee",
   "fedb-Arm_Circles",
   "fedb-Bent-Knee_Hip_Raise",
   "fedb-Body-Up",
@@ -128,6 +137,8 @@ const bodyweight = new Set([
   "fedb-Elbow_Circles",
   "fedb-Elbow_to_Knee",
   "fedb-Elbows_Back",
+  "fedb-Fast_Skipping",
+  "fedb-Freehand_Jump_Squat",
   "fedb-Frog_Hops",
   "fedb-Frog_Sit-Ups",
   "fedb-Glute_Kickback",
@@ -142,6 +153,7 @@ const bodyweight = new Set([
   "fedb-Isometric_Neck_Exercise_-_Sides",
   "fedb-Isometric_Wipers",
   "fedb-Jackknife_Sit-Up",
+  "fedb-Janda_Sit-Up",
   "fedb-Knee_Across_The_Body",
   "fedb-Knee_Circles",
   "fedb-Knee_Tuck_Jump",
@@ -150,6 +162,7 @@ const bodyweight = new Set([
   "fedb-Kneeling_Hip_Flexor",
   "fedb-Lateral_Bound",
   "fedb-Leg-Up_Hamstring_Stretch",
+  "fedb-Leg_Pull-In",
   "fedb-Looking_At_Ceiling",
   "fedb-Lower_Back_Curl",
   "fedb-Middle_Back_Stretch",
@@ -170,6 +183,7 @@ const bodyweight = new Set([
   "fedb-Scissor_Kick",
   "fedb-Scissors_Jump",
   "fedb-Seated_Floor_Hamstring_Stretch",
+  "fedb-Seated_Overhead_Stretch",
   "fedb-Shoulder_Circles",
   "fedb-Shoulder_Raise",
   "fedb-Shoulder_Stretch",
@@ -179,16 +193,21 @@ const bodyweight = new Set([
   "fedb-Side_Neck_Stretch",
   "fedb-Side_Wrist_Pull",
   "fedb-Single-Arm_Push-Up",
+  "fedb-Single_Leg_Butt_Kick",
   "fedb-Single_Leg_Glute_Bridge",
+  "fedb-Sit_Squats",
   "fedb-Spider_Crawl",
   "fedb-Split_Jump",
+  "fedb-Split_Squats",
   "fedb-Standing_Gastrocnemius_Calf_Stretch",
   "fedb-Standing_Hip_Circles",
   "fedb-Standing_Hip_Flexors",
+  "fedb-Standing_Lateral_Stretch",
   "fedb-Standing_Pelvic_Tilt",
   "fedb-Standing_Soleus_And_Achilles_Stretch",
   "fedb-Standing_Toe_Touches",
   "fedb-Star_Jump",
+  "fedb-Stomach_Vacuum",
   "fedb-Superman",
   "fedb-The_Straddle",
   "fedb-Toe_Touchers",
@@ -237,6 +256,7 @@ const dumbbell = new Set([
   "bicep-curl-dumbbell",
   "farmers-walk-dumbbell",
   "fedb-Alternate_Hammer_Curl",
+  "fedb-Alternating_Deltoid_Raise",
   "fedb-Bent_Over_Two-Dumbbell_Row",
   "fedb-Bent_Over_Two-Dumbbell_Row_With_Palms_In",
   "fedb-Cross_Body_Hammer_Curl",
@@ -250,6 +270,7 @@ const dumbbell = new Set([
   "fedb-Dumbbell_Squat",
   "fedb-Front_Two-Dumbbell_Raise",
   "fedb-Iron_Cross",
+  "fedb-Power_Partials",
   "fedb-See-Saw_Press_Alternating_Side_Press",
   "fedb-Side_Laterals_to_Front_Raise",
   "fedb-Single_Dumbbell_Raise",
@@ -262,6 +283,7 @@ const dumbbell = new Set([
   "fedb-Standing_Dumbbell_Reverse_Curl",
   "fedb-Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head",
   "fedb-Standing_Dumbbell_Upright_Row",
+  "fedb-Standing_Inner-Biceps_Curl",
   "fedb-Standing_One-Arm_Dumbbell_Triceps_Extension",
   "fedb-Standing_Palms-In_Dumbbell_Press",
   "fedb-Vertical_Swing",
@@ -283,18 +305,56 @@ const bodyweightBench = new Set([
   "atlas-bench-lat-stretch",
   "atlas-full-copenhagen-plank",
   "atlas-knee-supported-copenhagen-plank",
+  "atlas-prone-reverse-hyperextension",
+  "atlas-prone-snow-angel",
   "atlas-single-leg-hip-thrust",
   "bench-dip",
   "fedb-Decline_Push-Up",
   "fedb-Flat_Bench_Leg_Pull-In",
   "fedb-Flutter_Kicks",
+  "fedb-Incline_Push-Up_Close-Grip",
+  "fedb-Incline_Push-Up_Medium",
+  "fedb-Incline_Push-Up_Wide",
   "fedb-Oblique_Crunches",
+  "fedb-Push-Ups_With_Feet_Elevated",
+  "fedb-Seated_Flat_Bench_Leg_Pull-In",
+  "fedb-Seated_Leg_Tucks",
   "incline-push-up",
   "lying-leg-raise",
 ]);
 
+const wall = new Set([
+  "atlas-knee-to-wall-ankle-rock",
+  "atlas-standing-bent-knee-calf-raise",
+  "atlas-standing-wall-calf-stretch",
+  "atlas-tibialis-raise",
+  "atlas-wall-sit",
+  "atlas-wall-slide",
+  "fedb-Calf_Stretch_Elbows_Against_Wall",
+  "fedb-Calf_Stretch_Hands_Against_Wall",
+  "fedb-Linear_Acceleration_Wall_Drill",
+  "fedb-One_Arm_Against_Wall",
+]);
+
+const chair = new Set([
+  "fedb-Chair_Lower_Back_Stretch",
+  "fedb-Front_Leg_Raises",
+  "fedb-Leg_Lift",
+  "fedb-Side_Leg_Raises",
+  "fedb-Spinal_Stretch",
+]);
+
+const seated = new Set([
+  "atlas-seated-active-neck-rotation",
+  "atlas-seated-neck-cars",
+]);
+
 export function availableAtHome(ex: Pick<Exercise, "id" | "equipment">, setup: HomeSetup) {
-  if (ex.equipment === "bodyweight") return bodyweight.has(ex.id) || (setup.bench && bodyweightBench.has(ex.id));
+  if (ex.equipment === "bodyweight") {
+    return bodyweight.has(ex.id) || (setup.bench && bodyweightBench.has(ex.id)) ||
+      (setup.wall === true && wall.has(ex.id)) || (setup.chair === true && chair.has(ex.id)) ||
+      ((setup.bench || setup.chair === true) && seated.has(ex.id));
+  }
   return setup.dumbbells && ex.equipment === "dumbbell" &&
     (dumbbell.has(ex.id) || (setup.bench && dumbbellBench.has(ex.id)));
 }

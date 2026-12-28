@@ -1,6 +1,9 @@
 /** The workout logger, Home, the workout summary and history, the live bar and notifications. */
 export const workout: Record<string, string> = {
   "Outside home setup": "Di luar pilihan alat",
+  "Wall": "Dinding",
+  "Sturdy chair": "Kursi kokoh",
+  "{n} exercises available": "{n} gerakan tersedia",
   "Home workout": "Latihan di rumah",
   "With bench": "Dengan bangku",
   "Without bench": "Tanpa bangku",

@@ -151,6 +151,7 @@ export function ExercisePicker({
     >
       {home && <p className="mb-2 text-xs text-text-muted">
         {home.bench ? t("With bench") : t("Without bench")} · {home.dumbbells ? t("Dumbbells") : t("Bodyweight")}
+        {home.wall && ` · ${t("Wall")}`}{home.chair && ` · ${t("Sturdy chair")}`}
       </p>}
       <label htmlFor={searchId} className="sr-only">
         {t("Search exercises")}
