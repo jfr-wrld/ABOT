@@ -65,3 +65,35 @@ describe("session insights", () => {
     expect(muscleWork(session("d", 0, []), lib)).toMatchObject({ muscles: [], dominant: null });
   });
 });
+
+it("counts timed Dead Hang sets in live and completed maps without creating lifting volume", async () => {
+  const { ATLAS_INPUTS } = await import("@/data/atlas-catalog.generated");
+  const { normalizeExercise } = await import("@/data/normalize");
+  const { muscleSplit, sessionVolume } = await import("./calc");
+  const hang = normalizeExercise(ATLAS_INPUTS.find(e=>e.id==="atlas-dead-hang")!);
+  expect(hang.logType).toBe("duration");
+  const defs = {...byId, [hang.id]:hang};
+  const hold = {...set(0,0),weightKg:null,reps:null,durationSec:30};
+  const live = session("hang",0,[[hang.id,[hold,{...hold,completed:false},{...hold,type:"warmup"},{...hold,durationSec:0}]]],{status:"active"});
+  expect(workedMuscles(live,defs)).toEqual({primary:["forearms"],secondary:["lats","traps"]});
+  expect(muscleWork(live,defs).muscles).toEqual(expect.arrayContaining([
+    {muscle:"forearms",sets:1,primary:true},{muscle:"traps",sets:0.5,primary:false},{muscle:"lats",sets:0.5,primary:false},
+  ]));
+  expect(muscleSplit([live],defs)).toEqual({});
+  const finished = {...live,status:"completed" as const};
+  expect(muscleSplit([finished],defs)).toEqual({forearms:1,lats:0.5,traps:0.5});
+  expect(sessionVolume(finished,defs)).toBe(0);
+});
+
+it("maps every seed and Atlas exercise from its own logged measure without requiring weight", async () => {
+  const { loadAtlas } = await import("@/data/extended-library");
+  const exercises = [...SEED_EXERCISES, ...await loadAtlas()];
+  const definitions = Object.fromEntries(exercises.map(e => [e.id,e]));
+  for (const exercise of exercises) {
+    const measure = exercise.logType === "duration" ? {durationSec:30}
+      : exercise.logType === "distance_duration" ? {distanceM:500} : {reps:8};
+    const work = {...set(0,0), weightKg:null, reps:null, ...measure};
+    const active = session("live",0,[[exercise.id,[work]]],{status:"active"});
+    expect(workedMuscles(active,definitions).primary,exercise.name).toEqual([...new Set(exercise.primaryMuscles)]);
+  }
+});

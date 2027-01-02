@@ -1,5 +1,5 @@
 import type { Exercise, MuscleGroup, Routine, WorkoutSession } from "@/types/workout";
-import { isWorkingSet } from "./calc";
+import { isMuscleSet } from "./calc";
 
 /**
  * What a day of training was, in the words lifters use: Push, Pull, Legs, Upper, Lower, Core,
@@ -42,7 +42,7 @@ export function trainingFocus(sessions: WorkoutSession[], byId: Record<string, E
   const work: SetsOn[] = [];
   for (const s of sessions) {
     for (const e of s.exercises) {
-      work.push({ muscles: byId[e.exerciseId]?.primaryMuscles ?? [], sets: e.sets.filter((st) => st.completed && isWorkingSet(st)).length });
+      work.push({ muscles: byId[e.exerciseId]?.primaryMuscles ?? [], sets: e.sets.filter(isMuscleSet).length });
     }
   }
   return focusOf(work);

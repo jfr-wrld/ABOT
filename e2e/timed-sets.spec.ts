@@ -53,3 +53,22 @@ test("Finish counts pending timed sets and skips empty rows", async ({ page }) =
   await page.getByRole("button", { name: "Mark 1 remaining set done" }).click({ timeout: 2500 });
   await expect(page.getByText("1 set was not marked done and will not be saved.")).toBeVisible();
 });
+
+test("Dead Hang lights forearms, lats and traps only while the timed set is done", async ({page})=>{
+  await startEmptyWorkout(page);
+  await addExercise(page,"Dead Hang");
+  const map = page.getByRole("button",{name:/^Muscles worked:/});
+  const time = page.getByLabel("Set 1 time, minutes and seconds");
+  await time.fill("30");
+  await time.blur();
+  await expect(map).toHaveAccessibleName("Muscles worked: none yet. Show map");
+  await page.getByRole("button",{name:"Mark Set 1 done"}).click();
+  await expect(map).toHaveAccessibleName("Muscles worked: Forearms. Show map");
+  await map.click();
+  const sheet = page.getByRole("dialog",{name:"Muscles worked"});
+  await expect(sheet.locator('[data-region="forearm"][data-level="primary"]').first()).toBeVisible();
+  for (const name of ["Lats","Traps"]) await expect(sheet.getByRole("listitem").filter({hasText:name})).toBeVisible();
+  await sheet.getByRole("button",{name:"Close"}).click();
+  await page.getByRole("button",{name:"Set 1 done. Mark as not done"}).click();
+  await expect(map).toHaveAccessibleName("Muscles worked: none yet. Show map");
+});

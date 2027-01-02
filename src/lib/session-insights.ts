@@ -1,5 +1,5 @@
 import type { Exercise, MuscleGroup, PersonalRecord, WorkoutSession } from "@/types/workout";
-import { isWorkingSet, recordsBeaten } from "./calc";
+import { isMuscleSet, isWorkingSet, recordsBeaten } from "./calc";
 import { AXES, AXIS_MUSCLES, type Axis } from "./symmetry-analyzer";
 
 /** Primary muscles by working sets, and secondary ones that were not also primary. */
@@ -7,7 +7,7 @@ export function workedMuscles(s: WorkoutSession, byId: Record<string, Exercise>)
   const prim = new Map<MuscleGroup, number>();
   const sec = new Set<MuscleGroup>();
   for (const ex of s.exercises) {
-    const n = ex.sets.filter(isWorkingSet).length;
+    const n = ex.sets.filter(isMuscleSet).length;
     const def = byId[ex.exerciseId];
     if (!n || !def) continue;
     for (const m of def.primaryMuscles) prim.set(m, (prim.get(m) ?? 0) + n);
@@ -36,7 +36,7 @@ export function muscleWork(s: WorkoutSession, byId: Record<string, Exercise>): M
   const axes = Object.fromEntries(AXES.map((a) => [a, 0])) as Record<Axis, number>;
   for (const ex of s.exercises) {
     const def = byId[ex.exerciseId];
-    const n = ex.sets.filter(isWorkingSet).length;
+    const n = ex.sets.filter(isMuscleSet).length;
     if (!def || !n) continue;
     const weight = new Map<MuscleGroup, number>();
     for (const m of def.secondaryMuscles) weight.set(m, 0.5);

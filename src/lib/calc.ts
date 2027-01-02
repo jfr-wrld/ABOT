@@ -27,11 +27,17 @@ export function estimate1RM(weightKg: number, reps: number): number {
 }
 
 /**
- * Completed, non-warm-up sets with reps are working sets (they count toward muscle sets).
+ * Completed, non-warm-up sets with reps are working sets for rep-based calculations.
  * Weight may be empty or 0 for bodyweight work; such sets add no volume and set no load PR.
  */
 export function isWorkingSet(set: WorkoutSet): boolean {
   return set.completed && set.type !== "warmup" && set.reps !== null && set.reps > 0;
+}
+
+/** A completed hold or distance interval also contributes one set to the muscle map. */
+export function isMuscleSet(set: WorkoutSet): boolean {
+  return set.completed && set.type !== "warmup" &&
+    ((set.reps ?? 0) > 0 || (set.durationSec ?? 0) > 0 || (set.distanceM ?? 0) > 0);
 }
 
 /**
@@ -466,7 +472,7 @@ export function muscleSplit(
     for (const ex of s.exercises) {
       const def = exercisesById[ex.exerciseId];
       if (!def) continue;
-      const n = ex.sets.filter(isWorkingSet).length;
+      const n = ex.sets.filter(isMuscleSet).length;
       if (!n) continue;
       for (const m of def.primaryMuscles) out[m] = (out[m] ?? 0) + n;
       for (const m of def.secondaryMuscles) out[m] = (out[m] ?? 0) + n * 0.5;
