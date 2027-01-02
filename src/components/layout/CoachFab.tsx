@@ -20,7 +20,7 @@ export function CoachFab() {
   const start = useRef<number | null>(null);
   const moved = useRef(false);
   if (path === "/coach") return null;
-  return <div className={`pointer-events-none fixed inset-x-0 bottom-[calc(var(--dock-h,112px)+var(--live-bar,0px)+var(--action-bar,0px)+env(safe-area-inset-bottom)+8px)] z-20 mx-auto flex max-w-[640px] px-4 ${left ? "justify-start" : "justify-end"}`}>
+  return <div className={`coach-fab pointer-events-none fixed inset-x-0 bottom-[calc(var(--dock-h,112px)+var(--live-bar,0px)+var(--action-bar,0px)+env(safe-area-inset-bottom)+8px)] z-20 mx-auto flex max-w-[640px] px-4 ${left ? "justify-start" : "justify-end"}`}>
     <Link href="/coach" aria-label={t("Ask Coach")} title={t("Ask Coach")}
       draggable={false}
       onPointerDown={event=>{

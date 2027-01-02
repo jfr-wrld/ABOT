@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { m as motion, useReducedMotionConfig } from "framer-motion";
 import { Play, X } from "@/components/icons";
 import { useT } from "@/i18n";
-import { buildWrapped, type StoryData } from "@/lib/story-data";
+import { buildWrapped, isWrappedSeason, type StoryData } from "@/lib/story-data";
 import type { Exercise, WeightUnit, WorkoutSession } from "@/types/workout";
 
 const Viewer = dynamic(() => import("./WrappedViewer").then(m => m.WrappedViewer), { ssr: false });
@@ -50,10 +50,10 @@ export function WrappedBanner({ sessions, now, byId, unit }: {
       return null;
     }
   });
-  const latest = sessions.reduce((last, session) =>
-    session.status === "completed" && session.startedAt <= now ? Math.max(last, session.startedAt) : last, 0);
-  const year = new Date(latest).getFullYear();
-  if (!latest || dismissed === String(year)) return null;
+  const year = new Date(now).getFullYear();
+  if (!isWrappedSeason(now) || dismissed === String(year)) return null;
+  const start = new Date(year, 0, 1).getTime();
+  if (!sessions.some(s => s.status === "completed" && s.startedAt >= start && s.startedAt <= now)) return null;
 
   const moving = !reduce && !card;
 

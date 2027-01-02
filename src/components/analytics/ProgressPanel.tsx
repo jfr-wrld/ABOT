@@ -24,7 +24,7 @@ import { RANGES, useProgressRange } from "@/store/useProgressRange";
 import { startOfDay, startOfWeek } from "@/lib/analytics";
 import { muscleSplit } from "@/lib/calc";
 import { relativeDay } from "@/lib/home";
-import { buildPeriodStoryData, buildWrapped } from "@/lib/story-data";
+import { buildPeriodStoryData, buildWrapped, isWrappedSeason } from "@/lib/story-data";
 import { useT } from "@/i18n";
 import { EmptyArt } from "@/components/ui/EmptyArt";
 
@@ -63,7 +63,7 @@ export function ProgressPanel() {
   const trainedWeeks = d.buckets.filter((b) => b.workouts > 0).length;
 
   const [selected, setSelected] = useState<number>();
-  const years = [...new Set(d.completed.filter(s => s.startedAt <= d.now).map(s => new Date(s.startedAt).getFullYear()))].sort((a, b) => b - a);
+  const years = !isWrappedSeason(d.now) ? [] : [...new Set(d.completed.filter(s => s.startedAt <= d.now).map(s => new Date(s.startedAt).getFullYear()))].sort((a, b) => b - a);
   const year = selected && years.includes(selected) ? selected : years[0];
   const shareTitle = `Last ${d.weeks} weeks`;
 

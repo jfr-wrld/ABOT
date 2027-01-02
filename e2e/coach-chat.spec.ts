@@ -100,6 +100,8 @@ test("moving the Coach icon keeps the workout visible, then a tap opens visual r
   await seedDb(page,{sessions:[log],settings:{theme:"dark",weeklyGoal:3}});
   const fab=page.getByRole("link",{name:"Ask Coach"});
   await expect(fab).toBeVisible();
+  // Coordinate-based dragging must wait until the splash no longer intercepts input.
+  await fab.click({ trial: true });
   const box=(await fab.boundingBox())!;
   await page.mouse.move(box.x+28,box.y+28);
   await page.mouse.down();

@@ -350,10 +350,11 @@ test("Video makes the card in motion as a short MP4, saved and shared from the s
 
 test("Wrapped opens from Profile and exports the selected year as photo and video", async ({ page }, testInfo) => {
   test.setTimeout(210_000);
+  await page.clock.setFixedTime(new Date(2026, 11, 25, 12));
   await page.goto("/profile");
   await expect(page.getByRole("heading", { name: "Progress", exact: true }).or(page.getByText("Nothing to chart yet.", { exact: false })).first()).toBeVisible();
   await expect(page.getByRole("button", { name: /View Wrapped/ })).toHaveCount(0);
-  const year = new Date().getFullYear() - 1;
+  const year = 2026;
   const sessions = [9, 12, 8, 11, 15, 10, 13, 9, 14, 18, 12, 10].flatMap((count, month) =>
     Array.from({ length: count }, (_, day) => finishedSession({
       "bench-press-barbell": [[60 + month, 8], [65 + month, 6], [70 + month, 5]],
@@ -479,7 +480,8 @@ test("Wrapped opens from Profile and exports the selected year as photo and vide
 test("Home opens the latest Wrapped and remembers closing its banner for the year", async ({ page }, testInfo) => {
   const banner = page.getByRole("button", { name: /^ABOT Wrapped [0-9]/ });
   await expect(banner).toHaveCount(0);
-  const year = new Date().getFullYear() - 1;
+  const year = 2026;
+  await page.clock.setFixedTime(new Date(year, 11, 25, 12));
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await seedDb(page, { sessions: [finishedSession({ "deadlift-barbell": [[80, 5]] }, { now: new Date(year, 10, 2).getTime() })] });
   await expect(banner).toContainText(String(year));
@@ -572,4 +574,20 @@ test("Home opens the latest Wrapped and remembers closing its banner for the yea
   await expect(banner).toHaveCount(0);
   await page.goto("/profile");
   await expect(page.getByRole("button", { name: /View Wrapped/ })).toBeVisible();
+});
+
+test("Wrapped appears only in December and expires on New Year's Day", async ({ page }) => {
+  await page.clock.install({ time: new Date(2026, 10, 30, 23, 59, 30) });
+  await seedDb(page, { sessions: [finishedSession({ "deadlift-barbell": [[80, 5]] }, { now: new Date(2026, 9, 1).getTime() })] });
+  const banner = page.getByRole("button", { name: "Dismiss ABOT Wrapped" });
+  await expect(page.getByRole("heading", { name: "ABOT", exact: true })).toBeVisible();
+  await expect(banner).toHaveCount(0);
+  await page.clock.fastForward(61000);
+  await expect(banner).toBeVisible();
+  await page.clock.setSystemTime(new Date(2026, 11, 31, 23, 59, 30));
+  await page.clock.fastForward(61000);
+  await expect(banner).toHaveCount(0);
+  await page.goto("/profile");
+  await expect(page.getByRole("tabpanel", { name: "Progress", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /View Wrapped/ })).toHaveCount(0);
 });

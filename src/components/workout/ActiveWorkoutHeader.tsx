@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { CoachMark } from "@/components/layout/CoachFab";
 import { Select } from "@/components/ui/Select";
 import type { WeightUnit, WorkoutSession } from "@/types/workout";
 import { useWorkoutStore } from "@/store/useWorkoutStore";
@@ -67,6 +68,12 @@ export function ActiveWorkoutHeader({
             className="h-11 w-full rounded-ctl bg-transparent px-1 text-lg font-bold tracking-tight text-text hover:bg-surface focus:bg-surface"
           />
         </div>
+        {focused && (
+          <Link href="/coach" aria-label={t("Ask Coach")} title={t("Ask Coach")}
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-accent">
+            <CoachMark />
+          </Link>
+        )}
         <button type="button" aria-pressed={focused}
           onClick={() => setFocused(!focused)}
           className="tap min-h-11 rounded-ctl px-2 text-xs font-semibold text-text-muted aria-pressed:bg-accent-tint aria-pressed:text-accent-text">

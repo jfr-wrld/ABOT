@@ -1039,7 +1039,7 @@ input.bg-well:not(:focus) {
 html:has(.session-scroll [data-logger-focus="true"]) {
   --dock-h: 24px !important;
 }
-body:has(.session-scroll [data-logger-focus="true"]) .abot-dock,
+body:has(.session-scroll [data-logger-focus="true"]) :is(.abot-dock, .coach-fab),
 .session-scroll:has([data-logger-focus="true"]) :is(.session-extras, .session-coach) {
   display: none;
 }

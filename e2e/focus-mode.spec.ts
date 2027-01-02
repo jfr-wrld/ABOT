@@ -11,6 +11,9 @@ test("focus keeps the next checkmark above rest and restores navigation without 
   const nav = page.getByRole("navigation", { name: "Primary" });
   await focus.click();
   await expect(nav).toBeHidden();
+  const coach = page.getByRole("link", { name: "Ask Coach" });
+  await expect(coach).toBeInViewport();
+  await expect(coach).toHaveAttribute("href", "/coach");
   await logSet(page, 1, "70", "8");
   await expect(page.getByRole("button", { name: "Skip rest" })).toBeVisible();
   const next = page.getByRole("button", { name: "Mark Set 2 done" });
@@ -23,8 +26,10 @@ test("focus keeps the next checkmark above rest and restores navigation without 
     })).toBe(true);
     await expectNoHorizontalOverflow(page);
   }
+  await next.click({ trial: true });
   await focus.click();
   await expect(nav).toBeVisible();
+  await expect(coach).toBeInViewport();
   await expect(page.getByLabel("Set 1 weight in kg")).toHaveValue("70");
 });
 
@@ -44,7 +49,9 @@ test("progress compares heaviest sets for the chosen period and links to the log
 
 test("Wrapped precedes the calendar and session, including after dismissal", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
-  await seedDb(page, { sessions: [finishedSession({ "squat-barbell": [[80, 6]] })] });
+  const now = new Date(2026, 11, 15, 12);
+  await page.clock.setFixedTime(now);
+  await seedDb(page, { sessions: [finishedSession({ "squat-barbell": [[80, 6]] }, { now: now.getTime() })] });
   const banner = page.getByRole("button", { name: "Dismiss ABOT Wrapped" });
   const date = page.getByRole("link", { name: "Set up week" }).first();
   const start = page.getByRole("button", { name: "Start an empty workout" });

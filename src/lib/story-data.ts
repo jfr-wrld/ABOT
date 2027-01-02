@@ -328,6 +328,10 @@ export function wrappedFrequency(logged: WorkoutSession[], byId: Record<string, 
   return frequency;
 }
 
+export function isWrappedSeason(now: number): boolean {
+  return new Date(now).getMonth() === 11;
+}
+
 export function buildWrapped(sessions: WorkoutSession[], year: number, now: number, byId: Record<string, Exercise>, unit: WeightUnit, firstDay: 0 | 1 = 1): StoryData {
   const from = new Date(year, 0, 1).getTime();
   const to = Math.min(now, new Date(year + 1, 0, 1).getTime() - 1);
