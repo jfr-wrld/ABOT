@@ -2,7 +2,7 @@ import { createCalibratedTracker, visible, type Movement, type Point, type Readi
 
 const bones = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
 
-function draw(canvas: HTMLCanvasElement, points: Point[]) {
+export function draw(canvas: HTMLCanvasElement, points: Point[]) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   const { width, height } = canvas;
@@ -23,15 +23,17 @@ function draw(canvas: HTMLCanvasElement, points: Point[]) {
   }
 }
 
-export type Issue = "denied" | "camera" | "model" | "paused";
+export type Issue = "denied" | "camera" | "model" | "paused" | "record" | "analysis";
 
 export function openCamera(video: HTMLVideoElement, canvas: HTMLCanvasElement, movement: Movement,
-  facingMode: "user" | "environment", onReading: (reading: Reading) => void, onError: (issue: Issue) => void) {
+  facingMode: "user" | "environment", onReading: (reading: Reading) => void, onError: (issue: Issue) => void,
+  beginRecording?: (stream: MediaStream) => void) {
   let stopped = false;
   let worker: Worker | undefined;
   let stream: MediaStream | undefined;
   let timer: ReturnType<typeof setTimeout>;
   let watchdog: ReturnType<typeof setTimeout>;
+  let readySince: number | undefined;
   let lastVideoTime = -1;
   const track = createCalibratedTracker(movement);
   function stop() {
@@ -94,7 +96,22 @@ export function openCamera(video: HTMLVideoElement, canvas: HTMLCanvasElement, m
         watchdog = setTimeout(() => fail("model"), 12000);
         if (data.ready) { void capture(); return; }
         draw(canvas, data.points);
-        onReading(track(data.points, canvas.width / canvas.height, data.time));
+        const reading = track(data.points, canvas.width / canvas.height, data.time);
+        if (beginRecording) {
+          const ready = reading.calibration == null && reading.cue === "ready";
+          readySince = ready ? readySince ?? data.time : undefined;
+          if (readySince != null) {
+            const countdown = Math.ceil((3000 - (data.time - readySince)) / 1000);
+            if (countdown <= 0) {
+              clearTimeout(watchdog);
+              worker?.terminate();
+              draw(canvas, []);
+              if (stream) beginRecording(stream);
+              return;
+            }
+            onReading({ cue: "ready", countdown });
+          } else onReading({ ...reading, result: undefined });
+        } else onReading(reading);
         timer = setTimeout(capture, Math.max(0, 84 - (performance.now() - data.time)));
       };
       watchdog = setTimeout(() => fail("model"), 45000);

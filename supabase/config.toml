@@ -33,3 +33,7 @@ verify_jwt = true
 # itself (getUser) and answers 401 without one.
 [functions.license]
 verify_jwt = false
+
+# OPTIONS is public. The handler validates the bearer token with Supabase Auth before processing images.
+[functions.vision-review]
+verify_jwt = false

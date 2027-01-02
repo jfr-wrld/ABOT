@@ -410,7 +410,7 @@ function ExerciseCardView({
           <button type="button" aria-haspopup="dialog" aria-label={t("Check form with ABOT Vision")}
             className="flex min-h-11 items-center gap-1 px-2 font-semibold text-accent-text"
             onClick={() => setVisionId(nextSet.id)}>
-            <Camera size={16} aria-hidden="true" />Vision
+            <Camera size={16} aria-hidden="true" />{t("Check form")}
           </button>
         )}
         {nextSet && (logType === "weight_reps" || logType === "reps_only") && (

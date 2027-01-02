@@ -34,7 +34,7 @@ export type Movement = keyof typeof movements;
 export const supported = (id: string): id is Movement => Object.hasOwn(movements, id);
 export type Point = { x: number; y: number; visibility?: number };
 export type Cue = "side" | "front" | "center" | "hold" | "start" | "frame" | "ready" | "moving" | "return" | "partial" | "level" | "line" | "fast" | "steady";
-export type Reading = { calibration?: number; angle?: number; cue: Cue; result?: VisionResult };
+export type Reading = { countdown?: number; calibration?: number; angle?: number; cue: Cue; result?: VisionResult };
 
 export function visible(p?: Point): p is Point {
   return !!p && (p.visibility ?? 0) >= 0.6 && p.x > 0 && p.x < 1 && p.y > 0 && p.y < 1;

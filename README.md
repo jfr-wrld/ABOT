@@ -103,14 +103,22 @@ going offline.
   solid wave along its edge while the workout runs. Tap it for shortcuts: Pause or Resume,
   Done set, Add set, and Go to it.
 - Pause and resume the workout clock.
-- Tap **Vision** on the next open set to try camera-assisted rep counting (beta).
+- Tap **Check form** on the next open set for ABOT Vision (beta).
+  **Record & analyze** checks framing first. Hold still through the three-second countdown.
+  The silent recording stops at two minutes or near 20 MiB. Tap **Stop and analyze**
+  to process it on this device. Keep the app open. Use the rep markers and 0.25×,
+  0.5× or 1× replay to review movement. **Save original** exports a copy without
+  overlays. **Discard clip** removes the temporary video without losing measurements.
+  **Live** counts without recording and is the fallback if recording is unavailable.
+  History compares up to five sessions with confirmed working-set measurements
+  for the same exercise, weighted by measured rep count.
   Use a side view for Bodyweight Squat, Squat (Barbell), Front Squat (Barbell),
   Goblet Squat, Push Up, Diamond Push Up and Reverse Lunge (Dumbbell).
   Each return to standing counts once for lunges. Face the camera for Pull Up,
   Chin Up, Shoulder Press (Dumbbell), Lateral Raise (Dumbbell), Hammer Curl
   (Dumbbell), EZ Bar Curl and Bicep Curl (Dumbbell or Barbell). Move both arms
   together. Keep the phone still and hold the starting position
-  for one second until Vision displays **Ready to move**. If tracking is lost
+  for one second. In Live mode wait for **Ready to move**. If tracking is lost
   for more than 450 ms, repeat the hold. Completed reps remain in the count,
   and the interrupted movement is discarded.
   Open **Rep details** in review or History for each rep's estimated joint range
@@ -329,14 +337,20 @@ going offline.
 ## Your data and privacy
 
 - Your training is stored on your phone (IndexedDB) and works with no connection.
-- Vision processes frames locally. Video and joint coordinates are never saved
-  or uploaded. Confirmed rep timings and ranges can sync with workout data. Changing the
+- Vision processes frames locally. Video and joint coordinates stay in memory during
+  review and are never uploaded by ABOT. Closing review clears the temporary clip.
+  Copies exported to your device remain until you delete them. Confirmed rep timings and ranges can sync with workout data. Changing the
   detected count discards the movement measurements. The Android build bundles
   MediaPipe. The web version loads the model and runtime from ABOT on demand
   and may need a connection. Spoken cues require a local voice in the app language.
-- ABOT has no ads and no paid API. The web build (not the APK) counts page views with Vercel Web
+- Optional AI Coach review uses the Supabase `vision-review` Edge Function.
+  A signed-in user can preview three stills from the last complete rep locally,
+  then explicitly send them with the exercise and language to Mistral. Z.ai can review the same images if Mistral fails.
+  The reply is temporary and cannot change the workout. Setup and verification
+  are in [Vision setup](docs/vision-review.md).
+- ABOT has no ads. Optional cloud review can incur API charges. The web build (not the APK) counts page views with Vercel Web
   Analytics: cookieless, path only, `/admin` left out. It also adds one to ABOT's own daily
-  per-page totals in Supabase (`track_visit()`), with nothing that identifies the visitor. The network is used only for exercise photos,
+  per-page totals in Supabase (`track_visit()`), with nothing that identifies the visitor. The network is used for optional Vision feedback, exercise photos,
   the optional full catalog download, backup if you sign in, buying PRO, the Android update
   check, and, in builds with Supabase set up, one small read of the public app settings row (`app_remote_config`: plan prices, the
   announcement, algorithm calibration) at most every 6 hours. That read sends nothing about you.

@@ -1,5 +1,6 @@
 "use client";
 
+import { visionHistory } from "@/lib/vision/history";
 import { VisionDetails } from "@/components/workout/VisionDetails";
 import { FinishedActions } from "@/components/workout/FinishedActions";
 
@@ -117,7 +118,7 @@ function SessionDetail() {
 
         {session.exercises.map((ex, i) => (
           <Rise key={ex.id} order={4 + Math.min(i, 6)}>
-            <ExerciseCard ex={ex} def={byId[ex.exerciseId]} total={total} unit={weightUnit} prSetIds={prSetIds} />
+            <ExerciseCard through={session.startedAt} ex={ex} def={byId[ex.exerciseId]} total={total} unit={weightUnit} prSetIds={prSetIds} />
           </Rise>
         ))}
 
@@ -328,12 +329,14 @@ function Stat({
  * the best set by estimated 1RM is marked. Tap the header to fold the sets away.
  */
 function ExerciseCard({
+  through,
   ex,
   def,
   total,
   unit,
   prSetIds,
 }: {
+  through: number;
   ex: SessionExercise;
   def: Exercise | undefined;
   total: number;
@@ -344,6 +347,9 @@ function ExerciseCard({
   const [open, setOpen] = useState(true);
   const [showVolume, setShowVolume] = useState(false);
   const controls = useEntrance();
+  const sessions = useWorkoutStore(s => s.sessions);
+  const trend = useMemo(() => ex.sets.some(s => s.completed && s.type !== "warmup" && s.vision)
+    ? visionHistory(sessions, ex.exerciseId, through) : [], [sessions, ex, through]);
   const nums = setNumbers(ex.sets);
   const volume = ex.sets.reduce((sum, set) => sum + setVolume(set, def), 0);
   const share = total > 0 ? Math.min(1, volume / total) : 0;
@@ -408,6 +414,13 @@ function ExerciseCard({
           </motion.span>
         </motion.button>
       </div>
+      {open && trend.length > 1 && <details className="mx-3 border-t border-line text-xs">
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-accent-text">{t("Vision history")}</summary>
+        {trend.map(row => <div key={row.id} className="num mb-2 flex flex-wrap justify-between gap-2">
+          <span>{new Date(row.date).toLocaleDateString(t.locale)}</span>
+          <span>{t.n(row.count, "{n} rep", "{n} reps")} · {row.range}° · {(row.ms / 1000).toFixed(1)} {t("s/rep")}</span>
+        </div>)}
+      </details>}
       {ex.notes?.trim() && <p className="-mt-1 whitespace-pre-wrap wrap-anywhere px-3 pb-2 text-xs text-text-muted">{ex.notes}</p>}
 
       <AnimatePresence initial={false}>

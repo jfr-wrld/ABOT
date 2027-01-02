@@ -22,7 +22,7 @@ export const EFFECTIVE = { en: "10 November 2026", id: "10 November 2026" };
 export const PRIVACY: Record<LegalLang, LegalDoc> = {
   en: {
     title: "Privacy Policy",
-    updated: `Effective ${EFFECTIVE.en}`,
+    updated: "Updated 2 January 2027",
     intro:
       "ABOT is a strength training log. It is built to work on your phone first: your workouts stay on the device unless you choose to back them up. This policy explains what ABOT keeps, where it goes, and how to remove it.",
     sections: [
@@ -76,6 +76,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
         blocks: [
           {
             list: [
+              "Optional Vision feedback sends three previewed images of your last complete rep, the exercise and language via Supabase to Mistral only when you choose Send. If the review fails, Supabase may send the same data to Z.ai. Faces and surroundings may appear. ABOT does not save these images or the AI reply in your workout. Each provider processes data under its own policies.",
               "Exercise pictures load from GitHub (the open free-exercise-db collection), and demonstration videos play from YouTube in privacy-enhanced mode, only when you open them.",
               "Finding nearby gyms sends your approximate location to OpenStreetMap services (Overpass and Nominatim), only when you ask for it.",
               "The Android app asks GitHub for a newer version when it starts, and downloads the update from GitHub when you tap Update.",
@@ -93,7 +94,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
           {
             list: [
               "Health Connect (optional): writes finished workouts and their estimated calories, and reads your latest weight and last night's sleep. That data stays on the phone.",
-              "Camera and photos: for profile and workout photos, or when you start ABOT Vision. Vision processes live frames on this device without recording or uploading them. Joint coordinates are not saved.",
+              "Camera and photos: for profile and workout photos, or when you start ABOT Vision. Live mode does not record. Record & analyze keeps a temporary silent clip on your device until you close review. A copy you export stays on your device until you delete it. ABOT does not upload the video or joint coordinates.",
               "Location: for finding nearby gyms, only when you ask.",
               "Notifications: the workout in progress and the rest timer.",
               "Install apps: to open the installer for an ABOT update you chose to download.",
@@ -129,7 +130,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
   },
   id: {
     title: "Kebijakan Privasi",
-    updated: `Berlaku ${EFFECTIVE.id}`,
+    updated: "Diperbarui 2 Januari 2027",
     intro:
       "ABOT adalah catatan latihan beban. Data latihanmu tinggal di HP, kecuali kamu memilih untuk mencadangkannya. Kebijakan ini menjelaskan apa yang disimpan ABOT, ke mana datanya pergi, dan cara menghapusnya.",
     sections: [
@@ -179,6 +180,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
         blocks: [
           {
             list: [
+              "Jika kamu memilih Kirim untuk ulasan Vision, tiga gambar pratinjau dari repetisi lengkap terakhir, nama gerakan, dan bahasa dikirim melalui Supabase ke Mistral. Jika ulasan gagal, Supabase dapat mengirim data yang sama ke Z.ai. Wajah dan lingkungan sekitar bisa terlihat. ABOT tidak menyimpan gambar atau jawaban AI dalam catatan latihan. Setiap penyedia memproses data sesuai kebijakannya.",
               "Gambar latihan dimuat dari GitHub (koleksi terbuka free-exercise-db), dan video contoh diputar dari YouTube dalam mode privasi, hanya saat kamu membukanya.",
               "Mencari gym terdekat mengirim perkiraan lokasimu ke layanan OpenStreetMap (Overpass dan Nominatim), hanya saat kamu memintanya.",
               "Aplikasi Android menanyakan versi baru ke GitHub saat dibuka, dan mengunduh pembaruan dari GitHub saat kamu mengetuk Perbarui.",
@@ -196,7 +198,7 @@ export const PRIVACY: Record<LegalLang, LegalDoc> = {
           {
             list: [
               "Health Connect (opsional): menulis latihan yang selesai beserta perkiraan kalorinya, dan membaca berat badan terakhir serta tidur semalam. Data itu tetap di HP.",
-              "Kamera dan foto: untuk foto profil dan latihan atau saat kamu memulai ABOT Vision. Vision memproses gambar langsung di perangkat tanpa merekam atau mengunggahnya. Koordinat sendi tidak disimpan.",
+              "Kamera dan foto: untuk foto profil dan latihan atau saat kamu memulai ABOT Vision. Mode Langsung tidak merekam. Mode Rekam & analisis menyimpan klip tanpa suara sementara di perangkat sampai kamu menutup tinjauan. Salinan yang kamu ekspor tetap tersimpan sampai kamu menghapusnya. ABOT tidak mengunggah video atau koordinat sendi.",
               "Lokasi: untuk mencari gym terdekat, hanya saat kamu memintanya.",
               "Notifikasi: latihan yang sedang berjalan dan timer istirahat.",
               "Memasang aplikasi: untuk membuka layar pemasangan pembaruan ABOT yang kamu pilih untuk diunduh.",
